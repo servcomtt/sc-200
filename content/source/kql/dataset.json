@@ -1,0 +1,183 @@
+{
+  "now": "2026-11-10T12:00:00Z",
+  "note": "Synthetic data created for this course. Names, addresses and hosts are fictitious; IP addresses use documentation ranges (RFC 5737) and private ranges.",
+  "tables": {
+    "SigninLogs": {
+      "description": "Microsoft Entra ID interactive sign-ins, as stored in a Microsoft Sentinel workspace. ResultType 0 means success; other codes are failures.",
+      "columns": [
+        { "name": "TimeGenerated", "type": "datetime" },
+        { "name": "UserPrincipalName", "type": "string" },
+        { "name": "IPAddress", "type": "string" },
+        { "name": "Location", "type": "string" },
+        { "name": "AppDisplayName", "type": "string" },
+        { "name": "ResultType", "type": "string" },
+        { "name": "ResultDescription", "type": "string" },
+        { "name": "ConditionalAccessStatus", "type": "string" },
+        { "name": "RiskLevelDuringSignIn", "type": "string" },
+        { "name": "DeviceDetail", "type": "dynamic" }
+      ],
+      "rows": [
+        ["2026-11-09T07:58:00Z", "aisha.khan@contoso.example", "10.20.1.15", "GB", "Office 365 Exchange Online", "0", "", "success", "none", { "operatingSystem": "Windows 11", "browser": "Edge 130" }],
+        ["2026-11-09T08:02:00Z", "ben.ortiz@contoso.example", "10.20.1.22", "GB", "Microsoft Teams", "0", "", "success", "none", { "operatingSystem": "Windows 11", "browser": "Edge 130" }],
+        ["2026-11-09T08:15:00Z", "chen.wei@contoso.example", "10.20.2.40", "GB", "Office 365 SharePoint Online", "0", "", "success", "none", { "operatingSystem": "macOS", "browser": "Safari 18" }],
+        ["2026-11-09T22:41:00Z", "aisha.khan@contoso.example", "203.0.113.45", "RO", "Office 365 Exchange Online", "50126", "Invalid username or password", "notApplied", "medium", { "operatingSystem": "Linux", "browser": "Firefox 128" }],
+        ["2026-11-09T22:41:20Z", "ben.ortiz@contoso.example", "203.0.113.45", "RO", "Office 365 Exchange Online", "50126", "Invalid username or password", "notApplied", "medium", { "operatingSystem": "Linux", "browser": "Firefox 128" }],
+        ["2026-11-09T22:41:40Z", "chen.wei@contoso.example", "203.0.113.45", "RO", "Office 365 Exchange Online", "50126", "Invalid username or password", "notApplied", "medium", { "operatingSystem": "Linux", "browser": "Firefox 128" }],
+        ["2026-11-09T22:42:00Z", "dana.fox@contoso.example", "203.0.113.45", "RO", "Office 365 Exchange Online", "50126", "Invalid username or password", "notApplied", "medium", { "operatingSystem": "Linux", "browser": "Firefox 128" }],
+        ["2026-11-09T22:42:20Z", "eli.novak@contoso.example", "203.0.113.45", "RO", "Office 365 Exchange Online", "50053", "Account is locked", "notApplied", "medium", { "operatingSystem": "Linux", "browser": "Firefox 128" }],
+        ["2026-11-09T22:44:00Z", "aisha.khan@contoso.example", "203.0.113.45", "RO", "Office 365 Exchange Online", "50126", "Invalid username or password", "notApplied", "high", { "operatingSystem": "Linux", "browser": "Firefox 128" }],
+        ["2026-11-09T22:47:00Z", "aisha.khan@contoso.example", "203.0.113.45", "RO", "Office 365 Exchange Online", "0", "", "notApplied", "high", { "operatingSystem": "Linux", "browser": "Firefox 128" }],
+        ["2026-11-09T22:49:00Z", "aisha.khan@contoso.example", "203.0.113.45", "RO", "Azure Portal", "50074", "Strong authentication is required", "failure", "high", { "operatingSystem": "Linux", "browser": "Firefox 128" }],
+        ["2026-11-10T07:55:00Z", "aisha.khan@contoso.example", "10.20.1.15", "GB", "Office 365 Exchange Online", "0", "", "success", "none", { "operatingSystem": "Windows 11", "browser": "Edge 130" }],
+        ["2026-11-10T08:05:00Z", "ben.ortiz@contoso.example", "10.20.1.22", "GB", "Microsoft Teams", "0", "", "success", "none", { "operatingSystem": "Windows 11", "browser": "Edge 130" }],
+        ["2026-11-10T08:30:00Z", "dana.fox@contoso.example", "198.51.100.200", "US", "Office 365 SharePoint Online", "0", "", "success", "low", { "operatingSystem": "iOS", "browser": "Mobile Safari" }],
+        ["2026-11-10T09:10:00Z", "chen.wei@contoso.example", "10.20.2.40", "GB", "Azure Portal", "0", "", "success", "none", { "operatingSystem": "macOS", "browser": "Safari 18" }],
+        ["2026-11-10T10:20:00Z", "eli.novak@contoso.example", "10.20.3.11", "GB", "Office 365 Exchange Online", "50126", "Invalid username or password", "notApplied", "none", { "operatingSystem": "Windows 11", "browser": "Chrome 131" }],
+        ["2026-11-10T10:21:00Z", "eli.novak@contoso.example", "10.20.3.11", "GB", "Office 365 Exchange Online", "0", "", "success", "none", { "operatingSystem": "Windows 11", "browser": "Chrome 131" }]
+      ]
+    },
+    "EmailEvents": {
+      "description": "Email processed by Microsoft Defender for Office 365 (advanced hunting schema).",
+      "columns": [
+        { "name": "Timestamp", "type": "datetime" },
+        { "name": "NetworkMessageId", "type": "string" },
+        { "name": "SenderFromAddress", "type": "string" },
+        { "name": "RecipientEmailAddress", "type": "string" },
+        { "name": "Subject", "type": "string" },
+        { "name": "DeliveryAction", "type": "string" },
+        { "name": "ThreatTypes", "type": "string" },
+        { "name": "UrlCount", "type": "long" }
+      ],
+      "rows": [
+        ["2026-11-09T21:05:00Z", "msg-1001", "billing@invoice-portal.example", "aisha.khan@contoso.example", "Overdue invoice 88213 - action required", "Delivered", "", 1],
+        ["2026-11-09T21:05:10Z", "msg-1002", "billing@invoice-portal.example", "ben.ortiz@contoso.example", "Overdue invoice 88214 - action required", "Blocked", "Phish", 1],
+        ["2026-11-09T21:05:20Z", "msg-1003", "billing@invoice-portal.example", "chen.wei@contoso.example", "Overdue invoice 88215 - action required", "Junked", "Phish", 1],
+        ["2026-11-09T21:05:30Z", "msg-1004", "billing@invoice-portal.example", "dana.fox@contoso.example", "Overdue invoice 88216 - action required", "Delivered", "", 1],
+        ["2026-11-09T14:00:00Z", "msg-0990", "newsletter@partner.example", "aisha.khan@contoso.example", "November partner update", "Delivered", "", 4],
+        ["2026-11-10T06:30:00Z", "msg-1010", "hr@contoso.example", "ben.ortiz@contoso.example", "Benefits enrolment reminder", "Delivered", "", 2],
+        ["2026-11-10T07:10:00Z", "msg-1011", "no-reply@files-share.example", "eli.novak@contoso.example", "A document was shared with you", "Blocked", "Malware", 0],
+        ["2026-11-10T09:45:00Z", "msg-1012", "aisha.khan@contoso.example", "finance@contoso.example", "Urgent: change of bank details", "Delivered", "", 0]
+      ]
+    },
+    "DeviceProcessEvents": {
+      "description": "Process creation events from Microsoft Defender for Endpoint (advanced hunting schema).",
+      "columns": [
+        { "name": "Timestamp", "type": "datetime" },
+        { "name": "DeviceName", "type": "string" },
+        { "name": "AccountName", "type": "string" },
+        { "name": "FileName", "type": "string" },
+        { "name": "ProcessCommandLine", "type": "string" },
+        { "name": "InitiatingProcessFileName", "type": "string" }
+      ],
+      "rows": [
+        ["2026-11-09T21:12:00Z", "wks-014", "aisha.khan", "WINWORD.EXE", "\"WINWORD.EXE\" /n \"C:\\Users\\aisha.khan\\Downloads\\invoice_88213.docm\"", "explorer.exe"],
+        ["2026-11-09T21:12:30Z", "wks-014", "aisha.khan", "powershell.exe", "powershell.exe -NoProfile -WindowStyle Hidden -EncodedCommand SQBuAHYAbwBrAGUALQBXAGUAYgBSAGUAcQB1AGUAcwB0AA==", "WINWORD.EXE"],
+        ["2026-11-09T21:13:10Z", "wks-014", "aisha.khan", "whoami.exe", "whoami /all", "powershell.exe"],
+        ["2026-11-09T21:13:40Z", "wks-014", "aisha.khan", "net.exe", "net group \"Domain Admins\" /domain", "powershell.exe"],
+        ["2026-11-09T21:20:00Z", "wks-014", "aisha.khan", "rundll32.exe", "rundll32.exe C:\\Windows\\System32\\comsvcs.dll, MiniDump 640 C:\\Temp\\l.dmp full", "powershell.exe"],
+        ["2026-11-09T23:02:00Z", "srv-file01", "svc-backup", "cmd.exe", "cmd.exe /c vssadmin delete shadows /all /quiet", "wmiprvse.exe"],
+        ["2026-11-09T23:05:00Z", "srv-file01", "svc-backup", "powershell.exe", "powershell.exe -ExecutionPolicy Bypass -File C:\\Temp\\enc.ps1", "wmiprvse.exe"],
+        ["2026-11-10T08:10:00Z", "wks-022", "ben.ortiz", "Teams.exe", "\"Teams.exe\" --system-initiated", "explorer.exe"],
+        ["2026-11-10T08:12:00Z", "wks-022", "ben.ortiz", "powershell.exe", "powershell.exe -File C:\\Scripts\\map-drives.ps1", "explorer.exe"],
+        ["2026-11-10T08:40:00Z", "wks-031", "chen.wei", "msedge.exe", "\"msedge.exe\" --profile-directory=Default", "explorer.exe"],
+        ["2026-11-10T09:00:00Z", "srv-dc01", "svc-backup", "ntdsutil.exe", "ntdsutil \"ac i ntds\" \"ifm\" \"create full C:\\Temp\\ifm\" q q", "cmd.exe"],
+        ["2026-11-10T09:30:00Z", "wks-040", "dana.fox", "excel.exe", "\"EXCEL.EXE\" \"C:\\Users\\dana.fox\\Documents\\forecast.xlsx\"", "explorer.exe"]
+      ]
+    },
+    "DeviceNetworkEvents": {
+      "description": "Network connection events from Microsoft Defender for Endpoint (advanced hunting schema).",
+      "columns": [
+        { "name": "Timestamp", "type": "datetime" },
+        { "name": "DeviceName", "type": "string" },
+        { "name": "InitiatingProcessFileName", "type": "string" },
+        { "name": "RemoteIP", "type": "string" },
+        { "name": "RemotePort", "type": "long" },
+        { "name": "RemoteUrl", "type": "string" },
+        { "name": "ActionType", "type": "string" }
+      ],
+      "rows": [
+        ["2026-11-09T21:12:40Z", "wks-014", "powershell.exe", "198.51.100.23", 443, "cdn-update.example", "ConnectionSuccess"],
+        ["2026-11-09T21:14:00Z", "wks-014", "powershell.exe", "198.51.100.23", 443, "cdn-update.example", "ConnectionSuccess"],
+        ["2026-11-09T21:30:00Z", "wks-014", "powershell.exe", "10.20.5.10", 445, "", "ConnectionSuccess"],
+        ["2026-11-09T21:31:00Z", "wks-014", "powershell.exe", "10.20.5.11", 445, "", "ConnectionFailed"],
+        ["2026-11-09T21:32:00Z", "wks-014", "powershell.exe", "10.20.5.1", 135, "", "ConnectionSuccess"],
+        ["2026-11-09T23:06:00Z", "srv-file01", "powershell.exe", "198.51.100.23", 443, "cdn-update.example", "ConnectionSuccess"],
+        ["2026-11-10T08:11:00Z", "wks-022", "Teams.exe", "52.112.0.10", 443, "teams.microsoft.com", "ConnectionSuccess"],
+        ["2026-11-10T08:41:00Z", "wks-031", "msedge.exe", "13.107.6.152", 443, "www.office.com", "ConnectionSuccess"],
+        ["2026-11-10T09:02:00Z", "srv-dc01", "cmd.exe", "10.20.1.15", 445, "", "ConnectionSuccess"],
+        ["2026-11-10T09:31:00Z", "wks-040", "excel.exe", "13.107.6.152", 443, "www.office.com", "ConnectionSuccess"]
+      ]
+    },
+    "DeviceLogonEvents": {
+      "description": "Sign-in events on devices from Microsoft Defender for Endpoint (advanced hunting schema).",
+      "columns": [
+        { "name": "Timestamp", "type": "datetime" },
+        { "name": "DeviceName", "type": "string" },
+        { "name": "AccountName", "type": "string" },
+        { "name": "LogonType", "type": "string" },
+        { "name": "ActionType", "type": "string" },
+        { "name": "RemoteDeviceName", "type": "string" },
+        { "name": "RemoteIP", "type": "string" }
+      ],
+      "rows": [
+        ["2026-11-09T07:57:00Z", "wks-014", "aisha.khan", "Interactive", "LogonSuccess", "", ""],
+        ["2026-11-09T21:29:00Z", "srv-file01", "svc-backup", "Network", "LogonFailed", "wks-014", "10.20.1.15"],
+        ["2026-11-09T21:29:30Z", "srv-file01", "svc-backup", "Network", "LogonFailed", "wks-014", "10.20.1.15"],
+        ["2026-11-09T21:30:10Z", "srv-file01", "svc-backup", "Network", "LogonSuccess", "wks-014", "10.20.1.15"],
+        ["2026-11-09T21:32:20Z", "srv-dc01", "svc-backup", "Network", "LogonSuccess", "wks-014", "10.20.1.15"],
+        ["2026-11-09T21:40:00Z", "srv-sql02", "svc-backup", "RemoteInteractive", "LogonSuccess", "wks-014", "10.20.1.15"],
+        ["2026-11-10T08:00:00Z", "wks-022", "ben.ortiz", "Interactive", "LogonSuccess", "", ""],
+        ["2026-11-10T08:35:00Z", "wks-031", "chen.wei", "Interactive", "LogonSuccess", "", ""],
+        ["2026-11-10T02:00:00Z", "srv-file01", "svc-backup", "Batch", "LogonSuccess", "", ""],
+        ["2026-11-10T09:25:00Z", "wks-040", "dana.fox", "Interactive", "LogonSuccess", "", ""]
+      ]
+    },
+    "SecurityEvent": {
+      "description": "Windows Security events collected into a Microsoft Sentinel workspace by the Windows Security Events via AMA connector.",
+      "columns": [
+        { "name": "TimeGenerated", "type": "datetime" },
+        { "name": "Computer", "type": "string" },
+        { "name": "EventID", "type": "long" },
+        { "name": "Activity", "type": "string" },
+        { "name": "Account", "type": "string" },
+        { "name": "TargetUserName", "type": "string" },
+        { "name": "IpAddress", "type": "string" }
+      ],
+      "rows": [
+        ["2026-11-09T21:29:00Z", "srv-file01.contoso.example", 4625, "4625 - An account failed to log on.", "CONTOSO\\svc-backup", "svc-backup", "10.20.1.15"],
+        ["2026-11-09T21:29:30Z", "srv-file01.contoso.example", 4625, "4625 - An account failed to log on.", "CONTOSO\\svc-backup", "svc-backup", "10.20.1.15"],
+        ["2026-11-09T21:30:10Z", "srv-file01.contoso.example", 4624, "4624 - An account was successfully logged on.", "CONTOSO\\svc-backup", "svc-backup", "10.20.1.15"],
+        ["2026-11-09T21:32:20Z", "srv-dc01.contoso.example", 4624, "4624 - An account was successfully logged on.", "CONTOSO\\svc-backup", "svc-backup", "10.20.1.15"],
+        ["2026-11-09T21:45:00Z", "srv-dc01.contoso.example", 4720, "4720 - A user account was created.", "CONTOSO\\svc-backup", "helpdesk-tmp", ""],
+        ["2026-11-09T21:46:00Z", "srv-dc01.contoso.example", 4732, "4732 - A member was added to a security-enabled local group.", "CONTOSO\\svc-backup", "helpdesk-tmp", ""],
+        ["2026-11-09T21:50:00Z", "srv-dc01.contoso.example", 1102, "1102 - The audit log was cleared.", "CONTOSO\\svc-backup", "", ""],
+        ["2026-11-10T08:00:00Z", "wks-022.contoso.example", 4624, "4624 - An account was successfully logged on.", "CONTOSO\\ben.ortiz", "ben.ortiz", "10.20.1.22"],
+        ["2026-11-10T08:35:00Z", "wks-031.contoso.example", 4624, "4624 - An account was successfully logged on.", "CONTOSO\\chen.wei", "chen.wei", "10.20.2.40"],
+        ["2026-11-10T10:20:00Z", "wks-050.contoso.example", 4625, "4625 - An account failed to log on.", "CONTOSO\\eli.novak", "eli.novak", "10.20.3.11"],
+        ["2026-11-10T10:21:00Z", "wks-050.contoso.example", 4624, "4624 - An account was successfully logged on.", "CONTOSO\\eli.novak", "eli.novak", "10.20.3.11"]
+      ]
+    },
+    "Syslog": {
+      "description": "Linux syslog messages collected into a Microsoft Sentinel workspace by the Syslog via AMA connector.",
+      "columns": [
+        { "name": "TimeGenerated", "type": "datetime" },
+        { "name": "Computer", "type": "string" },
+        { "name": "Facility", "type": "string" },
+        { "name": "SeverityLevel", "type": "string" },
+        { "name": "ProcessName", "type": "string" },
+        { "name": "SyslogMessage", "type": "string" }
+      ],
+      "rows": [
+        ["2026-11-10T01:10:00Z", "lnx-web01", "auth", "info", "sshd", "Failed password for invalid user admin from 203.0.113.77 port 52311 ssh2"],
+        ["2026-11-10T01:10:05Z", "lnx-web01", "auth", "info", "sshd", "Failed password for invalid user oracle from 203.0.113.77 port 52315 ssh2"],
+        ["2026-11-10T01:10:09Z", "lnx-web01", "auth", "info", "sshd", "Failed password for invalid user test from 203.0.113.77 port 52320 ssh2"],
+        ["2026-11-10T01:10:15Z", "lnx-web01", "auth", "info", "sshd", "Failed password for root from 203.0.113.77 port 52326 ssh2"],
+        ["2026-11-10T01:12:00Z", "lnx-web02", "auth", "info", "sshd", "Failed password for invalid user admin from 198.51.100.90 port 40112 ssh2"],
+        ["2026-11-10T03:00:00Z", "lnx-web01", "auth", "info", "sshd", "Accepted publickey for deploy from 10.20.9.5 port 51022 ssh2"],
+        ["2026-11-10T03:00:02Z", "lnx-web01", "authpriv", "notice", "sudo", "deploy : TTY=pts/0 ; PWD=/srv/app ; USER=root ; COMMAND=/usr/bin/systemctl restart app"],
+        ["2026-11-10T04:15:00Z", "lnx-db01", "daemon", "err", "mysqld", "Aborted connection 4471 to db: 'orders' user: 'app' host: '10.20.9.21' (Got timeout reading communication packets)"],
+        ["2026-11-10T05:00:00Z", "lnx-web02", "cron", "info", "CRON", "(root) CMD (/usr/local/bin/rotate-logs.sh)"]
+      ]
+    }
+  }
+}

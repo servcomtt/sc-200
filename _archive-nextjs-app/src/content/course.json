@@ -1,0 +1,158 @@
+{
+  "id": "sc-200",
+  "title": "SC-200: Microsoft Security Operations Analyst",
+  "shortTitle": "SC-200",
+  "provider": "Microsoft",
+  "examCode": "SC-200",
+  "description": "Exam-aligned lessons, labs, KQL practice and practice exams for the Microsoft Security Operations Analyst certification.",
+  "accent": "#0969a8",
+  "contentVersion": "2026.11.1",
+  "studyGuide": {
+    "title": "Study guide for Exam SC-200: Microsoft Security Operations Analyst",
+    "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-200",
+    "skillsMeasuredAsOf": "2026-10-21",
+    "retrievedOn": "2026-11-13"
+  },
+  "features": {
+    "labs": true,
+    "kql": true,
+    "assistant": true
+  },
+  "domains": [
+    {
+      "id": "d1",
+      "title": "Manage a security operations environment",
+      "weight": "40–45%",
+      "weightMin": 40,
+      "weightMax": 45,
+      "groups": [
+        {
+          "id": "d1.a",
+          "title": "Configure automation for Microsoft Defender XDR and Microsoft Sentinel",
+          "bullets": [
+            { "id": "d1.a.1", "text": "Configure email notifications in Microsoft Defender XDR, including incidents, actions, and threat analytics" },
+            { "id": "d1.a.2", "text": "Configure alert notifications in Microsoft Defender XDR, including tuning, suppression, and correlation" },
+            { "id": "d1.a.3", "text": "Configure Microsoft Defender for Endpoint advanced features" },
+            { "id": "d1.a.4", "text": "Configure rules settings in Microsoft Defender for Endpoint" },
+            { "id": "d1.a.5", "text": "Configure custom data collection in Microsoft Defender for Endpoint" },
+            { "id": "d1.a.6", "text": "Configure security policies for Microsoft Defender for Endpoint, including attack surface reduction (ASR) rules" },
+            { "id": "d1.a.7", "text": "Manage automated investigation and response capabilities in Microsoft Defender XDR" },
+            { "id": "d1.a.8", "text": "Configure automatic attack disruption in Microsoft Defender XDR" },
+            { "id": "d1.a.9", "text": "Configure and manage device groups, permissions, and automation levels in Microsoft Defender for Endpoint" },
+            { "id": "d1.a.10", "text": "Create and configure automation rules in Microsoft Sentinel" },
+            { "id": "d1.a.11", "text": "Create and configure Microsoft Sentinel playbooks" }
+          ]
+        },
+        {
+          "id": "d1.b",
+          "title": "Configure the Microsoft Sentinel SIEM and platform",
+          "bullets": [
+            { "id": "d1.b.1", "text": "Specify Microsoft Sentinel roles" },
+            { "id": "d1.b.2", "text": "Manage data retention for XDR and Microsoft Sentinel tables, including Analytics, Data lake, and XDR tiers" },
+            { "id": "d1.b.3", "text": "Create and configure Microsoft Sentinel workbooks" },
+            { "id": "d1.b.4", "text": "Optimize the Microsoft Sentinel platform, including SOC optimization recommendations" }
+          ]
+        },
+        {
+          "id": "d1.c",
+          "title": "Ingest data into the Microsoft Sentinel SIEM and platform",
+          "bullets": [
+            { "id": "d1.c.1", "text": "Select data connectors based on data source requirements, including Windows logs and security events" },
+            { "id": "d1.c.2", "text": "Configure collection of Windows Security events by using Windows Security Events via AMA, including data collection rules" },
+            { "id": "d1.c.3", "text": "Plan and configure collection of Windows Security events by using Windows Event Forwarding (WEF)" },
+            { "id": "d1.c.4", "text": "Plan and configure Syslog via AMA and Common Event Format (CEF) via AMA connectors" },
+            { "id": "d1.c.5", "text": "Configure collection of Azure activity logs by using Azure Policy and resource diagnostic settings" },
+            { "id": "d1.c.6", "text": "Ingest threat indicators into Microsoft Sentinel" },
+            { "id": "d1.c.7", "text": "Create custom log tables in the workspace to store ingested data" }
+          ]
+        },
+        {
+          "id": "d1.d",
+          "title": "Configure detections",
+          "bullets": [
+            { "id": "d1.d.1", "text": "Create custom detection rules by using Advanced Hunting in Microsoft Defender XDR" },
+            { "id": "d1.d.2", "text": "Manage custom detection rules in Microsoft Defender XDR" },
+            { "id": "d1.d.3", "text": "Configure and manage analytics rules in Microsoft Sentinel SIEM, including scheduled, near-real time (NRT), threat intelligence, and machine learning" },
+            { "id": "d1.d.4", "text": "Analyze attack vector coverage by using the MITRE ATT&CK matrix" },
+            { "id": "d1.d.5", "text": "Configure anomalies in Microsoft Sentinel" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "title": "Respond to security incidents",
+      "weight": "35–40%",
+      "weightMin": 35,
+      "weightMax": 40,
+      "groups": [
+        {
+          "id": "d2.a",
+          "title": "Respond to alerts and incidents in Microsoft Defender XDR",
+          "bullets": [
+            { "id": "d2.a.1", "text": "Investigate and remediate threats by using Microsoft Defender for Office 365, including automatic attack disruption" },
+            { "id": "d2.a.2", "text": "Investigate and remediate threats or compromised entities identified by Microsoft Purview" },
+            { "id": "d2.a.3", "text": "Investigate and remediate alerts and incidents identified by Microsoft Defender for Cloud workload protections" },
+            { "id": "d2.a.4", "text": "Investigate and remediate security risks identified by Microsoft Defender for Cloud Apps" },
+            { "id": "d2.a.5", "text": "Investigate and remediate compromised identities that are identified by Microsoft Entra ID" },
+            { "id": "d2.a.6", "text": "Investigate and remediate security alerts from Microsoft Defender for Identity" },
+            { "id": "d2.a.7", "text": "Investigate and remediate alerts and incidents identified by Microsoft Sentinel" },
+            { "id": "d2.a.8", "text": "Investigate incidents by using agentic AI, including embedded Microsoft Security Copilot" },
+            { "id": "d2.a.9", "text": "Investigate complex attacks, such as multi-stage, multi-domain, and lateral movement" },
+            { "id": "d2.a.10", "text": "Manage security incidents by using case management" }
+          ]
+        },
+        {
+          "id": "d2.b",
+          "title": "Respond to alerts and incidents in Microsoft Defender for Endpoint",
+          "bullets": [
+            { "id": "d2.b.1", "text": "Investigate device timelines" },
+            { "id": "d2.b.2", "text": "Perform actions on the device, including live response and collecting investigation packages" },
+            { "id": "d2.b.3", "text": "Perform evidence and entity investigation" },
+            { "id": "d2.b.4", "text": "Investigate and remediate incidents identified by automatic attack disruption" }
+          ]
+        },
+        {
+          "id": "d2.c",
+          "title": "Investigate Microsoft 365 activities to identify threats",
+          "bullets": [
+            { "id": "d2.c.1", "text": "Investigate threats by using Microsoft Purview Audit" },
+            { "id": "d2.c.2", "text": "Investigate threats by using Content search in Microsoft Purview eDiscovery" },
+            { "id": "d2.c.3", "text": "Investigate threats by using Microsoft Graph activity logs" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "title": "Perform threat hunting",
+      "weight": "20–25%",
+      "weightMin": 20,
+      "weightMax": 25,
+      "groups": [
+        {
+          "id": "d3.a",
+          "title": "Detect threats by using Microsoft Defender XDR",
+          "bullets": [
+            { "id": "d3.a.1", "text": "Identify the appropriate table to use in a KQL query" },
+            { "id": "d3.a.2", "text": "Identify threats by using Kusto Query Language (KQL)" },
+            { "id": "d3.a.3", "text": "Create Advanced Hunting queries" },
+            { "id": "d3.a.4", "text": "Interpret threat analytics in Microsoft Defender XDR" },
+            { "id": "d3.a.5", "text": "Create hunting graphs, including blast radius" },
+            { "id": "d3.a.6", "text": "Analyze relationships between entities by using Sentinel Graph" }
+          ]
+        },
+        {
+          "id": "d3.b",
+          "title": "Detect threats by using the Microsoft Sentinel platform",
+          "bullets": [
+            { "id": "d3.b.1", "text": "Create and monitor hunting queries" },
+            { "id": "d3.b.2", "text": "Create and manage KQL jobs in Data lake" },
+            { "id": "d3.b.3", "text": "Create and manage Summary rule tables for querying" },
+            { "id": "d3.b.4", "text": "Hunt for threats by using Notebooks, including connection to the Sentinel MCP Server" }
+          ]
+        }
+      ]
+    }
+  ]
+}

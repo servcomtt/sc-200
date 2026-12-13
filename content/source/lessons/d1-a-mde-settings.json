@@ -1,0 +1,1015 @@
+{
+  "id": "d1-a-mde-settings",
+  "groupId": "d1.a",
+  "title": "Defender for Endpoint advanced features, rules and custom data collection",
+  "bullets": [
+    "d1.a.3",
+    "d1.a.4",
+    "d1.a.5"
+  ],
+  "verifiedOn": "2026-11-30",
+  "minutes": 50,
+  "overview": [
+    {
+      "id": "l02.ov.1",
+      "type": "p",
+      "text": "Microsoft Defender for Endpoint works after onboarding with its defaults, but most of what a SOC relies on during an incident is switched on, scoped or tuned in **Settings > Endpoints**. This lesson covers three parts of that area: **Advanced features** (tenant-wide switches such as live response, EDR in block mode and integrations), **Rules** (indicators, automation uploads, automation folder exclusions and related rule lists), and **Custom data collection** (rules that collect extra endpoint telemetry into Microsoft Sentinel)."
+    },
+    {
+      "id": "l02.ov.2",
+      "type": "p",
+      "text": "The reason to learn these as settings and not just as features is that an analyst discovers them at the worst time. Live response is greyed out because nobody enabled it. A file cannot be blocked because **Allow or block file** is off. An automated investigation keeps skipping a folder because of an exclusion someone added two years ago. Knowing where each control lives and what it depends on is what the SC-200 objectives in this area test."
+    }
+  ],
+  "objectives": [
+    "Turn Defender for Endpoint advanced features on or off and explain what each security-relevant feature does and requires.",
+    "Create indicators for files, IP addresses, URLs and certificates and predict the result when indicators and other policies conflict.",
+    "Configure automation uploads and automation folder exclusions and state exactly what each affects.",
+    "Create a custom data collection rule, target it with dynamic tags, and verify that it is collecting.",
+    "State the limits and prerequisites of custom data collection."
+  ],
+  "prerequisites": [
+    "Microsoft Defender for Endpoint Plan 2 with at least one onboarded Windows device.",
+    "Security Administrator, or a role with the **Manage security settings** permission (in unified RBAC: Authorization and settings / Security settings / Core security settings).",
+    "For custom data collection: a connected Microsoft Sentinel workspace and at least one dynamic device tag created in Asset Rule Management.",
+    "For the file block feature: Microsoft Defender Antivirus as the active antimalware solution with cloud-based protection enabled."
+  ],
+  "topics": [
+    {
+      "id": "advanced-features",
+      "title": "Advanced features",
+      "bullets": [
+        "d1.a.3"
+      ],
+      "sources": [
+        "mde-advanced-features"
+      ],
+      "blocks": [
+        {
+          "id": "l02.t1.1",
+          "type": "p",
+          "text": "Advanced features are tenant-wide toggles. In the Defender portal go to **Settings > Endpoints > Advanced features**, set a feature **On** or **Off**, and select **Save preferences**. Nothing is applied until you save. The list changes with the Microsoft security products you have, so the table below groups the features an analyst most often depends on."
+        },
+        {
+          "id": "l02.t1.2",
+          "type": "table",
+          "headers": [
+            "Feature",
+            "What it does",
+            "Requirement or caveat"
+          ],
+          "rows": [
+            [
+              "Enable EDR in block mode",
+              "Blocks malicious artifacts or behaviors detected post-breach, even when Microsoft Defender Antivirus runs in passive mode",
+              "Works behind the scenes to remediate what EDR detects"
+            ],
+            [
+              "Automatically resolve alerts",
+              "Resolves alerts where no threats were found or detected threats were remediated",
+              "Can influence device risk level; does not overwrite an alert an analyst set to In progress or Resolved"
+            ],
+            [
+              "Allow or block file",
+              "Lets you block a file so devices cannot read, write or run it",
+              "Defender Antivirus must be the active antimalware and cloud-based protection must be on"
+            ],
+            [
+              "Custom network indicators",
+              "Lets you create allow or block indicators for IP addresses, domains and URLs",
+              "Windows 10 version 1709 or later, or Windows 11"
+            ],
+            [
+              "Tamper protection",
+              "Locks Defender Antivirus and stops security settings being changed by apps or other methods",
+              "Configured separately in detail; this is the tenant switch"
+            ],
+            [
+              "Live response",
+              "Lets users with the right permissions start a live response session on devices",
+              "Separate switches for servers and for unsigned script execution"
+            ],
+            [
+              "Restrict correlation to within scoped device groups",
+              "Stops alerts in different device groups being correlated into one incident",
+              "Affects future correlations only; not recommended unless local SOC needs outweigh org-wide correlation"
+            ],
+            [
+              "Microsoft Defender for Cloud Apps integration",
+              "Forwards Defender for Endpoint signals to Defender for Cloud Apps for cloud app visibility",
+              "Forwarded data is stored with your Defender for Cloud Apps data"
+            ],
+            [
+              "Microsoft Intune connection",
+              "Shares device data with Intune to enable device risk-based Conditional Access",
+              "Must be enabled in both Intune and Defender for Endpoint; needs Intune and Conditional Access licensing"
+            ],
+            [
+              "Web content filtering",
+              "Blocks access to websites by content category and tracks web activity",
+              "Network protection should be in block mode; categories are set in a web content filtering policy"
+            ],
+            [
+              "Device discovery",
+              "Uses onboarded devices to find unmanaged devices on the network",
+              "Unmanaged devices can be filtered out of the inventory"
+            ],
+            [
+              "Preview features",
+              "Gives access to upcoming features",
+              "Managed from the main Defender XDR settings if already turned on"
+            ]
+          ]
+        },
+        {
+          "id": "l02.t1.2i",
+          "type": "image",
+          "ref": "mde-allow-block-file"
+        },
+        {
+          "id": "l02.t1.3",
+          "type": "p",
+          "text": "Three live response switches exist and they are independent. **Live response** enables sessions on client devices. **Live response for servers** enables sessions on servers. **Live response unsigned script execution** allows unsigned scripts to run in a session. A session still requires a role that grants live response; the switch only makes the capability available."
+        },
+        {
+          "id": "l02.t1.4",
+          "type": "p",
+          "text": "**Hide potential duplicate device records** is on by default. It matches duplicates by hostname and last seen time and hides them from the device inventory, vulnerability management pages and public machine APIs, while they still appear in global search, advanced hunting, alerts and incidents. **Download quarantined files** is also on by default and backs up quarantined files so they can be downloaded from the file page."
+        },
+        {
+          "id": "l02.t1.5",
+          "type": "p",
+          "text": "Other toggles to recognise: **Automatic attack disruption** (covered in a later lesson), **Share endpoint alerts with Microsoft Compliance Center** (sends endpoint alerts and triage status to Microsoft Purview for insider risk management), **Authenticated telemetry** (prevents spoofed telemetry), **Show user details** (shows Microsoft Entra ID details such as picture, title and department on user entities), **Unified audit log**, **Endpoint Attack Notifications**, and **Default to streamlined connectivity when onboarding devices**."
+        },
+        {
+          "id": "l02.t1.6",
+          "type": "note",
+          "tone": "exam",
+          "text": "Scenario questions often hide a missing prerequisite. If a requirement says 'block a file tenant-wide' and the option is unavailable, check **Allow or block file** and its two requirements. If live response fails on a server but works on a laptop, check **Live response for servers**."
+        }
+      ]
+    },
+    {
+      "id": "indicators",
+      "title": "Rules: indicators",
+      "bullets": [
+        "d1.a.4"
+      ],
+      "sources": [
+        "mde-indicators",
+        "mde-indicator-file",
+        "mde-indicator-ip",
+        "mde-exclusions-overview"
+      ],
+      "blocks": [
+        {
+          "id": "l02.t2.1",
+          "type": "p",
+          "text": "The **Rules** section of **Settings > Endpoints** holds the rule lists that change how Defender for Endpoint treats specific entities. The most used is **Indicators**. An indicator of compromise (IoC) is a forensic artifact, such as a file hash, IP address, URL, domain or certificate, for which you define an action, an optional expiry, and a device-group scope."
+        },
+        {
+          "id": "l02.t2.2",
+          "type": "table",
+          "headers": [
+            "Indicator type",
+            "Available actions"
+          ],
+          "rows": [
+            [
+              "Files",
+              "Allow, Audit, Warn, Block execution, Block and remediate"
+            ],
+            [
+              "IP addresses",
+              "Allow, Audit, Warn, Block execution"
+            ],
+            [
+              "URLs and domains",
+              "Allow, Audit, Warn, Block execution"
+            ],
+            [
+              "Certificates",
+              "Allow, Block and remediate"
+            ]
+          ]
+        },
+        {
+          "id": "l02.t2.3",
+          "type": "p",
+          "text": "**Audit** raises an alert when the indicator is seen. **Warn** shows the user a warning they can bypass. **Allow** generates no alert by design. There is a limit of **15,000 indicators per tenant**, and increases are not supported. Indicators are not supported when Microsoft Defender Antivirus is in passive mode, and IP, URL and domain indicators depend on the custom network indicators advanced feature and on network protection."
+        },
+        {
+          "id": "l02.t2.4",
+          "type": "p",
+          "text": "To create a network indicator: **Settings > Endpoints > Indicators**, the **IP addresses or URLs/Domains** tab, **Add item**, then complete Indicator (the entity and expiry), Action, and Scope (device groups), and save. A new URL or IP policy can take up to 48 hours to take effect, although in most cases it applies in under two hours."
+        },
+        {
+          "id": "l02.t2.4a",
+          "type": "h",
+          "text": "Limits of IP, URL and domain indicators"
+        },
+        {
+          "id": "l02.t2.4b",
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Only **external** IP addresses can be added. Indicators cannot be created for internal IPs.",
+            "Outside Microsoft Edge, enforcement uses **network protection**, which must be in **block mode**, with Microsoft Defender Antivirus in active mode, behavior monitoring and cloud-based protection on. Microsoft browsers use the browser SmartScreen setting instead.",
+            "For processes other than Microsoft browsers, IP indicators must be **single addresses**. CIDR blocks and IP ranges are not supported in custom indicators.",
+            "An HTTPS indicator that includes a full URL path can be blocked only in Microsoft Edge. Blocking an HTTPS fully qualified domain name (FQDN) in a non-Microsoft browser works only if QUIC and Encrypted Client Hello are disabled in that browser.",
+            "If URL indicators conflict, the **longer path** is applied, so `https://support.microsoft.com/microsoft-365/` takes precedence over `https://support.microsoft.com`.",
+            "Supported platforms include Windows 10 (1709 or later), Windows 11, supported Windows Server versions, macOS, Linux, iOS and Android."
+          ]
+        },
+        {
+          "id": "l02.t2.4c",
+          "type": "note",
+          "tone": "exam",
+          "text": "A scenario that asks you to block a **range** of IP addresses is testing this limit. Read what the options actually create: single-address indicators, not a range. Also check that **Custom network indicators** is on first."
+        },
+        {
+          "id": "l02.t2.5",
+          "type": "h",
+          "text": "What wins when policies conflict"
+        },
+        {
+          "id": "l02.t2.6",
+          "type": "p",
+          "text": "For files, Windows evaluates in a fixed order and stops at the first condition that applies:"
+        },
+        {
+          "id": "l02.t2.7",
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Not allowed by Windows Defender Application Control or AppLocker in enforce mode: **blocked**.",
+            "Allowed by a Microsoft Defender Antivirus exclusion: **allowed**.",
+            "Has a block or warn file indicator: **blocked or warned**.",
+            "Blocked by SmartScreen: **blocked**.",
+            "Has an allow file indicator: **allowed**.",
+            "Blocked by attack surface reduction rules, controlled folder access or antivirus protection: **blocked**.",
+            "Otherwise: **allowed**."
+          ]
+        },
+        {
+          "id": "l02.t2.8",
+          "type": "p",
+          "text": "Two consequences follow. An allow file indicator overrides an attack surface reduction rule block and an antivirus block, because it is evaluated first. And an antivirus exclusion beats a block indicator, so a careless exclusion can defeat an IoC block. For conflicting file indicators the more secure hash wins (SHA-256 over SHA-1 over MD5), and an indicator scoped to a specific device group takes precedence over one that targets all devices."
+        },
+        {
+          "id": "l02.t2.9",
+          "type": "p",
+          "text": "For IP addresses, URLs and domains the order is different and simpler: **Allow** overrides **Warn**, which overrides **Block**. A certificate block indicator, by contrast, always overrides an allow indicator for the hash of a file signed by that certificate; that combination is not supported by design."
+        },
+        {
+          "id": "l02.t2.10",
+          "type": "note",
+          "tone": "info",
+          "text": "With network protection, the allow or block decision is made after the TCP three-way handshake completes. A blocked site can therefore still show a network event with an action type of `ConnectionSuccess`. Do not read that event alone as proof the user reached the site."
+        }
+      ]
+    },
+    {
+      "id": "automation-rules",
+      "title": "Rules: automation uploads and folder exclusions",
+      "bullets": [
+        "d1.a.4"
+      ],
+      "sources": [
+        "mde-automation-uploads",
+        "mde-automation-exclusions"
+      ],
+      "blocks": [
+        {
+          "id": "l02.t3.1",
+          "type": "p",
+          "text": "Two rule pages control what automated investigation is allowed to look at. They are easy to confuse, and they work in opposite directions: one sends more to the cloud for analysis, the other tells investigations to leave content alone."
+        },
+        {
+          "id": "l02.t3.2",
+          "type": "p",
+          "text": "**Automation uploads** (**Settings > Endpoints > Rules > Automation uploads**) controls **content analysis**. When it is on, suspicious files and email attachments whose extensions are in your lists are uploaded to the cloud for additional inspection during an automated investigation. You maintain two comma-separated lists: file extension names and attachment extension names. Several extensions are pre-filled, including a double-quote entry that stands for files with no extension. Microsoft stores submitted files for six months and then deletes them."
+        },
+        {
+          "id": "l02.t3.3",
+          "type": "p",
+          "text": "**Automation folder exclusions** tell automated investigation and remediation in Defender for Endpoint Plan 2 to skip a folder. Each entry has a required **Folder** (which includes all subfolders and supports a trailing wildcard such as `c:\\old viruses*`), optional **Extensions**, optional **File names**, and a required **Description**. Naming specific files is safer than excluding a whole folder, because it stops an attacker using the excluded folder as a hiding place."
+        },
+        {
+          "id": "l02.t3.4",
+          "type": "list",
+          "items": [
+            "Exclusions apply to **all** devices onboarded to Defender for Endpoint; they cannot be scoped to a device group.",
+            "They affect **only** automated investigation and remediation. Excluded files are still scanned by antivirus and can still raise EDR alerts.",
+            "After an exclusion exists, attempts to collect or examine an excluded file with live response fail with the error `File is excluded`.",
+            "They can be managed only in the Defender portal, not through Intune, Group Policy or PowerShell."
+          ]
+        },
+        {
+          "id": "l02.t3.5",
+          "type": "p",
+          "text": "The same Rules section also contains web content filtering policies, asset rule management (dynamic device tags and rules) and custom data collection. Alert tuning, which used to be called alert suppression here, is now managed for all workloads under **Settings > Microsoft Defender XDR**."
+        },
+        {
+          "id": "l02.t3.6",
+          "type": "note",
+          "tone": "warning",
+          "text": "Do not treat the three kinds of exclusion as interchangeable. A Microsoft Defender Antivirus exclusion affects antivirus scanning only. An automation folder exclusion affects automated investigation only. To exempt something from Defender for Endpoint more broadly you create an **allow indicator**."
+        }
+      ]
+    },
+    {
+      "id": "custom-data-collection",
+      "title": "Custom data collection",
+      "bullets": [
+        "d1.a.5"
+      ],
+      "sources": [
+        "mde-cdc-overview",
+        "mde-cdc-rules",
+        "mde-whats-new"
+      ],
+      "blocks": [
+        {
+          "id": "l02.t4.1",
+          "type": "p",
+          "text": "Defender for Endpoint collects a large amount of telemetry by default, but it is filtered and sampled for detection, not for every hunting or compliance need. **Custom data collection** lets you define rules that capture specific additional events from endpoints and route them to your Microsoft Sentinel workspace. It adds to default telemetry; it never replaces or changes it."
+        },
+        {
+          "id": "l02.t4.2",
+          "type": "table",
+          "headers": [
+            "Table",
+            "Events collected",
+            "Typical use"
+          ],
+          "rows": [
+            [
+              "`DeviceCustomProcessEvents`",
+              "Process creation, termination and other process activity",
+              "Tracking process trees and specific executable launches"
+            ],
+            [
+              "`DeviceCustomImageLoadEvents`",
+              "DLL and image load events",
+              "Finding malicious library injection"
+            ],
+            [
+              "`DeviceCustomFileEvents`",
+              "File creation, modification, deletion and access",
+              "Sensitive-folder auditing, ransomware indicators"
+            ],
+            [
+              "`DeviceCustomNetworkEvents`",
+              "Network connections with addresses, ports and protocols",
+              "Lateral movement and command-and-control hunting"
+            ],
+            [
+              "`DeviceCustomScriptEvents`",
+              "Script execution such as PowerShell and JavaScript",
+              "Fileless malware and administrative script monitoring"
+            ]
+          ]
+        },
+        {
+          "id": "l02.t4.3",
+          "type": "h",
+          "text": "How a rule reaches a device"
+        },
+        {
+          "id": "l02.t4.4",
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "**Define** a rule in the Defender portal: choose a table, the action types to collect, and conditions that filter further.",
+            "**Target** devices with dynamic tags. Manual (static) tags are not supported.",
+            "**Deploy**: the rule reaches targeted endpoints, typically within 20 minutes to 1 hour.",
+            "**Collect**: endpoints record matching events alongside default telemetry.",
+            "**Analyze**: query the custom tables in the Microsoft Sentinel workspace."
+          ]
+        },
+        {
+          "id": "l02.t4.5",
+          "type": "p",
+          "text": "Dynamic tags are required because they are re-evaluated as device properties change (about every hour), so targeting stays correct without manual upkeep. The tag rule must have been created in Asset Rule Management and have run at least once before a collection rule can use it."
+        },
+        {
+          "id": "l02.t4.6",
+          "type": "h",
+          "text": "Limits and requirements"
+        },
+        {
+          "id": "l02.t4.7",
+          "type": "list",
+          "items": [
+            "License: Microsoft Defender for Endpoint Plan 2. The feature is included; **ingestion into Microsoft Sentinel is billed** under your Sentinel pricing.",
+            "A connected Microsoft Sentinel workspace is required, and you must select it when creating rules even if one is already connected. Currently one Sentinel workspace per tenant can be used for custom data collection.",
+            "Supported systems: Windows 10 and 11 with client version 10.8805 or later (Windows 10 requires ESU enrollment), and Windows Server 2019 and later.",
+            "Each rule can capture up to **75,000 events per device in a 24-hour rolling window**. When a device reaches that number, collection for **that rule** stops until the window resets; other rules on the device continue."
+          ]
+        },
+        {
+          "id": "l02.t4.8",
+          "type": "p",
+          "text": "Because of the per-rule limit and the ingestion cost, Microsoft's guidance is to prefer several focused rules over one broad rule, and to test on a pilot of 5 to 10 devices for 24 to 48 hours before widening the scope."
+        }
+      ]
+    },
+    {
+      "id": "tamper-troubleshooting-mode",
+      "title": "Tamper protection and troubleshooting mode",
+      "bullets": [
+        "d1.a.3"
+      ],
+      "sources": [
+        "mde-tamper-overview",
+        "mde-tamper-config",
+        "mde-troubleshooting-mode",
+        "mde-troubleshooting-scenarios",
+        "mde-mac-troubleshooting-mode"
+      ],
+      "blocks": [
+        {
+          "id": "l02.t5.1",
+          "type": "p",
+          "text": "**Tamper protection** stops apps and other methods from changing key Microsoft Defender Antivirus settings, including real-time protection, behavior monitoring, cloud protection and exclusions, and it blocks attempts to change those settings through the registry. It keeps protecting the antivirus service even when Defender Antivirus runs in passive mode. A change pushed by a management tool such as Group Policy can look successful while tamper protection silently blocks it."
+        },
+        {
+          "id": "l02.t5.1i",
+          "type": "image",
+          "ref": "mde-tamper-windows-security"
+        },
+        {
+          "id": "l02.t5.2",
+          "type": "p",
+          "text": "That protection is exactly what gets in the way when an analyst needs to test whether antivirus is blocking a safe application. **Troubleshooting mode** is the supported way to relax it for one device and for a limited time. While it is active, a local administrator can change settings that policy normally locks, but cannot turn off or uninstall Microsoft Defender Antivirus."
+        },
+        {
+          "id": "l02.t5.3",
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Available for devices that run **Windows or macOS**. It is not available for Linux. On macOS it does not let you disable tamper protection.",
+            "Can take up to **15 minutes** to start, and turns itself off after **four hours**.",
+            "Limited to **eight hours per device**; the quota resets 24 hours after troubleshooting mode is first enabled.",
+            "When it expires, policy-managed settings become read-only again and revert to their previous values. Tamper protection returns to its previous policy-managed state, so you do not turn it back on yourself.",
+            "Policy changes delivered while it is active do not take effect until it expires, and Defender Antivirus platform updates are not applied during that time.",
+            "The device must be online when you temporarily disable tamper protection."
+          ]
+        },
+        {
+          "id": "l02.t5.4",
+          "type": "h",
+          "text": "Temporarily disable tamper protection on Windows"
+        },
+        {
+          "id": "l02.t5.5",
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Turn on troubleshooting mode for the device in the Microsoft Defender portal and wait for it to become active.",
+            "Open an **elevated** PowerShell session (Run as administrator) on the device.",
+            "Run the command below, then confirm with the status command.",
+            "Test the problem. Prefer a narrow exclusion based on what you learn over leaving protection off."
+          ]
+        },
+        {
+          "id": "l02.t5.6",
+          "type": "code",
+          "lang": "powershell",
+          "caption": "Temporarily disable tamper protection, then verify (from Microsoft Learn)",
+          "code": "Set-MpPreference -DisableTamperProtection $true\nGet-MpComputerStatus | Select-Object IsTamperProtected"
+        },
+        {
+          "id": "l02.t5.7",
+          "type": "p",
+          "text": "**Purpose:** turn tamper protection off for the troubleshooting-mode window. **Requires:** troubleshooting mode active on the device and an elevated session. **Expected result:** `IsTamperProtected` returns `False`. Outside troubleshooting mode this command is not the way to configure tamper protection; Microsoft states you cannot use PowerShell to configure it during normal operation. The Windows Security app (Virus & threat protection > Manage settings > Tamper Protection) is the alternative on a client device."
+        },
+        {
+          "id": "l02.t5.8",
+          "type": "p",
+          "text": "For a blocked application installation or slow application performance, the Learn scenarios first use diagnostics (Process Monitor, or the Defender Antivirus performance analyzer), then enable troubleshooting mode and disable tamper protection, then test with real-time protection off, and finally restore it:"
+        },
+        {
+          "id": "l02.t5.9",
+          "type": "code",
+          "lang": "powershell",
+          "caption": "Test with real-time protection off, then restore it (from Microsoft Learn)",
+          "code": "Set-MpPreference -DisableRealtimeMonitoring $true\n# Retry the installation or the slow action, then restore protection immediately:\nSet-MpPreference -DisableRealtimeMonitoring $false"
+        },
+        {
+          "id": "l02.t5.10",
+          "type": "note",
+          "tone": "warning",
+          "text": "Only test applications your organization has independently validated as safe, and restore real-time protection as soon as the test ends instead of waiting for troubleshooting mode to expire. Temporarily disabling tamper protection increases risk."
+        },
+        {
+          "id": "l02.t5.11",
+          "type": "note",
+          "tone": "exam",
+          "text": "Order matters: **enable troubleshooting mode first**, then disable tamper protection with `Set-MpPreference -DisableTamperProtection $true`. If a question asks what must be in place before you can temporarily disable tamper protection, the answer is troubleshooting mode for that device."
+        }
+      ]
+    }
+  ],
+  "implementation": [
+    {
+      "id": "l02.im.1",
+      "type": "h",
+      "text": "Create a custom data collection rule"
+    },
+    {
+      "id": "l02.im.2",
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Go to **Settings > Endpoints > Rules > Custom Data Collection**.",
+        "At the top right, select the Microsoft Sentinel workspace name and, on the **Workspace scope** page, select your workspace. This step is required even when a workspace is already connected.",
+        "Select **Create rule**. Enter a name and description, then **Next**.",
+        "Select the table to collect from, select the action or actions to collect, and add conditions to narrow the data. Conditions depend on the table chosen.",
+        "On **Define rule scope**, choose all applicable client devices or devices that carry specific dynamic tags.",
+        "Review and submit. Allow 20 minutes to 1 hour for deployment."
+      ]
+    },
+    {
+      "id": "l02.im.3",
+      "type": "p",
+      "text": "To confirm that a rule is collecting from a particular device, Microsoft Learn gives this query. It searches the custom tables for the device ID, then counts events per rule and table:"
+    },
+    {
+      "id": "l02.im.4",
+      "type": "code",
+      "lang": "kql",
+      "caption": "Verify custom data collection on one device (from Microsoft Learn)",
+      "code": "search in (DeviceCustomFileEvents, DeviceCustomScriptEvents, DeviceCustomNetworkEvents, DeviceCustomProcessEvents, DeviceCustomImageLoadEvents) \"your_device_id\"\n| where DeviceId == \"your_device_id\"\n| summarize EventCount = count() by RuleName, RuleLastModificationTime, $table\n| order by RuleLastModificationTime desc"
+    },
+    {
+      "id": "l02.im.5",
+      "type": "p",
+      "text": "`search in (...)` looks for the text across the listed tables. `$table` is the name of the table each row came from, so the result shows which rule produced how many events in which table. `RuleName` and `RuleLastModificationTime` are columns that custom collection adds to each event. Replace `your_device_id` with the device's ID. This query uses the `search` operator, which this course's KQL simulator does not implement; run it in advanced hunting."
+    },
+    {
+      "id": "l02.im.6",
+      "type": "h",
+      "text": "Block a domain with an indicator"
+    },
+    {
+      "id": "l02.im.7",
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Confirm **Custom network indicators** is on under **Settings > Endpoints > Advanced features**.",
+        "Go to **Settings > Endpoints > Indicators**, the **IP addresses or URLs/Domains** tab, and select **Add item**.",
+        "Enter the domain and an expiry date. Choose **Block execution** and, if you want an alert, enable alert generation with a title and severity.",
+        "Set the scope to the device groups that should enforce it, review the summary and **Save**.",
+        "Allow up to 48 hours, usually under two, for enforcement."
+      ]
+    }
+  ],
+  "socExample": [
+    {
+      "id": "l02.soc.1",
+      "type": "p",
+      "text": "An engineering firm suspects that a contractor account is staging design files before exfiltration. Default telemetry shows some file activity on the design servers, but not every read of every file in the project share, and the investigators need a complete record for a two-week window."
+    },
+    {
+      "id": "l02.soc.2",
+      "type": "p",
+      "text": "The SOC engineer creates a dynamic tag rule in Asset Rule Management that tags the four design servers, waits for it to run, and then creates a custom data collection rule on `DeviceCustomFileEvents` with a condition on the project folder path, scoped to that tag. They deliberately do not collect every file event on the servers: an unfiltered rule would hit the 75,000 events per device per day limit within hours and then stop collecting exactly when it matters."
+    },
+    {
+      "id": "l02.soc.3",
+      "type": "p",
+      "text": "After an hour they run the verification query and see events arriving under the rule name. Hunting queries in Microsoft Sentinel then join the custom file events with sign-in data for the contractor account. When the investigation closes, they disable the rule so that ingestion charges stop, leaving the historical data in the workspace."
+    }
+  ],
+  "diagram": {
+    "title": "How a custom data collection rule becomes queryable data",
+    "origin": "original",
+    "caption": "The stages between writing a rule and hunting on its events.",
+    "steps": [
+      {
+        "label": "Dynamic tag rule runs in Asset Rule Management",
+        "detail": "Devices that match the tag criteria are tagged, and re-evaluated about every hour."
+      },
+      {
+        "label": "Collection rule is created",
+        "detail": "A table, action types and conditions are chosen, and the rule is scoped to the dynamic tag. The Microsoft Sentinel workspace is selected."
+      },
+      {
+        "label": "Rule deploys to targeted devices",
+        "detail": "Typically 20 minutes to 1 hour after submission."
+      },
+      {
+        "label": "Devices collect matching events",
+        "detail": "Up to 75,000 events per rule per device in a rolling 24 hours, alongside default telemetry."
+      },
+      {
+        "label": "Events land in DeviceCustom tables in Microsoft Sentinel",
+        "detail": "Each event carries `RuleName`. Ingestion is billed by Sentinel."
+      }
+    ],
+    "sources": [
+      "mde-cdc-overview",
+      "mde-cdc-rules"
+    ]
+  },
+  "mistakes": [
+    {
+      "id": "l02.mk.1",
+      "problem": "A custom collection rule produces no events.",
+      "cause": "The rule has not deployed yet, or the device does not carry the dynamic tag because the tag rule has not run.",
+      "fix": "Wait up to 1 hour, then check the tag's last run time in Asset Rule Management and confirm the tag is on the device."
+    },
+    {
+      "id": "l02.mk.2",
+      "problem": "Collection worked, then stopped part-way through the day.",
+      "cause": "The device reached 75,000 events for that rule in the rolling 24-hour window.",
+      "fix": "Make the conditions more specific or split into several focused rules. Collection resumes when the window resets."
+    },
+    {
+      "id": "l02.mk.3",
+      "problem": "A block indicator for a file has no effect on some devices.",
+      "cause": "A Microsoft Defender Antivirus exclusion covers the file, which is evaluated before block indicators; or Defender Antivirus is in passive mode, where indicators are not supported.",
+      "fix": "Remove or narrow the antivirus exclusion, and confirm Defender Antivirus is active on those devices."
+    },
+    {
+      "id": "l02.mk.4",
+      "problem": "Live response cannot retrieve a file and reports `File is excluded`.",
+      "cause": "The path is covered by an automation folder exclusion.",
+      "fix": "Remove or narrow the exclusion under Automation folder exclusions, then retry."
+    },
+    {
+      "id": "l02.mk.5",
+      "problem": "The team expected an automation folder exclusion to stop antivirus detections in that folder.",
+      "cause": "Automation folder exclusions affect only automated investigation and remediation.",
+      "fix": "Use a Defender Antivirus exclusion for scanning, or an allow indicator, and accept the reduced protection knowingly."
+    },
+    {
+      "id": "l02.mk.6",
+      "problem": "An advanced feature was switched on but nothing changed.",
+      "cause": "**Save preferences** was not selected, or a prerequisite such as cloud-based protection is missing.",
+      "fix": "Save, then verify the feature's requirements on the affected devices."
+    }
+  ],
+  "examConsiderations": [
+    "Recognise which advanced feature a scenario needs: EDR in block mode for third-party antivirus environments, Allow or block file before file indicators, the three separate live response switches.",
+    "Know the indicator types and which actions each supports, the 15,000 indicator limit, and that Allow produces no alert.",
+    "Be able to work through the file policy evaluation order, and remember that IP and URL indicators use Allow over Warn over Block instead.",
+    "Separate the scope of each exclusion type: antivirus, automated investigation, and allow indicators.",
+    "For custom data collection, remember the three hard requirements (Plan 2, a selected Sentinel workspace, dynamic tags), the five tables, and the 75,000 events per rule per device per day limit.",
+    "Expect a cost angle: custom collection itself is included, but Sentinel ingestion is charged."
+  ],
+  "scenarios": [
+    {
+      "id": "l02.sc.1",
+      "title": "Third-party antivirus on servers",
+      "situation": "A subsidiary runs a non-Microsoft antivirus product on its servers, so Microsoft Defender Antivirus is in passive mode there. The servers are onboarded to Defender for Endpoint. The CISO wants malicious artifacts found by endpoint detection to be blocked on those servers without replacing the antivirus product.",
+      "question": "Which advanced feature do you enable, and what would not work on these servers?",
+      "answer": "Enable **EDR in block mode**. It blocks malicious artifacts or behaviors that EDR detects even when Microsoft Defender Antivirus is running in passive mode. Custom indicators would not help on these servers, because indicators are not supported when Defender Antivirus is in passive mode.",
+      "bullets": [
+        "d1.a.3",
+        "d1.a.4"
+      ]
+    },
+    {
+      "id": "l02.sc.2",
+      "title": "Conflicting instructions for one file",
+      "situation": "A line-of-business executable is blocked by an attack surface reduction rule on finance workstations. The application owner asks for it to be allowed. At the same time, a threat intelligence feed has imported a block indicator for an MD5 hash that turns out to be the same file, while your allow indicator uses its SHA-256 hash.",
+      "question": "What happens to the file, and what should you do?",
+      "answer": "A block or warn file indicator is evaluated before an allow file indicator, so while the block indicator exists the file is blocked. The hash-strength rule (SHA-256 over MD5) applies to conflicting indicators with the same enforcement type and target, not to a block against an allow. Confirm the file is legitimate, remove the incorrect block indicator, and keep the allow indicator; the allow indicator is then evaluated before attack surface reduction rules, so the file runs.",
+      "bullets": [
+        "d1.a.4"
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "l02.fc.1",
+      "front": "Where are Defender for Endpoint advanced features configured, and what must you do after changing one?",
+      "back": "**Settings > Endpoints > Advanced features**. Select **Save preferences**.",
+      "bullet": "d1.a.3"
+    },
+    {
+      "id": "l02.fc.2",
+      "front": "What does EDR in block mode add?",
+      "back": "It blocks malicious artifacts or behaviors detected post-breach, even when Microsoft Defender Antivirus is in passive mode.",
+      "bullet": "d1.a.3"
+    },
+    {
+      "id": "l02.fc.3",
+      "front": "What are the two requirements for **Allow or block file**?",
+      "back": "Microsoft Defender Antivirus is the active antimalware solution, and cloud-based protection is enabled.",
+      "bullet": "d1.a.3"
+    },
+    {
+      "id": "l02.fc.4",
+      "front": "Which actions can a certificate indicator take?",
+      "back": "Allow, or Block and remediate.",
+      "bullet": "d1.a.4"
+    },
+    {
+      "id": "l02.fc.5",
+      "front": "How many indicators can a tenant hold?",
+      "back": "15,000. The limit cannot be increased.",
+      "bullet": "d1.a.4"
+    },
+    {
+      "id": "l02.fc.6",
+      "front": "For IP, URL and domain indicators, which action wins a conflict?",
+      "back": "Allow overrides Warn, which overrides Block.",
+      "bullet": "d1.a.4"
+    },
+    {
+      "id": "l02.fc.7",
+      "front": "What do automation folder exclusions affect?",
+      "back": "Only automated investigation and remediation, on all onboarded devices. Antivirus still scans the files.",
+      "bullet": "d1.a.4"
+    },
+    {
+      "id": "l02.fc.8",
+      "front": "What does **Content analysis** under Automation uploads do?",
+      "back": "Uploads suspicious files and email attachments with listed extensions to the cloud for additional inspection during automated investigation. Files are kept for six months.",
+      "bullet": "d1.a.4"
+    },
+    {
+      "id": "l02.fc.9",
+      "front": "What is the per-rule limit for custom data collection?",
+      "back": "75,000 events per device in a 24-hour rolling window. That rule stops on that device until the window resets.",
+      "bullet": "d1.a.5"
+    },
+    {
+      "id": "l02.fc.10",
+      "front": "How are devices targeted for custom data collection?",
+      "back": "With dynamic tags from Asset Rule Management. Manual tags are not supported.",
+      "bullet": "d1.a.5"
+    }
+  ],
+  "knowledgeCheck": [
+    {
+      "id": "l02.q1",
+      "kind": "single",
+      "bullet": "d1.a.3",
+      "stem": "Analysts can start live response sessions on Windows 11 laptops but receive an error on Windows Server 2022 machines that are onboarded and healthy. Which setting should you check first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Enable EDR in block mode",
+          "why": "EDR in block mode controls post-breach blocking, not the availability of live response."
+        },
+        {
+          "id": "b",
+          "text": "Live response for servers, under Advanced features",
+          "why": "Live response on servers has its own switch, separate from live response on client devices."
+        },
+        {
+          "id": "c",
+          "text": "Automation folder exclusions",
+          "why": "Exclusions cause a `File is excluded` error for specific files, not a failure to start a session on servers."
+        },
+        {
+          "id": "d",
+          "text": "Custom network indicators",
+          "why": "This enables IP, URL and domain indicators and is unrelated to live response."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "Advanced features has separate toggles for **Live response** and **Live response for servers**. Sessions on servers require the second one, in addition to a role that grants live response.",
+      "refs": [
+        "mde-advanced-features"
+      ],
+      "formats": [
+        "scenario"
+      ]
+    },
+    {
+      "id": "l02.q2",
+      "kind": "single",
+      "bullet": "d1.a.4",
+      "stem": "A file is covered by a Microsoft Defender Antivirus exclusion. You then create a **Block and remediate** file indicator for its SHA-256 hash, scoped to all devices. What is the result on a Windows device where Defender Antivirus is active?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The file is blocked, because indicators always override exclusions",
+          "why": "The documented order evaluates antivirus exclusions before block indicators."
+        },
+        {
+          "id": "b",
+          "text": "The file is allowed, because an antivirus exclusion is evaluated before block indicators",
+          "why": "Evaluation stops at the first matching condition, and 'allowed by a Microsoft Defender Antivirus exclusion' comes before 'blocked or warned by a file indicator'."
+        },
+        {
+          "id": "c",
+          "text": "The file is warned, as a compromise between the two policies",
+          "why": "There is no merging of policies; the first matching condition decides."
+        },
+        {
+          "id": "d",
+          "text": "The indicator cannot be saved while the exclusion exists",
+          "why": "Nothing prevents saving the indicator; it simply does not take effect for excluded files."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "File and certificate indicators do not block exclusions defined for Microsoft Defender Antivirus. In the evaluation order, an antivirus exclusion (step 2) is reached before a block or warn file indicator (step 3).",
+      "refs": [
+        "mde-indicator-file",
+        "mde-exclusions-overview"
+      ],
+      "formats": [
+        "config"
+      ]
+    },
+    {
+      "id": "l02.q3",
+      "kind": "multi",
+      "bullet": "d1.a.5",
+      "stem": "Which two items are required before you can create a custom data collection rule that targets a set of servers?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A connected Microsoft Sentinel workspace, selected in the Custom Data Collection page",
+          "why": "Custom events are routed to Microsoft Sentinel, and the workspace must be selected when creating rules."
+        },
+        {
+          "id": "b",
+          "text": "A dynamic tag, created in Asset Rule Management, that has run at least once",
+          "why": "Targeting specific devices uses dynamic tags; manual tags are not supported."
+        },
+        {
+          "id": "c",
+          "text": "A manual device tag applied to each server",
+          "why": "Manual (static) tags are explicitly not supported for custom data collection."
+        },
+        {
+          "id": "d",
+          "text": "A Microsoft Defender for Endpoint Plan 1 license",
+          "why": "The feature requires Plan 2."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "explanation": "Custom data collection needs Defender for Endpoint Plan 2, a connected and selected Microsoft Sentinel workspace, and dynamic tags configured in Asset Rule Management that have run at least once.",
+      "refs": [
+        "mde-cdc-rules"
+      ]
+    },
+    {
+      "id": "l02.q4",
+      "kind": "single",
+      "bullet": "d1.a.5",
+      "stem": "A custom data collection rule on `DeviceCustomNetworkEvents` collected normally for six hours on a busy server and then stopped, while a second rule on the same server kept collecting. What is the most likely cause?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The Microsoft Sentinel workspace reached its daily cap",
+          "why": "A workspace cap would affect both rules, not one."
+        },
+        {
+          "id": "b",
+          "text": "The rule reached 75,000 events for that device in the 24-hour rolling window",
+          "why": "The limit is per rule per device. Collection for that rule stops until the window resets; other rules continue."
+        },
+        {
+          "id": "c",
+          "text": "Dynamic tags expire after six hours",
+          "why": "Dynamic tags are re-evaluated about hourly; they do not expire on a six-hour timer."
+        },
+        {
+          "id": "d",
+          "text": "Custom collection replaced default telemetry and was throttled",
+          "why": "Custom collection adds to default telemetry and does not replace it."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "Each rule can capture up to 75,000 events per device in a 24-hour rolling window. When a device reaches the threshold, telemetry for that specific rule stops until the window resets, and other rules keep collecting.",
+      "refs": [
+        "mde-cdc-rules",
+        "mde-cdc-overview"
+      ],
+      "formats": [
+        "scenario"
+      ]
+    },
+    {
+      "id": "l02.q5",
+      "kind": "single",
+      "bullet": "d1.a.4",
+      "stem": "You add an automation folder exclusion for `D:\\BuildOutput`. Which statement describes its effect?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Microsoft Defender Antivirus stops scanning the folder on the devices in the selected device group",
+          "why": "Automation folder exclusions do not affect antivirus scanning and cannot be scoped to a device group."
+        },
+        {
+          "id": "b",
+          "text": "Automated investigation and remediation skips the folder on all onboarded devices; antivirus still scans it",
+          "why": "This matches the documented scope: all onboarded devices, automated investigation and remediation only."
+        },
+        {
+          "id": "c",
+          "text": "EDR stops generating alerts for processes started from the folder",
+          "why": "The exclusion does not suppress EDR detections."
+        },
+        {
+          "id": "d",
+          "text": "Files in the folder are uploaded to the cloud for content analysis",
+          "why": "That describes Automation uploads, which is a different rule page."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "Automation folder exclusions apply to all devices onboarded to Defender for Endpoint and affect only automated investigation and remediation. Excluded files are still subject to antivirus scans.",
+      "refs": [
+        "mde-automation-exclusions"
+      ]
+    },
+    {
+      "id": "l02.q6",
+      "kind": "match",
+      "bullet": "d1.a.3",
+      "stem": "Match each requirement to the advanced feature that meets it.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Enforce device risk-based Conditional Access"
+        },
+        {
+          "id": "l2",
+          "text": "Keep a local SOC's incidents limited to its own device groups"
+        },
+        {
+          "id": "l3",
+          "text": "Stop malware from turning off antivirus settings"
+        },
+        {
+          "id": "l4",
+          "text": "Close alerts where threats were remediated without analyst action"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Microsoft Intune connection"
+        },
+        {
+          "id": "r2",
+          "text": "Restrict correlation to within scoped device groups"
+        },
+        {
+          "id": "r3",
+          "text": "Tamper protection"
+        },
+        {
+          "id": "r4",
+          "text": "Automatically resolve alerts"
+        }
+      ],
+      "pairs": {
+        "l1": "r1",
+        "l2": "r2",
+        "l3": "r3",
+        "l4": "r4"
+      },
+      "explanation": "The Intune connection shares device data so Conditional Access can use device risk. Scoped device group correlation keeps incidents within device groups. Tamper protection locks Defender Antivirus settings. Auto-resolve closes alerts with no threats found or with threats remediated.",
+      "refs": [
+        "mde-advanced-features"
+      ]
+    }
+  ],
+  "summary": [
+    "Advanced features are tenant-wide switches under **Settings > Endpoints > Advanced features**; changes apply after **Save preferences**.",
+    "EDR in block mode protects devices where Defender Antivirus is passive. Allow or block file and custom network indicators are the switches that make file and network indicators usable.",
+    "Live response has three separate switches: devices, servers, and unsigned scripts.",
+    "Indicators cover files, IP addresses, URLs and domains, and certificates, with a 15,000 per-tenant limit and a device-group scope.",
+    "For files, evaluation follows a fixed order in which antivirus exclusions come before block indicators and allow indicators come before attack surface reduction and antivirus blocks. For network indicators, Allow beats Warn beats Block.",
+    "Automation uploads sends listed file types to the cloud during automated investigation. Automation folder exclusions make automated investigation skip folders on all devices, and nothing else.",
+    "Custom data collection adds targeted telemetry to five DeviceCustom tables in Microsoft Sentinel, needs Plan 2, a selected workspace and dynamic tags, and is limited to 75,000 events per rule per device per day."
+  ],
+  "references": [
+    "mde-advanced-features",
+    "mde-indicators",
+    "mde-indicator-file",
+    "mde-indicator-ip",
+    "mde-exclusions-overview",
+    "mde-automation-uploads",
+    "mde-automation-exclusions",
+    "mde-cdc-overview",
+    "mde-cdc-rules",
+    "mde-whats-new"
+  ],
+  "labs": [],
+  "laterChanges": [
+    "Custom data collection became generally available in May 2026, and its per-rule limit was raised from 25,000 to 75,000 events per device per 24 hours at that time. Older material may quote the lower figure.",
+    "Custom network indicators do not support CIDR blocks or IP ranges outside Microsoft browsers; a request to block a range needs single-address indicators (Learn page re-checked 2026-11-30)."
+  ]
+}

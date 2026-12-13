@@ -1,0 +1,479 @@
+{
+  "total": 538,
+  "staged": 464,
+  "byType": {
+    "single": 271,
+    "hotspot": 137,
+    "multi": 27,
+    "dragdrop": 29
+  },
+  "keyCorrected": 14,
+  "withExplanation": 464,
+  "unassignedTopic": 0,
+  "held": 74,
+  "heldByReason": {
+    "review result: ambiguous": 9,
+    "duplicate of Q19": 1,
+    "duplicate of Q15": 1,
+    "review result: partial": 6,
+    "stem needs rewrite": 27,
+    "answer key unconfirmed": 13,
+    "review result: incorrect": 5,
+    "unsupported item type (MC_IMAGE)": 1,
+    "review result: needs-verification": 2,
+    "duplicate of Q8": 1,
+    "duplicate of Q365": 1,
+    "duplicate of Q364": 1,
+    "duplicate of Q375": 1,
+    "HOTSPOT: not yet authored in structured-items.json": 2,
+    "date-dependent": 1,
+    "duplicate of Q356": 1,
+    "DRAG DROP: not yet authored in structured-items.json": 1
+  },
+  "heldItems": [
+    {
+      "num": 6,
+      "type": "HOTSPOT",
+      "reason": "review result: ambiguous",
+      "page": 4
+    },
+    {
+      "num": 17,
+      "type": "HOTSPOT",
+      "reason": "duplicate of Q19",
+      "page": 14
+    },
+    {
+      "num": 18,
+      "type": "HOTSPOT",
+      "reason": "duplicate of Q15",
+      "page": 15
+    },
+    {
+      "num": 21,
+      "type": "DRAG DROP",
+      "reason": "review result: ambiguous",
+      "page": 18
+    },
+    {
+      "num": 23,
+      "type": "MC",
+      "reason": "review result: partial",
+      "page": 22
+    },
+    {
+      "num": 24,
+      "type": "MC",
+      "reason": "review result: ambiguous",
+      "page": 23
+    },
+    {
+      "num": 32,
+      "type": "HOTSPOT",
+      "reason": "review result: partial",
+      "page": 29
+    },
+    {
+      "num": 33,
+      "type": "HOTSPOT",
+      "reason": "review result: ambiguous",
+      "page": 30
+    },
+    {
+      "num": 37,
+      "type": "MC",
+      "reason": "review result: partial",
+      "page": 36
+    },
+    {
+      "num": 54,
+      "type": "MC",
+      "reason": "stem needs rewrite",
+      "page": 46
+    },
+    {
+      "num": 62,
+      "type": "MC",
+      "reason": "stem needs rewrite",
+      "page": 50
+    },
+    {
+      "num": 92,
+      "type": "MC",
+      "reason": "stem needs rewrite",
+      "page": 65
+    },
+    {
+      "num": 111,
+      "type": "MC",
+      "reason": "answer key unconfirmed",
+      "page": 74
+    },
+    {
+      "num": 112,
+      "type": "MC",
+      "reason": "stem needs rewrite",
+      "page": 75
+    },
+    {
+      "num": 136,
+      "type": "MC",
+      "reason": "answer key unconfirmed",
+      "page": 87
+    },
+    {
+      "num": 146,
+      "type": "MC",
+      "reason": "answer key unconfirmed",
+      "page": 92
+    },
+    {
+      "num": 152,
+      "type": "MC",
+      "reason": "stem needs rewrite",
+      "page": 95
+    },
+    {
+      "num": 159,
+      "type": "MC",
+      "reason": "answer key unconfirmed",
+      "page": 99
+    },
+    {
+      "num": 161,
+      "type": "MC",
+      "reason": "review result: partial",
+      "page": 100
+    },
+    {
+      "num": 163,
+      "type": "MC",
+      "reason": "answer key unconfirmed",
+      "page": 101
+    },
+    {
+      "num": 168,
+      "type": "MC",
+      "reason": "stem needs rewrite",
+      "page": 103
+    },
+    {
+      "num": 187,
+      "type": "MC",
+      "reason": "answer key unconfirmed",
+      "page": 114
+    },
+    {
+      "num": 195,
+      "type": "MC",
+      "reason": "stem needs rewrite",
+      "page": 118
+    },
+    {
+      "num": 196,
+      "type": "MC",
+      "reason": "answer key unconfirmed",
+      "page": 119
+    },
+    {
+      "num": 200,
+      "type": "MC",
+      "reason": "review result: incorrect",
+      "page": 121
+    },
+    {
+      "num": 205,
+      "type": "MC",
+      "reason": "answer key unconfirmed",
+      "page": 124
+    },
+    {
+      "num": 211,
+      "type": "MC",
+      "reason": "answer key unconfirmed",
+      "page": 127
+    },
+    {
+      "num": 221,
+      "type": "MC",
+      "reason": "review result: incorrect",
+      "page": 133
+    },
+    {
+      "num": 251,
+      "type": "MC_IMAGE",
+      "reason": "unsupported item type (MC_IMAGE)",
+      "page": 149
+    },
+    {
+      "num": 258,
+      "type": "MC",
+      "reason": "stem needs rewrite",
+      "page": 153
+    },
+    {
+      "num": 288,
+      "type": "MC",
+      "reason": "review result: ambiguous",
+      "page": 168
+    },
+    {
+      "num": 336,
+      "type": "MC",
+      "reason": "stem needs rewrite",
+      "page": 192
+    },
+    {
+      "num": 344,
+      "type": "MC",
+      "reason": "review result: ambiguous",
+      "page": 197
+    },
+    {
+      "num": 345,
+      "type": "HOTSPOT",
+      "reason": "review result: needs-verification",
+      "page": 198
+    },
+    {
+      "num": 354,
+      "type": "HOTSPOT",
+      "reason": "duplicate of Q8",
+      "page": 213
+    },
+    {
+      "num": 359,
+      "type": "HOTSPOT",
+      "reason": "duplicate of Q365",
+      "page": 220
+    },
+    {
+      "num": 361,
+      "type": "HOTSPOT",
+      "reason": "stem needs rewrite",
+      "page": 224
+    },
+    {
+      "num": 362,
+      "type": "HOTSPOT",
+      "reason": "stem needs rewrite",
+      "page": 225
+    },
+    {
+      "num": 368,
+      "type": "HOTSPOT",
+      "reason": "stem needs rewrite",
+      "page": 233
+    },
+    {
+      "num": 372,
+      "type": "HOTSPOT",
+      "reason": "review result: partial",
+      "page": 239
+    },
+    {
+      "num": 374,
+      "type": "HOTSPOT",
+      "reason": "review result: ambiguous",
+      "page": 242
+    },
+    {
+      "num": 384,
+      "type": "HOTSPOT",
+      "reason": "duplicate of Q364",
+      "page": 257
+    },
+    {
+      "num": 388,
+      "type": "HOTSPOT",
+      "reason": "review result: partial",
+      "page": 263
+    },
+    {
+      "num": 390,
+      "type": "HOTSPOT",
+      "reason": "review result: ambiguous",
+      "page": 266
+    },
+    {
+      "num": 396,
+      "type": "HOTSPOT",
+      "reason": "review result: incorrect",
+      "page": 273
+    },
+    {
+      "num": 397,
+      "type": "HOTSPOT",
+      "reason": "duplicate of Q375",
+      "page": 274
+    },
+    {
+      "num": 410,
+      "type": "HOTSPOT",
+      "reason": "review result: needs-verification",
+      "page": 292
+    },
+    {
+      "num": 415,
+      "type": "HOTSPOT",
+      "reason": "stem needs rewrite",
+      "page": 298
+    },
+    {
+      "num": 418,
+      "type": "HOTSPOT",
+      "reason": "HOTSPOT: not yet authored in structured-items.json",
+      "page": 302
+    },
+    {
+      "num": 423,
+      "type": "HOTSPOT",
+      "reason": "HOTSPOT: not yet authored in structured-items.json",
+      "page": 311
+    },
+    {
+      "num": 424,
+      "type": "HOTSPOT",
+      "reason": "stem needs rewrite",
+      "page": 312
+    },
+    {
+      "num": 425,
+      "type": "HOTSPOT",
+      "reason": "stem needs rewrite",
+      "page": 313
+    },
+    {
+      "num": 426,
+      "type": "HOTSPOT",
+      "reason": "date-dependent",
+      "page": 315
+    },
+    {
+      "num": 428,
+      "type": "HOTSPOT",
+      "reason": "duplicate of Q356",
+      "page": 319
+    },
+    {
+      "num": 430,
+      "type": "HOTSPOT",
+      "reason": "stem needs rewrite",
+      "page": 322
+    },
+    {
+      "num": 431,
+      "type": "HOTSPOT",
+      "reason": "stem needs rewrite",
+      "page": 323
+    },
+    {
+      "num": 437,
+      "type": "HOTSPOT",
+      "reason": "review result: ambiguous",
+      "page": 332
+    },
+    {
+      "num": 438,
+      "type": "HOTSPOT",
+      "reason": "answer key unconfirmed",
+      "page": 335
+    },
+    {
+      "num": 441,
+      "type": "HOTSPOT",
+      "reason": "stem needs rewrite",
+      "page": 339
+    },
+    {
+      "num": 443,
+      "type": "HOTSPOT",
+      "reason": "stem needs rewrite",
+      "page": 343
+    },
+    {
+      "num": 444,
+      "type": "HOTSPOT",
+      "reason": "answer key unconfirmed",
+      "page": 344
+    },
+    {
+      "num": 459,
+      "type": "HOTSPOT",
+      "reason": "review result: incorrect",
+      "page": 370
+    },
+    {
+      "num": 500,
+      "type": "HOTSPOT",
+      "reason": "stem needs rewrite",
+      "page": 428
+    },
+    {
+      "num": 501,
+      "type": "DRAG DROP",
+      "reason": "stem needs rewrite",
+      "page": 430
+    },
+    {
+      "num": 504,
+      "type": "DRAG DROP",
+      "reason": "stem needs rewrite",
+      "page": 434
+    },
+    {
+      "num": 505,
+      "type": "DRAG DROP",
+      "reason": "stem needs rewrite",
+      "page": 435
+    },
+    {
+      "num": 506,
+      "type": "DRAG DROP",
+      "reason": "stem needs rewrite",
+      "page": 436
+    },
+    {
+      "num": 512,
+      "type": "DRAG DROP",
+      "reason": "review result: incorrect",
+      "page": 444
+    },
+    {
+      "num": 516,
+      "type": "DRAG DROP",
+      "reason": "answer key unconfirmed",
+      "page": 449
+    },
+    {
+      "num": 517,
+      "type": "DRAG DROP",
+      "reason": "DRAG DROP: not yet authored in structured-items.json",
+      "page": 451
+    },
+    {
+      "num": 523,
+      "type": "DRAG DROP",
+      "reason": "stem needs rewrite",
+      "page": 461
+    },
+    {
+      "num": 528,
+      "type": "DRAG DROP",
+      "reason": "stem needs rewrite",
+      "page": 467
+    },
+    {
+      "num": 533,
+      "type": "DRAG DROP",
+      "reason": "answer key unconfirmed",
+      "page": 473
+    },
+    {
+      "num": 537,
+      "type": "DRAG DROP",
+      "reason": "stem needs rewrite",
+      "page": 479
+    }
+  ]
+}

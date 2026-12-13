@@ -1,0 +1,843 @@
+{
+  "id": "d2-a-identity",
+  "groupId": "d2.a",
+  "title": "Responding to compromised identities: Microsoft Entra ID and Defender for Identity",
+  "bullets": [
+    "d2.a.5",
+    "d2.a.6"
+  ],
+  "verifiedOn": "2026-12-10",
+  "minutes": 50,
+  "overview": [
+    {
+      "id": "l14.ov.1",
+      "type": "p",
+      "text": "Most intrusions today involve a stolen or misused identity, because signing in as a real user is easier than breaking in. Two Microsoft products watch identities from two sides. **Microsoft Entra ID Protection** evaluates risk on cloud sign-ins and user accounts. **Microsoft Defender for Identity** watches on-premises Active Directory through sensors on domain controllers and detects techniques such as pass-the-ticket and suspicious authentication."
+    },
+    {
+      "id": "l14.ov.2",
+      "type": "p",
+      "text": "An analyst needs both, because a hybrid attack crosses the boundary in either direction. This lesson covers how risk is reported and investigated in Entra ID, the difference between remediating, dismissing and confirming risk, how Defender for Identity alerts are structured and classified, and which remediation actions are available on an identity from the Defender portal."
+    }
+  ],
+  "objectives": [
+    "Use the risky users, risky sign-ins and risk detections reports to investigate identity risk.",
+    "Apply the investigation and remediation framework: self-remediation first, then administrator remediation.",
+    "Distinguish confirming compromise, confirming safe, and dismissing risk, and state what each does to the account.",
+    "Investigate a Defender for Identity alert using the alert story, graph and identity page.",
+    "Take identity remediation actions from the Defender portal and classify the alert."
+  ],
+  "prerequisites": [
+    "Microsoft Entra ID P2 for risk-based Conditional Access policies and full ID Protection reporting.",
+    "At least the Security Operator role in Microsoft Entra ID to dismiss or confirm risk.",
+    "Microsoft Defender for Identity sensors deployed on domain controllers, with action accounts configured for remediation actions.",
+    "Understanding of Kerberos and NTLM authentication at a conceptual level."
+  ],
+  "topics": [
+    {
+      "id": "entra-risk",
+      "title": "How Microsoft Entra ID Protection reports risk",
+      "bullets": [
+        "d2.a.5"
+      ],
+      "sources": [
+        "entra-idp-overview",
+        "entra-risk-reports",
+        "entra-risk-policies"
+      ],
+      "blocks": [
+        {
+          "id": "l14.t1.1",
+          "type": "p",
+          "text": "ID Protection detects identity-based risks such as anonymous IP address usage, password spray attacks and leaked credentials, drawing on signals Microsoft analyses across its services. During each sign-in it runs its real-time sign-in detections and produces a **sign-in risk** level: how likely it is that this sign-in is not the legitimate owner. Separately it maintains a **user risk** level: how likely it is that the account itself is compromised."
+        },
+        {
+          "id": "l14.t1.2",
+          "type": "table",
+          "headers": [
+            "Report",
+            "What it lists",
+            "Notes"
+          ],
+          "rows": [
+            [
+              "Risk detections",
+              "Each individual risk detected",
+              "The raw findings behind the other two reports"
+            ],
+            [
+              "Risky sign-ins",
+              "Sign-ins with one or more risk detections",
+              "Filterable data for up to the past 30 days; shows interactive and non-interactive sign-ins"
+            ],
+            [
+              "Risky users",
+              "Users who have one or more risky sign-ins, or one or more risks detected on the account such as leaked credentials",
+              "Shows whether risk is still present, remediated or dismissed"
+            ]
+          ]
+        },
+        {
+          "id": "l14.t1.3",
+          "type": "p",
+          "text": "The details of a risky sign-in include the application the user was trying to reach, the Conditional Access policies applied, multifactor authentication details, device, application and location information, and the risk state, risk level and source of the detection, which can be ID Protection or Microsoft Defender for Endpoint. From a report you can select one or several entries and confirm or dismiss the risk, or start a password reset for a user. If an option is greyed out, your role is not privileged enough for it."
+        },
+        {
+          "id": "l14.t1.4",
+          "type": "h",
+          "text": "Risk-based Conditional Access"
+        },
+        {
+          "id": "l14.t1.5",
+          "type": "p",
+          "text": "Conditional Access offers two risk conditions powered by ID Protection: **sign-in risk** and **user risk**. During each sign-in, ID Protection sends the detected risk levels to Conditional Access, and risk-based policies apply if their conditions are met. A typical sign-in risk policy requires multifactor authentication at medium or high risk; a typical user risk policy requires a secure password change."
+        },
+        {
+          "id": "l14.t1.6",
+          "type": "p",
+          "text": "The main benefit is **automatic risk remediation**. When a user completes the required control, such as multifactor authentication or a secure password change, the risk is remediated: the session and the account are no longer at risk, and no administrator action is needed. This is why a well-configured tenant has far fewer open risky users for the SOC to work through."
+        },
+        {
+          "id": "l14.t1.7",
+          "type": "note",
+          "tone": "info",
+          "text": "In the Defender portal, alerts from ID Protection can be found under **Incidents & alerts > Alerts** by setting the product name filter to AAD Identity Protection, and their alert IDs are prefixed `ad`. They are correlated into incidents with alerts from other workloads."
+        }
+      ]
+    },
+    {
+      "id": "entra-remediation",
+      "title": "Investigating and remediating a risky user",
+      "bullets": [
+        "d2.a.5"
+      ],
+      "sources": [
+        "entra-investigate-risk",
+        "entra-remediate"
+      ],
+      "blocks": [
+        {
+          "id": "l14.t2.1",
+          "type": "p",
+          "text": "Microsoft's framework puts containment before investigation. When risk is detected, the recommended first step is **self-remediation** if it is available, through self-service password reset or the remediation flow of a risk-based Conditional Access policy. If it is not available, an **administrator remediates**: invoking a password reset, requiring the user to re-register for multifactor authentication, blocking the user, or revoking user sessions. Only once the risk is contained do you investigate to decide whether to mark it safe, compromised, or dismissed."
+        },
+        {
+          "id": "l14.t2.2",
+          "type": "h",
+          "text": "Investigation steps"
+        },
+        {
+          "id": "l14.t2.3",
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "**Check the sign-in logs** and judge whether the activity is normal for this user. Compare the **application** (does the user commonly use it?), the **device** (registered or compliant?), the **location** (travelling, or signing in from several places?), the **IP address**, and the **user agent string**.",
+            "**Use other security tools.** In Microsoft Sentinel, look for corresponding alerts that suggest a larger issue. In Microsoft Defender XDR, follow the user risk event through related alerts and incidents.",
+            "**Contact the user** to confirm whether they recognise the sign-in, giving them the timestamp, application, device, location and IP address. Remember that their email or Teams might itself be compromised, so use a channel you trust.",
+            "**Record the outcome**: mark the user or sign-in as confirmed compromised, confirmed safe, or dismiss the risk.",
+            "**Close the gap**: set up or adjust risk-based Conditional Access policies to prevent similar attacks."
+          ]
+        },
+        {
+          "id": "l14.t2.4",
+          "type": "h",
+          "text": "What each outcome does"
+        },
+        {
+          "id": "l14.t2.5",
+          "type": "table",
+          "headers": [
+            "Action",
+            "Resulting risk state",
+            "Effect on the account"
+          ],
+          "rows": [
+            [
+              "Secure password change by the user, or administrator password reset",
+              "Remediated",
+              "Credentials are brought back to a safe state"
+            ],
+            [
+              "Dismiss risk",
+              "Dismissed",
+              "None. The existing password is unchanged, so the identity is not brought back to a safe state"
+            ],
+            [
+              "Confirm compromised",
+              "Confirmed compromised; user risk is raised",
+              "None by itself. Follow with password change, blocking, token revocation and disabling compromised devices if no policy has acted"
+            ],
+            [
+              "System-based remediation",
+              "Dismissed, with detail that ID Protection assessed the sign-in safe",
+              "Happens automatically, for example when the user provides a second factor"
+            ]
+          ]
+        },
+        {
+          "id": "l14.t2.6",
+          "type": "p",
+          "text": "**Dismissing** is for cases where investigation shows the account was not at risk. Because it does not change the password, Microsoft notes you might still need to contact the user and advise a password change. **Confirming compromise** tells ID Protection your verdict; if a risk-based policy was not triggered and the risk was not self-remediated, you then take action yourself: request a password change, block the user if the attacker can reset the password or perform multifactor authentication for them, revoke refresh tokens, disable any devices considered compromised, and, where continuous access evaluation is in use, revoke all access tokens."
+        },
+        {
+          "id": "l14.t2.7",
+          "type": "p",
+          "text": "In limited cases Microsoft may itself take remediation action when it has high-confidence evidence that an account is being actively used in an attack campaign. Those actions are recorded in the Microsoft Entra audit logs with Microsoft as the initiator, and administrators can reverse them after their own investigation."
+        },
+        {
+          "id": "l14.t2.8",
+          "type": "note",
+          "tone": "exam",
+          "text": "A password reset alone does not end an attacker's existing session. Refresh tokens issued before the reset remain usable until revoked. A complete response to a compromised cloud identity is reset the password and revoke sessions, then review what the session did."
+        }
+      ]
+    },
+    {
+      "id": "mdi-alerts",
+      "title": "Investigating Defender for Identity alerts",
+      "bullets": [
+        "d2.a.6"
+      ],
+      "sources": [
+        "mdi-alerts-overview",
+        "mdi-alerts-xdr",
+        "mdi-investigate-alerts",
+        "mdi-alerts-classic",
+        "mdi-entity-tags"
+      ],
+      "blocks": [
+        {
+          "id": "l14.t3.1",
+          "type": "p",
+          "text": "Defender for Identity detects attacks against on-premises Active Directory using sensors on domain controllers. All of its alerts are based on those sensor detections, but they can appear in the Defender portal in **two formats** during Microsoft's transition to unified alerting: the **classic** Defender for Identity format and the **Defender (XDR)** format. The two share alert IDs but differ in structure, naming and categorization. The **Detection source** field on the alert tells you which format you are looking at."
+        },
+        {
+          "id": "l14.t3.2",
+          "type": "p",
+          "text": "Alerts are organised by the phase of the attack they represent. Classic alerts use categories such as reconnaissance and discovery, persistence and privilege escalation, credential access, and lateral movement. Defender-format alerts use MITRE ATT&CK tactic names: Initial Access, Execution, Persistence, Privilege Escalation, Defense Evasion, Credential Access, Discovery, Lateral Movement, Command and Control, and Impact."
+        },
+        {
+          "id": "l14.t3.3",
+          "type": "table",
+          "headers": [
+            "Example alert (Defender format)",
+            "Severity",
+            "What it means"
+          ],
+          "rows": [
+            [
+              "Suspected pass-the-ticket attack",
+              "Medium",
+              "A Kerberos ticket issued for an account on one device was reused on another. The actor stole a valid ticket and is impersonating the user without the password"
+            ],
+            [
+              "Suspicious authentication attempt",
+              "Medium",
+              "An anomalous, possibly crafted authentication request, suggesting pass-the-hash or over-pass-the-hash with a stolen hash or password"
+            ],
+            [
+              "Account compromised following a password-spray attack",
+              "Medium",
+              "A user signed in from an unusual location and browser during a password spray"
+            ],
+            [
+              "Possible takeover of a Microsoft Entra seamless SSO account",
+              "High",
+              "The AZUREADSSOACC account object was modified suspiciously; an attacker may be moving from on-premises to the cloud"
+            ],
+            [
+              "Malicious ADFS authentication",
+              "High",
+              "A domain-joined account signed in through AD FS from a malicious IP address"
+            ]
+          ]
+        },
+        {
+          "id": "l14.t3.4",
+          "type": "h",
+          "text": "Reading an alert"
+        },
+        {
+          "id": "l14.t3.5",
+          "type": "p",
+          "text": "Select the alert from the **Alerts** page. The alert page shows the title, affected assets and a details pane. For alerts in the classic structure it also shows an **alert story**, a chronological view of what happened before and after the triggering event and which entities were involved. The **alert graph** maps the users, devices and domain controllers involved and how they interacted. The **Important information** section gives the technical evidence: what was done, who initiated it and where it came from."
+        },
+        {
+          "id": "l14.t3.6",
+          "type": "p",
+          "text": "Classification uses the same three verdicts as other Microsoft security products: **true positive**, **benign true positive** (accurate detection of legitimate activity, such as an approved security scanner) and **false positive**. Some vulnerability-related alerts can still trigger after the relevant security update is installed because the activity matches a suspicious pattern; if every affected system is patched, such alerts have Low severity. Use alert tuning rules only once you have confirmed that repeated activity is expected or benign."
+        },
+        {
+          "id": "l14.t3.7",
+          "type": "p",
+          "text": "The question to answer for any lateral movement alert is direction and reach: which account, from which device to which device, and what that account can reach from there. A pass-the-ticket alert on a helpdesk account is a problem; the same alert on an account with domain administrator rights is an emergency."
+        },
+        {
+          "type": "h",
+          "text": "Entity tags: Sensitive, Honeytoken and Exchange server",
+          "id": "l14.t3.8x"
+        },
+        {
+          "type": "p",
+          "text": "Defender for Identity uses entity tags (Settings > Identities in the Defender portal). Tag accounts as **Sensitive** so detections that depend on it, such as sensitive group changes, work correctly; Sensitive supports users, devices and groups, and members of built-in groups such as Domain Admins, Enterprise Admins, Schema Admins and Account Operators (including nested members) are sensitive automatically, as are Exchange servers, certificate authority, DHCP and DNS servers. Tag dormant decoy accounts as **Honeytoken** (users and devices). Any activity involving a honeytoken raises an alert: authentication, LDAP or SAM-R queries, attribute changes, and group membership changes. The **Exchange server** tag supports devices only.",
+          "id": "l14.t3.9x"
+        },
+        {
+          "type": "note",
+          "tone": "exam",
+          "text": "Sensitive is not the same as honeytoken. If a scenario says an unused decoy account must alert on any sign-in, tag it Honeytoken; if a detection must treat an account as high value (for example a change to a privileged group), tag it Sensitive.",
+          "id": "l14.t3.10x"
+        }
+      ]
+    },
+    {
+      "id": "identity-remediation",
+      "title": "The identity page and remediation actions",
+      "bullets": [
+        "d2.a.6"
+      ],
+      "sources": [
+        "xdr-investigate-users",
+        "xdr-configure-disruption",
+        "mdi-alerts-overview"
+      ],
+      "blocks": [
+        {
+          "id": "l14.t4.1",
+          "type": "p",
+          "text": "The **identity page** in the Defender portal is the hub for investigating a user. Its Overview brings together the identity's accounts across on-premises Active Directory, Microsoft Entra ID and connected applications, with related alerts and activity. Several tabs add context:"
+        },
+        {
+          "id": "l14.t4.2",
+          "type": "list",
+          "items": [
+            "**Security recommendations**: identity posture assessments for the identity's accounts, linking to Microsoft Secure Score for remediation guidance.",
+            "**Attack paths**: potential lateral movement paths that involve the identity or lead to it.",
+            "**Policies**: identity-related security policies relevant to the identity, for correlating enforcement with sign-ins and alerts.",
+            "**Identity Explorer** (preview, requires a Microsoft Sentinel data lake license): the hunting graph pre-seeded with the identity, with predefined scenarios mapped to MITRE ATT&CK techniques for finding lateral movement paths, privilege escalation routes and credential-access risks."
+          ]
+        },
+        {
+          "id": "l14.t4.3",
+          "type": "p",
+          "text": "From the Overview page, the **Actions** menu triggers remediation on the identity. Actions apply to the accounts associated with the identity and depend on which connectors are enabled. Available actions can include **disabling or enabling accounts**, **revoking sessions**, **forcing a password change**, and **marking the user as compromised**."
+        },
+        {
+          "id": "l14.t4.4",
+          "type": "p",
+          "text": "For on-premises accounts these actions are carried out by Defender for Identity, which needs permission to do so. By default the sensor impersonates the domain controller's LocalSystem account; if that has been changed, an **action account** with the required permissions must be configured. A sensor must be deployed on the domain controller where the account is to be disabled. These are the same prerequisites that automatic attack disruption relies on for identities."
+        },
+        {
+          "id": "l14.t4.5",
+          "type": "h",
+          "text": "Hybrid response"
+        },
+        {
+          "id": "l14.t4.6",
+          "type": "p",
+          "text": "In a hybrid environment, remediate on both sides. Disabling the on-premises account stops Kerberos and NTLM use; revoking sessions and marking the user as compromised in Microsoft Entra ID deals with cloud tokens. For ticket-based attacks, resetting the account's password invalidates the credentials the tickets depend on, and if the account's secret may be known to the attacker, reset it twice so that the previous password is also replaced. Where a domain-level secret is suspected, escalate; that is an identity infrastructure incident, not a single-user reset."
+        },
+        {
+          "id": "l14.t4.7",
+          "type": "note",
+          "tone": "warning",
+          "text": "Disabling a service account stops the service that uses it. Before disabling, check what depends on the account, and prefer containment that fits: a compromised service account may be better handled by resetting its secret and restricting where it can log on."
+        }
+      ]
+    }
+  ],
+  "implementation": [
+    {
+      "id": "l14.im.1",
+      "type": "h",
+      "text": "Work a risky user"
+    },
+    {
+      "id": "l14.im.2",
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "In the Microsoft Entra admin center go to **Protection > Identity Protection > Risky users** and select the user.",
+        "Review the risk detections and the user's risky sign-ins. Note application, device, location, IP address and user agent.",
+        "If the risk has not been self-remediated, contain: reset the password and revoke sessions; block the user if the attacker may control their authentication methods.",
+        "Check the Defender portal for an incident involving the user and read the correlated alerts.",
+        "Contact the user through a trusted channel to confirm.",
+        "Select **Confirm compromised**, or **Dismiss user risk** if investigation shows the account was not at risk.",
+        "Review Conditional Access: add or tighten sign-in risk and user risk policies."
+      ]
+    },
+    {
+      "id": "l14.im.3",
+      "type": "h",
+      "text": "Review sign-ins from a suspect address"
+    },
+    {
+      "id": "l14.im.4",
+      "type": "code",
+      "lang": "kql",
+      "caption": "Every sign-in from one IP address, with outcome and risk",
+      "code": "SigninLogs\n| where IPAddress == \"203.0.113.45\"\n| project TimeGenerated, UserPrincipalName, AppDisplayName, ResultType, ResultDescription, RiskLevelDuringSignIn, Location\n| sort by TimeGenerated asc"
+    },
+    {
+      "id": "l14.im.5",
+      "type": "p",
+      "text": "Pivoting on the source address answers the scoping question: which other accounts did this actor try, and which succeeded? `ResultType` of `\"0\"` is a success; other codes are failures with the reason in `ResultDescription`. `RiskLevelDuringSignIn` is the real-time sign-in risk. Run this in the course's KQL lab: the sample data shows failures against five users, one success, and then a blocked attempt on the Azure portal that required strong authentication."
+    },
+    {
+      "id": "l14.im.6",
+      "type": "h",
+      "text": "Respond to a Defender for Identity alert"
+    },
+    {
+      "id": "l14.im.7",
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Open the alert from **Incidents & alerts > Alerts**. Check **Detection source** for the alert format.",
+        "Read the alert story (classic alerts), the alert graph and **Important information**. Identify the source device, target device and account.",
+        "Open the account's **identity page**. Review related alerts, the **Attack paths** tab, and recent activity.",
+        "Open the source device's page; if it is onboarded to Defender for Endpoint, review its timeline for credential theft tooling.",
+        "From the identity page **Actions** menu, disable the account or force a password change, and revoke sessions.",
+        "Contain the source device if it is the origin of stolen credentials.",
+        "Classify the alert as true positive, benign true positive or false positive."
+      ]
+    }
+  ],
+  "socExample": [
+    {
+      "id": "l14.soc.1",
+      "type": "p",
+      "text": "Late on a weekday, ID Protection flags five users with failed sign-ins from one address in another country, and then one successful sign-in for a user named in the sample data as aisha.khan. Her user risk goes to High. The tenant has a sign-in risk policy requiring multifactor authentication, and when the actor next tries the Azure portal the sign-in fails with 'Strong authentication is required'."
+    },
+    {
+      "id": "l14.soc.2",
+      "type": "p",
+      "text": "The analyst follows the framework. Containment first: the password is reset and sessions revoked, because the first successful sign-in to Exchange Online was to an application where the policy did not apply. Then investigation: the sign-in logs show a Linux device and a browser the user has never used, from a location she has never signed in from. A message to her manager, not to her mailbox, confirms she is at home. The analyst selects **Confirm compromised**."
+    },
+    {
+      "id": "l14.soc.3",
+      "type": "p",
+      "text": "The next morning a Defender for Identity alert, 'Suspected pass-the-ticket attack', appears in the same incident: a ticket for a backup service account issued on her workstation was reused on a file server. The identity page for the service account shows an attack path to a domain controller. Because the account runs nightly backups, the team does not simply disable it: they reset its secret twice, restrict where it can log on, isolate the workstation, and schedule a review of the Conditional Access gap that let the first sign-in through."
+    }
+  ],
+  "diagram": {
+    "title": "Identity risk investigation and remediation flow",
+    "origin": "original",
+    "caption": "The order of steps in Microsoft's risk investigation framework.",
+    "steps": [
+      {
+        "label": "Risk is detected",
+        "detail": "A real-time sign-in detection or an offline detection such as leaked credentials raises sign-in or user risk."
+      },
+      {
+        "label": "Self-remediation, if available",
+        "detail": "A risk-based Conditional Access policy requires multifactor authentication or a secure password change, which remediates the risk automatically."
+      },
+      {
+        "label": "Administrator remediation otherwise",
+        "detail": "Reset the password, require MFA re-registration, block the user, or revoke sessions."
+      },
+      {
+        "label": "Investigate",
+        "detail": "Compare application, device, location, IP address and user agent with the user's normal pattern; check Sentinel and Defender XDR; contact the user."
+      },
+      {
+        "label": "Record the verdict",
+        "detail": "Confirm compromised, confirm safe, or dismiss the risk."
+      },
+      {
+        "label": "Improve policy",
+        "detail": "Adjust risk-based Conditional Access to close the gap."
+      }
+    ],
+    "sources": [
+      "entra-investigate-risk",
+      "entra-remediate",
+      "entra-risk-policies"
+    ]
+  },
+  "mistakes": [
+    {
+      "id": "l14.mk.1",
+      "problem": "A user's risk was dismissed, and the account was abused again a week later.",
+      "cause": "Dismissing risk does not change the password, so the identity was never brought back to a safe state.",
+      "fix": "Dismiss only when investigation shows no compromise; otherwise reset the password and confirm compromised."
+    },
+    {
+      "id": "l14.mk.2",
+      "problem": "The attacker kept access after a password reset.",
+      "cause": "Existing refresh tokens were not revoked.",
+      "fix": "Revoke sessions and refresh tokens as part of the reset."
+    },
+    {
+      "id": "l14.mk.3",
+      "problem": "The Confirm compromised option is greyed out.",
+      "cause": "The analyst's role is not privileged enough for that action.",
+      "fix": "Use an account with at least Security Operator, or the role the report indicates."
+    },
+    {
+      "id": "l14.mk.4",
+      "problem": "The user was asked by email whether a sign-in was theirs, and 'confirmed' it.",
+      "cause": "The attacker controlled the mailbox.",
+      "fix": "Verify through a channel that does not depend on the suspect account, such as a phone call or the manager."
+    },
+    {
+      "id": "l14.mk.5",
+      "problem": "Disabling an on-premises account from the Defender portal fails.",
+      "cause": "No sensor on the relevant domain controller, or the action account lacks permission.",
+      "fix": "Deploy the sensor and validate the action account configuration."
+    },
+    {
+      "id": "l14.mk.6",
+      "problem": "A Defender for Identity alert has no alert story.",
+      "cause": "The alert is in the Defender format; the alert story is shown only for classic-structure alerts.",
+      "fix": "Use the alert graph, details pane and identity page instead."
+    },
+    {
+      "id": "l14.mk.7",
+      "problem": "A scanner triggers the same identity alert every week and analysts close it by hand.",
+      "cause": "It is a benign true positive with no tuning.",
+      "fix": "After confirming it is expected, create a narrowly conditioned alert tuning rule."
+    }
+  ],
+  "examConsiderations": [
+    "Know the three ID Protection reports and what makes a user risky.",
+    "Know the framework order: self-remediate, then administrator remediate, then investigate and record a verdict.",
+    "Distinguish remediated, dismissed and confirmed compromised, and that dismiss does not make the account safe.",
+    "List the follow-up actions after confirming compromise: password change, block, revoke tokens, disable compromised devices.",
+    "Recognise Defender for Identity alert categories and the two alert formats.",
+    "Know the identity remediation actions and the sensor and action account prerequisites for on-premises accounts."
+  ],
+  "scenarios": [
+    {
+      "id": "l14.sc.1",
+      "title": "A traveller, or not?",
+      "situation": "A risky sign-in is flagged for a sales manager: unfamiliar location, new device, medium sign-in risk. The sign-in logs show she completed multifactor authentication successfully and accessed the CRM application she uses daily. Her calendar shows a customer visit in that country.",
+      "question": "What state would you expect the risk to be in, and what do you record?",
+      "answer": "If a sign-in risk policy required multifactor authentication and she completed it, the risk is typically remediated or dismissed automatically by the system as assessed safe. Your investigation supports a legitimate sign-in: familiar application, successful MFA, travel confirmed. Record it as **confirmed safe** (or dismiss the risk if it is still open). No password reset is needed. Confirming safe also helps the detection learn.",
+      "bullets": [
+        "d2.a.5"
+      ]
+    },
+    {
+      "id": "l14.sc.2",
+      "title": "Ticket reuse on a privileged account",
+      "situation": "Defender for Identity raises 'Suspected pass-the-ticket attack' for a domain administrator account: a ticket issued on the administrator's workstation was reused on a database server the administrator did not log on to.",
+      "question": "What are your first actions and why?",
+      "answer": "Treat it as a true positive until shown otherwise, because of the account's privilege. From the account's **identity page** use **Actions** to disable the account or force a password change, and revoke sessions; resetting the password invalidates the credentials the stolen ticket depends on. Investigate and contain the **source workstation**, where the ticket was stolen, and the **target server**. Review the **Attack paths** tab to see what the account could reach, and check other alerts in the incident for credential theft activity.",
+      "bullets": [
+        "d2.a.6"
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "l14.fc.1",
+      "front": "Sign-in risk versus user risk?",
+      "back": "Sign-in risk: likelihood a given sign-in is not the legitimate owner. User risk: likelihood the account itself is compromised.",
+      "bullet": "d2.a.5"
+    },
+    {
+      "id": "l14.fc.2",
+      "front": "Name the three ID Protection reports.",
+      "back": "Risk detections, risky sign-ins, and risky users.",
+      "bullet": "d2.a.5"
+    },
+    {
+      "id": "l14.fc.3",
+      "front": "What is the recommended first step when risk is detected?",
+      "back": "Self-remediation, through self-service password reset or a risk-based Conditional Access policy.",
+      "bullet": "d2.a.5"
+    },
+    {
+      "id": "l14.fc.4",
+      "front": "What does dismissing user risk do to the password?",
+      "back": "Nothing. The identity is not brought back to a safe state.",
+      "bullet": "d2.a.5"
+    },
+    {
+      "id": "l14.fc.5",
+      "front": "After confirming compromise with no policy triggered, what should you do?",
+      "back": "Request a password change, block the user if needed, revoke refresh tokens, and disable compromised devices.",
+      "bullet": "d2.a.5"
+    },
+    {
+      "id": "l14.fc.6",
+      "front": "Which license is needed for risk-based access policies?",
+      "back": "Microsoft Entra ID P2.",
+      "bullet": "d2.a.5"
+    },
+    {
+      "id": "l14.fc.7",
+      "front": "How do you tell which format a Defender for Identity alert uses?",
+      "back": "The Detection source field on the alert.",
+      "bullet": "d2.a.6"
+    },
+    {
+      "id": "l14.fc.8",
+      "front": "What is a pass-the-ticket attack?",
+      "back": "A stolen valid Kerberos ticket is reused on another device to impersonate the user without the password.",
+      "bullet": "d2.a.6"
+    },
+    {
+      "id": "l14.fc.9",
+      "front": "Which identity actions are available from the identity page?",
+      "back": "Disable or enable accounts, revoke sessions, force a password change, and mark the user as compromised.",
+      "bullet": "d2.a.6"
+    },
+    {
+      "id": "l14.fc.10",
+      "front": "What does Defender for Identity need to disable an on-premises account?",
+      "back": "A sensor on the relevant domain controller and an action account (or default LocalSystem impersonation) with the required permissions.",
+      "bullet": "d2.a.6"
+    }
+  ],
+  "knowledgeCheck": [
+    {
+      "id": "l14.q1",
+      "kind": "single",
+      "bullet": "d2.a.5",
+      "stem": "After investigating a risky user, you find clear evidence the account was used by an attacker. No risk-based Conditional Access policy was triggered. You select **Confirm compromised**. What else must you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing; confirming compromise resets the password automatically",
+          "why": "Confirming compromise records your verdict; it does not itself reset credentials."
+        },
+        {
+          "id": "b",
+          "text": "Request a password change and revoke refresh tokens, blocking the user if the attacker can control their authentication",
+          "why": "When no policy acted and the risk was not self-remediated, these are the documented follow-up actions."
+        },
+        {
+          "id": "c",
+          "text": "Dismiss the user risk",
+          "why": "Dismissing is for accounts found not to be at risk."
+        },
+        {
+          "id": "d",
+          "text": "Delete the user account",
+          "why": "Deletion is not part of the documented remediation and destroys evidence and access."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "If a risk-based policy wasn't triggered and the risk wasn't self-remediated, take one or more of: request a password change, block the user, revoke refresh tokens, disable compromised devices.",
+      "refs": [
+        "entra-remediate"
+      ],
+      "formats": [
+        "scenario"
+      ]
+    },
+    {
+      "id": "l14.q2",
+      "kind": "single",
+      "bullet": "d2.a.5",
+      "stem": "Which statement about **Dismiss user risk** is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It forces a secure password change at next sign-in",
+          "why": "Dismissing does not change or require a change of the password."
+        },
+        {
+          "id": "b",
+          "text": "It changes the risk state to Dismissed without changing the user's password",
+          "why": "Because the existing password is unchanged, the identity is not brought back to a safe state."
+        },
+        {
+          "id": "c",
+          "text": "It blocks the user until an administrator unblocks them",
+          "why": "Dismissing does not block the user."
+        },
+        {
+          "id": "d",
+          "text": "It revokes all refresh tokens",
+          "why": "Token revocation is a separate action."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "Dismissing risk sets the risk state to Dismissed. It doesn't change the user's existing password, so it doesn't bring their identity back into a safe state.",
+      "refs": [
+        "entra-remediate"
+      ]
+    },
+    {
+      "id": "l14.q3",
+      "kind": "order",
+      "bullet": "d2.a.5",
+      "stem": "Put these steps in the order recommended by the risk investigation and remediation framework.",
+      "items": [
+        {
+          "id": "s1",
+          "text": "Let the user self-remediate through a risk-based policy, if available"
+        },
+        {
+          "id": "s2",
+          "text": "Otherwise, remediate as an administrator: reset password, block, or revoke sessions"
+        },
+        {
+          "id": "s3",
+          "text": "Check sign-in logs and other security tools, and contact the user"
+        },
+        {
+          "id": "s4",
+          "text": "Mark the user or sign-in as confirmed compromised, confirmed safe, or dismiss"
+        },
+        {
+          "id": "s5",
+          "text": "Set up risk-based Conditional Access policies to prevent similar attacks"
+        }
+      ],
+      "correctOrder": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "explanation": "Self-remediation is the recommended first step; if not an option an administrator remediates. Once contained, investigate, record the verdict, and improve policies.",
+      "refs": [
+        "entra-investigate-risk"
+      ]
+    },
+    {
+      "id": "l14.q4",
+      "kind": "single",
+      "bullet": "d2.a.6",
+      "stem": "A Defender for Identity alert states that a Kerberos ticket issued to an account on WKS-014 was reused on SRV-FILE01. Which attack does this describe?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Password spray",
+          "why": "Password spray is many accounts tried with a few passwords, detected through failed sign-ins."
+        },
+        {
+          "id": "b",
+          "text": "Pass-the-ticket",
+          "why": "A stolen valid Kerberos ticket replayed on another device is a pass-the-ticket (ticket replay) attack."
+        },
+        {
+          "id": "c",
+          "text": "Phishing",
+          "why": "Phishing is a delivery technique, not ticket reuse."
+        },
+        {
+          "id": "d",
+          "text": "Impossible travel",
+          "why": "That is a cloud sign-in anomaly based on geography."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "In a pass-the-ticket attack, a threat actor steals a valid Kerberos ticket and reuses it on another device to impersonate the user without needing the password.",
+      "refs": [
+        "mdi-alerts-xdr"
+      ],
+      "formats": [
+        "scenario"
+      ]
+    },
+    {
+      "id": "l14.q5",
+      "kind": "multi",
+      "bullet": "d2.a.6",
+      "stem": "You try to disable a compromised on-premises Active Directory account from the identity page, and the action fails. Which two things should you verify?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A Defender for Identity sensor is deployed on the domain controller where the account is to be disabled",
+          "why": "The sensor on that domain controller performs the action."
+        },
+        {
+          "id": "b",
+          "text": "The Defender for Identity action account has the required permissions, or default LocalSystem impersonation is in place",
+          "why": "Defender for Identity needs permission to take remediation actions on on-premises accounts."
+        },
+        {
+          "id": "c",
+          "text": "The account has a Microsoft Defender for Office 365 Plan 2 license",
+          "why": "Email licensing is unrelated to disabling a directory account."
+        },
+        {
+          "id": "d",
+          "text": "The device group automation level is Full",
+          "why": "Device group automation governs endpoint remediation, not manual identity actions."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "explanation": "Remediation actions on on-premises accounts require the Defender for Identity sensor on the relevant domain controller and a correctly permissioned action account.",
+      "refs": [
+        "xdr-configure-disruption"
+      ]
+    },
+    {
+      "id": "l14.q6",
+      "kind": "single",
+      "bullet": "d2.a.6",
+      "stem": "You open a Defender for Identity alert and cannot find the chronological alert story you expected. What explains this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The alert story is only shown for alerts that use the classic Defender for Identity structure",
+          "why": "Defender-format alerts present information differently; the alert story is specific to the classic structure."
+        },
+        {
+          "id": "b",
+          "text": "The alert has been resolved",
+          "why": "Resolution does not remove the alert story."
+        },
+        {
+          "id": "c",
+          "text": "Alert stories require Microsoft Sentinel",
+          "why": "No such requirement applies."
+        },
+        {
+          "id": "d",
+          "text": "The account is excluded from attack disruption",
+          "why": "Exclusions do not affect how an alert is displayed."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "The alert story is only visible for alerts that use the classic Defender for Identity structure. Check the Detection source field to see the format.",
+      "refs": [
+        "mdi-investigate-alerts",
+        "mdi-alerts-xdr"
+      ]
+    }
+  ],
+  "summary": [
+    "ID Protection reports risk detections, risky sign-ins and risky users, and feeds sign-in risk and user risk to Conditional Access.",
+    "Risk-based policies let users self-remediate, which removes risk without administrator action.",
+    "The framework is contain first, then investigate, then record a verdict and improve policy.",
+    "Dismissing leaves the password unchanged; confirming compromise must be followed by password change and token revocation if no policy acted.",
+    "Defender for Identity alerts come in classic and Defender formats, organised by attack phase, and are classified as true positive, benign true positive or false positive.",
+    "The identity page offers attack paths and actions to disable accounts, revoke sessions, force password change and mark as compromised; on-premises actions need a sensor and action account."
+  ],
+  "references": [
+    "entra-idp-overview",
+    "entra-risk-reports",
+    "entra-risk-policies",
+    "entra-investigate-risk",
+    "entra-remediate",
+    "mdi-alerts-overview",
+    "mdi-alerts-xdr",
+    "mdi-alerts-classic",
+    "mdi-investigate-alerts",
+    "xdr-investigate-users",
+    "xdr-configure-disruption"
+  ],
+  "labs": [
+    "lab-compromised-identity"
+  ]
+}

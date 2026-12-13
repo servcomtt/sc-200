@@ -1,0 +1,649 @@
+{
+  "id": "d1-b-workbooks-soc-optimization",
+  "groupId": "d1.b",
+  "title": "Microsoft Sentinel workbooks and SOC optimization",
+  "bullets": [
+    "d1.b.3",
+    "d1.b.4"
+  ],
+  "verifiedOn": "2026-11-14",
+  "minutes": 35,
+  "overview": [
+    {
+      "id": "l07.ov.1",
+      "type": "p",
+      "text": "Once data is flowing into Microsoft Sentinel, two questions keep coming back: *what is the data telling us*, and *are we collecting and detecting the right things for what we pay*. **Workbooks** answer the first. They are interactive reports built on Azure Monitor workbooks that turn KQL queries into charts, tables and parameterised dashboards. **SOC optimization** answers the second. It analyses your ingested tables and enabled detections every day and recommends where to cut cost without losing coverage and where to add coverage against specific threats."
+    },
+    {
+      "id": "l07.ov.2",
+      "type": "p",
+      "text": "Both are everyday tools for a security operations analyst: workbooks for monitoring connector health, sign-in trends or incident metrics, and SOC optimization for making the case to enable a rule, connect a source, or move a table to cheaper storage."
+    }
+  ],
+  "objectives": [
+    "Create a workbook from a Content hub template and from scratch, and save it in the correct location.",
+    "Add a KQL query step and a visualization to a workbook.",
+    "State the permissions needed to view and to edit workbooks.",
+    "Interpret each SOC optimization recommendation type and choose the appropriate action.",
+    "Use SOC optimization metrics to assess threat coverage."
+  ],
+  "prerequisites": [
+    "A Microsoft Sentinel workspace with at least one data source connected.",
+    "Workbook Reader or Workbook Contributor on the resource group of the Sentinel workspace.",
+    "Microsoft Sentinel Contributor to install content from Content hub and to act on SOC optimization recommendations that create rules.",
+    "For SOC optimization in the Defender portal: Sentinel onboarded to the Defender portal."
+  ],
+  "topics": [
+    {
+      "id": "workbooks",
+      "title": "Creating and configuring workbooks",
+      "bullets": [
+        "d1.b.3"
+      ],
+      "sources": [
+        "sentinel-workbooks",
+        "sentinel-roles",
+        "sentinel-ti-work"
+      ],
+      "blocks": [
+        {
+          "id": "l07.t1.1",
+          "type": "p",
+          "text": "Microsoft Sentinel workbooks are based on Azure Monitor workbooks. Each workbook is an Azure resource like any other, so access to it is controlled with Azure role-based access control. The workbooks you see in Sentinel are saved in the resource group of the Sentinel workspace and tagged with the workspace they were created in. You need at least **Workbook Reader** to view them or **Workbook Contributor** to create and edit them, on that resource group."
+        },
+        {
+          "id": "l07.t1.2",
+          "type": "h",
+          "text": "From a template"
+        },
+        {
+          "id": "l07.t1.3",
+          "type": "p",
+          "text": "Workbook templates come with packaged solutions or as standalone items in the **Content hub**. A template has to be installed before it appears. In **Threat management > Workbooks**, the **Templates** tab lists installed templates. Select one to see its details, including a **Required data types** field: a workbook built on data you do not ingest will render empty. **View template** opens it read-only; **Save** creates an editable copy as an Azure resource in the location you choose. Only the workbook's JSON definition is saved there, not any data. Then **View saved workbook** and **Edit** to customise, and **Done Editing** to finish."
+        },
+        {
+          "id": "l07.t1.4",
+          "type": "h",
+          "text": "From scratch"
+        },
+        {
+          "id": "l07.t1.5",
+          "type": "p",
+          "text": "Select **Add workbook**, then **Edit**, and add text, queries and parameters. For a query step, set **Data source** to **Logs** and **Resource type** to **Log Analytics**, then choose one or more workspaces. Choose a visualization (grid, bar chart, time chart and others) for the query's result. When finished, **Done editing** and **Save**, giving the workbook a name and selecting the subscription and resource group of your workspace."
+        },
+        {
+          "id": "l07.t1.6",
+          "type": "p",
+          "text": "Microsoft recommends that workbook queries use an **Advanced Security Information Model (ASIM) parser** instead of a built-in table where one exists. A query written against a parser works for any current or future source of that event type, where a query against one table works for that table only."
+        },
+        {
+          "id": "l07.t1.7",
+          "type": "p",
+          "text": "**Parameters** make a workbook interactive: a time range picker, a subscription or workspace selector, or a drop-down fed by a query. Later steps reference the parameter so one workbook serves many questions. Templates such as the data collection health monitoring workbook begin with subscription, workspace and time range parameters for this reason."
+        },
+        {
+          "id": "l07.t1.8",
+          "type": "note",
+          "tone": "info",
+          "text": "In the Defender portal, some workbook visualizations can only be viewed in the Azure portal. Where that applies, select **Open in Azure**."
+        }
+      ]
+    },
+    {
+      "id": "soc-optimization",
+      "title": "SOC optimization recommendations",
+      "bullets": [
+        "d1.b.4"
+      ],
+      "sources": [
+        "sentinel-soc-opt",
+        "sentinel-soc-opt-ref"
+      ],
+      "blocks": [
+        {
+          "id": "l07.t2.1",
+          "type": "p",
+          "text": "SOC optimizations are actionable recommendations tailored to your environment, based on your current coverage and the threat landscape. They help you reduce cost without affecting coverage, and add security controls and data where they are missing. Recommendations are **calculated every 24 hours** and use the standard Sentinel roles. In the Defender portal they appear under **Your Optimizations** on the SOC optimizations tab; each card shows status, title, creation date, a description and the workspace."
+        },
+        {
+          "id": "l07.t2.2",
+          "type": "h",
+          "text": "Data value recommendations"
+        },
+        {
+          "id": "l07.t2.3",
+          "type": "p",
+          "text": "Data value optimization surfaces hardly used connectors and tables, and suggests either reducing a table's cost or increasing its value. It looks only at billable tables that ingested data in the past 30 days."
+        },
+        {
+          "id": "l07.t2.4",
+          "type": "table",
+          "headers": [
+            "Observation",
+            "Suggested action"
+          ],
+          "rows": [
+            [
+              "Table not used by analytics rules or detections in 30 days, but used by workbooks, log queries or hunting queries",
+              "Turn on analytics rule templates, or move the table to a lower-cost plan if eligible"
+            ],
+            [
+              "Table not used at all in 30 days",
+              "Turn on analytics rule templates, or stop ingestion and remove the table, or move it to long-term retention"
+            ],
+            [
+              "Table used only by Azure Monitor",
+              "Turn on relevant analytics rule templates if it has security value, or move it to a non-security Log Analytics workspace"
+            ],
+            [
+              "Unused column (preview), for example `ConditionalAccessPolicies` in sign-in tables",
+              "Stop ingestion for the column"
+            ]
+          ]
+        },
+        {
+          "id": "l07.t2.5",
+          "type": "p",
+          "text": "If a table is used for UEBA or by a threat intelligence matching analytics rule, SOC optimization does not recommend ingestion changes for it. Before acting on any ingestion recommendation, confirm that the table is not kept for compliance or similar reasons."
+        },
+        {
+          "id": "l07.t2.6",
+          "type": "h",
+          "text": "Coverage-based recommendations"
+        },
+        {
+          "id": "l07.t2.7",
+          "type": "p",
+          "text": "**Threat-based** recommendations compare your ingested logs and enabled analytics rules (predefined and user-defined) with what Microsoft's security research says is needed to detect specific types of attack, such as human-operated ransomware."
+        },
+        {
+          "id": "l07.t2.8",
+          "type": "table",
+          "headers": [
+            "Observation",
+            "Suggested action"
+          ],
+          "rows": [
+            [
+              "Data sources exist, but detections are missing",
+              "Turn on analytics rule templates for the threat, adjusting name, description and query to your environment"
+            ],
+            [
+              "Templates are turned on, but data sources are missing",
+              "Connect new data sources"
+            ],
+            [
+              "Neither detections nor data sources exist",
+              "Connect detections and data sources, or install a solution"
+            ]
+          ]
+        },
+        {
+          "id": "l07.t2.9",
+          "type": "p",
+          "text": "Two further coverage types are in preview. **AI MITRE ATT&CK tagging** uses a model that runs on your workspace to suggest tactics and techniques for untagged detections; you can apply a suggestion to one rule, to all rules, or to none. **Risk-based** recommendations frame the same data-versus-detection gaps around business risks: operational, financial, reputational, compliance and legal."
+        },
+        {
+          "id": "l07.t2.10",
+          "type": "h",
+          "text": "Similar organizations"
+        },
+        {
+          "id": "l07.t2.11",
+          "type": "p",
+          "text": "This type uses machine learning to find tables that are missing from your workspace but used by organizations with similar ingestion trends and industry profiles, and recommends connecting those sources along with related rules. It excludes custom connectors, custom tables, tables ingested by fewer than 10 workspaces, and multi-source tables such as `Syslog` and `CommonSecurityLog`. The models never access the content of customer logs; they rely on organizational identifiable information and system metadata. Not every workspace receives these recommendations, and SOCs early in onboarding are more likely to."
+        },
+        {
+          "id": "l07.t2.12",
+          "type": "h",
+          "text": "Reading the overview metrics"
+        },
+        {
+          "id": "l07.t2.13",
+          "type": "list",
+          "items": [
+            "**Recent optimization value**: value gained from recommendations you recently implemented.",
+            "**Data ingested**: total data ingested in the workspace over the last 90 days.",
+            "**Threat-based coverage optimizations**: **High** when over 75% of recommended rules are activated, **Medium** for 30% to 74%, **Low** for 0% to 29%.",
+            "**Optimization status**: how many recommendations are active, completed and dismissed."
+          ]
+        },
+        {
+          "id": "l07.t2.14",
+          "type": "p",
+          "text": "After you act on a recommendation you can mark it completed or let the system update it at the next calculation. A preview `recommendations` API exposes the same data for custom reports, ITSM integration, or managing many workspaces."
+        }
+      ]
+    }
+  ],
+  "implementation": [
+    {
+      "id": "l07.im.1",
+      "type": "h",
+      "text": "Build a small sign-in failure workbook"
+    },
+    {
+      "id": "l07.im.2",
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "In Microsoft Sentinel go to **Threat management > Workbooks** and select **Add workbook**, then **Edit**.",
+        "Add a **parameter** step with a time range parameter named `TimeRange`.",
+        "Add a **query** step. Set **Data source** to **Logs**, **Resource type** to **Log Analytics**, select the workspace, and set the step's time range to the `TimeRange` parameter.",
+        "Paste the query below, choose **Bar chart** as the visualization, and select **Done editing** on the step.",
+        "Select **Done editing** for the workbook, then **Save**: name it, and choose the subscription and resource group of the Sentinel workspace."
+      ]
+    },
+    {
+      "id": "l07.im.3",
+      "type": "code",
+      "lang": "kql",
+      "caption": "Failed sign-ins by result description, for a workbook bar chart",
+      "code": "SigninLogs\n| where ResultType != \"0\"\n| summarize Failures = count() by ResultDescription\n| sort by Failures desc\n| take 10"
+    },
+    {
+      "id": "l07.im.4",
+      "type": "p",
+      "text": "The query filters to failed sign-ins, counts them per failure description, and keeps the ten most common. No time filter is written in the query because the workbook step applies the time range parameter. You can run this exact query in the course's KQL lab against the sample `SigninLogs` table."
+    },
+    {
+      "id": "l07.im.5",
+      "type": "h",
+      "text": "Act on a SOC optimization recommendation"
+    },
+    {
+      "id": "l07.im.6",
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Open **SOC optimization** and read the top metrics, in particular the threat-based coverage indicator.",
+        "Filter by type: **Coverage** or **Data value**.",
+        "For a low-usage table, select **View full details** to see the size and cost of the unused data. Either select **Go to the Content Hub** to enable analytics rule templates that use the table, or change the table's plan or retention.",
+        "For a threat scenario, select **View full details**, then **View all MITRE ATT&CK technique improvement** to see the gap by tactic and technique, and **Go to Content hub** for the recommended content filtered to that optimization.",
+        "After making changes, mark the recommendation completed, or wait for the daily recalculation."
+      ]
+    }
+  ],
+  "socExample": [
+    {
+      "id": "l07.soc.1",
+      "type": "p",
+      "text": "A SOC manager at a logistics company is asked by finance to cut the Sentinel bill by 15% and by the CISO to prove ransomware readiness, in the same week."
+    },
+    {
+      "id": "l07.soc.2",
+      "type": "p",
+      "text": "The analyst opens SOC optimization. A data value card shows that a DNS log table has not been used by any analytics rule in 30 days, only by one workbook. Its details show it is among the largest tables. Instead of simply dropping it, the analyst follows **Go to the Content Hub**, finds that DNS-based detection templates exist for it, and enables two. The table now has detection value. A second card flags a proxy log table with no use at all; after confirming with compliance that it has no retention requirement in Sentinel, the team moves it to long-term, lake-only retention."
+    },
+    {
+      "id": "l07.soc.3",
+      "type": "p",
+      "text": "For the CISO, the threat-based card for human-operated ransomware shows Medium coverage: the data sources are present but several recommended rules are not enabled. The analyst enables the templates, and builds a workbook from the incident data showing ransomware-related detections by tactic over time. The next day's recalculation moves coverage to High, which goes into the manager's report along with the ingestion saving."
+    }
+  ],
+  "diagram": {
+    "title": "The SOC optimization loop",
+    "origin": "original",
+    "caption": "How recommendations are produced and acted on.",
+    "steps": [
+      {
+        "label": "Sentinel evaluates the workspace every 24 hours",
+        "detail": "It looks at billable tables that ingested data in the past 30 days and at enabled analytics rules."
+      },
+      {
+        "label": "Recommendations are generated",
+        "detail": "Data value, coverage (threat-based, AI MITRE ATT&CK tagging, risk-based) and similar organizations."
+      },
+      {
+        "label": "The analyst reviews details",
+        "detail": "Table size and cost for data value; tactics and techniques for coverage."
+      },
+      {
+        "label": "Action is taken",
+        "detail": "Enable rule templates from Content hub, connect a data source, or change a table's plan or retention."
+      },
+      {
+        "label": "Recommendation is completed",
+        "detail": "Marked manually or updated at the next calculation; metrics such as coverage level change."
+      }
+    ],
+    "sources": [
+      "sentinel-soc-opt",
+      "sentinel-soc-opt-ref"
+    ]
+  },
+  "mistakes": [
+    {
+      "id": "l07.mk.1",
+      "problem": "A workbook template is missing from the Templates tab.",
+      "cause": "The solution or standalone workbook has not been installed from Content hub.",
+      "fix": "Install it from Content hub, then look again under Templates."
+    },
+    {
+      "id": "l07.mk.2",
+      "problem": "A saved workbook shows empty charts.",
+      "cause": "The workspace does not ingest the template's required data types, or the time range is too narrow.",
+      "fix": "Check **Required data types** on the template and connect the source; widen the time range parameter."
+    },
+    {
+      "id": "l07.mk.3",
+      "problem": "An analyst cannot save changes to a workbook.",
+      "cause": "They have Workbook Reader, or only Sentinel Reader or Responder.",
+      "fix": "Assign Workbook Contributor on the workspace's resource group."
+    },
+    {
+      "id": "l07.mk.4",
+      "problem": "A table flagged as unused was removed and a compliance audit later needed it.",
+      "cause": "The recommendation was applied without checking whether the table was ingested for compliance.",
+      "fix": "Check retention obligations first; prefer moving to long-term retention over stopping ingestion."
+    },
+    {
+      "id": "l07.mk.5",
+      "problem": "No 'similar organizations' recommendations appear.",
+      "cause": "Not every workspace gets them; the model must find significant similarity and tables you lack.",
+      "fix": "No action needed. Use threat-based recommendations instead."
+    },
+    {
+      "id": "l07.mk.6",
+      "problem": "A recommendation still shows as active just after rules were enabled.",
+      "cause": "Recommendations are recalculated every 24 hours.",
+      "fix": "Mark it completed manually or wait for the next calculation."
+    }
+  ],
+  "examConsiderations": [
+    "Workbooks are Azure resources saved in the workspace's resource group; viewing needs Workbook Reader and editing needs Workbook Contributor.",
+    "Templates must be installed from Content hub and saved before they can be edited; check required data types.",
+    "Know the data source settings for a query step: Logs, Log Analytics, selected workspaces.",
+    "Be able to name the three SOC optimization types and the sub-types of coverage recommendations.",
+    "Map an observation to its action, for example 'data sources exist but detections missing' leads to turning on analytics rule templates.",
+    "Know the coverage thresholds (High over 75%, Medium 30 to 74%, Low 0 to 29%) and the 24-hour calculation cycle."
+  ],
+  "scenarios": [
+    {
+      "id": "l07.sc.1",
+      "title": "A dashboard for the service desk",
+      "situation": "The service desk lead wants to see a daily view of account lockouts by user, and must not be able to change analytics rules or incidents. They have no Sentinel role today.",
+      "question": "How do you provide it with least privilege?",
+      "answer": "Build a workbook with a query over the sign-in or security event data and a time range parameter, and save it in the Sentinel workspace's resource group. Give the lead **Workbook Reader** on that resource group plus read access to the underlying log data (for example Microsoft Sentinel Reader or Log Analytics Reader), so the workbook's queries can run under their identity. They can view but not edit the workbook, and cannot manage incidents or rules.",
+      "bullets": [
+        "d1.b.3"
+      ]
+    },
+    {
+      "id": "l07.sc.2",
+      "title": "Templates on, data missing",
+      "situation": "A threat-based SOC optimization card for business email compromise reports that the recommended analytics rule templates are turned on but coverage is still Low.",
+      "question": "What does the recommendation most likely ask for?",
+      "answer": "When templates are turned on but data sources are missing, the action is to **connect new data sources**. The rules exist but have nothing to evaluate. Open the card's details to see which tables are required, connect the corresponding connectors, and expect the coverage level to change after the next daily calculation.",
+      "bullets": [
+        "d1.b.4"
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "l07.fc.1",
+      "front": "What are Microsoft Sentinel workbooks built on?",
+      "back": "Azure Monitor workbooks. Each workbook is an Azure resource controlled by Azure RBAC.",
+      "bullet": "d1.b.3"
+    },
+    {
+      "id": "l07.fc.2",
+      "front": "Where are Sentinel workbooks saved?",
+      "back": "In the resource group of the Sentinel workspace, tagged with the workspace.",
+      "bullet": "d1.b.3"
+    },
+    {
+      "id": "l07.fc.3",
+      "front": "Which role edits workbooks?",
+      "back": "Workbook Contributor. Workbook Reader can only view.",
+      "bullet": "d1.b.3"
+    },
+    {
+      "id": "l07.fc.4",
+      "front": "What settings does a workbook query step over Sentinel data use?",
+      "back": "Data source: Logs. Resource type: Log Analytics. Then one or more workspaces.",
+      "bullet": "d1.b.3"
+    },
+    {
+      "id": "l07.fc.5",
+      "front": "Why use an ASIM parser in a workbook query?",
+      "back": "The query then supports any current or future source of that event type, not a single table.",
+      "bullet": "d1.b.3"
+    },
+    {
+      "id": "l07.fc.6",
+      "front": "How often are SOC optimization recommendations calculated?",
+      "back": "Every 24 hours.",
+      "bullet": "d1.b.4"
+    },
+    {
+      "id": "l07.fc.7",
+      "front": "Name the three SOC optimization recommendation types.",
+      "back": "Data value, coverage-based, and similar organizations.",
+      "bullet": "d1.b.4"
+    },
+    {
+      "id": "l07.fc.8",
+      "front": "Which tables does data value optimization consider?",
+      "back": "Billable tables that ingested data in the past 30 days.",
+      "bullet": "d1.b.4"
+    },
+    {
+      "id": "l07.fc.9",
+      "front": "What coverage level is shown when 50% of recommended rules are active?",
+      "back": "Medium (30% to 74%).",
+      "bullet": "d1.b.4"
+    }
+  ],
+  "knowledgeCheck": [
+    {
+      "id": "l07.q1",
+      "kind": "single",
+      "bullet": "d1.b.3",
+      "stem": "You want to customise a workbook template that came with a Content hub solution. What must you do before you can edit it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Select View template and then Edit",
+          "why": "View template opens the template as is; an editable copy must be saved first."
+        },
+        {
+          "id": "b",
+          "text": "Select Save to create a copy in a chosen location, then open the saved workbook and edit it",
+          "why": "Saving creates an Azure resource based on the template, which you can then open and edit."
+        },
+        {
+          "id": "c",
+          "text": "Export the template to an ARM file and redeploy it",
+          "why": "Not required; the Workbooks page creates the editable copy directly."
+        },
+        {
+          "id": "d",
+          "text": "Assign yourself Microsoft Sentinel Automation Contributor",
+          "why": "That role is for the Sentinel service account and unrelated to workbooks."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "From the template's details pane, **Save** creates an Azure resource in the selected location based on the template. **View saved workbook** then opens it for editing.",
+      "refs": [
+        "sentinel-workbooks"
+      ]
+    },
+    {
+      "id": "l07.q2",
+      "kind": "single",
+      "bullet": "d1.b.4",
+      "stem": "A SOC optimization card reports that a table was not used by analytics rules in the last 30 days but was used by workbooks and hunting queries. Which action does the recommendation offer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Turn on analytics rule templates for the table, or move it to a lower-cost plan if eligible",
+          "why": "For a table used by other sources but not by detections, these are the listed actions."
+        },
+        {
+          "id": "b",
+          "text": "Delete the workspace",
+          "why": "No recommendation suggests deleting a workspace."
+        },
+        {
+          "id": "c",
+          "text": "Connect additional data sources",
+          "why": "That action applies when templates are on but data sources are missing."
+        },
+        {
+          "id": "d",
+          "text": "Disable the workbooks that use it",
+          "why": "Removing existing value is not a recommended action."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "Data value recommendations for a table unused by detections but used elsewhere suggest turning on analytics rule templates or moving the table to a cheaper plan.",
+      "refs": [
+        "sentinel-soc-opt-ref"
+      ],
+      "formats": [
+        "scenario"
+      ]
+    },
+    {
+      "id": "l07.q3",
+      "kind": "match",
+      "bullet": "d1.b.4",
+      "stem": "Match each threat-based observation to its recommended action.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Data sources exist, detections are missing"
+        },
+        {
+          "id": "l2",
+          "text": "Templates are on, data sources are missing"
+        },
+        {
+          "id": "l3",
+          "text": "No detections and no data sources"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Turn on analytics rule templates"
+        },
+        {
+          "id": "r2",
+          "text": "Connect new data sources"
+        },
+        {
+          "id": "r3",
+          "text": "Connect detections and data sources, or install a solution"
+        }
+      ],
+      "pairs": {
+        "l1": "r1",
+        "l2": "r2",
+        "l3": "r3"
+      },
+      "explanation": "Threat-based recommendations compare logs and enabled rules with what is needed to address a threat, and recommend whichever half is missing, or a solution when both are.",
+      "refs": [
+        "sentinel-soc-opt-ref"
+      ]
+    },
+    {
+      "id": "l07.q4",
+      "kind": "single",
+      "bullet": "d1.b.3",
+      "stem": "A user with Microsoft Sentinel Responder opens a saved workbook, edits a chart, and cannot save. What is the least-privileged role to add?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Microsoft Sentinel Contributor",
+          "why": "It would allow saving but also grants rule creation and Content hub management."
+        },
+        {
+          "id": "b",
+          "text": "Workbook Contributor",
+          "why": "Creating and editing workbooks with Reader or Responder requires the Workbook Contributor role."
+        },
+        {
+          "id": "c",
+          "text": "Logic App Contributor",
+          "why": "That role is for playbooks."
+        },
+        {
+          "id": "d",
+          "text": "Workbook Reader",
+          "why": "Reader permits viewing only."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "Sentinel Reader and Responder can create and edit workbooks only with the additional Workbook Contributor role.",
+      "refs": [
+        "sentinel-roles",
+        "sentinel-workbooks"
+      ],
+      "formats": [
+        "scenario"
+      ]
+    },
+    {
+      "id": "l07.q5",
+      "kind": "multi",
+      "bullet": "d1.b.4",
+      "stem": "Which two statements about 'similar organizations' recommendations are correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They do not include custom tables or multi-source tables such as `Syslog`",
+          "why": "Custom connectors, custom tables, tables in fewer than 10 workspaces and multi-source tables are excluded."
+        },
+        {
+          "id": "b",
+          "text": "The models do not access the content of customer logs",
+          "why": "They rely solely on organizational identifiable information and system metadata."
+        },
+        {
+          "id": "c",
+          "text": "Every workspace receives them daily",
+          "why": "A workspace receives them only when significant similarity and missing tables are found."
+        },
+        {
+          "id": "d",
+          "text": "They recommend deleting tables other organizations do not use",
+          "why": "They recommend connecting data sources that similar organizations use."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "explanation": "Similar organizations recommendations suggest sources used by organizations with similar ingestion trends and industry profiles, with stated exclusions and without analysing log content.",
+      "refs": [
+        "sentinel-soc-opt-ref"
+      ]
+    }
+  ],
+  "summary": [
+    "Workbooks are Azure Monitor workbooks surfaced in Sentinel, saved as Azure resources in the workspace's resource group.",
+    "Templates are installed from Content hub, saved to create an editable copy, and depend on required data types.",
+    "A query step uses Data source Logs and Resource type Log Analytics; parameters make workbooks interactive; ASIM parsers make them source-independent.",
+    "Workbook Reader views, Workbook Contributor edits.",
+    "SOC optimization recalculates daily and offers data value, coverage-based and similar organizations recommendations.",
+    "Data value actions are to add detections or reduce cost; threat-based actions are to add rules, data sources, or both.",
+    "Threat coverage is High above 75% of recommended rules, Medium at 30 to 74%, Low below 30%."
+  ],
+  "references": [
+    "sentinel-workbooks",
+    "sentinel-roles",
+    "sentinel-ti-work",
+    "sentinel-soc-opt",
+    "sentinel-soc-opt-ref"
+  ],
+  "labs": []
+}

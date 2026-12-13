@@ -1,0 +1,913 @@
+{
+  "id": "d1-b-roles-retention",
+  "groupId": "d1.b",
+  "title": "Microsoft Sentinel roles and data retention tiers",
+  "bullets": [
+    "d1.b.1",
+    "d1.b.2"
+  ],
+  "verifiedOn": "2026-12-10",
+  "minutes": 45,
+  "overview": [
+    {
+      "id": "l06.ov.1",
+      "type": "p",
+      "text": "Two configuration decisions shape everything else in a Microsoft Sentinel deployment: **who can do what**, and **how long each kind of data is kept and at what cost**. Roles determine whether a tier-1 analyst can close an incident, whether an engineer can change an analytics rule, and whether automation can run a playbook. Retention and tiering determine whether last year's sign-in logs can be queried during an investigation, and how much the organization pays to keep them."
+    },
+    {
+      "id": "l06.ov.2",
+      "type": "p",
+      "text": "This lesson covers the built-in Microsoft Sentinel roles and where to assign them, then the storage model: the **Analytics tier**, the **Data lake tier**, and the **XDR default tier** that holds Microsoft Defender XDR advanced hunting data. Both are study guide objectives under configuring the Microsoft Sentinel SIEM and platform."
+    }
+  ],
+  "objectives": [
+    "Select the least-privileged built-in Microsoft Sentinel role for a described job function.",
+    "Explain why roles are best assigned at the resource group level and what extra roles specific tasks need.",
+    "Describe the Analytics, Data lake and XDR default tiers and what each can and cannot be used for.",
+    "Configure analytics retention, total retention and tier for a table, and predict what happens to existing data.",
+    "Explain how Defender XDR tables are ingested into Sentinel and what that costs."
+  ],
+  "prerequisites": [
+    "A Microsoft Sentinel workspace, ideally onboarded to the Microsoft Defender portal and to the Microsoft Sentinel data lake.",
+    "Owner or User Access Administrator on the resource group to assign Azure roles.",
+    "Understanding of Azure role-based access control scopes: subscription, resource group, resource.",
+    "For table settings: a role that can manage tables, such as Microsoft Sentinel Contributor or Log Analytics Contributor."
+  ],
+  "topics": [
+    {
+      "id": "sentinel-roles",
+      "title": "Built-in Microsoft Sentinel roles",
+      "bullets": [
+        "d1.b.1"
+      ],
+      "sources": [
+        "sentinel-roles",
+        "xdr-compare-rbac"
+      ],
+      "blocks": [
+        {
+          "id": "l06.t1.1",
+          "type": "p",
+          "text": "Microsoft Sentinel SIEM uses Azure role-based access control. Five built-in roles are specific to Sentinel, and they build on one another for the first three."
+        },
+        {
+          "id": "l06.t1.2",
+          "type": "table",
+          "headers": [
+            "Role",
+            "What it grants"
+          ],
+          "rows": [
+            [
+              "Microsoft Sentinel Reader",
+              "View data, incidents, workbooks, recommendations and other resources"
+            ],
+            [
+              "Microsoft Sentinel Responder",
+              "All Reader permissions, plus manage incidents (assign, change status, comment)"
+            ],
+            [
+              "Microsoft Sentinel Contributor",
+              "All Responder permissions, plus install and update solutions from Content hub and create or edit resources such as analytics rules"
+            ],
+            [
+              "Microsoft Sentinel Playbook Operator",
+              "List, view and manually run playbooks"
+            ],
+            [
+              "Microsoft Sentinel Automation Contributor",
+              "Lets Microsoft Sentinel add playbooks to automation rules. Not used for user accounts"
+            ]
+          ]
+        },
+        {
+          "id": "l06.t1.3",
+          "type": "p",
+          "text": "Notice what the first three do **not** include. None of Reader, Responder or Contributor can run or create playbooks: running needs Playbook Operator, and creating or editing needs **Logic App Contributor**, because a playbook is a separate Azure resource. Creating and editing workbooks needs the **Workbook Contributor** role alongside Reader or Responder; Sentinel Contributor can already do it."
+        },
+        {
+          "id": "l06.t1.4",
+          "type": "table",
+          "headers": [
+            "Task",
+            "Role or permission needed"
+          ],
+          "rows": [
+            [
+              "Connect data sources",
+              "Write permission on the workspace, plus anything the specific connector requires"
+            ],
+            [
+              "Manage content from Content hub",
+              "Microsoft Sentinel Contributor at the resource group level"
+            ],
+            [
+              "Run playbooks manually",
+              "Microsoft Sentinel Playbook Operator"
+            ],
+            [
+              "Create or edit playbooks",
+              "Logic App Contributor"
+            ],
+            [
+              "Let Sentinel run playbooks from automation rules",
+              "The Sentinel service account needs explicit permission on the playbook's resource group; you need Owner to grant it"
+            ]
+          ]
+        },
+        {
+          "id": "l06.t1.5",
+          "type": "h",
+          "text": "Where to assign roles"
+        },
+        {
+          "id": "l06.t1.6",
+          "type": "p",
+          "text": "Microsoft recommends assigning Sentinel roles to the **resource group** that contains the Sentinel workspace. That way related resources, such as Logic Apps and playbooks, are covered by the same assignment. You can assign roles directly on the workspace instead, but then you must also assign the same roles to the SecurityInsights **solution resource** in that workspace, and possibly to other resources, and keep them all in step."
+        },
+        {
+          "id": "l06.t1.7",
+          "type": "table",
+          "headers": [
+            "User type",
+            "Roles",
+            "Scope"
+          ],
+          "rows": [
+            [
+              "Security analysts",
+              "Microsoft Sentinel Responder; Microsoft Sentinel Playbook Operator",
+              "Sentinel resource group; Sentinel or playbook resource group"
+            ],
+            [
+              "Security engineers",
+              "Microsoft Sentinel Contributor; Logic App Contributor",
+              "Sentinel resource group; Sentinel or playbook resource group"
+            ],
+            [
+              "Service principal for automated management",
+              "Microsoft Sentinel Contributor",
+              "Sentinel resource group"
+            ]
+          ]
+        },
+        {
+          "id": "l06.t1.8",
+          "type": "h",
+          "text": "Defender portal and unified RBAC"
+        },
+        {
+          "id": "l06.t1.9",
+          "type": "p",
+          "text": "When Sentinel is used in the Defender portal, its roles map to Microsoft Defender unified RBAC permissions: Sentinel Reader maps to security data basics (read); Responder adds alerts (manage) and response (manage); Contributor adds detection tuning (manage). Three roles have no unified RBAC equivalent and must still be managed in the Azure portal: **Playbook Operator, Automation Contributor and Workbook Contributor**."
+        },
+        {
+          "id": "l06.t1.10",
+          "type": "note",
+          "tone": "exam",
+          "text": "Most role questions are least-privilege questions. Read the task verbs: *view* is Reader, *manage incidents* is Responder, *create analytics rules or install solutions* is Contributor, *run a playbook* is Playbook Operator, *build a playbook* is Logic App Contributor."
+        }
+      ]
+    },
+    {
+      "id": "tiers",
+      "title": "Analytics tier, Data lake tier and XDR default tier",
+      "bullets": [
+        "d1.b.2"
+      ],
+      "sources": [
+        "sentinel-manage-data",
+        "sentinel-lake-connectors"
+      ],
+      "blocks": [
+        {
+          "id": "l06.t2.1",
+          "type": "p",
+          "text": "Data collected into Microsoft Sentinel and Microsoft Defender XDR is stored in tables, and each table sits in a tier. The tier decides what you can do with the data and what it costs."
+        },
+        {
+          "id": "l06.t2.2",
+          "type": "p",
+          "text": "The **Analytics tier** is the 'hot' tier. Data here is available for alerting, hunting, workbooks and every Sentinel feature. It holds data in two states. **Analytics retention** is the period in which data is fully available for real-time analytics; the default is 30 days, it can be extended up to two years at a prorated monthly long-term retention charge, and Microsoft Sentinel solution tables can be extended to 90 days for free. **Total retention** is how long the data is kept overall: by default all Analytics tier data is mirrored to the data lake for the same period, and you can extend retention in the lake beyond the analytics period up to **12 years** at low cost."
+        },
+        {
+          "id": "l06.t2.3",
+          "type": "p",
+          "text": "The **Data lake tier** is the low-cost 'cold' tier. A table set to this tier is kept in the data lake **only**. Its data is not available for real-time analytics features or threat hunting. You reach it through KQL jobs, scheduled KQL or Spark jobs, notebooks, search jobs and summary rules. Retention is from 30 days to 12 years."
+        },
+        {
+          "id": "l06.t2.4",
+          "type": "table",
+          "headers": [
+            "Comparison",
+            "Analytics tier",
+            "Data lake tier"
+          ],
+          "rows": [
+            [
+              "Best for",
+              "Real-time analytics rules, alerting, hunting, workbooks",
+              "Compliance logging, historical trend analysis and forensics, data not needed for real-time alerts"
+            ],
+            [
+              "Ingestion cost",
+              "Standard",
+              "Minimal"
+            ],
+            [
+              "Query price included",
+              "Yes",
+              "No"
+            ],
+            [
+              "Query performance",
+              "Optimized",
+              "Slower; suited to auditing"
+            ],
+            [
+              "Real-time analytics features",
+              "Full set",
+              "Limited: analytics rules, hunting queries, parsers, watchlists, workbooks and playbooks have limitations"
+            ],
+            [
+              "Search jobs and summary rules",
+              "Yes",
+              "Yes"
+            ],
+            [
+              "Restore and data export",
+              "Yes",
+              "No (KQL and notebook jobs can promote data to the Analytics tier)"
+            ],
+            [
+              "Retention",
+              "Up to two years of analytics retention",
+              "Same as analytics retention by default; up to 12 years"
+            ]
+          ]
+        },
+        {
+          "id": "l06.t2.5",
+          "type": "p",
+          "text": "The **XDR default tier** holds Microsoft Defender XDR threat hunting data. By default Defender XDR keeps this data for 30 days, included in the XDR license, and it is not ingested into the Analytics or Data lake tiers. You can see these tables in the Tables page but cannot manage them there until they are ingested into Sentinel."
+        },
+        {
+          "id": "l06.t2.6",
+          "type": "note",
+          "tone": "warning",
+          "text": "When you change a table's tier from Analytics to Data lake, all real-time analytics and hunting queries on that table stop working. Check which analytics rules, hunting queries and workbooks read a table before moving it."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Capability",
+            "Analytics tier",
+            "Data lake tier"
+          ],
+          "rows": [
+            [
+              "Default retention",
+              "90 days for Sentinel tables, 30 days for Defender XDR; extend to 2 years",
+              "Same as analytics retention by default; extend up to 12 years"
+            ],
+            [
+              "Real-time features (analytics rules, hunting queries, workbooks, playbooks)",
+              "Fully supported",
+              "Limited"
+            ],
+            [
+              "Query cost",
+              "Included",
+              "Not included; slower, suited to auditing and forensics"
+            ],
+            [
+              "Search jobs and summary rules",
+              "Yes",
+              "Yes"
+            ],
+            [
+              "Restore and data export",
+              "Yes",
+              "No; KQL or notebook jobs can promote data to the analytics tier"
+            ],
+            [
+              "Best for",
+              "Primary security data",
+              "Compliance, historical analysis, low-touch secondary data"
+            ]
+          ],
+          "id": "l06.t2.7x"
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Some tables cannot change tier because Microsoft security services need them for near-real-time analytics. Resetting analytics and total retention to the 30-day default for XDR tables disables the XDR connector in the Azure portal. Check the warnings on the Manage table screen before changing settings.",
+          "id": "l06.t2.8x"
+        }
+      ]
+    },
+    {
+      "id": "retention-changes",
+      "title": "Changing retention and tier settings",
+      "bullets": [
+        "d1.b.2"
+      ],
+      "sources": [
+        "sentinel-manage-data",
+        "sentinel-table-settings"
+      ],
+      "blocks": [
+        {
+          "id": "l06.t3.1",
+          "type": "p",
+          "text": "Table settings are managed in the Defender portal under **Microsoft Sentinel > Configuration > Tables**. Select a table to open its details panel, then **Manage table**. For a table in the Analytics tier you set **Analytics retention** (30 days to two years) and **Total retention** (up to 12 years). Choosing **Data Lake tier** stores the table exclusively in the lake, with **Retention** between 30 days and 12 years. You can switch a table's tier and retention at any time, and retention can also be set from a data connector's page in its Table management section."
+        },
+        {
+          "id": "l06.t3.2",
+          "type": "p",
+          "text": "The Tables page manages three table types: **Microsoft Sentinel** tables (built-in tables such as `SigninLogs` and `SecurityAlert`, and Defender XDR tables once ingested), **Custom** tables (names ending `_CL`, and search job results ending `_SRCH`), and **XDR** tables in the XDR default tier, which are view-only there. Basic Logs tables can be viewed but are managed from the Log Analytics workspace."
+        },
+        {
+          "id": "l06.t3.3",
+          "type": "h",
+          "text": "What happens to existing data"
+        },
+        {
+          "id": "l06.t3.4",
+          "type": "list",
+          "items": [
+            "Changing **analytics retention** on a table with existing data takes effect **immediately**.",
+            "**Increasing total retention** applies to all data already ingested and not yet removed.",
+            "**Shortening total retention**: Microsoft waits **30 days** before removing data, so a configuration mistake can be reverted without loss.",
+            "Mirrored data in the lake with the same retention as the Analytics tier does not incur extra charges. Data that existed before data lake onboarding is not mirrored."
+          ]
+        },
+        {
+          "id": "l06.t3.5",
+          "type": "p",
+          "text": "A worked example from Microsoft Learn: a table has 180 days of analytics retention, so total retention is also 180 days by default. You change analytics retention to 90 days and leave total retention at 180. Sentinel removes the oldest 90 days of data from analytics retention, but keeps the data that is 90 to 180 days old in the Data lake tier. The data is not lost; it has moved from hot to cold."
+        },
+        {
+          "id": "l06.t3.6",
+          "type": "p",
+          "text": "The Tables page also shows **Table insights**: last data received, average daily ingestion volume, estimated daily ingestion cost and a volume anomaly indicator. These help spot a failed connector or a cost spike before you change a tier. Microsoft notes that Table insights is for investigation and is not a billing-grade or alerting surface."
+        }
+      ]
+    },
+    {
+      "id": "xdr-data",
+      "title": "Retaining Defender XDR data in Microsoft Sentinel",
+      "bullets": [
+        "d1.b.2"
+      ],
+      "sources": [
+        "sentinel-manage-data",
+        "sentinel-lake-connectors"
+      ],
+      "blocks": [
+        {
+          "id": "l06.t4.1",
+          "type": "p",
+          "text": "Defender XDR advanced hunting data is always available for at least 30 days, whatever you configure in Sentinel. To keep supported XDR tables longer, you **set their retention to more than 30 days**. That single action ingests the table: it is created in your Sentinel workspace in the Analytics tier and mirrored to the Data lake tier."
+        },
+        {
+          "id": "l06.t4.2",
+          "type": "table",
+          "headers": [
+            "Where the data is",
+            "Retention",
+            "Cost"
+          ],
+          "rows": [
+            [
+              "Advanced hunting (XDR default tier)",
+              "30 days",
+              "Included in the XDR license"
+            ],
+            [
+              "Analytics tier",
+              "31 to 90 days",
+              "Sentinel ingestion charges apply; storage is free for Sentinel-enabled workspaces; data is mirrored to the lake"
+            ],
+            [
+              "Analytics tier beyond 90 days",
+              "Up to two years",
+              "Ingestion plus storage costs"
+            ],
+            [
+              "Data lake tier",
+              "Configurable up to 12 years; by default the same as the Analytics tier",
+              "Free while equal to analytics retention; storage costs beyond it. Ingesting directly to the lake incurs ingestion, storage and processing costs"
+            ]
+          ]
+        },
+        {
+          "id": "l06.t4.3",
+          "type": "p",
+          "text": "You can also ingest supported XDR tables **exclusively into the Data lake tier**. This is the more cost-effective route for long retention, and the data still remains available in advanced hunting for its 30 days at no additional cost."
+        },
+        {
+          "id": "l06.t4.4",
+          "type": "p",
+          "text": "If the Microsoft Defender XDR connector is enabled in the Azure portal, the tables selected during connector setup are ingested into the Analytics tier and mirrored to the lake automatically, with a default retention of 30 days that you can extend up to 12 years. Without the connector, XDR tables are not ingested automatically, but you can still ingest them by raising their retention above 30 days in the Defender portal."
+        },
+        {
+          "id": "l06.t4.5",
+          "type": "note",
+          "tone": "warning",
+          "text": "To stop ingesting an XDR table into the Analytics tier, reset its analytics retention and total retention to the default 30 days. Be aware that resetting both to 30 days disables the connector in the Azure portal."
+        }
+      ]
+    }
+  ],
+  "implementation": [
+    {
+      "id": "l06.im.1",
+      "type": "h",
+      "text": "Assign a Sentinel role at the resource group"
+    },
+    {
+      "id": "l06.im.2",
+      "type": "code",
+      "lang": "azurecli",
+      "caption": "Assign Microsoft Sentinel Responder to a group on the Sentinel resource group",
+      "code": "az role assignment create \\\n  --assignee-object-id <group-object-id> \\\n  --assignee-principal-type Group \\\n  --role \"Microsoft Sentinel Responder\" \\\n  --resource-group <sentinel-resource-group>"
+    },
+    {
+      "id": "l06.im.3",
+      "type": "p",
+      "text": "`az role assignment create` creates an Azure RBAC assignment. `--assignee-object-id` with `--assignee-principal-type Group` assigns to a Microsoft Entra group, which is easier to maintain than per-user assignments. `--role` takes the built-in role name, and `--resource-group` sets the scope to the resource group, which is the scope Microsoft recommends for Sentinel roles. The same assignment can be made in the Azure portal under the resource group's **Access control (IAM)**."
+    },
+    {
+      "id": "l06.im.4",
+      "type": "h",
+      "text": "Change a table's retention and tier"
+    },
+    {
+      "id": "l06.im.5",
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "In the Defender portal go to **Microsoft Sentinel > Configuration > Tables**. If you have several workspaces, select the workspace name at the top left to switch.",
+        "Check the Table insights columns for the table you plan to change: last data received and average daily ingestion.",
+        "Select the table, then **Manage table**.",
+        "To keep it hot for longer, raise **Analytics retention** (up to two years). To keep it cheaply for longer, raise **Total retention** (up to 12 years).",
+        "To make it lake-only, select **Data Lake tier** and set **Retention**. First confirm that no analytics rule, hunting query or workbook depends on the table.",
+        "Save."
+      ]
+    },
+    {
+      "id": "l06.im.6",
+      "type": "h",
+      "text": "See which tables drive ingestion"
+    },
+    {
+      "id": "l06.im.7",
+      "type": "code",
+      "lang": "kql",
+      "caption": "Billable ingestion per table over 30 days, in GB (Log Analytics `Usage` table)",
+      "code": "Usage\n| where TimeGenerated > ago(30d)\n| where IsBillable == true\n| summarize IngestedGB = sum(Quantity) / 1000 by DataType\n| sort by IngestedGB desc"
+    },
+    {
+      "id": "l06.im.8",
+      "type": "p",
+      "text": "The `Usage` table records ingestion per table (`DataType`) with `Quantity` in MB. Summing billable quantity per table and sorting shows which tables to consider for the Data lake tier. This query is given for use in a real workspace; the course simulator does not include a `Usage` table."
+    }
+  ],
+  "socExample": [
+    {
+      "id": "l06.soc.1",
+      "type": "p",
+      "text": "An insurer's Sentinel bill has grown, and most of the growth is firewall traffic logs in `CommonSecurityLog`. At the same time, the regulator requires seven years of retention for sign-in records, and an incident last quarter showed the 30 days of Defender device telemetry was too short to trace an intruder's first access."
+    },
+    {
+      "id": "l06.soc.2",
+      "type": "p",
+      "text": "The SOC engineer handles each table differently. For sign-in logs, analytics rules need recent data and the regulator needs history, so the table stays in the Analytics tier with 90 days of analytics retention and seven years of total retention; older data sits in the lake for KQL jobs. For device telemetry, they raise retention on the relevant Defender XDR tables to 90 days, accepting ingestion charges but no storage cost, which triples the investigation window."
+    },
+    {
+      "id": "l06.soc.3",
+      "type": "p",
+      "text": "The firewall logs need more care. Three analytics rules query the table, so moving it wholesale to the Data lake tier would silently break them. The engineer first replaces those rules with a summary rule that aggregates the firewall data into a small Analytics tier table, repoints the detections at the summary, and only then moves the raw table to the Data lake tier. Finally, analysts keep Microsoft Sentinel Responder; only the engineers' group holds Contributor, which is what table and rule changes require."
+    }
+  ],
+  "diagram": {
+    "title": "Where a table's data lives over time",
+    "origin": "original",
+    "caption": "How analytics retention, total retention and tier choice determine where data is and what can query it.",
+    "steps": [
+      {
+        "label": "Data is ingested into a table",
+        "detail": "By default into the Analytics tier, mirrored to the data lake. A table set to Data lake tier goes to the lake only."
+      },
+      {
+        "label": "Analytics retention period",
+        "detail": "Hot data: analytics rules, hunting, workbooks, all features. Default 30 days, up to two years."
+      },
+      {
+        "label": "After analytics retention, within total retention",
+        "detail": "Data remains in the data lake only: KQL jobs, notebooks, search jobs and summary rules."
+      },
+      {
+        "label": "End of total retention",
+        "detail": "Up to 12 years. If you shorten total retention, removal is delayed 30 days."
+      },
+      {
+        "label": "Defender XDR tables",
+        "detail": "Stay in the XDR default tier for 30 days; raising retention above 30 days ingests them into Sentinel."
+      }
+    ],
+    "sources": [
+      "sentinel-manage-data"
+    ]
+  },
+  "mistakes": [
+    {
+      "id": "l06.mk.1",
+      "problem": "Analytics rules on a table stopped producing alerts after a cost-saving change.",
+      "cause": "The table was moved from the Analytics tier to the Data lake tier, where real-time analytics and hunting queries do not work.",
+      "fix": "Move the table back, or feed detections from a summary rule table in the Analytics tier."
+    },
+    {
+      "id": "l06.mk.2",
+      "problem": "An analyst with Sentinel Responder cannot run a playbook on an incident.",
+      "cause": "Responder manages incidents but does not run playbooks.",
+      "fix": "Add Microsoft Sentinel Playbook Operator."
+    },
+    {
+      "id": "l06.mk.3",
+      "problem": "A user assigned Sentinel Contributor on the workspace resource cannot use some features.",
+      "cause": "Roles assigned at the workspace also need to be assigned on the SecurityInsights solution resource and possibly other resources.",
+      "fix": "Assign the role at the resource group that contains the workspace."
+    },
+    {
+      "id": "l06.mk.4",
+      "problem": "Data seemed to vanish after analytics retention was reduced.",
+      "cause": "It left analytics retention immediately but is still in the lake until total retention ends.",
+      "fix": "Query it with a KQL job or search job, or restore analytics retention."
+    },
+    {
+      "id": "l06.mk.5",
+      "problem": "The Defender XDR connector shows as disabled in the Azure portal.",
+      "cause": "Analytics retention and total retention on its tables were reset to the default 30 days.",
+      "fix": "Raise retention above 30 days on the tables you want ingested."
+    },
+    {
+      "id": "l06.mk.6",
+      "problem": "Sentinel Reader cannot save a workbook.",
+      "cause": "Creating and editing workbooks needs Workbook Contributor in addition to Reader or Responder.",
+      "fix": "Assign Workbook Contributor, or use Sentinel Contributor if broader rights are appropriate."
+    }
+  ],
+  "examConsiderations": [
+    "Pick the least-privileged role for a task, and remember playbooks and workbooks need their own roles.",
+    "Know the recommended assignment scope: the resource group containing the workspace.",
+    "Know the three roles that are not in Defender unified RBAC: Playbook Operator, Automation Contributor, Workbook Contributor.",
+    "Distinguish analytics retention (hot, up to two years) from total retention (up to 12 years) and from the Data lake tier (lake only).",
+    "Recall the effect of changes: analytics retention immediate; shortened total retention delayed 30 days; tier change to Data lake breaks real-time analytics.",
+    "For XDR data: 30 days by default; retention above 30 days ingests into Sentinel; 31 to 90 days has ingestion cost but free storage."
+  ],
+  "scenarios": [
+    {
+      "id": "l06.sc.1",
+      "title": "Least privilege for a new hire",
+      "situation": "A new tier-1 analyst must view and update incidents, and run the existing containment playbooks manually. They must not create analytics rules, install Content hub solutions, or edit playbooks.",
+      "question": "Which roles do you assign, and at what scope?",
+      "answer": "Assign **Microsoft Sentinel Responder** on the Sentinel resource group (view everything and manage incidents) and **Microsoft Sentinel Playbook Operator** on the resource group that holds the playbooks (run them manually). Do not assign Sentinel Contributor or Logic App Contributor, which would allow rule creation and playbook editing.",
+      "bullets": [
+        "d1.b.1"
+      ]
+    },
+    {
+      "id": "l06.sc.2",
+      "title": "Seven-year retention at low cost",
+      "situation": "Audit logs from a line-of-business system must be retained for seven years for compliance. No detection uses them, and they are queried perhaps twice a year during audits. They currently sit in the Analytics tier with two years of analytics retention.",
+      "question": "What is the most cost-effective configuration that still allows occasional queries?",
+      "answer": "Set the table to the **Data Lake tier** with a retention of seven years. Ingestion cost is minimal, and the data can still be queried with KQL jobs, search jobs or notebooks when auditors ask. Before switching, confirm that no analytics rule, hunting query or workbook reads the table, because those stop working for a lake-only table.",
+      "bullets": [
+        "d1.b.2"
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "l06.fc.1",
+      "front": "Which Sentinel role adds incident management to read access?",
+      "back": "Microsoft Sentinel Responder.",
+      "bullet": "d1.b.1"
+    },
+    {
+      "id": "l06.fc.2",
+      "front": "Which role is needed to create analytics rules and install Content hub solutions?",
+      "back": "Microsoft Sentinel Contributor.",
+      "bullet": "d1.b.1"
+    },
+    {
+      "id": "l06.fc.3",
+      "front": "Which role creates and edits playbooks?",
+      "back": "Logic App Contributor. No Sentinel role does.",
+      "bullet": "d1.b.1"
+    },
+    {
+      "id": "l06.fc.4",
+      "front": "Where does Microsoft recommend assigning Sentinel roles?",
+      "back": "At the resource group that contains the Sentinel workspace.",
+      "bullet": "d1.b.1"
+    },
+    {
+      "id": "l06.fc.5",
+      "front": "Which Sentinel-related roles are not available in Defender unified RBAC?",
+      "back": "Playbook Operator, Automation Contributor and Workbook Contributor.",
+      "bullet": "d1.b.1"
+    },
+    {
+      "id": "l06.fc.6",
+      "front": "Maximum analytics retention and maximum total retention?",
+      "back": "Two years of analytics retention; 12 years of total retention.",
+      "bullet": "d1.b.2"
+    },
+    {
+      "id": "l06.fc.7",
+      "front": "What cannot be done with a table in the Data lake tier?",
+      "back": "Real-time analytics and threat hunting. It is reached with KQL jobs, notebooks, search jobs and summary rules.",
+      "bullet": "d1.b.2"
+    },
+    {
+      "id": "l06.fc.8",
+      "front": "How long is Defender XDR hunting data kept by default, and where?",
+      "back": "30 days in the XDR default tier, included in the XDR license.",
+      "bullet": "d1.b.2"
+    },
+    {
+      "id": "l06.fc.9",
+      "front": "How do you ingest a supported XDR table into Sentinel?",
+      "back": "Set its retention to more than 30 days.",
+      "bullet": "d1.b.2"
+    },
+    {
+      "id": "l06.fc.10",
+      "front": "What happens when you shorten a table's total retention?",
+      "back": "Microsoft waits 30 days before removing the data, so the change can be reverted.",
+      "bullet": "d1.b.2"
+    }
+  ],
+  "knowledgeCheck": [
+    {
+      "id": "l06.q1",
+      "kind": "single",
+      "bullet": "d1.b.1",
+      "stem": "A detection engineer must create and edit scheduled analytics rules and install solutions from Content hub. They do not need to build playbooks. Which role follows least privilege?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Microsoft Sentinel Reader",
+          "why": "Reader can only view data and resources."
+        },
+        {
+          "id": "b",
+          "text": "Microsoft Sentinel Responder",
+          "why": "Responder adds incident management but cannot create rules or install solutions."
+        },
+        {
+          "id": "c",
+          "text": "Microsoft Sentinel Contributor",
+          "why": "Contributor adds installing and updating solutions and creating or editing resources such as analytics rules."
+        },
+        {
+          "id": "d",
+          "text": "Owner on the subscription",
+          "why": "Owner would work but grants far more than the task needs."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": "Microsoft Sentinel Contributor has all Responder permissions plus the ability to install or update solutions and create or edit resources. Managing Content hub requires it at the resource group level.",
+      "refs": [
+        "sentinel-roles"
+      ],
+      "formats": [
+        "scenario"
+      ]
+    },
+    {
+      "id": "l06.q2",
+      "kind": "single",
+      "bullet": "d1.b.2",
+      "stem": "A table has 180 days of analytics retention and 180 days of total retention. You change analytics retention to 90 days and leave total retention unchanged. What happens to data that is 120 days old?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is deleted immediately",
+          "why": "Total retention is still 180 days, so the data is kept."
+        },
+        {
+          "id": "b",
+          "text": "It is removed from analytics retention but kept in the Data lake tier",
+          "why": "Data between the analytics retention and total retention periods remains in the data lake."
+        },
+        {
+          "id": "c",
+          "text": "It stays fully available to analytics rules for 30 more days",
+          "why": "Analytics retention changes take effect immediately; the 30-day delay applies to shortening total retention."
+        },
+        {
+          "id": "d",
+          "text": "It is exported to a storage account",
+          "why": "No export occurs as part of a retention change."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "Changing analytics retention takes effect immediately. Sentinel removes the last 90 days from analytics retention but continues to store data that is 90 to 180 days old in the Data lake tier.",
+      "refs": [
+        "sentinel-manage-data"
+      ],
+      "formats": [
+        "config"
+      ]
+    },
+    {
+      "id": "l06.q3",
+      "kind": "multi",
+      "bullet": "d1.b.2",
+      "stem": "You plan to move a high-volume table from the Analytics tier to the Data lake tier. Which two consequences should you expect?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Analytics rules and hunting queries that read the table stop working",
+          "why": "Real-time analytics and hunting queries stop working when a table moves to the Data lake tier."
+        },
+        {
+          "id": "b",
+          "text": "Ingestion cost for the table drops to the lake's minimal rate",
+          "why": "The Data lake tier has minimal ingestion cost compared with the standard Analytics tier rate."
+        },
+        {
+          "id": "c",
+          "text": "The table can no longer be queried at all",
+          "why": "It can still be queried with KQL jobs, search jobs, notebooks and summary rules."
+        },
+        {
+          "id": "d",
+          "text": "Retention is limited to two years",
+          "why": "Data lake tier retention can be set up to 12 years."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "explanation": "The Data lake tier is cost-effective cold storage: minimal ingestion cost and long retention, but no real-time analytics or threat hunting on the table.",
+      "refs": [
+        "sentinel-manage-data"
+      ]
+    },
+    {
+      "id": "l06.q4",
+      "kind": "single",
+      "bullet": "d1.b.2",
+      "stem": "Your organization wants `DeviceProcessEvents` available for hunting for 90 days instead of 30, at the lowest cost. What do you do, and what is charged?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing is needed; XDR data is kept 90 days by default",
+          "why": "The default is 30 days in the XDR default tier."
+        },
+        {
+          "id": "b",
+          "text": "Set the table's retention to 90 days; Sentinel ingestion charges apply but storage is free",
+          "why": "Extending supported XDR tables beyond 30 and up to 90 days incurs ingestion costs with no additional storage cost."
+        },
+        {
+          "id": "c",
+          "text": "Move the table to the Data lake tier; hunting continues for 90 days there",
+          "why": "Lake-only data is not available for threat hunting; advanced hunting keeps only its 30 days."
+        },
+        {
+          "id": "d",
+          "text": "Create a custom table and copy the data with a playbook",
+          "why": "Unnecessary; raising retention ingests the table directly."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "Raising retention of a supported XDR table above 30 days ingests it into the Analytics tier (mirrored to the lake). Between 31 and 90 days, ingestion charges apply and storage is free for Sentinel-enabled workspaces.",
+      "refs": [
+        "sentinel-manage-data"
+      ],
+      "formats": [
+        "scenario"
+      ]
+    },
+    {
+      "id": "l06.q5",
+      "kind": "match",
+      "bullet": "d1.b.1",
+      "stem": "Match each task to the minimum role that allows it.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "View incidents and workbooks only"
+        },
+        {
+          "id": "l2",
+          "text": "Assign and close incidents"
+        },
+        {
+          "id": "l3",
+          "text": "Manually run a playbook"
+        },
+        {
+          "id": "l4",
+          "text": "Edit a playbook's workflow"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Microsoft Sentinel Reader"
+        },
+        {
+          "id": "r2",
+          "text": "Microsoft Sentinel Responder"
+        },
+        {
+          "id": "r3",
+          "text": "Microsoft Sentinel Playbook Operator"
+        },
+        {
+          "id": "r4",
+          "text": "Logic App Contributor"
+        }
+      ],
+      "pairs": {
+        "l1": "r1",
+        "l2": "r2",
+        "l3": "r3",
+        "l4": "r4"
+      },
+      "explanation": "Reader views; Responder manages incidents; Playbook Operator runs playbooks manually; Logic App Contributor creates and edits them.",
+      "refs": [
+        "sentinel-roles"
+      ]
+    },
+    {
+      "id": "l06.q6",
+      "kind": "single",
+      "bullet": "d1.b.1",
+      "stem": "You assigned Microsoft Sentinel Contributor to an engineer directly on the Log Analytics workspace. Some Sentinel operations fail for them. What is Microsoft's recommended fix?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Assign the role at the resource group that contains the workspace",
+          "why": "Assigning at the resource group covers the workspace, the SecurityInsights solution and related resources such as playbooks."
+        },
+        {
+          "id": "b",
+          "text": "Assign Global Administrator in Microsoft Entra ID",
+          "why": "A directory role is not the recommended fix and is excessive."
+        },
+        {
+          "id": "c",
+          "text": "Move the workspace to another region",
+          "why": "Region has nothing to do with role scope."
+        },
+        {
+          "id": "d",
+          "text": "Assign Microsoft Sentinel Automation Contributor to the engineer",
+          "why": "That role is not used for user accounts."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "Microsoft recommends assigning Sentinel roles on the resource group. If you assign on the workspace itself, you must also assign the same roles on the SecurityInsights solution resource and possibly other resources.",
+      "refs": [
+        "sentinel-roles"
+      ],
+      "formats": [
+        "scenario"
+      ]
+    }
+  ],
+  "summary": [
+    "Sentinel Reader views, Responder manages incidents, Contributor creates and edits resources and manages Content hub.",
+    "Playbook Operator runs playbooks; Logic App Contributor builds them; Workbook Contributor edits workbooks; Automation Contributor is for the Sentinel service account only.",
+    "Assign roles at the resource group containing the workspace.",
+    "The Analytics tier supports every feature, with analytics retention up to two years and total retention up to 12 years.",
+    "The Data lake tier is low-cost, lake-only storage for up to 12 years, queried with jobs, notebooks and summary rules, not real-time analytics.",
+    "Defender XDR data stays 30 days in the XDR default tier; setting retention above 30 days ingests it into Sentinel, with free storage up to 90 days.",
+    "Analytics retention changes apply immediately; shortened total retention is delayed 30 days."
+  ],
+  "references": [
+    "sentinel-roles",
+    "xdr-compare-rbac",
+    "sentinel-manage-data",
+    "sentinel-table-settings",
+    "sentinel-lake-connectors"
+  ],
+  "labs": []
+}

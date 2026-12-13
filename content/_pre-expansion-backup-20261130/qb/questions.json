@@ -1,0 +1,3348 @@
+[
+  {
+    "num": 1,
+    "id": "xb.d1.01",
+    "q": "The warehouse's Windows servers are on-premises. What must be in place before they can be added to a data collection rule from the Windows Security Events via AMA connector?",
+    "opts": [
+      [
+        "A",
+        "A summary rule"
+      ],
+      [
+        "B",
+        "A playbook with an incident trigger"
+      ],
+      [
+        "C",
+        "Azure Arc installed and enabled on each server"
+      ],
+      [
+        "D",
+        "A Linux log forwarder"
+      ]
+    ],
+    "ans": "C",
+    "topic": "Manage a Security Operations Environment"
+  },
+  {
+    "num": 2,
+    "id": "xb.d1.02",
+    "q": "To limit cost, only sign-in events should be collected from the Security log. Which Custom filter entry in the data collection rule does this?\n\nA  Security!*[System[EventID=4624]]\nB  *[System[EventID=4624]]!Security\nC  SecurityEvent | where EventID == 4624\nD  EventID=4624",
+    "opts": [
+      [
+        "A",
+        "D"
+      ],
+      [
+        "B",
+        "C"
+      ],
+      [
+        "C",
+        "A"
+      ],
+      [
+        "D",
+        "B"
+      ]
+    ],
+    "ans": "C",
+    "topic": "Manage a Security Operations Environment"
+  },
+  {
+    "num": 3,
+    "id": "xb.d1.03",
+    "q": "How should the firewalls' CEF messages reach Microsoft Sentinel without installing anything on the firewalls?",
+    "opts": [
+      [
+        "A",
+        "Send them to a Linux log forwarder running the Azure Monitor Agent, with a data collection rule from the CEF via AMA connector"
+      ],
+      [
+        "B",
+        "Create a diagnostic setting on the firewalls"
+      ],
+      [
+        "C",
+        "Install the Windows Security Events solution"
+      ],
+      [
+        "D",
+        "Upload the logs with content search"
+      ]
+    ],
+    "ans": "A",
+    "topic": "Manage a Security Operations Environment"
+  },
+  {
+    "num": 4,
+    "id": "xb.d1.04",
+    "q": "The engineer builds the playbook in the automation resource group, but it is greyed out when adding the Run playbook action to the automation rule. What is needed?",
+    "opts": [
+      [
+        "A",
+        "The workspace must be removed from the Defender portal"
+      ],
+      [
+        "B",
+        "Someone with Owner or User Access Administrator on the automation resource group must grant Microsoft Sentinel permission to run playbooks there"
+      ],
+      [
+        "C",
+        "The playbook must be recreated with an alert trigger"
+      ],
+      [
+        "D",
+        "The engineer needs Microsoft Sentinel Reader"
+      ]
+    ],
+    "ans": "B",
+    "topic": "Manage a Security Operations Environment"
+  },
+  {
+    "num": 5,
+    "id": "xb.d1.05",
+    "q": "Which combination of scheduled rule settings gives one alert per source address and one incident for repeat alerts about the same address?",
+    "opts": [
+      [
+        "A",
+        "Alert threshold: greater than 100"
+      ],
+      [
+        "B",
+        "Event grouping: trigger an alert for each event. Incident creation: disabled"
+      ],
+      [
+        "C",
+        "Event grouping: group all events into a single alert. Alert grouping: disabled"
+      ],
+      [
+        "D",
+        "Event grouping: trigger an alert for each event. Alert grouping: enabled, when all the entities match"
+      ]
+    ],
+    "ans": "D",
+    "topic": "Manage a Security Operations Environment"
+  },
+  {
+    "num": 6,
+    "id": "xb.d1.06",
+    "q": "Where does the engineer produce the before-and-after view of technique coverage, including what available templates would add?",
+    "opts": [
+      [
+        "A",
+        "The Jobs page"
+      ],
+      [
+        "B",
+        "The device timeline"
+      ],
+      [
+        "C",
+        "Microsoft Purview Audit"
+      ],
+      [
+        "D",
+        "The MITRE ATT&CK page in Microsoft Sentinel, using Simulated rules"
+      ]
+    ],
+    "ans": "D",
+    "topic": "Manage a Security Operations Environment"
+  },
+  {
+    "num": 7,
+    "id": "xb.d1.07",
+    "q": "This query is used in a scheduled analytics rule that runs every hour over the last hour. Why does it contain no time filter?\n\nSigninLogs\n| where ResultType != \"0\"\n| summarize Targets = dcount(UserPrincipalName) by IPAddress\n| where Targets >= 5",
+    "opts": [
+      [
+        "A",
+        "SigninLogs has no time column"
+      ],
+      [
+        "B",
+        "Time filters are not allowed in KQL after summarize"
+      ],
+      [
+        "C",
+        "The rule always queries all retained data"
+      ],
+      [
+        "D",
+        "The rule's lookback period supplies the time range"
+      ]
+    ],
+    "ans": "D",
+    "topic": "Manage a Security Operations Environment"
+  },
+  {
+    "num": 8,
+    "id": "xb.d1.09",
+    "q": "A playbook with an incident trigger uses a managed identity. Its run history shows the step Add comment to incident failing with an authorization error. What should you do?",
+    "opts": [
+      [
+        "A",
+        "Disable the analytics rule"
+      ],
+      [
+        "B",
+        "Change the trigger to a recurrence"
+      ],
+      [
+        "C",
+        "Increase the automation rule's order number"
+      ],
+      [
+        "D",
+        "Assign the logic app's managed identity a Microsoft Sentinel role such as Responder on the workspace"
+      ]
+    ],
+    "ans": "D",
+    "topic": "Manage a Security Operations Environment"
+  },
+  {
+    "num": 9,
+    "id": "xb.d1.11",
+    "q": "You run this command to create a custom table and it is rejected. What is the most likely reason?\n\naz monitor log-analytics workspace table create \\\n  --resource-group \"rg-soc\" \\\n  --workspace-name \"law-soc\" \\\n  --name \"BadgeReader\" \\\n  --plan Analytics \\\n  --columns TimeGenerated=datetime RawData=string",
+    "opts": [
+      [
+        "A",
+        "Custom tables cannot have a string column"
+      ],
+      [
+        "B",
+        "Analytics is not a valid plan"
+      ],
+      [
+        "C",
+        "The table name lacks the _CL suffix"
+      ],
+      [
+        "D",
+        "TimeGenerated is not allowed as a column"
+      ]
+    ],
+    "ans": "C",
+    "topic": "Manage a Security Operations Environment"
+  },
+  {
+    "num": 10,
+    "id": "xb.d1.12",
+    "q": "Twenty minutes after creating a data collection rule, you run this query. What are you checking?\n\nSecurityEvent\n| where TimeGenerated > ago(1h)\n| summarize Events = count() by Computer, EventID\n| sort by Events desc",
+    "opts": [
+      [
+        "A",
+        "That each expected computer is sending events, and only the intended event IDs"
+      ],
+      [
+        "B",
+        "The agent's version"
+      ],
+      [
+        "C",
+        "The workspace's retention setting"
+      ],
+      [
+        "D",
+        "That an analytics rule has fired"
+      ]
+    ],
+    "ans": "A",
+    "topic": "Manage a Security Operations Environment"
+  },
+  {
+    "num": 11,
+    "id": "xb.d1.13",
+    "q": "After running the forwarder installation script on a Linux log forwarder, which two checks confirm it is ready?",
+    "opts": [
+      [
+        "A",
+        "rsyslog.service (or syslog-ng) is active (running)"
+      ],
+      [
+        "B",
+        "A playbook has run successfully"
+      ],
+      [
+        "C",
+        "azuremonitoragent.service is active (running)"
+      ],
+      [
+        "D",
+        "The device timeline shows the forwarder"
+      ]
+    ],
+    "ans": "AC",
+    "topic": "Manage a Security Operations Environment"
+  },
+  {
+    "num": 12,
+    "id": "xb.d2.01",
+    "q": "What does the Skipped status on srv-file01 mean, and what should the analyst do?",
+    "opts": [
+      [
+        "A",
+        "The server is clean; close the incident"
+      ],
+      [
+        "B",
+        "The server was isolated and then released automatically; no action is needed"
+      ],
+      [
+        "C",
+        "The server was identified as compromised but not isolated because it is excluded; assess and contain it manually"
+      ],
+      [
+        "D",
+        "The server is not onboarded; onboard it first"
+      ]
+    ],
+    "ans": "C",
+    "topic": "Respond to Security Incidents"
+  },
+  {
+    "num": 13,
+    "id": "xb.d2.03",
+    "q": "Which response action applies to the contractor's laptop?",
+    "opts": [
+      [
+        "A",
+        "Isolate device"
+      ],
+      [
+        "B",
+        "Contain device"
+      ],
+      [
+        "C",
+        "Collect investigation package"
+      ],
+      [
+        "D",
+        "Initiate live response session"
+      ]
+    ],
+    "ans": "B",
+    "topic": "Respond to Security Incidents"
+  },
+  {
+    "num": 14,
+    "id": "xb.d2.04",
+    "q": "Which tool identifies every mailbox that currently holds a copy of the malicious message?",
+    "opts": [
+      [
+        "A",
+        "Content search in Microsoft Purview eDiscovery"
+      ],
+      [
+        "B",
+        "A summary rule"
+      ],
+      [
+        "C",
+        "The device timeline"
+      ],
+      [
+        "D",
+        "Microsoft Graph activity logs"
+      ]
+    ],
+    "ans": "A",
+    "topic": "Respond to Security Incidents"
+  },
+  {
+    "num": 15,
+    "id": "xb.d2.05",
+    "q": "Seven months from now, legal asks for the finance user's mailbox audit records from tonight. No audit retention policy exists. Will they be available?",
+    "opts": [
+      [
+        "A",
+        "Yes. All audit records are kept for 10 years"
+      ],
+      [
+        "B",
+        "Yes. Exchange records are always kept for one year"
+      ],
+      [
+        "C",
+        "No. Mailbox activity is never audited"
+      ],
+      [
+        "D",
+        "No. The user has E3, so records are kept for 180 days by default"
+      ]
+    ],
+    "ans": "D",
+    "topic": "Respond to Security Incidents"
+  },
+  {
+    "num": 16,
+    "id": "xb.d2.06",
+    "q": "You add a block indicator for a malicious file's hash, but the file still runs on some devices. Which is a likely cause?",
+    "opts": [
+      [
+        "A",
+        "The file was flagged in the timeline"
+      ],
+      [
+        "B",
+        "An investigation package was collected"
+      ],
+      [
+        "C",
+        "The device has a tag"
+      ],
+      [
+        "D",
+        "Microsoft Defender Antivirus is not the active antivirus with cloud-delivered protection on those devices"
+      ]
+    ],
+    "ans": "D",
+    "topic": "Respond to Security Incidents"
+  },
+  {
+    "num": 17,
+    "id": "xb.d2.07",
+    "q": "On a device timeline you select a MITRE ATT&CK technique entry and choose Hunt for related events. What does the resulting query return?",
+    "opts": [
+      [
+        "A",
+        "All devices where the technique was seen in the last year"
+      ],
+      [
+        "B",
+        "The investigation package"
+      ],
+      [
+        "C",
+        "The events related to the technique, without the technique entry itself"
+      ],
+      [
+        "D",
+        "The audit log for the device"
+      ]
+    ],
+    "ans": "C",
+    "topic": "Respond to Security Incidents"
+  },
+  {
+    "num": 18,
+    "id": "xb.d2.08",
+    "q": "An analyst types run collect-triage.ps1 in a live response session and it fails because the script cannot be found. What was missed?",
+    "opts": [
+      [
+        "A",
+        "The script was not uploaded to the live response library"
+      ],
+      [
+        "B",
+        "The script must be run with getfile"
+      ],
+      [
+        "C",
+        "The device was not isolated"
+      ],
+      [
+        "D",
+        "Scripts cannot be run in live response"
+      ]
+    ],
+    "ans": "A",
+    "topic": "Respond to Security Incidents"
+  },
+  {
+    "num": 19,
+    "id": "xb.d2.09",
+    "q": "Which KeyQL query returns only messages from the sender that also have the phrase in the subject?\n\nA  from:billing@invoice-portal.example subject:\"Invoice 4471\"\nB  from:billing@invoice-portal.example AND subject:\"Invoice 4471\"\nC  from: billing@invoice-portal.example AND subject:Invoice 4471\nD  SenderFromAddress == \"billing@invoice-portal.example\"",
+    "opts": [
+      [
+        "A",
+        "C"
+      ],
+      [
+        "B",
+        "A"
+      ],
+      [
+        "C",
+        "B"
+      ],
+      [
+        "D",
+        "D"
+      ]
+    ],
+    "ans": "C",
+    "topic": "Respond to Security Incidents"
+  },
+  {
+    "num": 20,
+    "id": "xb.d2.10",
+    "q": "Which two are required before Microsoft Graph activity logs can be queried in a Log Analytics workspace?",
+    "opts": [
+      [
+        "A",
+        "A diagnostic setting sending MicrosoftGraphActivityLogs to the workspace"
+      ],
+      [
+        "B",
+        "Defender for Endpoint Plan 2 on every device"
+      ],
+      [
+        "C",
+        "A Microsoft Entra ID P1 or P2 tenant licence"
+      ],
+      [
+        "D",
+        "An eDiscovery case"
+      ]
+    ],
+    "ans": "AC",
+    "topic": "Respond to Security Incidents"
+  },
+  {
+    "num": 21,
+    "id": "xb.d2.11",
+    "q": "After investigation you conclude that a risky user's account was genuinely taken over. You have reset the password and revoked sessions. What do you select in ID Protection?",
+    "opts": [
+      [
+        "A",
+        "Confirm compromised"
+      ],
+      [
+        "B",
+        "Nothing; password reset always clears the record"
+      ],
+      [
+        "C",
+        "Dismiss user risk"
+      ],
+      [
+        "D",
+        "Delete the user"
+      ]
+    ],
+    "ans": "A",
+    "topic": "Respond to Security Incidents"
+  },
+  {
+    "num": 22,
+    "id": "xb.d2.13",
+    "q": "During a multi-team incident you need each piece of work to have an owner, a due date and a recorded outcome inside the Defender portal. What do you use?",
+    "opts": [
+      [
+        "A",
+        "Tasks on the incident's case"
+      ],
+      [
+        "B",
+        "Event flags in the device timeline"
+      ],
+      [
+        "C",
+        "An audit log retention policy"
+      ],
+      [
+        "D",
+        "A summary rule"
+      ]
+    ],
+    "ans": "A",
+    "topic": "Respond to Security Incidents"
+  },
+  {
+    "num": 23,
+    "id": "xb.d3.01",
+    "q": "How should the analyst search two years of email and network logs held only in the data lake tier for the sender's infrastructure, and analyse the matches in advanced hunting?",
+    "opts": [
+      [
+        "A",
+        "Export the device timeline"
+      ],
+      [
+        "B",
+        "Create a scheduled analytics rule"
+      ],
+      [
+        "C",
+        "Create a one-time KQL job that filters to the indicators and promotes the matching rows to an analytics-tier table"
+      ],
+      [
+        "D",
+        "Run the query in advanced hunting over the Defender tables"
+      ]
+    ],
+    "ans": "C",
+    "topic": "Perform Threat Hunting"
+  },
+  {
+    "num": 24,
+    "id": "xb.d3.02",
+    "q": "Which query shows what Word started on wks-014?\n\n// A\nDeviceProcessEvents\n| where DeviceName == \"wks-014\"\n| where InitiatingProcessFileName =~ \"winword.exe\"\n| project Timestamp, FileName, ProcessCommandLine\n\n// B\nDeviceNetworkEvents\n| where DeviceName == \"wks-014\"\n| where FileName =~ \"winword.exe\"\n\n// C\nEmailEvents\n| where RecipientEmailAddress has \"wks-014\"",
+    "opts": [
+      [
+        "A",
+        "B"
+      ],
+      [
+        "B",
+        "A"
+      ],
+      [
+        "C",
+        "None of them"
+      ],
+      [
+        "D",
+        "C"
+      ]
+    ],
+    "ans": "B",
+    "topic": "Perform Threat Hunting"
+  },
+  {
+    "num": 25,
+    "id": "xb.d3.03",
+    "q": "The analyst wants to see, from the compromised workstation in the incident, which critical assets the attacker could reach next. Which capability shows this?",
+    "opts": [
+      [
+        "A",
+        "The Endpoints exposure tab of a threat analytics report"
+      ],
+      [
+        "B",
+        "A summary rule"
+      ],
+      [
+        "C",
+        "Blast radius analysis from the node in the incident graph"
+      ],
+      [
+        "D",
+        "Audit log search"
+      ]
+    ],
+    "ans": "C",
+    "topic": "Perform Threat Hunting"
+  },
+  {
+    "num": 26,
+    "id": "xb.d3.04",
+    "q": "Which change most improves this query's efficiency?\n\nDeviceProcessEvents\n| extend Cmd = tolower(ProcessCommandLine)\n| where Cmd contains \"downloadstring\"\n| where Timestamp > ago(1d)",
+    "opts": [
+      [
+        "A",
+        "Replace where with search *"
+      ],
+      [
+        "B",
+        "Add | take 10 at the end"
+      ],
+      [
+        "C",
+        "Move the time filter to immediately after the table, and filter the original column with has"
+      ],
+      [
+        "D",
+        "Remove the time filter"
+      ]
+    ],
+    "ans": "C",
+    "topic": "Perform Threat Hunting"
+  },
+  {
+    "num": 27,
+    "id": "xb.d3.05",
+    "q": "What does this query return?\n\nDeviceLogonEvents\n| where ActionType == \"LogonSuccess\" and LogonType == \"Network\"\n| summarize Devices = dcount(DeviceName), DeviceList = make_set(DeviceName) by AccountName\n| where Devices >= 3",
+    "opts": [
+      [
+        "A",
+        "Accounts that signed in exactly three times"
+      ],
+      [
+        "B",
+        "Accounts with successful network sign-ins to three or more distinct devices, with the device names"
+      ],
+      [
+        "C",
+        "The three most recent network sign-ins"
+      ],
+      [
+        "D",
+        "Devices with three or more failed sign-ins"
+      ]
+    ],
+    "ans": "B",
+    "topic": "Perform Threat Hunting"
+  },
+  {
+    "num": 28,
+    "id": "xb.d3.06",
+    "q": "A verbose proxy table is kept in a low-cost tier. Analysts need fast daily reports of request counts by user and category over 90 days. What do you configure?",
+    "opts": [
+      [
+        "A",
+        "A hunting bookmark"
+      ],
+      [
+        "B",
+        "An audit log retention policy"
+      ],
+      [
+        "C",
+        "A summary rule that aggregates into a custom _CL table"
+      ],
+      [
+        "D",
+        "A device group"
+      ]
+    ],
+    "ans": "C",
+    "topic": "Perform Threat Hunting"
+  },
+  {
+    "num": 29,
+    "id": "xb.d3.07",
+    "q": "A threat analytics report's Alerts over time chart shows many active alerts and almost no resolved alerts for the last two weeks. What does this indicate?",
+    "opts": [
+      [
+        "A",
+        "All recommended actions are complete"
+      ],
+      [
+        "B",
+        "Alerts for this threat are not being resolved quickly; response needs attention"
+      ],
+      [
+        "C",
+        "The organization is not exposed to the threat"
+      ],
+      [
+        "D",
+        "The report is an OSINT article"
+      ]
+    ],
+    "ans": "B",
+    "topic": "Perform Threat Hunting"
+  },
+  {
+    "num": 30,
+    "id": "xb.d3.08",
+    "q": "You save a Microsoft Sentinel hunting query to your favorites. What changes?",
+    "opts": [
+      [
+        "A",
+        "It is shared with other tenants"
+      ],
+      [
+        "B",
+        "It runs automatically each time the Hunting page is accessed"
+      ],
+      [
+        "C",
+        "It becomes an analytics rule"
+      ],
+      [
+        "D",
+        "It runs against the data lake tier"
+      ]
+    ],
+    "ans": "B",
+    "topic": "Perform Threat Hunting"
+  },
+  {
+    "num": 31,
+    "id": "xb.d3.10",
+    "q": "In a notebook for the Microsoft Sentinel data lake, which class is used to read a lake table into a Spark DataFrame?",
+    "opts": [
+      [
+        "A",
+        "MATCH"
+      ],
+      [
+        "B",
+        "Get-WinEvent"
+      ],
+      [
+        "C",
+        "MicrosoftSentinelProvider"
+      ],
+      [
+        "D",
+        "Search-UnifiedAuditLog"
+      ]
+    ],
+    "ans": "C",
+    "topic": "Perform Threat Hunting"
+  },
+  {
+    "num": 32,
+    "id": "xb.d3.11",
+    "q": "You need alert titles and severities together with the devices and files involved. Which two tables do you join?",
+    "opts": [
+      [
+        "A",
+        "AlertInfo"
+      ],
+      [
+        "B",
+        "EmailEvents"
+      ],
+      [
+        "C",
+        "DeviceInfo"
+      ],
+      [
+        "D",
+        "AlertEvidence"
+      ]
+    ],
+    "ans": "AD",
+    "topic": "Perform Threat Hunting"
+  },
+  {
+    "num": 33,
+    "id": "xb.d3.12",
+    "q": "A rendered hunting graph for Attack paths to critical asset is too dense to read. Which filter helps most?",
+    "opts": [
+      [
+        "A",
+        "Remove all advanced filters"
+      ],
+      [
+        "B",
+        "Ungroup all grouped nodes"
+      ],
+      [
+        "C",
+        "Show only the shortest paths"
+      ],
+      [
+        "D",
+        "Edge direction: Both"
+      ]
+    ],
+    "ans": "C",
+    "topic": "Perform Threat Hunting"
+  },
+  {
+    "num": 34,
+    "id": "l01.q1",
+    "q": "Your SOC lead wants an email whenever an automated remediation action fails on devices in the Servers device group. Which notification rule should you create?",
+    "opts": [
+      [
+        "A",
+        "An incident notification rule on the Incidents tab, filtered to High severity"
+      ],
+      [
+        "B",
+        "A notification rule on the Actions tab with action source automated, action status failed, scoped to the Servers device group"
+      ],
+      [
+        "C",
+        "An alert notification rule under Settings > Endpoints > Email notifications"
+      ],
+      [
+        "D",
+        "A notification rule on the Threat analytics tab"
+      ]
+    ],
+    "ans": "B",
+    "topic": "Manage a Security Operations Environment"
+  },
+  {
+    "num": 35,
+    "id": "l01.q2",
+    "q": "An approved penetration test produces Defender for Endpoint alerts. You want matching alerts to be suppressed with no incident created, while keeping the records available in AlertInfo for later hunting. Which alert tuning action do you choose?",
+    "opts": [
+      [
+        "A",
+        "Disable the detection in the alert policy"
+      ],
+      [
+        "B",
+        "Set as behavior"
+      ],
+      [
+        "C",
+        "Resolve alert"
+      ],
+      [
+        "D",
+        "Hide alert"
+      ]
+    ],
+    "ans": "D",
+    "topic": "Manage a Security Operations Environment"
+  },
+  {
+    "num": 36,
+    "id": "l01.q3",
+    "q": "Two incidents clearly belong to the same attack but Defender XDR did not merge them automatically. Which two conditions could explain this?",
+    "opts": [
+      [
+        "A",
+        "One incident is classified as true positive and the other as false positive"
+      ],
+      [
+        "B",
+        "The incidents are assigned to two different analysts"
+      ],
+      [
+        "C",
+        "Both incidents are active and unassigned"
+      ],
+      [
+        "D",
+        "The incidents contain alerts from different Defender workloads"
+      ]
+    ],
+    "ans": "AB",
+    "topic": "Manage a Security Operations Environment"
+  },
+  {
+    "num": 37,
+    "id": "l01.q4",
+    "q": "A member of the regional SOC, who manages only the EMEA device group under RBAC, reports that they cannot edit a notification rule that applies to all device groups. What is the reason?",
+    "opts": [
+      [
+        "A",
+        "Notification rules cannot be edited after creation"
+      ],
+      [
+        "B",
+        "The rule must first be disabled by its creator"
+      ],
+      [
+        "C",
+        "With RBAC, users can only manage notification rules within the device groups they are allowed to manage"
+      ],
+      [
+        "D",
+        "The user needs a Microsoft Defender for Office 365 Plan 2 license"
+      ]
+    ],
+    "ans": "C",
+    "topic": "Manage a Security Operations Environment"
+  },
+  {
+    "num": 38,
+    "id": "l01.q6",
+    "q": "The tenant's Incident correlation default setting is turned off. You want alerts from one specific Microsoft Sentinel analytics rule to be correlated with other alerts into incidents. What do you do?",
+    "opts": [
+      [
+        "A",
+        "Add #DONT_CORR# to the rule description"
+      ],
+      [
+        "B",
+        "Move the rule to a secondary workspace"
+      ],
+      [
+        "C",
+        "Create an alert tuning rule with the Resolve alert action"
+      ],
+      [
+        "D",
+        "Add #INC_CORR# to the rule description"
+      ]
+    ],
+    "ans": "D",
+    "topic": "Manage a Security Operations Environment"
+  },
+  {
+    "num": 39,
+    "id": "l02.q1",
+    "q": "Analysts can start live response sessions on Windows 11 laptops but receive an error on Windows Server 2022 machines that are onboarded and healthy. Which setting should you check first?",
+    "opts": [
+      [
+        "A",
+        "Custom network indicators"
+      ],
+      [
+        "B",
+        "Automation folder exclusions"
+      ],
+      [
+        "C",
+        "Live response for servers, under Advanced features"
+      ],
+      [
+        "D",
+        "Enable EDR in block mode"
+      ]
+    ],
+    "ans": "C",
+    "topic": "Manage a Security Operations Environment"
+  },
+  {
+    "num": 40,
+    "id": "l02.q2",
+    "q": "A file is covered by a Microsoft Defender Antivirus exclusion. You then create a Block and remediate file indicator for its SHA-256 hash, scoped to all devices. What is the result on a Windows device where Defender Antivirus is active?",
+    "opts": [
+      [
+        "A",
+        "The file is allowed, because an antivirus exclusion is evaluated before block indicators"
+      ],
+      [
+        "B",
+        "The indicator cannot be saved while the exclusion exists"
+      ],
+      [
+        "C",
+        "The file is warned, as a compromise between the two policies"
+      ],
+      [
+        "D",
+        "The file is blocked, because indicators always override exclusions"
+      ]
+    ],
+    "ans": "A",
+    "topic": "Manage a Security Operations Environment"
+  },
+  {
+    "num": 41,
+    "id": "l02.q3",
+    "q": "Which two items are required before you can create a custom data collection rule that targets a set of servers?",
+    "opts": [
+      [
+        "A",
+        "A Microsoft Defender for Endpoint Plan 1 license"
+      ],
+      [
+        "B",
+        "A manual device tag applied to each server"
+      ],
+      [
+        "C",
+        "A connected Microsoft Sentinel workspace, selected in the Custom Data Collection page"
+      ],
+      [
+        "D",
+        "A dynamic tag, created in Asset Rule Management, that has run at least once"
+      ]
+    ],
+    "ans": "CD",
+    "topic": "Manage a Security Operations Environment"
+  },
+  {
+    "num": 42,
+    "id": "l02.q4",
+    "q": "A custom data collection rule on DeviceCustomNetworkEvents collected normally for six hours on a busy server and then stopped, while a second rule on the same server kept collecting. What is the most likely cause?",
+    "opts": [
+      [
+        "A",
+        "Dynamic tags expire after six hours"
+      ],
+      [
+        "B",
+        "The Microsoft Sentinel workspace reached its daily cap"
+      ],
+      [
+        "C",
+        "Custom collection replaced default telemetry and was throttled"
+      ],
+      [
+        "D",
+        "The rule reached 75,000 events for that device in the 24-hour rolling window"
+      ]
+    ],
+    "ans": "D",
+    "topic": "Manage a Security Operations Environment"
+  },
+  {
+    "num": 43,
+    "id": "l02.q5",
+    "q": "You add an automation folder exclusion for D:\\BuildOutput. Which statement describes its effect?",
+    "opts": [
+      [
+        "A",
+        "EDR stops generating alerts for processes started from the folder"
+      ],
+      [
+        "B",
+        "Files in the folder are uploaded to the cloud for content analysis"
+      ],
+      [
+        "C",
+        "Microsoft Defender Antivirus stops scanning the folder on the devices in the selected device group"
+      ],
+      [
+        "D",
+        "Automated investigation and remediation skips the folder on all onboarded devices; antivirus still scans it"
+      ]
+    ],
+    "ans": "D",
+    "topic": "Manage a Security Operations Environment"
+  },
+  {
+    "num": 44,
+    "id": "l03.q1",
+    "q": "You are starting an ASR deployment. Which approach follows Microsoft's recommendation?",
+    "opts": [
+      [
+        "A",
+        "Enable every rule in Warn mode so users decide what to allow"
+      ],
+      [
+        "B",
+        "Enable the standard protection rules in Block mode and the other rules in Audit mode, then review events"
+      ],
+      [
+        "C",
+        "Leave all rules not configured until an incident shows which are needed"
+      ],
+      [
+        "D",
+        "Enable every rule in Block mode and remove rules that cause problems"
+      ]
+    ],
+    "ans": "B",
+    "topic": "Manage a Security Operations Environment"
+  },
+  {
+    "num": 45,
+    "id": "l03.q2",
+    "q": "Which query lists ASR rule activity for the last 30 days, grouped so that you can see audited and blocked counts per rule?\n\n// A\nDeviceEvents\n| where Timestamp > ago(30d)\n| where ActionType startswith \"Asr\"\n| summarize EventCount=count() by ActionType\n\n// B\nDeviceProcessEvents\n| where Timestamp > ago(30d)\n| where FileName startswith \"Asr\"\n| summarize count() by FileName\n\n// C\nAlertInfo\n| where Timestamp > ago(30d)\n| where Category == \"Asr\"\n| count",
+    "opts": [
+      [
+        "A",
+        "Query C"
+      ],
+      [
+        "B",
+        "Query A"
+      ],
+      [
+        "C",
+        "Query B"
+      ]
+    ],
+    "ans": "B",
+    "topic": "Manage a Security Operations Environment"
+  },
+  {
+    "num": 46,
+    "id": "l03.q3",
+    "q": "Which two statements about Warn mode for ASR rules are correct?",
+    "opts": [
+      [
+        "A",
+        "A user's bypass lasts 24 hours"
+      ],
+      [
+        "B",
+        "On unsupported Windows versions it behaves as Audit mode"
+      ],
+      [
+        "C",
+        "It can be configured through Microsoft Configuration Manager"
+      ],
+      [
+        "D",
+        "It is not available for the rule that blocks credential stealing from LSASS"
+      ]
+    ],
+    "ans": "AD",
+    "topic": "Manage a Security Operations Environment"
+  },
+  {
+    "num": 47,
+    "id": "l03.q5",
+    "q": "An incident shows that a Word macro started powershell.exe, which downloaded a payload. Which ASR rule, in Block mode, would have stopped the first step?",
+    "opts": [
+      [
+        "A",
+        "Block abuse of exploited vulnerable signed drivers"
+      ],
+      [
+        "B",
+        "Block persistence through WMI event subscription"
+      ],
+      [
+        "C",
+        "Block untrusted and unsigned processes that run from USB"
+      ],
+      [
+        "D",
+        "Block all Office applications from creating child processes"
+      ]
+    ],
+    "ans": "D",
+    "topic": "Manage a Security Operations Environment"
+  },
+  {
+    "num": 48,
+    "id": "l03.q6",
+    "q": "You assigned an endpoint security policy 20 minutes ago to a device group of servers managed through security settings management. A server has not received it. What is the fastest supported way to apply it?",
+    "opts": [
+      [
+        "A",
+        "Reassign the policy to a user group"
+      ],
+      [
+        "B",
+        "Run a full antivirus scan"
+      ],
+      [
+        "C",
+        "On the device page, select More actions, then Policy sync"
+      ],
+      [
+        "D",
+        "Offboard and re-onboard the server"
+      ]
+    ],
+    "ans": "C",
+    "topic": "Manage a Security Operations Environment"
+  },
+  {
+    "num": 49,
+    "id": "l04.q1",
+    "q": "Devices in a device group are set to Semi - require approval for core folders. An automated investigation reaches a Malicious verdict for an executable in C:\\Users\\Public\\Downloads. What happens?",
+    "opts": [
+      [
+        "A",
+        "The remediation action is taken automatically"
+      ],
+      [
+        "B",
+        "The file is allowed because Semi levels never remediate"
+      ],
+      [
+        "C",
+        "No investigation runs"
+      ],
+      [
+        "D",
+        "The remediation action waits on the Pending tab for approval"
+      ]
+    ],
+    "ans": "A",
+    "topic": "Manage a Security Operations Environment"
+  },
+  {
+    "num": 50,
+    "id": "l04.q2",
+    "q": "A regional analyst should see only devices in the 'APAC' device group. After you create the group with the right matching rule, every analyst can still see those devices. What did you miss?",
+    "opts": [
+      [
+        "A",
+        "The group is ranked 1"
+      ],
+      [
+        "B",
+        "No Microsoft Entra user group was assigned to the device group"
+      ],
+      [
+        "C",
+        "The devices use dynamic tags"
+      ],
+      [
+        "D",
+        "The group's remediation level is Full"
+      ]
+    ],
+    "ans": "B",
+    "topic": "Manage a Security Operations Environment"
+  },
+  {
+    "num": 51,
+    "id": "l04.q3",
+    "q": "Which two are prerequisites for automatic attack disruption to disable a compromised on-premises Active Directory account?",
+    "opts": [
+      [
+        "A",
+        "A Defender for Identity action account with the required permissions (or the default LocalSystem impersonation)"
+      ],
+      [
+        "B",
+        "An alert tuning rule that resolves identity alerts"
+      ],
+      [
+        "C",
+        "A Defender for Identity sensor on the domain controller where the account is to be disabled"
+      ],
+      [
+        "D",
+        "Microsoft Defender Antivirus in active mode on the domain controller"
+      ]
+    ],
+    "ans": "AC",
+    "topic": "Manage a Security Operations Environment"
+  },
+  {
+    "num": 52,
+    "id": "l04.q4",
+    "q": "You must keep automatic attack disruption active across the organization but prevent it from isolating a small set of lab workstations, without changing how automated investigation behaves on them. Which option fits best?",
+    "opts": [
+      [
+        "A",
+        "Turn off Automatic attack disruption under Advanced features"
+      ],
+      [
+        "B",
+        "Create a policy application exclusion for the Isolate device action on a tag applied to the lab workstations"
+      ],
+      [
+        "C",
+        "Set the lab device group's automation level to No automated response"
+      ],
+      [
+        "D",
+        "Add the lab users as user exclusions"
+      ]
+    ],
+    "ans": "B",
+    "topic": "Manage a Security Operations Environment"
+  },
+  {
+    "num": 53,
+    "id": "l04.q6",
+    "q": "An analyst finds that a legitimate file was quarantined automatically by an investigation three days ago. Where do they reverse it?",
+    "opts": [
+      [
+        "A",
+        "Settings > Endpoints > Automation uploads"
+      ],
+      [
+        "B",
+        "Action center, History tab, then undo the action"
+      ],
+      [
+        "C",
+        "Action center, Pending tab"
+      ],
+      [
+        "D",
+        "Delete the device group"
+      ]
+    ],
+    "ans": "B",
+    "topic": "Manage a Security Operations Environment"
+  },
+  {
+    "num": 54,
+    "id": "l05.q1",
+    "q": "You need every new High-severity incident from one analytics rule to be assigned to the identity team and tagged identity. No external system is involved. What is the simplest solution?",
+    "opts": [
+      [
+        "A",
+        "A playbook with the incident trigger, attached to the analytics rule"
+      ],
+      [
+        "B",
+        "An alert tuning rule in Microsoft Defender XDR"
+      ],
+      [
+        "C",
+        "An automation rule with the incident-created trigger, conditions on analytics rule name and severity, and Assign owner and Add tag actions"
+      ],
+      [
+        "D",
+        "A workbook"
+      ]
+    ],
+    "ans": "C",
+    "topic": "Manage a Security Operations Environment"
+  },
+  {
+    "num": 55,
+    "id": "l05.q2",
+    "q": "Two incident-created automation rules exist. Rule A (order 1) changes severity from Medium to Low when the host entity is in a test range. Rule B (order 2) runs a notification playbook when severity is Medium or higher. A Medium incident on a test host is created. What happens?",
+    "opts": [
+      [
+        "A",
+        "Both rules run, because conditions are evaluated against the incident as it was created"
+      ],
+      [
+        "B",
+        "Rule B runs first because it calls a playbook"
+      ],
+      [
+        "C",
+        "Rule A runs and lowers the severity; Rule B does not run because the incident is now Low"
+      ],
+      [
+        "D",
+        "The two rules run in parallel and the result is unpredictable"
+      ]
+    ],
+    "ans": "C",
+    "topic": "Manage a Security Operations Environment"
+  },
+  {
+    "num": 56,
+    "id": "l05.q3",
+    "q": "While adding a Run playbook action to an automation rule, the playbook you need is listed but unavailable (greyed out). What should you do?",
+    "opts": [
+      [
+        "A",
+        "Select Manage playbook permissions and grant Microsoft Sentinel permission on the playbook's resource group"
+      ],
+      [
+        "B",
+        "Assign yourself Microsoft Sentinel Playbook Operator"
+      ],
+      [
+        "C",
+        "Convert the playbook to a stateless workflow"
+      ],
+      [
+        "D",
+        "Change the automation rule to the alert trigger"
+      ]
+    ],
+    "ans": "A",
+    "topic": "Manage a Security Operations Environment"
+  },
+  {
+    "num": 57,
+    "id": "l05.q5",
+    "q": "You are building a playbook as a Standard logic app. Which two statements are true?",
+    "opts": [
+      [
+        "A",
+        "The workflow must be stateful"
+      ],
+      [
+        "B",
+        "You must create the logic app, then a workflow, then add the Sentinel trigger"
+      ],
+      [
+        "C",
+        "You start from the 'Playbook with incident trigger' template"
+      ],
+      [
+        "D",
+        "Standard playbooks cannot be run from automation rules"
+      ]
+    ],
+    "ans": "AB",
+    "topic": "Manage a Security Operations Environment"
+  },
+  {
+    "num": 58,
+    "id": "l05.q6",
+    "q": "Your workspace is onboarded to the Defender portal. A scheduled analytics rule is configured not to create incidents, but you want a playbook to enrich and forward each of its alerts to an external ticketing system. Which automation rule trigger do you use?",
+    "opts": [
+      [
+        "A",
+        "When incident is updated"
+      ],
+      [
+        "B",
+        "When alert is created"
+      ],
+      [
+        "C",
+        "When incident is created"
+      ],
+      [
+        "D",
+        "No trigger is needed; attach the playbook to the workbook"
+      ]
+    ],
+    "ans": "B",
+    "topic": "Manage a Security Operations Environment"
+  },
+  {
+    "num": 59,
+    "id": "l06.q1",
+    "q": "A detection engineer must create and edit scheduled analytics rules and install solutions from Content hub. They do not need to build playbooks. Which role follows least privilege?",
+    "opts": [
+      [
+        "A",
+        "Owner on the subscription"
+      ],
+      [
+        "B",
+        "Microsoft Sentinel Reader"
+      ],
+      [
+        "C",
+        "Microsoft Sentinel Responder"
+      ],
+      [
+        "D",
+        "Microsoft Sentinel Contributor"
+      ]
+    ],
+    "ans": "D",
+    "topic": "Manage a Security Operations Environment"
+  },
+  {
+    "num": 60,
+    "id": "l06.q2",
+    "q": "A table has 180 days of analytics retention and 180 days of total retention. You change analytics retention to 90 days and leave total retention unchanged. What happens to data that is 120 days old?",
+    "opts": [
+      [
+        "A",
+        "It is exported to a storage account"
+      ],
+      [
+        "B",
+        "It stays fully available to analytics rules for 30 more days"
+      ],
+      [
+        "C",
+        "It is deleted immediately"
+      ],
+      [
+        "D",
+        "It is removed from analytics retention but kept in the Data lake tier"
+      ]
+    ],
+    "ans": "D",
+    "topic": "Manage a Security Operations Environment"
+  },
+  {
+    "num": 61,
+    "id": "l06.q3",
+    "q": "You plan to move a high-volume table from the Analytics tier to the Data lake tier. Which two consequences should you expect?",
+    "opts": [
+      [
+        "A",
+        "Ingestion cost for the table drops to the lake's minimal rate"
+      ],
+      [
+        "B",
+        "Retention is limited to two years"
+      ],
+      [
+        "C",
+        "The table can no longer be queried at all"
+      ],
+      [
+        "D",
+        "Analytics rules and hunting queries that read the table stop working"
+      ]
+    ],
+    "ans": "AD",
+    "topic": "Manage a Security Operations Environment"
+  },
+  {
+    "num": 62,
+    "id": "l06.q4",
+    "q": "Your organization wants DeviceProcessEvents available for hunting for 90 days instead of 30, at the lowest cost. What do you do, and what is charged?",
+    "opts": [
+      [
+        "A",
+        "Create a custom table and copy the data with a playbook"
+      ],
+      [
+        "B",
+        "Nothing is needed; XDR data is kept 90 days by default"
+      ],
+      [
+        "C",
+        "Set the table's retention to 90 days; Sentinel ingestion charges apply but storage is free"
+      ],
+      [
+        "D",
+        "Move the table to the Data lake tier; hunting continues for 90 days there"
+      ]
+    ],
+    "ans": "C",
+    "topic": "Manage a Security Operations Environment"
+  },
+  {
+    "num": 63,
+    "id": "l06.q6",
+    "q": "You assigned Microsoft Sentinel Contributor to an engineer directly on the Log Analytics workspace. Some Sentinel operations fail for them. What is Microsoft's recommended fix?",
+    "opts": [
+      [
+        "A",
+        "Assign Microsoft Sentinel Automation Contributor to the engineer"
+      ],
+      [
+        "B",
+        "Assign Global Administrator in Microsoft Entra ID"
+      ],
+      [
+        "C",
+        "Move the workspace to another region"
+      ],
+      [
+        "D",
+        "Assign the role at the resource group that contains the workspace"
+      ]
+    ],
+    "ans": "D",
+    "topic": "Manage a Security Operations Environment"
+  },
+  {
+    "num": 64,
+    "id": "l07.q1",
+    "q": "You want to customise a workbook template that came with a Content hub solution. What must you do before you can edit it?",
+    "opts": [
+      [
+        "A",
+        "Export the template to an ARM file and redeploy it"
+      ],
+      [
+        "B",
+        "Assign yourself Microsoft Sentinel Automation Contributor"
+      ],
+      [
+        "C",
+        "Select View template and then Edit"
+      ],
+      [
+        "D",
+        "Select Save to create a copy in a chosen location, then open the saved workbook and edit it"
+      ]
+    ],
+    "ans": "D",
+    "topic": "Manage a Security Operations Environment"
+  },
+  {
+    "num": 65,
+    "id": "l07.q2",
+    "q": "A SOC optimization card reports that a table was not used by analytics rules in the last 30 days but was used by workbooks and hunting queries. Which action does the recommendation offer?",
+    "opts": [
+      [
+        "A",
+        "Delete the workspace"
+      ],
+      [
+        "B",
+        "Disable the workbooks that use it"
+      ],
+      [
+        "C",
+        "Connect additional data sources"
+      ],
+      [
+        "D",
+        "Turn on analytics rule templates for the table, or move it to a lower-cost plan if eligible"
+      ]
+    ],
+    "ans": "D",
+    "topic": "Manage a Security Operations Environment"
+  },
+  {
+    "num": 66,
+    "id": "l07.q4",
+    "q": "A user with Microsoft Sentinel Responder opens a saved workbook, edits a chart, and cannot save. What is the least-privileged role to add?",
+    "opts": [
+      [
+        "A",
+        "Logic App Contributor"
+      ],
+      [
+        "B",
+        "Workbook Contributor"
+      ],
+      [
+        "C",
+        "Microsoft Sentinel Contributor"
+      ],
+      [
+        "D",
+        "Workbook Reader"
+      ]
+    ],
+    "ans": "B",
+    "topic": "Manage a Security Operations Environment"
+  },
+  {
+    "num": 67,
+    "id": "l07.q5",
+    "q": "Which two statements about 'similar organizations' recommendations are correct?",
+    "opts": [
+      [
+        "A",
+        "They do not include custom tables or multi-source tables such as Syslog"
+      ],
+      [
+        "B",
+        "Every workspace receives them daily"
+      ],
+      [
+        "C",
+        "The models do not access the content of customer logs"
+      ],
+      [
+        "D",
+        "They recommend deleting tables other organizations do not use"
+      ]
+    ],
+    "ans": "AC",
+    "topic": "Manage a Security Operations Environment"
+  },
+  {
+    "num": 68,
+    "id": "l08.q1",
+    "q": "You need the built-in Windows security analytics rules, including NRT rules, to work without modification on events from your domain controllers. The domain controllers can run an agent. Which connector do you use?",
+    "opts": [
+      [
+        "A",
+        "Syslog via AMA"
+      ],
+      [
+        "B",
+        "Windows Security Events via AMA"
+      ],
+      [
+        "C",
+        "Windows Forwarded Events"
+      ],
+      [
+        "D",
+        "Common Event Format (CEF) via AMA"
+      ]
+    ],
+    "ans": "B",
+    "topic": "Manage a Security Operations Environment"
+  },
+  {
+    "num": 69,
+    "id": "l08.q2",
+    "q": "Which XPath expression collects all success and failure Security events except successful logons (event ID 4624)?\n\nA  Security!*[System[(band(Keywords,13510798882111488)) and (EventID != 4624)]]\nB  Security!*[System[contains(EventID,'4624')]]\nC  System!*[System[EventID=4624]]\nD  Security!*[EventID NOT IN (4624)]",
+    "opts": [
+      [
+        "A",
+        "D"
+      ],
+      [
+        "B",
+        "A"
+      ],
+      [
+        "C",
+        "C"
+      ],
+      [
+        "D",
+        "B"
+      ]
+    ],
+    "ans": "B",
+    "topic": "Manage a Security Operations Environment"
+  },
+  {
+    "num": 70,
+    "id": "l08.q3",
+    "q": "You are planning Windows Event Forwarding into Microsoft Sentinel. Which two statements are correct?",
+    "opts": [
+      [
+        "A",
+        "Forwarded Security log events are written to SecurityEvent"
+      ],
+      [
+        "B",
+        "The Azure Monitor Agent must be installed on every source computer"
+      ],
+      [
+        "C",
+        "Forwarded Security log events are written to the WindowsEvent table"
+      ],
+      [
+        "D",
+        "The Azure Monitor Agent must be installed on the Windows Event Collector machine"
+      ]
+    ],
+    "ans": "CD",
+    "topic": "Manage a Security Operations Environment"
+  },
+  {
+    "num": 71,
+    "id": "l08.q4",
+    "q": "A physical Windows Server 2022 machine in your datacenter does not appear in the list of resources when you create a data collection rule from the Windows Security Events via AMA connector. What is the cause?",
+    "opts": [
+      [
+        "A",
+        "Azure Arc is not installed and enabled on the server"
+      ],
+      [
+        "B",
+        "The server must be a domain controller"
+      ],
+      [
+        "C",
+        "The server needs the legacy Log Analytics agent first"
+      ],
+      [
+        "D",
+        "The Minimal event set must be selected first"
+      ]
+    ],
+    "ans": "A",
+    "topic": "Manage a Security Operations Environment"
+  },
+  {
+    "num": 72,
+    "id": "l08.q6",
+    "q": "After migrating servers to the Azure Monitor Agent, you see every security event twice and ingestion has doubled. What should you do?",
+    "opts": [
+      [
+        "A",
+        "Create a second DCR that excludes all events"
+      ],
+      [
+        "B",
+        "On the legacy Security Events connector, set the events to stream to None"
+      ],
+      [
+        "C",
+        "Disable Azure Arc on the servers"
+      ],
+      [
+        "D",
+        "Move SecurityEvent to the Data lake tier"
+      ]
+    ],
+    "ans": "B",
+    "topic": "Manage a Security Operations Environment"
+  },
+  {
+    "num": 73,
+    "id": "l09.q1",
+    "q": "A security appliance sends events in Common Event Format to a Linux log forwarder that runs the Azure Monitor Agent with the CEF via AMA connector. Which table do you query?",
+    "opts": [
+      [
+        "A",
+        "SecurityEvent"
+      ],
+      [
+        "B",
+        "CommonSecurityLog"
+      ],
+      [
+        "C",
+        "AzureActivity"
+      ],
+      [
+        "D",
+        "Syslog"
+      ]
+    ],
+    "ans": "B",
+    "topic": "Manage a Security Operations Environment"
+  },
+  {
+    "num": 74,
+    "id": "l09.q3",
+    "q": "You assign the Azure Activity connector's policy to a management group that contains 30 existing subscriptions. A week later, AzureActivity contains events only from one subscription created after the assignment. What did you omit?",
+    "opts": [
+      [
+        "A",
+        "Creating a remediation task"
+      ],
+      [
+        "B",
+        "Installing the Azure Monitor Agent on a forwarder"
+      ],
+      [
+        "C",
+        "Creating a custom table"
+      ],
+      [
+        "D",
+        "Granting Microsoft Sentinel Automation Contributor"
+      ]
+    ],
+    "ans": "A",
+    "topic": "Manage a Security Operations Environment"
+  },
+  {
+    "num": 75,
+    "id": "l09.q5",
+    "q": "You will send JSON records from an application to a new custom table through the Logs Ingestion API. Which two statements are correct?",
+    "opts": [
+      [
+        "A",
+        "The table name can be anything, with no required suffix"
+      ],
+      [
+        "B",
+        "The table must exist in the workspace before data is sent"
+      ],
+      [
+        "C",
+        "A data collection rule defines the incoming stream and routes it to the table"
+      ],
+      [
+        "D",
+        "A transformation is written in XPath"
+      ]
+    ],
+    "ans": "BC",
+    "topic": "Manage a Security Operations Environment"
+  },
+  {
+    "num": 76,
+    "id": "l09.q6",
+    "q": "An analytics rule you wrote two years ago matches firewall logs against the ThreatIntelligenceIndicator table and no longer produces matches. What is the most likely reason?",
+    "opts": [
+      [
+        "A",
+        "TAXII connectors only support TAXII 1.0"
+      ],
+      [
+        "B",
+        "Threat intelligence can no longer be used in analytics rules"
+      ],
+      [
+        "C",
+        "Sentinel stopped ingesting into the legacy table; indicators are now in ThreatIntelIndicators"
+      ],
+      [
+        "D",
+        "Indicators are stored only in the XDR default tier"
+      ]
+    ],
+    "ans": "C",
+    "topic": "Manage a Security Operations Environment"
+  },
+  {
+    "num": 77,
+    "id": "l10.q1",
+    "q": "You are turning this query into a custom detection rule. The wizard reports that it cannot identify the event that triggered the alert. What should you change?\n\nDeviceEvents\n| where ActionType == \"AntivirusDetection\"\n| summarize count() by DeviceId\n| where count_ > 5",
+    "opts": [
+      [
+        "A",
+        "Change the summarize to summarize (Timestamp, ReportId)=arg_max(Timestamp, ReportId), count() by DeviceId"
+      ],
+      [
+        "B",
+        "Replace summarize with distinct DeviceId"
+      ],
+      [
+        "C",
+        "Add | take 150 at the end"
+      ],
+      [
+        "D",
+        "Join the result to AlertInfo"
+      ]
+    ],
+    "ans": "A",
+    "topic": "Manage a Security Operations Environment"
+  },
+  {
+    "num": 78,
+    "id": "l10.q2",
+    "q": "A custom detection that queries Defender for Endpoint data is set to run every 3 hours. How much data does each run examine?",
+    "opts": [
+      [
+        "A",
+        "The past 30 days"
+      ],
+      [
+        "B",
+        "The past 12 hours"
+      ],
+      [
+        "C",
+        "The past 3 hours"
+      ],
+      [
+        "D",
+        "The past 48 hours"
+      ]
+    ],
+    "ans": "B",
+    "topic": "Manage a Security Operations Environment"
+  },
+  {
+    "num": 79,
+    "id": "l10.q3",
+    "q": "Which two queries can run with Continuous (NRT) frequency?\n\n// A\nDeviceProcessEvents | where FileName =~ \"psexec.exe\"\n\n// B\nDeviceProcessEvents | join DeviceNetworkEvents on DeviceId\n\n// C\nSigninLogs | where ResultType == \"50126\"\n\n// D\nunion DeviceFileEvents, DeviceRegistryEvents | where ActionType has \"Created\"",
+    "opts": [
+      [
+        "A",
+        "Query B"
+      ],
+      [
+        "B",
+        "Query D"
+      ],
+      [
+        "C",
+        "Query A"
+      ],
+      [
+        "D",
+        "Query C"
+      ]
+    ],
+    "ans": "CD",
+    "topic": "Manage a Security Operations Environment"
+  },
+  {
+    "num": 80,
+    "id": "l10.q4",
+    "q": "You need to stop a custom detection rule from running during a migration weekend and resume it afterwards with its history intact. What do you do?",
+    "opts": [
+      [
+        "A",
+        "Delete the rule and recreate it on Monday"
+      ],
+      [
+        "B",
+        "Create an alert tuning rule that hides its alerts"
+      ],
+      [
+        "C",
+        "Change the frequency to every 24 hours"
+      ],
+      [
+        "D",
+        "Turn off the rule, then turn it on again afterwards"
+      ]
+    ],
+    "ans": "D",
+    "topic": "Manage a Security Operations Environment"
+  },
+  {
+    "num": 81,
+    "id": "l10.q5",
+    "q": "A user holds manage permissions for Microsoft Defender for Office 365 only. Which custom detection can they create?",
+    "opts": [
+      [
+        "A",
+        "A rule that queries SigninLogs in Microsoft Sentinel"
+      ],
+      [
+        "B",
+        "A rule that queries EmailEvents"
+      ],
+      [
+        "C",
+        "A rule that queries DeviceProcessEvents"
+      ],
+      [
+        "D",
+        "A rule that queries IdentityLogonEvents"
+      ]
+    ],
+    "ans": "B",
+    "topic": "Manage a Security Operations Environment"
+  },
+  {
+    "num": 82,
+    "id": "l11.q1",
+    "q": "You want Microsoft Sentinel to alert when your firewall's CEF logs show a connection to an IP address that Microsoft has identified as malicious, without importing and maintaining an indicator feed yourself. Which rule do you enable?",
+    "opts": [
+      [
+        "A",
+        "An ML behavior analytics rule"
+      ],
+      [
+        "B",
+        "The Microsoft Threat Intelligence Analytics rule"
+      ],
+      [
+        "C",
+        "A scheduled rule joining CommonSecurityLog to a watchlist"
+      ],
+      [
+        "D",
+        "An anomaly rule"
+      ]
+    ],
+    "ans": "B",
+    "topic": "Manage a Security Operations Environment"
+  },
+  {
+    "num": 83,
+    "id": "l11.q2",
+    "q": "A scheduled rule is configured as shown. Its query returns 400 rows in one run. How many alerts are generated?\n\nRun query every:      1 hour\nLookup data from:     last 1 hour\nAlert threshold:      Is greater than 0\nEvent grouping:       Trigger an alert for each event",
+    "opts": [
+      [
+        "A",
+        "400"
+      ],
+      [
+        "B",
+        "1"
+      ],
+      [
+        "C",
+        "0, because the limit was exceeded"
+      ],
+      [
+        "D",
+        "150: 149 individual alerts and one that summarizes the entire set"
+      ]
+    ],
+    "ans": "D",
+    "topic": "Manage a Security Operations Environment"
+  },
+  {
+    "num": 84,
+    "id": "l11.q3",
+    "q": "Your organization onboards Microsoft Sentinel to the Microsoft Defender portal. Which two statements are true afterwards?",
+    "opts": [
+      [
+        "A",
+        "Microsoft security incident creation rules are automatically disabled"
+      ],
+      [
+        "B",
+        "Scheduled rules stop running"
+      ],
+      [
+        "C",
+        "A scheduled rule must keep incident creation Enabled for Defender XDR to create incidents from its alerts"
+      ],
+      [
+        "D",
+        "Closed incidents can be reopened by new alerts through the rule's setting"
+      ]
+    ],
+    "ans": "AC",
+    "topic": "Manage a Security Operations Environment"
+  },
+  {
+    "num": 85,
+    "id": "l11.q4",
+    "q": "On the MITRE ATT&CK page you want to know how much your coverage would improve if you enabled the analytics rule templates that are available but not yet configured. What do you use?",
+    "opts": [
+      [
+        "A",
+        "The Simulated rules menu"
+      ],
+      [
+        "B",
+        "The Anomalies tab on the Analytics page"
+      ],
+      [
+        "C",
+        "Results simulation in the analytics rule wizard"
+      ],
+      [
+        "D",
+        "The Usage table"
+      ]
+    ],
+    "ans": "A",
+    "topic": "Manage a Security Operations Environment"
+  },
+  {
+    "num": 86,
+    "id": "l11.q5",
+    "q": "An analyst enables a built-in anomaly rule and reports a week later that it 'does not work' because no alerts or incidents appeared. What is the explanation?",
+    "opts": [
+      [
+        "A",
+        "Anomaly rules only work in the Data lake tier"
+      ],
+      [
+        "B",
+        "Anomaly rules must be scheduled manually"
+      ],
+      [
+        "C",
+        "Anomaly rules record results in the Anomalies table and do not generate alerts"
+      ],
+      [
+        "D",
+        "Anomaly rules require Flighting mode to produce output"
+      ]
+    ],
+    "ans": "C",
+    "topic": "Manage a Security Operations Environment"
+  },
+  {
+    "num": 87,
+    "id": "l12.q1",
+    "q": "You must remove a confirmed phishing message from 30 mailboxes so that users cannot recover it themselves, while administrators still can if it proves to be a mistake. Which action do you choose?",
+    "opts": [
+      [
+        "A",
+        "Move to junk folder"
+      ],
+      [
+        "B",
+        "Move to deleted items"
+      ],
+      [
+        "C",
+        "Soft delete"
+      ],
+      [
+        "D",
+        "Hard delete"
+      ]
+    ],
+    "ans": "D",
+    "topic": "Respond to Security Incidents"
+  },
+  {
+    "num": 88,
+    "id": "l12.q2",
+    "q": "After you submit a remediation from Threat Explorer, where do you confirm how many messages were successfully removed and how many failed?",
+    "opts": [
+      [
+        "A",
+        "The Tenant Allow/Block List"
+      ],
+      [
+        "B",
+        "The Microsoft Sentinel Automation page"
+      ],
+      [
+        "C",
+        "Action center, History tab, in the remediation's action logs"
+      ],
+      [
+        "D",
+        "Settings > Endpoints > Automation uploads"
+      ]
+    ],
+    "ans": "C",
+    "topic": "Respond to Security Incidents"
+  },
+  {
+    "num": 89,
+    "id": "l12.q3",
+    "q": "A remediation reports some messages as not actionable. Which two locations explain that?",
+    "opts": [
+      [
+        "A",
+        "The message was already hard-deleted"
+      ],
+      [
+        "B",
+        "The message was delivered to an on-premises or external mailbox"
+      ],
+      [
+        "C",
+        "The message is in the Junk Email folder"
+      ],
+      [
+        "D",
+        "The message is in the Inbox"
+      ]
+    ],
+    "ans": "AB",
+    "topic": "Respond to Security Incidents"
+  },
+  {
+    "num": 90,
+    "id": "l12.q4",
+    "q": "Your SOC expects Microsoft Purview DLP alerts to appear as incidents in the Defender portal, but the queue shows none even though DLP policies are matching. What should you check first?",
+    "opts": [
+      [
+        "A",
+        "Whether Threat Explorer retention has expired"
+      ],
+      [
+        "B",
+        "Whether the built-in alert tuning rule that sets DLP signals as behaviors is enabled"
+      ],
+      [
+        "C",
+        "Whether Defender for Endpoint EDR in block mode is on"
+      ],
+      [
+        "D",
+        "Whether the SecurityEvent table is in the Analytics tier"
+      ]
+    ],
+    "ans": "B",
+    "topic": "Respond to Security Incidents"
+  },
+  {
+    "num": 91,
+    "id": "l12.q5",
+    "q": "You want to query enriched events about user activities that violated Microsoft Purview policies, as part of an insider risk investigation in advanced hunting. Which table do you use?",
+    "opts": [
+      [
+        "A",
+        "DeviceEvents"
+      ],
+      [
+        "B",
+        "DataSecurityEvents"
+      ],
+      [
+        "C",
+        "AzureActivity"
+      ],
+      [
+        "D",
+        "EmailEvents"
+      ]
+    ],
+    "ans": "B",
+    "topic": "Respond to Security Incidents"
+  },
+  {
+    "num": 92,
+    "id": "l13.q1",
+    "q": "A colleague reports that a Defender for Cloud alert they saw in the Azure portal is missing from the Defender portal alert queue, although the integration is enabled. What is the most likely reason?",
+    "opts": [
+      [
+        "A",
+        "Defender for Cloud alerts never appear in the Defender portal"
+      ],
+      [
+        "B",
+        "The alert has informational severity"
+      ],
+      [
+        "C",
+        "The resource is in Amazon Web Services"
+      ],
+      [
+        "D",
+        "The alert is older than 24 hours"
+      ]
+    ],
+    "ans": "B",
+    "topic": "Respond to Security Incidents"
+  },
+  {
+    "num": 93,
+    "id": "l13.q2",
+    "q": "Defender for Cloud Apps alerts on an unusual number of file downloads by a user. You confirm that the user's OneDrive client was syncing with an approved external backup. How should you classify and handle the alert?",
+    "opts": [
+      [
+        "A",
+        "False positive (software sync): dismiss the alert"
+      ],
+      [
+        "B",
+        "Leave the alert open until the learning period ends"
+      ],
+      [
+        "C",
+        "True positive: suspend the user and reset the password"
+      ],
+      [
+        "D",
+        "True positive: ban OneDrive as an OAuth app"
+      ]
+    ],
+    "ans": "A",
+    "topic": "Respond to Security Incidents"
+  },
+  {
+    "num": 94,
+    "id": "l13.q3",
+    "q": "An app governance alert reports that a third-party OAuth app with suspicious scopes read users' mail and created an inbox rule forwarding to an external address. You confirm it is a true positive. Which two actions are part of the recommended response?",
+    "opts": [
+      [
+        "A",
+        "Dismiss the alert as a benign true positive"
+      ],
+      [
+        "B",
+        "Add the external address to an allow list"
+      ],
+      [
+        "C",
+        "Remove the inbox rule and reset the password"
+      ],
+      [
+        "D",
+        "Disable and remove the app"
+      ]
+    ],
+    "ans": "CD",
+    "topic": "Respond to Security Incidents"
+  },
+  {
+    "num": 95,
+    "id": "l13.q4",
+    "q": "After banning a malicious OAuth app, you need to determine which mailboxes and files it accessed. Which advanced hunting table do you query?",
+    "opts": [
+      [
+        "A",
+        "CloudAppEvents"
+      ],
+      [
+        "B",
+        "SecurityEvent"
+      ],
+      [
+        "C",
+        "DeviceProcessEvents"
+      ],
+      [
+        "D",
+        "Syslog"
+      ]
+    ],
+    "ans": "A",
+    "topic": "Respond to Security Incidents"
+  },
+  {
+    "num": 96,
+    "id": "l13.q5",
+    "q": "You close a Defender for Cloud alert as a true positive in the Defender portal. What happens to the alert in Defender for Cloud?",
+    "opts": [
+      [
+        "A",
+        "Nothing; it must be closed separately"
+      ],
+      [
+        "B",
+        "Its status is synchronized"
+      ],
+      [
+        "C",
+        "It is deleted immediately"
+      ],
+      [
+        "D",
+        "It is converted to a behavior"
+      ]
+    ],
+    "ans": "B",
+    "topic": "Respond to Security Incidents"
+  },
+  {
+    "num": 97,
+    "id": "l14.q1",
+    "q": "After investigating a risky user, you find clear evidence the account was used by an attacker. No risk-based Conditional Access policy was triggered. You select Confirm compromised. What else must you do?",
+    "opts": [
+      [
+        "A",
+        "Nothing; confirming compromise resets the password automatically"
+      ],
+      [
+        "B",
+        "Dismiss the user risk"
+      ],
+      [
+        "C",
+        "Request a password change and revoke refresh tokens, blocking the user if the attacker can control their authentication"
+      ],
+      [
+        "D",
+        "Delete the user account"
+      ]
+    ],
+    "ans": "C",
+    "topic": "Respond to Security Incidents"
+  },
+  {
+    "num": 98,
+    "id": "l14.q2",
+    "q": "Which statement about Dismiss user risk is correct?",
+    "opts": [
+      [
+        "A",
+        "It blocks the user until an administrator unblocks them"
+      ],
+      [
+        "B",
+        "It changes the risk state to Dismissed without changing the user's password"
+      ],
+      [
+        "C",
+        "It revokes all refresh tokens"
+      ],
+      [
+        "D",
+        "It forces a secure password change at next sign-in"
+      ]
+    ],
+    "ans": "B",
+    "topic": "Respond to Security Incidents"
+  },
+  {
+    "num": 99,
+    "id": "l14.q4",
+    "q": "A Defender for Identity alert states that a Kerberos ticket issued to an account on WKS-014 was reused on SRV-FILE01. Which attack does this describe?",
+    "opts": [
+      [
+        "A",
+        "Pass-the-ticket"
+      ],
+      [
+        "B",
+        "Password spray"
+      ],
+      [
+        "C",
+        "Impossible travel"
+      ],
+      [
+        "D",
+        "Phishing"
+      ]
+    ],
+    "ans": "A",
+    "topic": "Respond to Security Incidents"
+  },
+  {
+    "num": 100,
+    "id": "l14.q5",
+    "q": "You try to disable a compromised on-premises Active Directory account from the identity page, and the action fails. Which two things should you verify?",
+    "opts": [
+      [
+        "A",
+        "The device group automation level is Full"
+      ],
+      [
+        "B",
+        "The account has a Microsoft Defender for Office 365 Plan 2 license"
+      ],
+      [
+        "C",
+        "A Defender for Identity sensor is deployed on the domain controller where the account is to be disabled"
+      ],
+      [
+        "D",
+        "The Defender for Identity action account has the required permissions, or default LocalSystem impersonation is in place"
+      ]
+    ],
+    "ans": "CD",
+    "topic": "Respond to Security Incidents"
+  },
+  {
+    "num": 101,
+    "id": "l14.q6",
+    "q": "You open a Defender for Identity alert and cannot find the chronological alert story you expected. What explains this?",
+    "opts": [
+      [
+        "A",
+        "The account is excluded from attack disruption"
+      ],
+      [
+        "B",
+        "The alert has been resolved"
+      ],
+      [
+        "C",
+        "Alert stories require Microsoft Sentinel"
+      ],
+      [
+        "D",
+        "The alert story is only shown for alerts that use the classic Defender for Identity structure"
+      ]
+    ],
+    "ans": "D",
+    "topic": "Respond to Security Incidents"
+  },
+  {
+    "num": 102,
+    "id": "l15.q1",
+    "q": "Your organization has two Microsoft Sentinel workspaces onboarded to the Defender portal. An analytics rule in the secondary workspace raises an alert about the same user as a Defender for Endpoint alert, but they are in different incidents. Why?",
+    "opts": [
+      [
+        "A",
+        "The incident queue only shows one alert per user"
+      ],
+      [
+        "B",
+        "The user has no Defender for Office 365 license"
+      ],
+      [
+        "C",
+        "Alerts from secondary workspaces are not correlated with Defender alerts"
+      ],
+      [
+        "D",
+        "Sentinel alerts can never be in the same incident as Defender alerts"
+      ]
+    ],
+    "ans": "C",
+    "topic": "Respond to Security Incidents"
+  },
+  {
+    "num": 103,
+    "id": "l15.q3",
+    "q": "Which query result is the strongest indication of lateral movement?\n\nA  DeviceLogonEvents: svc-backup, LogonType Network, LogonSuccess on srv-file01, srv-dc01 and srv-sql02, all with RemoteDeviceName wks-014, within 12 minutes\nB  DeviceLogonEvents: ben.ortiz, LogonType Interactive, LogonSuccess on wks-022 at 08:00\nC  EmailEvents: one message delivered to four recipients\nD  SigninLogs: one user, ResultType 0, from the office IP range",
+    "opts": [
+      [
+        "A",
+        "A"
+      ],
+      [
+        "B",
+        "D"
+      ],
+      [
+        "C",
+        "B"
+      ],
+      [
+        "D",
+        "C"
+      ]
+    ],
+    "ans": "A",
+    "topic": "Respond to Security Incidents"
+  },
+  {
+    "num": 104,
+    "id": "l15.q4",
+    "q": "Your SOC wants every incident case to record a 'Business unit affected' value before it can be worked. What do you configure?",
+    "opts": [
+      [
+        "A",
+        "An alert tuning rule"
+      ],
+      [
+        "B",
+        "A data collection rule"
+      ],
+      [
+        "C",
+        "A required custom field in the incident case template"
+      ],
+      [
+        "D",
+        "A device group"
+      ]
+    ],
+    "ans": "C",
+    "topic": "Respond to Security Incidents"
+  },
+  {
+    "num": 105,
+    "id": "l15.q5",
+    "q": "Which two statements about case tasks are correct?",
+    "opts": [
+      [
+        "A",
+        "When closing a task you should add closing notes documenting the outcome"
+      ],
+      [
+        "B",
+        "Tasks automatically execute response actions"
+      ],
+      [
+        "C",
+        "Tasks are available only for generic cases"
+      ],
+      [
+        "D",
+        "A task can have an assigned user, priority, status and due date"
+      ]
+    ],
+    "ans": "AD",
+    "topic": "Respond to Security Incidents"
+  },
+  {
+    "num": 106,
+    "id": "l15.q6",
+    "q": "Copilot's guided response for an incident recommends isolating a device. What is the correct way to proceed?",
+    "opts": [
+      [
+        "A",
+        "Delete the incident and create a generic case"
+      ],
+      [
+        "B",
+        "Ignore it; guided responses are only for classification"
+      ],
+      [
+        "C",
+        "Nothing more is needed; Copilot has already isolated the device"
+      ],
+      [
+        "D",
+        "Verify the recommendation against the evidence, then apply the isolate action if appropriate"
+      ]
+    ],
+    "ans": "D",
+    "topic": "Respond to Security Incidents"
+  },
+  {
+    "num": 107,
+    "id": "l16.q1",
+    "q": "While reviewing a device timeline you want to mark the six events that make up the attack and then view and export only those. Which feature do you use?",
+    "opts": [
+      [
+        "A",
+        "Device tags"
+      ],
+      [
+        "B",
+        "Event flagging, then the Flagged events filter"
+      ],
+      [
+        "C",
+        "Alert tuning"
+      ],
+      [
+        "D",
+        "Automation folder exclusions"
+      ]
+    ],
+    "ans": "B",
+    "topic": "Respond to Security Incidents"
+  },
+  {
+    "num": 108,
+    "id": "l16.q2",
+    "q": "You need a forensic snapshot of a compromised laptop's state to hand to an external incident response firm, without opening an interactive session. Which action do you use?",
+    "opts": [
+      [
+        "A",
+        "Collect investigation package"
+      ],
+      [
+        "B",
+        "Run antivirus scan"
+      ],
+      [
+        "C",
+        "Restrict app execution"
+      ],
+      [
+        "D",
+        "Policy sync"
+      ]
+    ],
+    "ans": "A",
+    "topic": "Respond to Security Incidents"
+  },
+  {
+    "num": 109,
+    "id": "l16.q4",
+    "q": "Your organization has Defender for Endpoint Plan 1 only. Which two response actions are available?",
+    "opts": [
+      [
+        "A",
+        "Run antivirus scan"
+      ],
+      [
+        "B",
+        "Collect investigation package"
+      ],
+      [
+        "C",
+        "Isolate device"
+      ],
+      [
+        "D",
+        "Initiate live response session"
+      ]
+    ],
+    "ans": "AC",
+    "topic": "Respond to Security Incidents"
+  },
+  {
+    "num": 110,
+    "id": "l16.q5",
+    "q": "You confirm that a portable executable is malicious and want to prevent it running on any device, including ones where it has not yet appeared. What do you do?",
+    "opts": [
+      [
+        "A",
+        "Collect an investigation package"
+      ],
+      [
+        "B",
+        "Add an indicator for the file hash with a block action"
+      ],
+      [
+        "C",
+        "Create a device group"
+      ],
+      [
+        "D",
+        "Flag the event in the timeline"
+      ]
+    ],
+    "ans": "B",
+    "topic": "Respond to Security Incidents"
+  },
+  {
+    "num": 111,
+    "id": "l16.q7",
+    "q": "In a disrupted incident, the Action center shows the Isolate device action for a server with status Skipped. What does this tell you?",
+    "opts": [
+      [
+        "A",
+        "The server is excluded from that automated action and was not isolated"
+      ],
+      [
+        "B",
+        "The server was isolated and then released"
+      ],
+      [
+        "C",
+        "The server is not onboarded to Defender for Endpoint"
+      ],
+      [
+        "D",
+        "The server is clean"
+      ]
+    ],
+    "ans": "A",
+    "topic": "Respond to Security Incidents"
+  },
+  {
+    "num": 112,
+    "id": "l17.q1",
+    "q": "A user with a Microsoft 365 E3 licence performed a suspicious SharePoint download seven months ago. No audit log retention policies exist. Can you find the audit record today?",
+    "opts": [
+      [
+        "A",
+        "Yes. All audit records are kept for 10 years"
+      ],
+      [
+        "B",
+        "Yes, if you create a retention policy now"
+      ],
+      [
+        "C",
+        "No. Without Audit (Premium) licensing or a retention policy, the record was kept for 180 days"
+      ],
+      [
+        "D",
+        "Yes. SharePoint records are always kept for one year"
+      ]
+    ],
+    "ans": "C",
+    "topic": "Respond to Security Incidents"
+  },
+  {
+    "num": 113,
+    "id": "l17.q2",
+    "q": "Which two capabilities are available only with Audit (Premium)?",
+    "opts": [
+      [
+        "A",
+        "Export of audit records to CSV"
+      ],
+      [
+        "B",
+        "Audit log retention policies"
+      ],
+      [
+        "C",
+        "Intelligent insights"
+      ],
+      [
+        "D",
+        "The Audit search tool in the Microsoft Purview portal"
+      ]
+    ],
+    "ans": "BC",
+    "topic": "Respond to Security Incidents"
+  },
+  {
+    "num": 114,
+    "id": "l17.q3",
+    "q": "You run this eDiscovery query and get thousands of unrelated results. What is wrong?\n\nfrom:\"Sara Davis\" subject:reorganization",
+    "opts": [
+      [
+        "A",
+        "The space between the two expressions is treated as OR"
+      ],
+      [
+        "B",
+        "Quotation marks are not supported"
+      ],
+      [
+        "C",
+        "The subject property is not searchable"
+      ],
+      [
+        "D",
+        "Display names cannot be used with the from property"
+      ]
+    ],
+    "ans": "A",
+    "topic": "Respond to Security Incidents"
+  },
+  {
+    "num": 115,
+    "id": "l17.q4",
+    "q": "Before exporting the results of a content search to the legal team, you want to confirm that the query is returning the intended messages without exporting everything. What do you use?",
+    "opts": [
+      [
+        "A",
+        "Search samples"
+      ],
+      [
+        "B",
+        "A diagnostic setting"
+      ],
+      [
+        "C",
+        "Event flagging"
+      ],
+      [
+        "D",
+        "An audit log retention policy"
+      ]
+    ],
+    "ans": "A",
+    "topic": "Respond to Security Incidents"
+  },
+  {
+    "num": 116,
+    "id": "l17.q5",
+    "q": "You want to know which Microsoft Graph endpoints an application called using a compromised user's token. Which data source do you query?",
+    "opts": [
+      [
+        "A",
+        "A content search"
+      ],
+      [
+        "B",
+        "SigninLogs only"
+      ],
+      [
+        "C",
+        "MicrosoftGraphActivityLogs in the Log Analytics workspace"
+      ],
+      [
+        "D",
+        "The device timeline"
+      ]
+    ],
+    "ans": "C",
+    "topic": "Respond to Security Incidents"
+  },
+  {
+    "num": 117,
+    "id": "l17.q6",
+    "q": "What does this query return?\n\nMicrosoftGraphActivityLogs\n| where TimeGenerated >= ago(3d)\n| where ResponseStatusCode == 401 or ResponseStatusCode == 403\n| where RequestUri contains \"/groups\"\n| summarize UniqueRequests = count_distinct(RequestId) by AppId, ServicePrincipalId, UserId\n| sort by UniqueRequests desc\n| limit 20",
+    "opts": [
+      [
+        "A",
+        "The 20 most recently created groups"
+      ],
+      [
+        "B",
+        "The 20 users who signed in most often"
+      ],
+      [
+        "C",
+        "The top 20 entities whose requests to groups resources failed authorization in the last three days"
+      ],
+      [
+        "D",
+        "All successful group membership changes"
+      ]
+    ],
+    "ans": "C",
+    "topic": "Respond to Security Incidents"
+  },
+  {
+    "num": 118,
+    "id": "l18.q2",
+    "q": "You are hunting for a password spray against Microsoft Entra accounts and need non-interactive sign-ins as well as interactive ones, in the Defender XDR schema. Which table do you use?",
+    "opts": [
+      [
+        "A",
+        "IdentityLogonEvents"
+      ],
+      [
+        "B",
+        "IdentityQueryEvents"
+      ],
+      [
+        "C",
+        "DeviceLogonEvents"
+      ],
+      [
+        "D",
+        "AADSignInEventsBeta"
+      ]
+    ],
+    "ans": "D",
+    "topic": "Perform Threat Hunting"
+  },
+  {
+    "num": 119,
+    "id": "l18.q3",
+    "q": "What does this query identify?\n\nSigninLogs\n| where TimeGenerated > ago(1d)\n| where ResultType != \"0\"\n| summarize Failures = count(), Users = dcount(UserPrincipalName) by IPAddress\n| where Users >= 5",
+    "opts": [
+      [
+        "A",
+        "IP addresses with failed sign-ins for five or more distinct users in the last day"
+      ],
+      [
+        "B",
+        "Users with five or more failed sign-ins"
+      ],
+      [
+        "C",
+        "IP addresses with five or more successful sign-ins"
+      ],
+      [
+        "D",
+        "The five most recent failed sign-ins"
+      ]
+    ],
+    "ans": "A",
+    "topic": "Perform Threat Hunting"
+  },
+  {
+    "num": 120,
+    "id": "l18.q4",
+    "q": "This query fails. Why?\n\nDeviceLogonEvents\n| summarize Devices = dcount(DeviceName) by AccountName\n| where LogonType == \"Network\"",
+    "opts": [
+      [
+        "A",
+        "where cannot follow summarize"
+      ],
+      [
+        "B",
+        "DeviceLogonEvents has no AccountName column"
+      ],
+      [
+        "C",
+        "dcount cannot be used with by"
+      ],
+      [
+        "D",
+        "LogonType no longer exists after summarize"
+      ]
+    ],
+    "ans": "D",
+    "topic": "Perform Threat Hunting"
+  },
+  {
+    "num": 121,
+    "id": "l18.q5",
+    "q": "Which two changes make an advanced hunting query more efficient, according to Microsoft's guidance?",
+    "opts": [
+      [
+        "A",
+        "Replace == with =~ on every comparison"
+      ],
+      [
+        "B",
+        "Apply the time filter immediately after the table"
+      ],
+      [
+        "C",
+        "Replace contains with has when matching a whole term"
+      ],
+      [
+        "D",
+        "Use search * so no table is missed"
+      ]
+    ],
+    "ans": "BC",
+    "topic": "Perform Threat Hunting"
+  },
+  {
+    "num": 122,
+    "id": "l18.q7",
+    "q": "Advanced hunting returns: \"You have exceeded processing resources allocated to this tenant.\" What has happened?",
+    "opts": [
+      [
+        "A",
+        "Your account lacks the role to run queries"
+      ],
+      [
+        "B",
+        "Queries in the tenant used 100 percent of the allocated CPU quota, and queries are blocked until the next cycle"
+      ],
+      [
+        "C",
+        "The table does not exist"
+      ],
+      [
+        "D",
+        "The query contains a syntax error"
+      ]
+    ],
+    "ans": "B",
+    "topic": "Perform Threat Hunting"
+  },
+  {
+    "num": 123,
+    "id": "l18.q8",
+    "q": "What is the purpose of the let statement in this query?\n\nlet phished = EmailEvents\n    | where SenderFromAddress == \"billing@invoice-portal.example\"\n    | distinct RecipientEmailAddress;\nSigninLogs\n| where UserPrincipalName in (phished)",
+    "opts": [
+      [
+        "A",
+        "It joins the two tables on all columns"
+      ],
+      [
+        "B",
+        "It deletes matching email"
+      ],
+      [
+        "C",
+        "It names a sub-query whose results are used as a list of recipients to filter sign-ins"
+      ],
+      [
+        "D",
+        "It creates a permanent table called phished"
+      ]
+    ],
+    "ans": "C",
+    "topic": "Perform Threat Hunting"
+  },
+  {
+    "num": 124,
+    "id": "l19.q2",
+    "q": "The Recommended actions tab of a report shows every action complete. The analyst report also advises randomizing local administrator passwords. What should you conclude?",
+    "opts": [
+      [
+        "A",
+        "That mitigation may not be dynamically tracked, so it must be verified separately"
+      ],
+      [
+        "B",
+        "The report is out of date"
+      ],
+      [
+        "C",
+        "The password recommendation is already applied"
+      ],
+      [
+        "D",
+        "The organization is not affected"
+      ]
+    ],
+    "ans": "A",
+    "topic": "Perform Threat Hunting"
+  },
+  {
+    "num": 125,
+    "id": "l19.q3",
+    "q": "You want to see whether any route exists from a compromised user to a specific critical server. Which predefined hunting graph scenario fits best?",
+    "opts": [
+      [
+        "A",
+        "AS-REP roast paths to critical assets"
+      ],
+      [
+        "B",
+        "Paths between two entities"
+      ],
+      [
+        "C",
+        "Paths to domain admins"
+      ],
+      [
+        "D",
+        "Access to key vaults"
+      ]
+    ],
+    "ans": "B",
+    "topic": "Perform Threat Hunting"
+  },
+  {
+    "num": 126,
+    "id": "l19.q4",
+    "q": "What does blast radius analysis add to an incident investigation?",
+    "opts": [
+      [
+        "A",
+        "A list of the audit records for the incident"
+      ],
+      [
+        "B",
+        "An automatic isolation of every device on the path"
+      ],
+      [
+        "C",
+        "A KQL query that recreates the incident"
+      ],
+      [
+        "D",
+        "A graph of possible propagation paths from a selected node to predefined critical targets"
+      ]
+    ],
+    "ans": "D",
+    "topic": "Perform Threat Hunting"
+  },
+  {
+    "num": 127,
+    "id": "l19.q6",
+    "q": "What does this graph query return?\n\nMATCH p=(g1:EntraGroup)-[cg]->{1,8}(g2)\nWHERE g1.displayName = 'Finance-Admins'\nRETURN *",
+    "opts": [
+      [
+        "A",
+        "The first eight rows of a table called EntraGroup"
+      ],
+      [
+        "B",
+        "All users who signed in during the last eight days"
+      ],
+      [
+        "C",
+        "Paths of one to eight hops leading out from the group named Finance-Admins"
+      ],
+      [
+        "D",
+        "Exactly eight groups named Finance-Admins"
+      ]
+    ],
+    "ans": "C",
+    "topic": "Perform Threat Hunting"
+  },
+  {
+    "num": 128,
+    "id": "l19.q7",
+    "q": "You build a custom graph in an interactive notebook session and want colleagues to query it next week from the Defender portal. What must you do?",
+    "opts": [
+      [
+        "A",
+        "Nothing; interactive graphs persist for 30 days"
+      ],
+      [
+        "B",
+        "Create an analytics rule"
+      ],
+      [
+        "C",
+        "Publish a graph job to materialize the graph"
+      ],
+      [
+        "D",
+        "Export the notebook as a workbook"
+      ]
+    ],
+    "ans": "C",
+    "topic": "Perform Threat Hunting"
+  },
+  {
+    "num": 129,
+    "id": "l20.q1",
+    "q": "On the Microsoft Sentinel Hunting page, a query shows N/A in the Results column after you run all queries. What does this indicate?",
+    "opts": [
+      [
+        "A",
+        "The query returned more results than can be displayed"
+      ],
+      [
+        "B",
+        "The query is a favorite"
+      ],
+      [
+        "C",
+        "The query has a syntax error"
+      ],
+      [
+        "D",
+        "The query is not active in your environment because a required data source is missing"
+      ]
+    ],
+    "ans": "D",
+    "topic": "Perform Threat Hunting"
+  },
+  {
+    "num": 130,
+    "id": "l20.q2",
+    "q": "You want the hunting queries most likely to show new activity today. Which column do you sort by after running all queries?",
+    "opts": [
+      [
+        "A",
+        "Results delta"
+      ],
+      [
+        "B",
+        "Query name"
+      ],
+      [
+        "C",
+        "Data source"
+      ],
+      [
+        "D",
+        "Created time"
+      ]
+    ],
+    "ans": "A",
+    "topic": "Perform Threat Hunting"
+  },
+  {
+    "num": 131,
+    "id": "l20.q3",
+    "q": "You create a KQL job that writes to a new table named SprayHistory in a Sentinel workspace's analytics tier. What will the table be called?",
+    "opts": [
+      [
+        "A",
+        "SprayHistory"
+      ],
+      [
+        "B",
+        "SprayHistory_KQL_CL"
+      ],
+      [
+        "C",
+        "SprayHistory_SRCH"
+      ],
+      [
+        "D",
+        "SprayHistory_CL"
+      ]
+    ],
+    "ans": "B",
+    "topic": "Perform Threat Hunting"
+  },
+  {
+    "num": 132,
+    "id": "l20.q4",
+    "q": "Which two statements about KQL jobs in the Microsoft Sentinel data lake are correct?",
+    "opts": [
+      [
+        "A",
+        "They can write results to federated tables"
+      ],
+      [
+        "B",
+        "They can run once or on a schedule"
+      ],
+      [
+        "C",
+        "A scheduled job can start immediately on creation"
+      ],
+      [
+        "D",
+        "When appending to an existing table, the query results must match its schema"
+      ]
+    ],
+    "ans": "BD",
+    "topic": "Perform Threat Hunting"
+  },
+  {
+    "num": 133,
+    "id": "l20.q5",
+    "q": "A colleague's summary rule query begins as shown and produces very little data with a 60-minute bin. What is the problem?\n\nCommonSecurityLog\n| where TimeGenerated > ago(5m)\n| summarize count() by SourceIP, DestinationPort",
+    "opts": [
+      [
+        "A",
+        "The time filter combines with the bin, so only the overlapping period is summarized"
+      ],
+      [
+        "B",
+        "summarize is not allowed in summary rules"
+      ],
+      [
+        "C",
+        "CommonSecurityLog cannot be a source"
+      ],
+      [
+        "D",
+        "The bin size must be 5 minutes"
+      ]
+    ],
+    "ans": "A",
+    "topic": "Perform Threat Hunting"
+  },
+  {
+    "num": 134,
+    "id": "l20.q7",
+    "q": "You want to analyse a year of sign-in data in the Microsoft Sentinel data lake with PySpark. What do you use?",
+    "opts": [
+      [
+        "A",
+        "An automation rule"
+      ],
+      [
+        "B",
+        "A device timeline"
+      ],
+      [
+        "C",
+        "A workbook"
+      ],
+      [
+        "D",
+        "A Jupyter notebook in Visual Studio Code with the Microsoft Sentinel extension"
+      ]
+    ],
+    "ans": "D",
+    "topic": "Perform Threat Hunting"
+  }
+]

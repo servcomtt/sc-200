@@ -1,0 +1,522 @@
+[
+  {
+    "id": "xb.d1.01", "kind": "single", "bullet": "d1.c.2", "caseId": "case-northbridge-onboarding", "formats": ["case-study"],
+    "stem": "The warehouse's Windows servers are on-premises. What must be in place before they can be added to a data collection rule from the Windows Security Events via AMA connector?",
+    "options": [
+      { "id": "a", "text": "Azure Arc installed and enabled on each server", "why": "Non-Azure machines must be Arc-enabled before an AMA-based connector can collect from them." },
+      { "id": "b", "text": "A Linux log forwarder", "why": "Forwarders are for Syslog and CEF sources, not Windows security events." },
+      { "id": "c", "text": "A playbook with an incident trigger", "why": "Playbooks automate response and play no part in collection." },
+      { "id": "d", "text": "A summary rule", "why": "Summary rules aggregate data that has already been ingested." }
+    ],
+    "correct": ["a"],
+    "explanation": "Azure Arc must be installed and enabled on any Windows server that is not an Azure virtual machine before enabling an AMA-based connector. The agent is then installed when the rule is associated.",
+    "refs": ["sentinel-windows-connectors"]
+  },
+  {
+    "id": "xb.d1.02", "kind": "single", "bullet": "d1.c.2", "caseId": "case-northbridge-onboarding", "formats": ["case-study", "config"],
+    "stem": "To limit cost, only sign-in events should be collected from the Security log. Which Custom filter entry in the data collection rule does this?",
+    "exhibit": { "lang": "text", "code": "A  Security!*[System[EventID=4624]]\nB  *[System[EventID=4624]]!Security\nC  SecurityEvent | where EventID == 4624\nD  EventID=4624" },
+    "options": [
+      { "id": "a", "text": "A", "why": "The format is the log name, an exclamation mark, then the XPath query." },
+      { "id": "b", "text": "B", "why": "The log name must come before the exclamation mark." },
+      { "id": "c", "text": "C", "why": "That is a KQL query on the destination table, not a collection filter." },
+      { "id": "d", "text": "D", "why": "That is neither a log name nor valid XPath." }
+    ],
+    "correct": ["a"],
+    "explanation": "In a data collection rule the filter is written `LogName!XPathQuery`. It can be tested on the machine with `Get-WinEvent -LogName` and `-FilterXPath`.",
+    "refs": ["azmon-windows-events", "sentinel-windows-connectors"]
+  },
+  {
+    "id": "xb.d1.03", "kind": "single", "bullet": "d1.c.4", "caseId": "case-northbridge-onboarding", "formats": ["case-study"],
+    "stem": "How should the firewalls' CEF messages reach Microsoft Sentinel without installing anything on the firewalls?",
+    "options": [
+      { "id": "a", "text": "Send them to a Linux log forwarder running the Azure Monitor Agent, with a data collection rule from the CEF via AMA connector", "why": "The forwarder receives messages on port 514 and the agent relays them to the workspace." },
+      { "id": "b", "text": "Install the Windows Security Events solution", "why": "That collects Windows event logs, not CEF." },
+      { "id": "c", "text": "Create a diagnostic setting on the firewalls", "why": "Diagnostic settings apply to Azure resources, not on-premises appliances." },
+      { "id": "d", "text": "Upload the logs with content search", "why": "Content search finds Microsoft 365 content; it does not ingest logs." }
+    ],
+    "correct": ["a"],
+    "explanation": "Appliances that cannot run an agent send Syslog or CEF to a Linux forwarder. The installation script configures the syslog daemon and opens port 514; CEF lands in `CommonSecurityLog`.",
+    "refs": ["sentinel-cef-syslog-ama", "sentinel-cef-syslog-overview"]
+  },
+  {
+    "id": "xb.d1.04", "kind": "single", "bullet": "d1.a.11", "caseId": "case-northbridge-onboarding", "formats": ["case-study", "scenario"],
+    "stem": "The engineer builds the playbook in the automation resource group, but it is greyed out when adding the Run playbook action to the automation rule. What is needed?",
+    "options": [
+      { "id": "a", "text": "Someone with Owner or User Access Administrator on the automation resource group must grant Microsoft Sentinel permission to run playbooks there", "why": "Manage playbook permissions requires those roles on the playbook's resource group, which the engineer lacks." },
+      { "id": "b", "text": "The playbook must be recreated with an alert trigger", "why": "The rule acts on incidents; an incident trigger is correct." },
+      { "id": "c", "text": "The workspace must be removed from the Defender portal", "why": "Onboarding to the Defender portal does not block playbooks." },
+      { "id": "d", "text": "The engineer needs Microsoft Sentinel Reader", "why": "Reader is a lower privilege than they already hold." }
+    ],
+    "correct": ["a"],
+    "explanation": "Microsoft Sentinel must be granted permission on the resource group that holds the playbook, through Manage playbook permissions. Granting it needs Owner or User Access Administrator on that group.",
+    "refs": ["sentinel-run-playbooks", "sentinel-automation-rules"]
+  },
+  {
+    "id": "xb.d1.05", "kind": "single", "bullet": "d1.d.3", "caseId": "case-northbridge-onboarding", "formats": ["case-study", "config"],
+    "stem": "Which combination of scheduled rule settings gives one alert per source address and one incident for repeat alerts about the same address?",
+    "options": [
+      { "id": "a", "text": "Event grouping: trigger an alert for each event. Alert grouping: enabled, when all the entities match", "why": "Each result row (one address) raises its own alert, and alerts sharing the same entity join one incident." },
+      { "id": "b", "text": "Event grouping: group all events into a single alert. Alert grouping: disabled", "why": "All addresses would share one alert, and every alert would create a new incident." },
+      { "id": "c", "text": "Event grouping: trigger an alert for each event. Incident creation: disabled", "why": "No incidents would be created at all." },
+      { "id": "d", "text": "Alert threshold: greater than 100", "why": "A threshold changes when the rule fires, not how alerts and incidents are grouped." }
+    ],
+    "correct": ["a"],
+    "explanation": "With the query summarizing by address, an alert per event gives an alert per address. Alert grouping on matching entities, with the IP entity mapped, collects repeats into one incident.",
+    "refs": ["sentinel-create-analytics", "sentinel-scheduled-rules"]
+  },
+  {
+    "id": "xb.d1.06", "kind": "single", "bullet": "d1.d.4", "caseId": "case-northbridge-onboarding", "formats": ["case-study"],
+    "stem": "Where does the engineer produce the before-and-after view of technique coverage, including what available templates would add?",
+    "options": [
+      { "id": "a", "text": "The MITRE ATT&CK page in Microsoft Sentinel, using Simulated rules", "why": "It shows active detections per technique and can simulate coverage from templates." },
+      { "id": "b", "text": "The device timeline", "why": "That shows techniques observed on one device, not rule coverage." },
+      { "id": "c", "text": "Microsoft Purview Audit", "why": "Audit records user and admin activity." },
+      { "id": "d", "text": "The Jobs page", "why": "That lists data lake jobs." }
+    ],
+    "correct": ["a"],
+    "explanation": "Threat management > MITRE ATT&CK shows which techniques have active detections; Simulated rules shows coverage that available templates would provide.",
+    "refs": ["sentinel-mitre"]
+  },
+  {
+    "id": "xb.d1.07", "kind": "single", "bullet": "d1.d.3", "formats": ["kql"],
+    "stem": "This query is used in a scheduled analytics rule that runs every hour over the last hour. Why does it contain no time filter?",
+    "exhibit": { "lang": "kql", "code": "SigninLogs\n| where ResultType != \"0\"\n| summarize Targets = dcount(UserPrincipalName) by IPAddress\n| where Targets >= 5" },
+    "options": [
+      { "id": "a", "text": "The rule's lookback period supplies the time range", "why": "Query scheduling defines the period of data the rule examines." },
+      { "id": "b", "text": "`SigninLogs` has no time column", "why": "It has `TimeGenerated`." },
+      { "id": "c", "text": "Time filters are not allowed in KQL after `summarize`", "why": "They are simply unnecessary here; the statement about KQL is false." },
+      { "id": "d", "text": "The rule always queries all retained data", "why": "It queries the lookback window." }
+    ],
+    "correct": ["a"],
+    "explanation": "In a scheduled rule, 'look up data from the last' sets the window, so the query does not need its own time filter.",
+    "refs": ["sentinel-scheduled-rules"]
+  },
+  {
+    "id": "xb.d1.08", "kind": "order", "bullet": "d1.a.10",
+    "stem": "Put the steps for creating an automation rule that runs a playbook in order.",
+    "items": [
+      { "id": "s1", "text": "Open Configuration > Automation and select Create > Automation rule" },
+      { "id": "s2", "text": "Choose the trigger, for example When incident is created" },
+      { "id": "s3", "text": "Add conditions such as analytic rule name and severity" },
+      { "id": "s4", "text": "Add actions in order, ending with Run playbook" },
+      { "id": "s5", "text": "Set the order number and apply" }
+    ],
+    "correctOrder": ["s1", "s2", "s3", "s4", "s5"],
+    "explanation": "An automation rule is defined by its trigger, conditions and ordered actions, then positioned among other rules by its order number.",
+    "refs": ["sentinel-automation-rules"]
+  },
+  {
+    "id": "xb.d1.09", "kind": "single", "bullet": "d1.a.11", "formats": ["scenario"],
+    "stem": "A playbook with an incident trigger uses a managed identity. Its run history shows the step Add comment to incident failing with an authorization error. What should you do?",
+    "options": [
+      { "id": "a", "text": "Assign the logic app's managed identity a Microsoft Sentinel role such as Responder on the workspace", "why": "The identity needs a role that allows it to update incidents." },
+      { "id": "b", "text": "Change the trigger to a recurrence", "why": "The trigger is not the cause of an authorization failure on an action." },
+      { "id": "c", "text": "Increase the automation rule's order number", "why": "Order affects sequence between rules, not permissions." },
+      { "id": "d", "text": "Disable the analytics rule", "why": "That stops detections and does not fix the playbook." }
+    ],
+    "correct": ["a"],
+    "explanation": "A playbook's identity needs the roles its actions require. Microsoft Sentinel Responder allows managing incidents, including adding comments.",
+    "refs": ["sentinel-create-playbooks", "sentinel-playbooks"]
+  },
+  {
+    "id": "xb.d1.10", "kind": "match", "bullet": "d1.c.4",
+    "stem": "Match each source to the table its data arrives in.",
+    "left": [
+      { "id": "l1", "text": "Firewall sending CEF through a forwarder" },
+      { "id": "l2", "text": "Linux server sending plain syslog" },
+      { "id": "l3", "text": "Windows security events through the AMA connector" }
+    ],
+    "right": [
+      { "id": "r1", "text": "`CommonSecurityLog`" },
+      { "id": "r2", "text": "`Syslog`" },
+      { "id": "r3", "text": "`SecurityEvent`" }
+    ],
+    "pairs": { "l1": "r1", "l2": "r2", "l3": "r3" },
+    "explanation": "CEF messages are parsed into `CommonSecurityLog`, plain syslog goes to `Syslog`, and Windows security events to `SecurityEvent`.",
+    "refs": ["sentinel-cef-syslog-overview", "sentinel-windows-connectors"]
+  },
+  {
+    "id": "xb.d1.11", "kind": "single", "bullet": "d1.c.7", "formats": ["config"],
+    "stem": "You run this command to create a custom table and it is rejected. What is the most likely reason?",
+    "exhibit": { "lang": "azurecli", "code": "az monitor log-analytics workspace table create \\\n  --resource-group \"rg-soc\" \\\n  --workspace-name \"law-soc\" \\\n  --name \"BadgeReader\" \\\n  --plan Analytics \\\n  --columns TimeGenerated=datetime RawData=string" },
+    "options": [
+      { "id": "a", "text": "The table name lacks the `_CL` suffix", "why": "With the CLI, a custom table name must include the _CL suffix." },
+      { "id": "b", "text": "`TimeGenerated` is not allowed as a column", "why": "It is required." },
+      { "id": "c", "text": "Analytics is not a valid plan", "why": "Analytics is a valid table plan." },
+      { "id": "d", "text": "Custom tables cannot have a string column", "why": "String columns are standard." }
+    ],
+    "correct": ["a"],
+    "explanation": "When creating a custom table with the Azure CLI, `--name` must include the `_CL` suffix, and a `TimeGenerated` datetime column is required.",
+    "refs": ["azmon-custom-table"]
+  },
+  {
+    "id": "xb.d1.12", "kind": "single", "bullet": "d1.c.1", "formats": ["kql"],
+    "stem": "Twenty minutes after creating a data collection rule, you run this query. What are you checking?",
+    "exhibit": { "lang": "kql", "code": "SecurityEvent\n| where TimeGenerated > ago(1h)\n| summarize Events = count() by Computer, EventID\n| sort by Events desc" },
+    "options": [
+      { "id": "a", "text": "That each expected computer is sending events, and only the intended event IDs", "why": "It lists event counts per computer and event ID for the last hour." },
+      { "id": "b", "text": "That an analytics rule has fired", "why": "Alerts are not in SecurityEvent." },
+      { "id": "c", "text": "The agent's version", "why": "No version information is returned." },
+      { "id": "d", "text": "The workspace's retention setting", "why": "Retention is a table setting, not event data." }
+    ],
+    "correct": ["a"],
+    "explanation": "Grouping recent events by computer and event ID verifies both that collection works and that the filter is collecting what was intended.",
+    "refs": ["sentinel-windows-connectors"]
+  },
+  {
+    "id": "xb.d1.13", "kind": "multi", "bullet": "d1.c.4",
+    "stem": "After running the forwarder installation script on a Linux log forwarder, which two checks confirm it is ready?",
+    "options": [
+      { "id": "a", "text": "`azuremonitoragent.service` is active (running)", "why": "The agent must be running to relay logs." },
+      { "id": "b", "text": "`rsyslog.service` (or syslog-ng) is active (running)", "why": "The daemon receives messages on port 514." },
+      { "id": "c", "text": "A playbook has run successfully", "why": "Playbooks are unrelated to log forwarding." },
+      { "id": "d", "text": "The device timeline shows the forwarder", "why": "The timeline is a Defender for Endpoint feature." }
+    ],
+    "correct": ["a", "b"],
+    "explanation": "Both the Azure Monitor Agent and the syslog daemon must be running; port 514 must also be allowed through any firewall.",
+    "refs": ["sentinel-cef-syslog-ama", "sentinel-cef-troubleshoot"]
+  },
+
+  {
+    "id": "xb.d2.01", "kind": "single", "bullet": "d2.b.4", "caseId": "case-harbourline-intrusion", "formats": ["case-study"],
+    "stem": "What does the Skipped status on srv-file01 mean, and what should the analyst do?",
+    "options": [
+      { "id": "a", "text": "The server was identified as compromised but not isolated because it is excluded; assess and contain it manually", "why": "Excluded assets are not acted on; the action appears as Skipped and the device keeps operating." },
+      { "id": "b", "text": "The server was isolated and then released automatically; no action is needed", "why": "That would show completed actions." },
+      { "id": "c", "text": "The server is clean; close the incident", "why": "Skipped says nothing about cleanliness." },
+      { "id": "d", "text": "The server is not onboarded; onboard it first", "why": "The status results from an exclusion, not from onboarding state." }
+    ],
+    "correct": ["a"],
+    "explanation": "For assets excluded from automated response the action is not performed and is shown as Skipped. The SOC must treat the asset as still exposed.",
+    "refs": ["xdr-disruption-exclusions", "mde-respond-device"]
+  },
+  {
+    "id": "xb.d2.02", "kind": "order", "bullet": "d2.b.2", "caseId": "case-harbourline-intrusion", "formats": ["case-study"],
+    "stem": "Put the analyst's work on wks-014 in an order that preserves evidence.",
+    "items": [
+      { "id": "s1", "text": "Confirm the device is contained or isolated" },
+      { "id": "s2", "text": "Collect the investigation package" },
+      { "id": "s3", "text": "Retrieve key files with live response getfile" },
+      { "id": "s4", "text": "Remediate malicious files and processes" },
+      { "id": "s5", "text": "Release the device once clean" }
+    ],
+    "correctOrder": ["s1", "s2", "s3", "s4", "s5"],
+    "explanation": "Contain first, preserve state and files before changing anything, then remediate, then release.",
+    "refs": ["mde-respond-device", "mde-live-response"]
+  },
+  {
+    "id": "xb.d2.03", "kind": "single", "bullet": "d2.b.2", "caseId": "case-harbourline-intrusion", "formats": ["case-study"],
+    "stem": "Which response action applies to the contractor's laptop?",
+    "options": [
+      { "id": "a", "text": "Contain device", "why": "Containing an unmanaged device makes onboarded devices block communication with it." },
+      { "id": "b", "text": "Isolate device", "why": "Isolation requires the device to be onboarded." },
+      { "id": "c", "text": "Initiate live response session", "why": "Live response needs an onboarded device." },
+      { "id": "d", "text": "Collect investigation package", "why": "The package can be collected only from an onboarded device." }
+    ],
+    "correct": ["a"],
+    "explanation": "Contain device blocks communication between onboarded devices and an unmanaged or non-onboarded device.",
+    "refs": ["mde-respond-device"]
+  },
+  {
+    "id": "xb.d2.04", "kind": "single", "bullet": "d2.c.2", "caseId": "case-harbourline-intrusion", "formats": ["case-study"],
+    "stem": "Which tool identifies every mailbox that currently holds a copy of the malicious message?",
+    "options": [
+      { "id": "a", "text": "Content search in Microsoft Purview eDiscovery", "why": "It searches mailboxes for items matching a condition or KeyQL query and reports locations with hits." },
+      { "id": "b", "text": "Microsoft Graph activity logs", "why": "Those record API requests, not mailbox content." },
+      { "id": "c", "text": "The device timeline", "why": "That covers events on one endpoint." },
+      { "id": "d", "text": "A summary rule", "why": "That aggregates log tables." }
+    ],
+    "correct": ["a"],
+    "explanation": "Search in eDiscovery finds in-place content in Exchange Online mailboxes and other locations; statistics list the locations containing matching items.",
+    "refs": ["edisc-search-query", "edisc-overview"]
+  },
+  {
+    "id": "xb.d2.05", "kind": "single", "bullet": "d2.c.1", "caseId": "case-harbourline-intrusion", "formats": ["case-study"],
+    "stem": "Seven months from now, legal asks for the finance user's mailbox audit records from tonight. No audit retention policy exists. Will they be available?",
+    "options": [
+      { "id": "a", "text": "No. The user has E3, so records are kept for 180 days by default", "why": "The one-year default applies to users with E5 or the relevant add-on." },
+      { "id": "b", "text": "Yes. Exchange records are always kept for one year", "why": "Only for appropriately licensed users." },
+      { "id": "c", "text": "Yes. All audit records are kept for 10 years", "why": "That needs an add-on licence and policy." },
+      { "id": "d", "text": "No. Mailbox activity is never audited", "why": "Mailbox activity is audited." }
+    ],
+    "correct": ["a"],
+    "explanation": "Audit records for non-E5 users are retained for 180 days. Exporting the records now, or licensing and creating a retention policy beforehand, would be needed.",
+    "refs": ["purview-audit-search", "purview-audit-retention"]
+  },
+  {
+    "id": "xb.d2.06", "kind": "single", "bullet": "d2.b.3", "formats": ["scenario"],
+    "stem": "You add a block indicator for a malicious file's hash, but the file still runs on some devices. Which is a likely cause?",
+    "options": [
+      { "id": "a", "text": "Microsoft Defender Antivirus is not the active antivirus with cloud-delivered protection on those devices", "why": "File indicators need Defender Antivirus active with cloud-delivered protection." },
+      { "id": "b", "text": "The file was flagged in the timeline", "why": "Flags do not affect blocking." },
+      { "id": "c", "text": "The device has a tag", "why": "Tags do not affect indicators." },
+      { "id": "d", "text": "An investigation package was collected", "why": "Collecting a package does not change enforcement." }
+    ],
+    "correct": ["a"],
+    "explanation": "Blocking a file by indicator requires the Allow or block file feature, Defender Antivirus active with cloud-delivered protection, and a supported file type such as a portable executable.",
+    "refs": ["mde-respond-file", "mde-indicators"]
+  },
+  {
+    "id": "xb.d2.07", "kind": "single", "bullet": "d2.b.1",
+    "stem": "On a device timeline you select a MITRE ATT&CK technique entry and choose Hunt for related events. What does the resulting query return?",
+    "options": [
+      { "id": "a", "text": "The events related to the technique, without the technique entry itself", "why": "The hunt returns related events and excludes the technique." },
+      { "id": "b", "text": "All devices where the technique was seen in the last year", "why": "The pivot is scoped to related events, not a year-long fleet search." },
+      { "id": "c", "text": "The audit log for the device", "why": "Audit records are a different source." },
+      { "id": "d", "text": "The investigation package", "why": "That is a separate response action." }
+    ],
+    "correct": ["a"],
+    "explanation": "Techniques are a data type in the timeline. Hunt for related events from a technique opens advanced hunting for the events behind it.",
+    "refs": ["mde-investigate-devices"]
+  },
+  {
+    "id": "xb.d2.08", "kind": "single", "bullet": "d2.b.2",
+    "stem": "An analyst types `run collect-triage.ps1` in a live response session and it fails because the script cannot be found. What was missed?",
+    "options": [
+      { "id": "a", "text": "The script was not uploaded to the live response library", "why": "Scripts must be in the library before they can be run." },
+      { "id": "b", "text": "The device was not isolated", "why": "Isolation is not required to run scripts." },
+      { "id": "c", "text": "The script must be run with getfile", "why": "getfile downloads files from the device." },
+      { "id": "d", "text": "Scripts cannot be run in live response", "why": "Running library scripts is an advanced command." }
+    ],
+    "correct": ["a"],
+    "explanation": "`run` executes a PowerShell script from the library. Upload first; unsigned scripts also need the unsigned script advanced feature.",
+    "refs": ["mde-live-response"]
+  },
+  {
+    "id": "xb.d2.09", "kind": "single", "bullet": "d2.c.2", "formats": ["config"],
+    "stem": "Which KeyQL query returns only messages from the sender that also have the phrase in the subject?",
+    "exhibit": { "lang": "text", "code": "A  from:billing@invoice-portal.example subject:\"Invoice 4471\"\nB  from:billing@invoice-portal.example AND subject:\"Invoice 4471\"\nC  from: billing@invoice-portal.example AND subject:Invoice 4471\nD  SenderFromAddress == \"billing@invoice-portal.example\"" },
+    "options": [
+      { "id": "a", "text": "A", "why": "A space between expressions is treated as OR." },
+      { "id": "b", "text": "B", "why": "AND requires both; the phrase is quoted and there is no space after the colons." },
+      { "id": "c", "text": "C", "why": "The space after the colon makes the address a keyword, and the unquoted subject splits into two terms." },
+      { "id": "d", "text": "D", "why": "That is Kusto syntax, not Keyword Query Language." }
+    ],
+    "correct": ["b"],
+    "explanation": "In KeyQL use `property:value` with no space after the operator, quote multi-word values, and write AND explicitly because a space means OR.",
+    "refs": ["edisc-search-query", "edisc-search-mailboxes"]
+  },
+  {
+    "id": "xb.d2.10", "kind": "multi", "bullet": "d2.c.3",
+    "stem": "Which two are required before Microsoft Graph activity logs can be queried in a Log Analytics workspace?",
+    "options": [
+      { "id": "a", "text": "A Microsoft Entra ID P1 or P2 tenant licence", "why": "The feature requires P1 or P2." },
+      { "id": "b", "text": "A diagnostic setting sending MicrosoftGraphActivityLogs to the workspace", "why": "Collection starts only when a diagnostic setting routes the logs." },
+      { "id": "c", "text": "Defender for Endpoint Plan 2 on every device", "why": "Endpoint licensing is unrelated." },
+      { "id": "d", "text": "An eDiscovery case", "why": "eDiscovery is unrelated to Graph request logs." }
+    ],
+    "correct": ["a", "b"],
+    "explanation": "Graph activity logs need Entra ID P1 or P2 and a diagnostic setting, configured by at least a Security Administrator, to a destination such as Log Analytics.",
+    "refs": ["graph-activity-logs"]
+  },
+  {
+    "id": "xb.d2.11", "kind": "single", "bullet": "d2.a.5", "formats": ["scenario"],
+    "stem": "After investigation you conclude that a risky user's account was genuinely taken over. You have reset the password and revoked sessions. What do you select in ID Protection?",
+    "options": [
+      { "id": "a", "text": "Confirm compromised", "why": "This records the true positive outcome for the user's risk." },
+      { "id": "b", "text": "Dismiss user risk", "why": "Dismissal is for accounts found not to be at risk." },
+      { "id": "c", "text": "Nothing; password reset always clears the record", "why": "The analyst's determination should still be recorded." },
+      { "id": "d", "text": "Delete the user", "why": "Deleting the account is not the remediation described." }
+    ],
+    "correct": ["a"],
+    "explanation": "Confirm compromised when the investigation shows a real compromise; dismiss user risk when it shows the account was not at risk.",
+    "refs": ["entra-investigate-risk", "entra-remediate"]
+  },
+  {
+    "id": "xb.d2.12", "kind": "match", "bullet": "d2.b.2",
+    "stem": "Match each situation to the device response action.",
+    "left": [
+      { "id": "l1", "text": "An onboarded laptop is spreading malware" },
+      { "id": "l2", "text": "You need the device usable but unknown code stopped" },
+      { "id": "l3", "text": "You need a forensic snapshot without a session" }
+    ],
+    "right": [
+      { "id": "r1", "text": "Isolate device" },
+      { "id": "r2", "text": "Restrict app execution" },
+      { "id": "r3", "text": "Collect investigation package" }
+    ],
+    "pairs": { "l1": "r1", "l2": "r2", "l3": "r3" },
+    "explanation": "Isolation disconnects an onboarded device while keeping the Defender connection; restricting app execution blocks applications not signed by Microsoft; the investigation package gathers device information.",
+    "refs": ["mde-respond-device"]
+  },
+  {
+    "id": "xb.d2.13", "kind": "single", "bullet": "d2.a.10", "formats": ["scenario"],
+    "stem": "During a multi-team incident you need each piece of work to have an owner, a due date and a recorded outcome inside the Defender portal. What do you use?",
+    "options": [
+      { "id": "a", "text": "Tasks on the incident's case", "why": "Case tasks carry priority, assignee, due date and closing notes." },
+      { "id": "b", "text": "Event flags in the device timeline", "why": "Flags mark events, not work items." },
+      { "id": "c", "text": "A summary rule", "why": "That aggregates data." },
+      { "id": "d", "text": "An audit log retention policy", "why": "That controls audit record lifetime." }
+    ],
+    "correct": ["a"],
+    "explanation": "Case management lets you add tasks with priority, assignee and due date, and close each with notes describing the outcome.",
+    "refs": ["xdr-case-tasks", "xdr-incident-cases"]
+  },
+
+  {
+    "id": "xb.d3.01", "kind": "single", "bullet": "d3.b.2", "caseId": "case-harbourline-intrusion", "formats": ["case-study"],
+    "stem": "How should the analyst search two years of email and network logs held only in the data lake tier for the sender's infrastructure, and analyse the matches in advanced hunting?",
+    "options": [
+      { "id": "a", "text": "Create a one-time KQL job that filters to the indicators and promotes the matching rows to an analytics-tier table", "why": "KQL jobs run on the data lake tier and write results to the analytics tier for further analysis." },
+      { "id": "b", "text": "Run the query in advanced hunting over the Defender tables", "why": "Raw Defender data in advanced hunting covers up to 30 days." },
+      { "id": "c", "text": "Create a scheduled analytics rule", "why": "Analytics rules detect on recent data; they are not for retrospective searches of years." },
+      { "id": "d", "text": "Export the device timeline", "why": "Timeline export covers up to seven days of one device." }
+    ],
+    "correct": ["a"],
+    "explanation": "Historical threat intelligence matching over lake data is a listed use of KQL jobs. Filter and project so that only the needed rows are promoted; the new table is suffixed `_KQL_CL`.",
+    "refs": ["sentinel-kql-jobs", "xdr-ah-overview"]
+  },
+  {
+    "id": "xb.d3.02", "kind": "single", "bullet": "d3.a.1", "caseId": "case-harbourline-intrusion", "formats": ["case-study", "kql"],
+    "stem": "Which query shows what Word started on wks-014?",
+    "exhibit": { "lang": "kql", "code": "// A\nDeviceProcessEvents\n| where DeviceName == \"wks-014\"\n| where InitiatingProcessFileName =~ \"winword.exe\"\n| project Timestamp, FileName, ProcessCommandLine\n\n// B\nDeviceNetworkEvents\n| where DeviceName == \"wks-014\"\n| where FileName =~ \"winword.exe\"\n\n// C\nEmailEvents\n| where RecipientEmailAddress has \"wks-014\"" },
+    "options": [
+      { "id": "a", "text": "A", "why": "Process creation is in DeviceProcessEvents, and the parent is InitiatingProcessFileName." },
+      { "id": "b", "text": "B", "why": "DeviceNetworkEvents records connections, and filters the wrong column for a parent process." },
+      { "id": "c", "text": "C", "why": "EmailEvents holds mail flow, not processes on a device." },
+      { "id": "d", "text": "None of them", "why": "Query A answers the question directly." }
+    ],
+    "correct": ["a"],
+    "explanation": "`DeviceProcessEvents` records process creation; filtering `InitiatingProcessFileName` to Word returns the children it started.",
+    "refs": ["xdr-ah-schema", "xdr-ah-query-language"]
+  },
+  {
+    "id": "xb.d3.03", "kind": "single", "bullet": "d3.a.5", "caseId": "case-harbourline-intrusion", "formats": ["case-study"],
+    "stem": "The analyst wants to see, from the compromised workstation in the incident, which critical assets the attacker could reach next. Which capability shows this?",
+    "options": [
+      { "id": "a", "text": "Blast radius analysis from the node in the incident graph", "why": "It shows possible propagation paths from the selected node to predefined critical targets." },
+      { "id": "b", "text": "The Endpoints exposure tab of a threat analytics report", "why": "That shows vulnerability exposure to a tracked threat." },
+      { "id": "c", "text": "A summary rule", "why": "That aggregates log data." },
+      { "id": "d", "text": "Audit log search", "why": "That shows past user and admin activity." }
+    ],
+    "correct": ["a"],
+    "explanation": "Blast radius analysis is integrated into incident investigation and combines current impact with possible future impact in one graph.",
+    "refs": ["xdr-investigate-incidents"]
+  },
+  {
+    "id": "xb.d3.04", "kind": "single", "bullet": "d3.a.3", "formats": ["kql"],
+    "stem": "Which change most improves this query's efficiency?",
+    "exhibit": { "lang": "kql", "code": "DeviceProcessEvents\n| extend Cmd = tolower(ProcessCommandLine)\n| where Cmd contains \"downloadstring\"\n| where Timestamp > ago(1d)" },
+    "options": [
+      { "id": "a", "text": "Move the time filter to immediately after the table, and filter the original column with `has`", "why": "Filtering early on a table column, with a term match, reduces the data before any transformation." },
+      { "id": "b", "text": "Add `| take 10` at the end", "why": "That limits output but the whole table is still transformed first." },
+      { "id": "c", "text": "Replace `where` with `search *`", "why": "Unscoped searches are the most expensive option." },
+      { "id": "d", "text": "Remove the time filter", "why": "That makes the query scan far more data." }
+    ],
+    "correct": ["a"],
+    "explanation": "Apply filters early, filter table columns not calculated ones, and prefer `has` to `contains`. `has` is case-insensitive, so the `tolower()` is unnecessary.",
+    "refs": ["xdr-ah-best-practices"]
+  },
+  {
+    "id": "xb.d3.05", "kind": "single", "bullet": "d3.a.2", "formats": ["kql"],
+    "stem": "What does this query return?",
+    "exhibit": { "lang": "kql", "code": "DeviceLogonEvents\n| where ActionType == \"LogonSuccess\" and LogonType == \"Network\"\n| summarize Devices = dcount(DeviceName), DeviceList = make_set(DeviceName) by AccountName\n| where Devices >= 3" },
+    "options": [
+      { "id": "a", "text": "Accounts with successful network sign-ins to three or more distinct devices, with the device names", "why": "It counts distinct devices per account and lists them, keeping accounts with at least three." },
+      { "id": "b", "text": "Devices with three or more failed sign-ins", "why": "It filters to successes and groups by account." },
+      { "id": "c", "text": "The three most recent network sign-ins", "why": "Nothing sorts or limits by time." },
+      { "id": "d", "text": "Accounts that signed in exactly three times", "why": "`dcount(DeviceName)` counts devices, not sign-ins." }
+    ],
+    "correct": ["a"],
+    "explanation": "One account reaching many devices over the network is the lateral movement shape. `make_set()` lists the targets.",
+    "refs": ["xdr-ah-query-language"]
+  },
+  {
+    "id": "xb.d3.06", "kind": "single", "bullet": "d3.b.3", "formats": ["scenario"],
+    "stem": "A verbose proxy table is kept in a low-cost tier. Analysts need fast daily reports of request counts by user and category over 90 days. What do you configure?",
+    "options": [
+      { "id": "a", "text": "A summary rule that aggregates into a custom `_CL` table", "why": "Summary rules precompile aggregates at an interval into an Analytics-plan table that is fast to query." },
+      { "id": "b", "text": "A hunting bookmark", "why": "Bookmarks preserve individual results." },
+      { "id": "c", "text": "A device group", "why": "Device groups scope Defender for Endpoint access and automation." },
+      { "id": "d", "text": "An audit log retention policy", "why": "That applies to Purview audit records." }
+    ],
+    "correct": ["a"],
+    "explanation": "Summary rules aggregate large data sets in the background, including data in low-cost tiers, into custom tables with the Analytics plan.",
+    "refs": ["sentinel-summary-rules"]
+  },
+  {
+    "id": "xb.d3.07", "kind": "single", "bullet": "d3.a.4", "formats": ["scenario"],
+    "stem": "A threat analytics report's Alerts over time chart shows many active alerts and almost no resolved alerts for the last two weeks. What does this indicate?",
+    "options": [
+      { "id": "a", "text": "Alerts for this threat are not being resolved quickly; response needs attention", "why": "The resolved count indicates how quickly the organization responds; ideally alerts are resolved within a few days." },
+      { "id": "b", "text": "The organization is not exposed to the threat", "why": "Active alerts mean the threat is present." },
+      { "id": "c", "text": "All recommended actions are complete", "why": "That is shown in Recommended actions, not this chart." },
+      { "id": "d", "text": "The report is an OSINT article", "why": "The chart shows environment data; OSINT articles may lack it." }
+    ],
+    "correct": ["a"],
+    "explanation": "Alerts over time shows active and resolved alerts; a healthy pattern has alerts resolved within a few days.",
+    "refs": ["xdr-threat-analytics"]
+  },
+  {
+    "id": "xb.d3.08", "kind": "single", "bullet": "d3.b.1",
+    "stem": "You save a Microsoft Sentinel hunting query to your favorites. What changes?",
+    "options": [
+      { "id": "a", "text": "It runs automatically each time the Hunting page is accessed", "why": "Favorites are run on page access so their results are current." },
+      { "id": "b", "text": "It becomes an analytics rule", "why": "A rule must be created explicitly from the query." },
+      { "id": "c", "text": "It is shared with other tenants", "why": "Favorites are a personal view in the workspace." },
+      { "id": "d", "text": "It runs against the data lake tier", "why": "Hunting queries run on log tables in the workspace." }
+    ],
+    "correct": ["a"],
+    "explanation": "Queries saved to favorites run automatically whenever the Hunting page is opened.",
+    "refs": ["sentinel-hunting"]
+  },
+  {
+    "id": "xb.d3.09", "kind": "match", "bullet": "d3.a.6",
+    "stem": "Match each language to where it is used.",
+    "left": [
+      { "id": "l1", "text": "Kusto Query Language" },
+      { "id": "l2", "text": "Keyword Query Language (KeyQL)" },
+      { "id": "l3", "text": "Graph Query Language (GQL)" },
+      { "id": "l4", "text": "PySpark" }
+    ],
+    "right": [
+      { "id": "r1", "text": "Advanced hunting and analytics rules" },
+      { "id": "r2", "text": "eDiscovery content search" },
+      { "id": "r3", "text": "Microsoft Sentinel custom graphs" },
+      { "id": "r4", "text": "Notebooks on the Sentinel data lake" }
+    ],
+    "pairs": { "l1": "r1", "l2": "r2", "l3": "r3", "l4": "r4" },
+    "explanation": "KQL queries tables in hunting and detection; KeyQL searches content in eDiscovery; GQL matches node and edge patterns in Sentinel graph; notebooks use Python for Spark.",
+    "refs": ["xdr-ah-query-language", "edisc-keyql", "sentinel-gql-reference", "sentinel-notebooks-overview"]
+  },
+  {
+    "id": "xb.d3.10", "kind": "single", "bullet": "d3.b.4",
+    "stem": "In a notebook for the Microsoft Sentinel data lake, which class is used to read a lake table into a Spark DataFrame?",
+    "options": [
+      { "id": "a", "text": "`MicrosoftSentinelProvider`", "why": "Its `read_table()` method reads a lake table; `save_as_table()` writes results." },
+      { "id": "b", "text": "`Search-UnifiedAuditLog`", "why": "That is an Exchange Online PowerShell cmdlet for audit search." },
+      { "id": "c", "text": "`Get-WinEvent`", "why": "That reads Windows event logs locally." },
+      { "id": "d", "text": "`MATCH`", "why": "That is a GQL clause." }
+    ],
+    "correct": ["a"],
+    "explanation": "The `MicrosoftSentinelProvider` class, created with the Spark session, lists databases, reads tables and saves data in the data lake.",
+    "refs": ["sentinel-provider-class"]
+  },
+  {
+    "id": "xb.d3.11", "kind": "multi", "bullet": "d3.a.1",
+    "stem": "You need alert titles and severities together with the devices and files involved. Which two tables do you join?",
+    "options": [
+      { "id": "a", "text": "`AlertInfo`", "why": "It holds alert metadata such as title, severity and category." },
+      { "id": "b", "text": "`AlertEvidence`", "why": "It holds the entities associated with alerts." },
+      { "id": "c", "text": "`DeviceInfo`", "why": "It describes devices, not alerts." },
+      { "id": "d", "text": "`EmailEvents`", "why": "It holds mail flow events." }
+    ],
+    "correct": ["a", "b"],
+    "explanation": "Join `AlertEvidence` with `AlertInfo` on `AlertId` to retrieve alert metadata with its related entities.",
+    "refs": ["ah-alertevidence", "xdr-ah-schema"]
+  },
+  {
+    "id": "xb.d3.12", "kind": "single", "bullet": "d3.a.5",
+    "stem": "A rendered hunting graph for Attack paths to critical asset is too dense to read. Which filter helps most?",
+    "options": [
+      { "id": "a", "text": "Show only the shortest paths", "why": "It reduces the graph to the most direct routes." },
+      { "id": "b", "text": "Edge direction: Both", "why": "That widens, not narrows, the graph." },
+      { "id": "c", "text": "Remove all advanced filters", "why": "Removing default filters adds more nodes and edges." },
+      { "id": "d", "text": "Ungroup all grouped nodes", "why": "Ungrouping increases the number of nodes shown." }
+    ],
+    "correct": ["a"],
+    "explanation": "Filters make the map view more precise; Show only the shortest paths is the documented example.",
+    "refs": ["xdr-hunting-graph"]
+  }
+]

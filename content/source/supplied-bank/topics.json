@@ -1,0 +1,5920 @@
+{
+ "1": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "none",
+  "scores": {
+   "d1": 0,
+   "d2": 0,
+   "d3": 0
+  }
+ },
+ "2": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 1,
+   "d3": 0
+  }
+ },
+ "3": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 1,
+   "d2": 1,
+   "d3": 1
+  }
+ },
+ "4": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 1,
+   "d3": 0
+  }
+ },
+ "5": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 2,
+   "d2": 1,
+   "d3": 3
+  }
+ },
+ "6": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 1,
+   "d3": 3
+  }
+ },
+ "7": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 2,
+   "d3": 0
+  }
+ },
+ "8": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "none",
+  "scores": {
+   "d1": 0,
+   "d2": 0,
+   "d3": 0
+  }
+ },
+ "9": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 3,
+   "d2": 0,
+   "d3": 0
+  }
+ },
+ "10": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 2,
+   "d2": 1,
+   "d3": 0
+  }
+ },
+ "11": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 2,
+   "d2": 1,
+   "d3": 0
+  }
+ },
+ "12": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 1,
+   "d2": 1,
+   "d3": 0
+  }
+ },
+ "13": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 1,
+   "d2": 1,
+   "d3": 1
+  }
+ },
+ "14": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 3,
+   "d2": 1,
+   "d3": 1
+  }
+ },
+ "15": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "none",
+  "scores": {
+   "d1": 0,
+   "d2": 0,
+   "d3": 0
+  }
+ },
+ "16": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 0,
+   "d3": 0
+  }
+ },
+ "17": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "none",
+  "scores": {
+   "d1": 0,
+   "d2": 0,
+   "d3": 0
+  }
+ },
+ "18": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "none",
+  "scores": {
+   "d1": 0,
+   "d2": 0,
+   "d3": 0
+  }
+ },
+ "19": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 0,
+   "d3": 0
+  }
+ },
+ "20": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "none",
+  "scores": {
+   "d1": 0,
+   "d2": 0,
+   "d3": 0
+  }
+ },
+ "21": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "none",
+  "scores": {
+   "d1": 0,
+   "d2": 0,
+   "d3": 0
+  }
+ },
+ "22": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 1,
+   "d3": 3
+  }
+ },
+ "23": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 0,
+   "d3": 0
+  }
+ },
+ "24": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 2,
+   "d2": 0,
+   "d3": 1
+  }
+ },
+ "25": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 2,
+   "d2": 0,
+   "d3": 1
+  }
+ },
+ "26": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 1,
+   "d2": 1,
+   "d3": 0
+  }
+ },
+ "27": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 0,
+   "d2": 4,
+   "d3": 0
+  }
+ },
+ "28": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 0,
+   "d2": 1,
+   "d3": 1
+  }
+ },
+ "29": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 3,
+   "d2": 0,
+   "d3": 0
+  }
+ },
+ "30": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 0,
+   "d2": 1,
+   "d3": 1
+  }
+ },
+ "31": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "none",
+  "scores": {
+   "d1": 0,
+   "d2": 0,
+   "d3": 0
+  }
+ },
+ "32": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 1,
+   "d2": 1,
+   "d3": 0
+  }
+ },
+ "33": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 3,
+   "d2": 0,
+   "d3": 0
+  }
+ },
+ "34": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 2,
+   "d2": 0,
+   "d3": 0
+  }
+ },
+ "35": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 3,
+   "d2": 0,
+   "d3": 1
+  }
+ },
+ "36": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 2,
+   "d2": 0,
+   "d3": 0
+  }
+ },
+ "37": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 1,
+   "d2": 1,
+   "d3": 0
+  }
+ },
+ "38": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 2,
+   "d2": 2,
+   "d3": 1
+  }
+ },
+ "39": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 0,
+   "d3": 0
+  }
+ },
+ "40": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 2,
+   "d3": 1
+  }
+ },
+ "41": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 0,
+   "d3": 3
+  }
+ },
+ "42": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 0,
+   "d3": 2
+  }
+ },
+ "43": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 1,
+   "d2": 0,
+   "d3": 1
+  }
+ },
+ "44": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 1,
+   "d2": 0,
+   "d3": 1
+  }
+ },
+ "45": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "none",
+  "scores": {
+   "d1": 0,
+   "d2": 0,
+   "d3": 0
+  }
+ },
+ "46": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 2,
+   "d3": 1
+  }
+ },
+ "47": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 4,
+   "d3": 2
+  }
+ },
+ "48": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 2,
+   "d3": 0
+  }
+ },
+ "49": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 0,
+   "d2": 4,
+   "d3": 0
+  }
+ },
+ "50": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 2,
+   "d3": 0
+  }
+ },
+ "51": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 0,
+   "d2": 3,
+   "d3": 0
+  }
+ },
+ "52": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 2,
+   "d3": 0
+  }
+ },
+ "53": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 0,
+   "d3": 0
+  }
+ },
+ "54": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 2,
+   "d2": 0,
+   "d3": 1
+  }
+ },
+ "55": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 1,
+   "d2": 1,
+   "d3": 0
+  }
+ },
+ "56": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 1,
+   "d2": 4,
+   "d3": 0
+  }
+ },
+ "57": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 0,
+   "d3": 3
+  }
+ },
+ "58": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 0,
+   "d2": 0,
+   "d3": 5
+  }
+ },
+ "59": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 1,
+   "d3": 2
+  }
+ },
+ "60": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 4,
+   "d2": 0,
+   "d3": 2
+  }
+ },
+ "61": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 0,
+   "d2": 4,
+   "d3": 4
+  }
+ },
+ "62": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 3,
+   "d2": 0,
+   "d3": 0
+  }
+ },
+ "63": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 2,
+   "d2": 1,
+   "d3": 2
+  }
+ },
+ "64": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 3,
+   "d2": 1,
+   "d3": 1
+  }
+ },
+ "65": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 2,
+   "d2": 1,
+   "d3": 0
+  }
+ },
+ "66": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 3,
+   "d2": 1,
+   "d3": 2
+  }
+ },
+ "67": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 3,
+   "d2": 1,
+   "d3": 1
+  }
+ },
+ "68": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 5,
+   "d2": 1,
+   "d3": 0
+  }
+ },
+ "69": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 2,
+   "d2": 2,
+   "d3": 1
+  }
+ },
+ "70": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 0,
+   "d2": 2,
+   "d3": 2
+  }
+ },
+ "71": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 2,
+   "d2": 2,
+   "d3": 0
+  }
+ },
+ "72": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 1,
+   "d2": 1,
+   "d3": 0
+  }
+ },
+ "73": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 3,
+   "d2": 2,
+   "d3": 0
+  }
+ },
+ "74": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 2,
+   "d2": 1,
+   "d3": 1
+  }
+ },
+ "75": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 0,
+   "d2": 3,
+   "d3": 0
+  }
+ },
+ "76": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 1,
+   "d3": 2
+  }
+ },
+ "77": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 2,
+   "d2": 0,
+   "d3": 1
+  }
+ },
+ "78": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 3,
+   "d3": 0
+  }
+ },
+ "79": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 2,
+   "d3": 0
+  }
+ },
+ "80": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 0,
+   "d2": 4,
+   "d3": 1
+  }
+ },
+ "81": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 0,
+   "d2": 3,
+   "d3": 0
+  }
+ },
+ "82": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 2,
+   "d3": 0
+  }
+ },
+ "83": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 2,
+   "d2": 0,
+   "d3": 1
+  }
+ },
+ "84": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 1,
+   "d2": 0,
+   "d3": 5
+  }
+ },
+ "85": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 2,
+   "d3": 1
+  }
+ },
+ "86": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 0,
+   "d2": 2,
+   "d3": 2
+  }
+ },
+ "87": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 3,
+   "d2": 0,
+   "d3": 1
+  }
+ },
+ "88": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 2,
+   "d2": 2,
+   "d3": 0
+  }
+ },
+ "89": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 3,
+   "d2": 4,
+   "d3": 0
+  }
+ },
+ "90": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 4,
+   "d2": 1,
+   "d3": 0
+  }
+ },
+ "91": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 0,
+   "d2": 3,
+   "d3": 0
+  }
+ },
+ "92": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 3,
+   "d2": 1,
+   "d3": 0
+  }
+ },
+ "93": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 0,
+   "d2": 1,
+   "d3": 1
+  }
+ },
+ "94": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 2,
+   "d2": 1,
+   "d3": 0
+  }
+ },
+ "95": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 3,
+   "d3": 1
+  }
+ },
+ "96": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 1,
+   "d2": 1,
+   "d3": 1
+  }
+ },
+ "97": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 2,
+   "d3": 0
+  }
+ },
+ "98": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 2,
+   "d2": 0,
+   "d3": 0
+  }
+ },
+ "99": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 3,
+   "d2": 0,
+   "d3": 4
+  }
+ },
+ "100": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 2,
+   "d2": 2,
+   "d3": 0
+  }
+ },
+ "101": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 0,
+   "d2": 3,
+   "d3": 0
+  }
+ },
+ "102": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 3,
+   "d2": 1,
+   "d3": 1
+  }
+ },
+ "103": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 0,
+   "d2": 3,
+   "d3": 0
+  }
+ },
+ "104": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 1,
+   "d2": 1,
+   "d3": 0
+  }
+ },
+ "105": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 1,
+   "d3": 2
+  }
+ },
+ "106": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 4,
+   "d2": 2,
+   "d3": 1
+  }
+ },
+ "107": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 0,
+   "d2": 3,
+   "d3": 0
+  }
+ },
+ "108": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 1,
+   "d3": 3
+  }
+ },
+ "109": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 1,
+   "d2": 5,
+   "d3": 0
+  }
+ },
+ "110": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 2,
+   "d2": 3,
+   "d3": 0
+  }
+ },
+ "111": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 2,
+   "d2": 1,
+   "d3": 0
+  }
+ },
+ "112": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 2,
+   "d2": 1,
+   "d3": 1
+  }
+ },
+ "113": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 2,
+   "d2": 0,
+   "d3": 0
+  }
+ },
+ "114": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 1,
+   "d2": 0,
+   "d3": 4
+  }
+ },
+ "115": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 0,
+   "d2": 5,
+   "d3": 0
+  }
+ },
+ "116": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 0,
+   "d2": 1,
+   "d3": 1
+  }
+ },
+ "117": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 2,
+   "d2": 1,
+   "d3": 0
+  }
+ },
+ "118": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 0,
+   "d2": 2,
+   "d3": 2
+  }
+ },
+ "119": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 6,
+   "d2": 2,
+   "d3": 3
+  }
+ },
+ "120": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 3,
+   "d3": 0
+  }
+ },
+ "121": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 2,
+   "d2": 1,
+   "d3": 2
+  }
+ },
+ "122": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 3,
+   "d2": 0,
+   "d3": 3
+  }
+ },
+ "123": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 2,
+   "d2": 2,
+   "d3": 0
+  }
+ },
+ "124": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 1,
+   "d3": 2
+  }
+ },
+ "125": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 0,
+   "d2": 3,
+   "d3": 0
+  }
+ },
+ "126": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 0,
+   "d2": 0,
+   "d3": 3
+  }
+ },
+ "127": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 3,
+   "d2": 0,
+   "d3": 0
+  }
+ },
+ "128": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 4,
+   "d2": 2,
+   "d3": 2
+  }
+ },
+ "129": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 3,
+   "d2": 0,
+   "d3": 1
+  }
+ },
+ "130": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 1,
+   "d2": 1,
+   "d3": 0
+  }
+ },
+ "131": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 1,
+   "d3": 2
+  }
+ },
+ "132": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 2,
+   "d2": 1,
+   "d3": 0
+  }
+ },
+ "133": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 1,
+   "d2": 5,
+   "d3": 0
+  }
+ },
+ "134": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 2,
+   "d2": 1,
+   "d3": 0
+  }
+ },
+ "135": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 6,
+   "d2": 2,
+   "d3": 0
+  }
+ },
+ "136": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 2,
+   "d2": 1,
+   "d3": 0
+  }
+ },
+ "137": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 4,
+   "d2": 1,
+   "d3": 0
+  }
+ },
+ "138": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 4,
+   "d2": 0,
+   "d3": 4
+  }
+ },
+ "139": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 4,
+   "d2": 2,
+   "d3": 1
+  }
+ },
+ "140": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 1,
+   "d2": 2,
+   "d3": 2
+  }
+ },
+ "141": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 4,
+   "d2": 4,
+   "d3": 0
+  }
+ },
+ "142": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 1,
+   "d2": 2,
+   "d3": 2
+  }
+ },
+ "143": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 2,
+   "d3": 0
+  }
+ },
+ "144": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 1,
+   "d3": 0
+  }
+ },
+ "145": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 0,
+   "d2": 5,
+   "d3": 2
+  }
+ },
+ "146": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 3,
+   "d2": 1,
+   "d3": 4
+  }
+ },
+ "147": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 2,
+   "d2": 1,
+   "d3": 1
+  }
+ },
+ "148": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 1,
+   "d2": 5,
+   "d3": 0
+  }
+ },
+ "149": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 1,
+   "d3": 3
+  }
+ },
+ "150": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 3,
+   "d3": 1
+  }
+ },
+ "151": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 2,
+   "d2": 2,
+   "d3": 0
+  }
+ },
+ "152": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 3,
+   "d2": 0,
+   "d3": 1
+  }
+ },
+ "153": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 2,
+   "d3": 0
+  }
+ },
+ "154": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 1,
+   "d2": 1,
+   "d3": 1
+  }
+ },
+ "155": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 1,
+   "d2": 1,
+   "d3": 4
+  }
+ },
+ "156": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 2,
+   "d2": 0,
+   "d3": 1
+  }
+ },
+ "157": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 0,
+   "d2": 4,
+   "d3": 1
+  }
+ },
+ "158": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 0,
+   "d2": 1,
+   "d3": 1
+  }
+ },
+ "159": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 3,
+   "d2": 2,
+   "d3": 1
+  }
+ },
+ "160": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 5,
+   "d2": 5,
+   "d3": 0
+  }
+ },
+ "161": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 0,
+   "d2": 5,
+   "d3": 1
+  }
+ },
+ "162": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 0,
+   "d2": 4,
+   "d3": 0
+  }
+ },
+ "163": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 1,
+   "d3": 0
+  }
+ },
+ "164": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 5,
+   "d2": 1,
+   "d3": 0
+  }
+ },
+ "165": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 2,
+   "d2": 0,
+   "d3": 2
+  }
+ },
+ "166": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 1,
+   "d2": 2,
+   "d3": 5
+  }
+ },
+ "167": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 0,
+   "d2": 1,
+   "d3": 1
+  }
+ },
+ "168": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 0,
+   "d2": 6,
+   "d3": 0
+  }
+ },
+ "169": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 2,
+   "d3": 0
+  }
+ },
+ "170": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 0,
+   "d2": 2,
+   "d3": 2
+  }
+ },
+ "171": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 0,
+   "d2": 2,
+   "d3": 2
+  }
+ },
+ "172": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 0,
+   "d2": 7,
+   "d3": 0
+  }
+ },
+ "173": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 1,
+   "d3": 0
+  }
+ },
+ "174": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 2,
+   "d3": 4
+  }
+ },
+ "175": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 3,
+   "d3": 2
+  }
+ },
+ "176": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 1,
+   "d2": 5,
+   "d3": 0
+  }
+ },
+ "177": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 0,
+   "d3": 2
+  }
+ },
+ "178": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 3,
+   "d2": 1,
+   "d3": 1
+  }
+ },
+ "179": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 0,
+   "d2": 4,
+   "d3": 4
+  }
+ },
+ "180": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 0,
+   "d2": 3,
+   "d3": 0
+  }
+ },
+ "181": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 1,
+   "d3": 0
+  }
+ },
+ "182": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 3,
+   "d3": 1
+  }
+ },
+ "183": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 1,
+   "d3": 0
+  }
+ },
+ "184": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 0,
+   "d2": 4,
+   "d3": 4
+  }
+ },
+ "185": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 1,
+   "d3": 0
+  }
+ },
+ "186": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 0,
+   "d3": 0
+  }
+ },
+ "187": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 1,
+   "d2": 1,
+   "d3": 0
+  }
+ },
+ "188": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 1,
+   "d2": 4,
+   "d3": 0
+  }
+ },
+ "189": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 2,
+   "d3": 1
+  }
+ },
+ "190": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 2,
+   "d2": 3,
+   "d3": 2
+  }
+ },
+ "191": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 2,
+   "d3": 0
+  }
+ },
+ "192": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 0,
+   "d2": 3,
+   "d3": 0
+  }
+ },
+ "193": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 2,
+   "d3": 1
+  }
+ },
+ "194": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 2,
+   "d3": 0
+  }
+ },
+ "195": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 3,
+   "d2": 6,
+   "d3": 3
+  }
+ },
+ "196": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 0,
+   "d3": 1
+  }
+ },
+ "197": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 2,
+   "d3": 3
+  }
+ },
+ "198": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 1,
+   "d3": 0
+  }
+ },
+ "199": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 7,
+   "d3": 5
+  }
+ },
+ "200": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 2,
+   "d3": 0
+  }
+ },
+ "201": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 0,
+   "d2": 0,
+   "d3": 4
+  }
+ },
+ "202": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 0,
+   "d2": 1,
+   "d3": 1
+  }
+ },
+ "203": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 1,
+   "d3": 2
+  }
+ },
+ "204": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 1,
+   "d3": 2
+  }
+ },
+ "205": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 0,
+   "d3": 0
+  }
+ },
+ "206": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 1,
+   "d2": 1,
+   "d3": 6
+  }
+ },
+ "207": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 2,
+   "d3": 0
+  }
+ },
+ "208": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 2,
+   "d3": 0
+  }
+ },
+ "209": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 3,
+   "d2": 2,
+   "d3": 1
+  }
+ },
+ "210": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 2,
+   "d2": 3,
+   "d3": 0
+  }
+ },
+ "211": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 1,
+   "d3": 0
+  }
+ },
+ "212": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 0,
+   "d2": 1,
+   "d3": 1
+  }
+ },
+ "213": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 3,
+   "d2": 4,
+   "d3": 2
+  }
+ },
+ "214": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 4,
+   "d2": 3,
+   "d3": 3
+  }
+ },
+ "215": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 0,
+   "d2": 2,
+   "d3": 2
+  }
+ },
+ "216": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 0,
+   "d2": 1,
+   "d3": 5
+  }
+ },
+ "217": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 0,
+   "d2": 3,
+   "d3": 0
+  }
+ },
+ "218": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 6,
+   "d2": 3,
+   "d3": 0
+  }
+ },
+ "219": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 2,
+   "d3": 1
+  }
+ },
+ "220": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 1,
+   "d3": 0
+  }
+ },
+ "221": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 0,
+   "d2": 4,
+   "d3": 1
+  }
+ },
+ "222": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 4,
+   "d3": 2
+  }
+ },
+ "223": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 3,
+   "d2": 4,
+   "d3": 1
+  }
+ },
+ "224": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "none",
+  "scores": {
+   "d1": 0,
+   "d2": 0,
+   "d3": 0
+  }
+ },
+ "225": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "none",
+  "scores": {
+   "d1": 0,
+   "d2": 0,
+   "d3": 0
+  }
+ },
+ "226": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 3,
+   "d3": 1
+  }
+ },
+ "227": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 1,
+   "d2": 1,
+   "d3": 0
+  }
+ },
+ "228": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 0,
+   "d3": 0
+  }
+ },
+ "229": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 1,
+   "d2": 1,
+   "d3": 4
+  }
+ },
+ "230": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 2,
+   "d3": 1
+  }
+ },
+ "231": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 2,
+   "d2": 1,
+   "d3": 2
+  }
+ },
+ "232": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 2,
+   "d2": 1,
+   "d3": 0
+  }
+ },
+ "233": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 2,
+   "d2": 0,
+   "d3": 2
+  }
+ },
+ "234": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 1,
+   "d3": 3
+  }
+ },
+ "235": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 5,
+   "d2": 1,
+   "d3": 2
+  }
+ },
+ "236": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 0,
+   "d3": 0
+  }
+ },
+ "237": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 0,
+   "d2": 5,
+   "d3": 1
+  }
+ },
+ "238": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 2,
+   "d2": 1,
+   "d3": 3
+  }
+ },
+ "239": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 2,
+   "d2": 0,
+   "d3": 4
+  }
+ },
+ "240": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 2,
+   "d2": 0,
+   "d3": 5
+  }
+ },
+ "241": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 2,
+   "d2": 2,
+   "d3": 0
+  }
+ },
+ "242": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 1,
+   "d2": 1,
+   "d3": 0
+  }
+ },
+ "243": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 1,
+   "d2": 1,
+   "d3": 0
+  }
+ },
+ "244": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 3,
+   "d2": 2,
+   "d3": 0
+  }
+ },
+ "245": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 1,
+   "d2": 5,
+   "d3": 0
+  }
+ },
+ "246": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 2,
+   "d3": 1
+  }
+ },
+ "247": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 2,
+   "d2": 1,
+   "d3": 2
+  }
+ },
+ "248": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 4,
+   "d3": 2
+  }
+ },
+ "249": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 3,
+   "d3": 0
+  }
+ },
+ "250": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 7,
+   "d2": 5,
+   "d3": 2
+  }
+ },
+ "251": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 2,
+   "d2": 0,
+   "d3": 2
+  }
+ },
+ "252": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 1,
+   "d2": 7,
+   "d3": 2
+  }
+ },
+ "253": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 3,
+   "d2": 3,
+   "d3": 3
+  }
+ },
+ "254": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 2,
+   "d2": 2,
+   "d3": 1
+  }
+ },
+ "255": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 0,
+   "d2": 3,
+   "d3": 0
+  }
+ },
+ "256": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 5,
+   "d2": 2,
+   "d3": 0
+  }
+ },
+ "257": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 2,
+   "d3": 0
+  }
+ },
+ "258": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 1,
+   "d2": 5,
+   "d3": 1
+  }
+ },
+ "259": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 2,
+   "d2": 1,
+   "d3": 5
+  }
+ },
+ "260": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 3,
+   "d2": 1,
+   "d3": 9
+  }
+ },
+ "261": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 5,
+   "d2": 1,
+   "d3": 6
+  }
+ },
+ "262": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 0,
+   "d2": 5,
+   "d3": 0
+  }
+ },
+ "263": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 0,
+   "d2": 4,
+   "d3": 0
+  }
+ },
+ "264": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 2,
+   "d3": 4
+  }
+ },
+ "265": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 0,
+   "d2": 6,
+   "d3": 0
+  }
+ },
+ "266": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 4,
+   "d2": 1,
+   "d3": 0
+  }
+ },
+ "267": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 0,
+   "d2": 0,
+   "d3": 5
+  }
+ },
+ "268": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 0,
+   "d2": 4,
+   "d3": 0
+  }
+ },
+ "269": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 1,
+   "d2": 2,
+   "d3": 2
+  }
+ },
+ "270": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 2,
+   "d3": 4
+  }
+ },
+ "271": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 3,
+   "d3": 0
+  }
+ },
+ "272": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 1,
+   "d2": 4,
+   "d3": 0
+  }
+ },
+ "273": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 1,
+   "d2": 0,
+   "d3": 5
+  }
+ },
+ "274": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 1,
+   "d2": 7,
+   "d3": 1
+  }
+ },
+ "275": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 6,
+   "d2": 1,
+   "d3": 2
+  }
+ },
+ "276": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 0,
+   "d2": 3,
+   "d3": 7
+  }
+ },
+ "277": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 3,
+   "d3": 1
+  }
+ },
+ "278": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 4,
+   "d2": 0,
+   "d3": 0
+  }
+ },
+ "279": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 0,
+   "d2": 4,
+   "d3": 0
+  }
+ },
+ "280": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 2,
+   "d2": 0,
+   "d3": 3
+  }
+ },
+ "281": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 0,
+   "d2": 7,
+   "d3": 0
+  }
+ },
+ "282": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 3,
+   "d2": 7,
+   "d3": 0
+  }
+ },
+ "283": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 0,
+   "d2": 4,
+   "d3": 0
+  }
+ },
+ "284": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 2,
+   "d2": 1,
+   "d3": 0
+  }
+ },
+ "285": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 2,
+   "d2": 0,
+   "d3": 0
+  }
+ },
+ "286": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 0,
+   "d2": 5,
+   "d3": 0
+  }
+ },
+ "287": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 0,
+   "d2": 3,
+   "d3": 0
+  }
+ },
+ "288": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 0,
+   "d2": 2,
+   "d3": 2
+  }
+ },
+ "289": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 4,
+   "d2": 0,
+   "d3": 2
+  }
+ },
+ "290": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 1,
+   "d2": 1,
+   "d3": 1
+  }
+ },
+ "291": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 5,
+   "d2": 0,
+   "d3": 0
+  }
+ },
+ "292": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 3,
+   "d3": 0
+  }
+ },
+ "293": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 0,
+   "d2": 1,
+   "d3": 4
+  }
+ },
+ "294": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 2,
+   "d2": 0,
+   "d3": 0
+  }
+ },
+ "295": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 3,
+   "d3": 0
+  }
+ },
+ "296": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 0,
+   "d2": 1,
+   "d3": 4
+  }
+ },
+ "297": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 5,
+   "d2": 1,
+   "d3": 1
+  }
+ },
+ "298": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 0,
+   "d2": 4,
+   "d3": 0
+  }
+ },
+ "299": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 0,
+   "d2": 0,
+   "d3": 5
+  }
+ },
+ "300": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 1,
+   "d3": 0
+  }
+ },
+ "301": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 0,
+   "d2": 3,
+   "d3": 0
+  }
+ },
+ "302": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 1,
+   "d3": 3
+  }
+ },
+ "303": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 0,
+   "d2": 0,
+   "d3": 4
+  }
+ },
+ "304": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 2,
+   "d3": 0
+  }
+ },
+ "305": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 0,
+   "d2": 4,
+   "d3": 0
+  }
+ },
+ "306": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 3,
+   "d2": 3,
+   "d3": 0
+  }
+ },
+ "307": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 2,
+   "d3": 0
+  }
+ },
+ "308": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 0,
+   "d3": 2
+  }
+ },
+ "309": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 1,
+   "d2": 1,
+   "d3": 0
+  }
+ },
+ "310": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 1,
+   "d2": 4,
+   "d3": 1
+  }
+ },
+ "311": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 3,
+   "d3": 1
+  }
+ },
+ "312": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 2,
+   "d3": 0
+  }
+ },
+ "313": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 2,
+   "d2": 1,
+   "d3": 0
+  }
+ },
+ "314": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 3,
+   "d3": 1
+  }
+ },
+ "315": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 0,
+   "d2": 0,
+   "d3": 3
+  }
+ },
+ "316": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 1,
+   "d3": 0
+  }
+ },
+ "317": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 2,
+   "d2": 4,
+   "d3": 0
+  }
+ },
+ "318": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 1,
+   "d2": 2,
+   "d3": 5
+  }
+ },
+ "319": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 3,
+   "d3": 0
+  }
+ },
+ "320": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 1,
+   "d2": 1,
+   "d3": 0
+  }
+ },
+ "321": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 1,
+   "d2": 2,
+   "d3": 2
+  }
+ },
+ "322": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 3,
+   "d2": 1,
+   "d3": 4
+  }
+ },
+ "323": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 2,
+   "d3": 1
+  }
+ },
+ "324": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 3,
+   "d2": 0,
+   "d3": 3
+  }
+ },
+ "325": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 4,
+   "d2": 0,
+   "d3": 1
+  }
+ },
+ "326": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 2,
+   "d3": 0
+  }
+ },
+ "327": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 1,
+   "d2": 4,
+   "d3": 0
+  }
+ },
+ "328": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 0,
+   "d2": 3,
+   "d3": 0
+  }
+ },
+ "329": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 3,
+   "d3": 0
+  }
+ },
+ "330": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 0,
+   "d2": 1,
+   "d3": 1
+  }
+ },
+ "331": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 2,
+   "d2": 3,
+   "d3": 2
+  }
+ },
+ "332": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 2,
+   "d2": 2,
+   "d3": 1
+  }
+ },
+ "333": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 2,
+   "d2": 2,
+   "d3": 1
+  }
+ },
+ "334": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 4,
+   "d2": 0,
+   "d3": 3
+  }
+ },
+ "335": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 3,
+   "d3": 0
+  }
+ },
+ "336": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 3,
+   "d2": 1,
+   "d3": 0
+  }
+ },
+ "337": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 5,
+   "d2": 1,
+   "d3": 0
+  }
+ },
+ "338": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 0,
+   "d3": 0
+  }
+ },
+ "339": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 1,
+   "d2": 1,
+   "d3": 1
+  }
+ },
+ "340": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 2,
+   "d2": 2,
+   "d3": 0
+  }
+ },
+ "341": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 2,
+   "d3": 0
+  }
+ },
+ "342": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 3,
+   "d2": 0,
+   "d3": 3
+  }
+ },
+ "343": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 6,
+   "d2": 0,
+   "d3": 0
+  }
+ },
+ "344": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 3,
+   "d2": 1,
+   "d3": 4
+  }
+ },
+ "345": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 2,
+   "d3": 0
+  }
+ },
+ "346": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 2,
+   "d2": 1,
+   "d3": 0
+  }
+ },
+ "347": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 2,
+   "d2": 2,
+   "d3": 0
+  }
+ },
+ "348": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 1,
+   "d3": 3
+  }
+ },
+ "349": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 1,
+   "d2": 1,
+   "d3": 0
+  }
+ },
+ "350": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 2,
+   "d3": 0
+  }
+ },
+ "351": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 1,
+   "d3": 3
+  }
+ },
+ "352": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 0,
+   "d2": 1,
+   "d3": 1
+  }
+ },
+ "353": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "none",
+  "scores": {
+   "d1": 0,
+   "d2": 0,
+   "d3": 0
+  }
+ },
+ "354": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "none",
+  "scores": {
+   "d1": 0,
+   "d2": 0,
+   "d3": 0
+  }
+ },
+ "355": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 2,
+   "d2": 1,
+   "d3": 0
+  }
+ },
+ "356": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 2,
+   "d3": 0
+  }
+ },
+ "357": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 2,
+   "d3": 0
+  }
+ },
+ "358": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 1,
+   "d3": 2
+  }
+ },
+ "359": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 0,
+   "d3": 1
+  }
+ },
+ "360": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 3,
+   "d3": 1
+  }
+ },
+ "361": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 1,
+   "d2": 1,
+   "d3": 0
+  }
+ },
+ "362": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 0,
+   "d3": 2
+  }
+ },
+ "363": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 3,
+   "d2": 0,
+   "d3": 2
+  }
+ },
+ "364": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 1,
+   "d2": 1,
+   "d3": 4
+  }
+ },
+ "365": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 0,
+   "d3": 2
+  }
+ },
+ "366": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 2,
+   "d2": 0,
+   "d3": 0
+  }
+ },
+ "367": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 0,
+   "d3": 0
+  }
+ },
+ "368": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 0,
+   "d2": 2,
+   "d3": 2
+  }
+ },
+ "369": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 3,
+   "d2": 0,
+   "d3": 1
+  }
+ },
+ "370": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 1,
+   "d3": 3
+  }
+ },
+ "371": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 0,
+   "d3": 2
+  }
+ },
+ "372": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 4,
+   "d2": 1,
+   "d3": 0
+  }
+ },
+ "373": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 1,
+   "d3": 2
+  }
+ },
+ "374": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 1,
+   "d3": 0
+  }
+ },
+ "375": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 1,
+   "d2": 1,
+   "d3": 0
+  }
+ },
+ "376": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 1,
+   "d3": 2
+  }
+ },
+ "377": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 2,
+   "d2": 2,
+   "d3": 0
+  }
+ },
+ "378": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 4,
+   "d2": 0,
+   "d3": 1
+  }
+ },
+ "379": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 1,
+   "d2": 1,
+   "d3": 0
+  }
+ },
+ "380": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 1,
+   "d2": 0,
+   "d3": 1
+  }
+ },
+ "381": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 2,
+   "d2": 3,
+   "d3": 0
+  }
+ },
+ "382": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 1,
+   "d3": 2
+  }
+ },
+ "383": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 2,
+   "d3": 3
+  }
+ },
+ "384": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 1,
+   "d2": 1,
+   "d3": 4
+  }
+ },
+ "385": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 1,
+   "d2": 0,
+   "d3": 4
+  }
+ },
+ "386": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 1,
+   "d3": 2
+  }
+ },
+ "387": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 1,
+   "d3": 2
+  }
+ },
+ "388": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 0,
+   "d2": 0,
+   "d3": 3
+  }
+ },
+ "389": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 1,
+   "d3": 2
+  }
+ },
+ "390": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 0,
+   "d2": 3,
+   "d3": 0
+  }
+ },
+ "391": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 0,
+   "d3": 0
+  }
+ },
+ "392": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 1,
+   "d3": 2
+  }
+ },
+ "393": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 1,
+   "d2": 2,
+   "d3": 2
+  }
+ },
+ "394": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 3,
+   "d2": 1,
+   "d3": 0
+  }
+ },
+ "395": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 0,
+   "d2": 3,
+   "d3": 0
+  }
+ },
+ "396": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 1,
+   "d2": 1,
+   "d3": 0
+  }
+ },
+ "397": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 1,
+   "d2": 1,
+   "d3": 0
+  }
+ },
+ "398": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 1,
+   "d2": 1,
+   "d3": 1
+  }
+ },
+ "399": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 2,
+   "d2": 1,
+   "d3": 2
+  }
+ },
+ "400": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 3,
+   "d3": 1
+  }
+ },
+ "401": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 1,
+   "d2": 0,
+   "d3": 1
+  }
+ },
+ "402": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 1,
+   "d2": 1,
+   "d3": 0
+  }
+ },
+ "403": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 1,
+   "d2": 4,
+   "d3": 0
+  }
+ },
+ "404": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 1,
+   "d2": 1,
+   "d3": 0
+  }
+ },
+ "405": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "none",
+  "scores": {
+   "d1": 0,
+   "d2": 0,
+   "d3": 0
+  }
+ },
+ "406": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 3,
+   "d2": 0,
+   "d3": 0
+  }
+ },
+ "407": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 2,
+   "d3": 0
+  }
+ },
+ "408": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 2,
+   "d2": 2,
+   "d3": 2
+  }
+ },
+ "409": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 0,
+   "d2": 3,
+   "d3": 0
+  }
+ },
+ "410": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 2,
+   "d3": 1
+  }
+ },
+ "411": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 2,
+   "d3": 0
+  }
+ },
+ "412": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 2,
+   "d3": 0
+  }
+ },
+ "413": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 3,
+   "d3": 1
+  }
+ },
+ "414": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 2,
+   "d3": 1
+  }
+ },
+ "415": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 3,
+   "d3": 1
+  }
+ },
+ "416": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 3,
+   "d2": 1,
+   "d3": 2
+  }
+ },
+ "417": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 0,
+   "d3": 2
+  }
+ },
+ "418": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 1,
+   "d3": 3
+  }
+ },
+ "419": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 1,
+   "d3": 2
+  }
+ },
+ "420": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 1,
+   "d3": 2
+  }
+ },
+ "421": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 0,
+   "d3": 2
+  }
+ },
+ "422": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 2,
+   "d2": 1,
+   "d3": 0
+  }
+ },
+ "423": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 0,
+   "d3": 2
+  }
+ },
+ "424": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 0,
+   "d3": 3
+  }
+ },
+ "425": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "none",
+  "scores": {
+   "d1": 0,
+   "d2": 0,
+   "d3": 0
+  }
+ },
+ "426": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 1,
+   "d3": 2
+  }
+ },
+ "427": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 0,
+   "d2": 3,
+   "d3": 0
+  }
+ },
+ "428": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 2,
+   "d2": 2,
+   "d3": 0
+  }
+ },
+ "429": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 2,
+   "d2": 1,
+   "d3": 2
+  }
+ },
+ "430": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 2,
+   "d2": 2,
+   "d3": 0
+  }
+ },
+ "431": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 4,
+   "d2": 0,
+   "d3": 0
+  }
+ },
+ "432": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 3,
+   "d2": 1,
+   "d3": 1
+  }
+ },
+ "433": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 1,
+   "d3": 0
+  }
+ },
+ "434": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 3,
+   "d2": 2,
+   "d3": 0
+  }
+ },
+ "435": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 2,
+   "d3": 0
+  }
+ },
+ "436": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 3,
+   "d2": 2,
+   "d3": 1
+  }
+ },
+ "437": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 0,
+   "d2": 1,
+   "d3": 1
+  }
+ },
+ "438": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 1,
+   "d3": 0
+  }
+ },
+ "439": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 2,
+   "d2": 1,
+   "d3": 2
+  }
+ },
+ "440": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 2,
+   "d2": 2,
+   "d3": 2
+  }
+ },
+ "441": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 3,
+   "d3": 1
+  }
+ },
+ "442": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 0,
+   "d2": 2,
+   "d3": 2
+  }
+ },
+ "443": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 3,
+   "d3": 1
+  }
+ },
+ "444": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "none",
+  "scores": {
+   "d1": 0,
+   "d2": 0,
+   "d3": 0
+  }
+ },
+ "445": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 0,
+   "d2": 1,
+   "d3": 1
+  }
+ },
+ "446": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 0,
+   "d2": 4,
+   "d3": 1
+  }
+ },
+ "447": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 2,
+   "d2": 3,
+   "d3": 0
+  }
+ },
+ "448": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 0,
+   "d2": 1,
+   "d3": 1
+  }
+ },
+ "449": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 2,
+   "d3": 0
+  }
+ },
+ "450": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 0,
+   "d2": 2,
+   "d3": 2
+  }
+ },
+ "451": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 0,
+   "d2": 0,
+   "d3": 3
+  }
+ },
+ "452": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 2,
+   "d2": 1,
+   "d3": 0
+  }
+ },
+ "453": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 1,
+   "d3": 3
+  }
+ },
+ "454": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 2,
+   "d2": 1,
+   "d3": 1
+  }
+ },
+ "455": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 3,
+   "d2": 0,
+   "d3": 0
+  }
+ },
+ "456": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 2,
+   "d2": 1,
+   "d3": 0
+  }
+ },
+ "457": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 0,
+   "d2": 1,
+   "d3": 4
+  }
+ },
+ "458": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 2,
+   "d2": 1,
+   "d3": 3
+  }
+ },
+ "459": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 1,
+   "d2": 1,
+   "d3": 5
+  }
+ },
+ "460": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 0,
+   "d3": 2
+  }
+ },
+ "461": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 1,
+   "d3": 3
+  }
+ },
+ "462": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 2,
+   "d2": 0,
+   "d3": 2
+  }
+ },
+ "463": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 1,
+   "d2": 1,
+   "d3": 6
+  }
+ },
+ "464": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 2,
+   "d3": 0
+  }
+ },
+ "465": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 2,
+   "d2": 1,
+   "d3": 1
+  }
+ },
+ "466": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 3,
+   "d2": 0,
+   "d3": 0
+  }
+ },
+ "467": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "none",
+  "scores": {
+   "d1": 0,
+   "d2": 0,
+   "d3": 0
+  }
+ },
+ "468": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 1,
+   "d3": 2
+  }
+ },
+ "469": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 3,
+   "d2": 1,
+   "d3": 1
+  }
+ },
+ "470": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 2,
+   "d2": 1,
+   "d3": 1
+  }
+ },
+ "471": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 1,
+   "d2": 1,
+   "d3": 0
+  }
+ },
+ "472": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 2,
+   "d2": 1,
+   "d3": 2
+  }
+ },
+ "473": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 1,
+   "d2": 0,
+   "d3": 4
+  }
+ },
+ "474": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 6,
+   "d2": 2,
+   "d3": 0
+  }
+ },
+ "475": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 1,
+   "d3": 2
+  }
+ },
+ "476": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 2,
+   "d3": 0
+  }
+ },
+ "477": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 0,
+   "d2": 1,
+   "d3": 1
+  }
+ },
+ "478": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 1,
+   "d2": 5,
+   "d3": 0
+  }
+ },
+ "479": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 2,
+   "d3": 1
+  }
+ },
+ "480": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 2,
+   "d2": 1,
+   "d3": 2
+  }
+ },
+ "481": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 2,
+   "d2": 4,
+   "d3": 3
+  }
+ },
+ "482": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 0,
+   "d2": 5,
+   "d3": 0
+  }
+ },
+ "483": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 2,
+   "d2": 1,
+   "d3": 2
+  }
+ },
+ "484": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 0,
+   "d3": 3
+  }
+ },
+ "485": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 2,
+   "d2": 1,
+   "d3": 2
+  }
+ },
+ "486": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 0,
+   "d2": 0,
+   "d3": 3
+  }
+ },
+ "487": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 1,
+   "d3": 2
+  }
+ },
+ "488": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 2,
+   "d2": 0,
+   "d3": 5
+  }
+ },
+ "489": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 1,
+   "d2": 0,
+   "d3": 6
+  }
+ },
+ "490": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 2,
+   "d2": 0,
+   "d3": 3
+  }
+ },
+ "491": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 1,
+   "d2": 0,
+   "d3": 8
+  }
+ },
+ "492": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 0,
+   "d2": 4,
+   "d3": 4
+  }
+ },
+ "493": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 1,
+   "d3": 2
+  }
+ },
+ "494": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 2,
+   "d2": 1,
+   "d3": 6
+  }
+ },
+ "495": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 0,
+   "d2": 4,
+   "d3": 0
+  }
+ },
+ "496": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 1,
+   "d2": 0,
+   "d3": 5
+  }
+ },
+ "497": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 0,
+   "d3": 0
+  }
+ },
+ "498": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 4,
+   "d2": 1,
+   "d3": 0
+  }
+ },
+ "499": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 2,
+   "d2": 1,
+   "d3": 2
+  }
+ },
+ "500": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 0,
+   "d2": 6,
+   "d3": 0
+  }
+ },
+ "501": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 2,
+   "d3": 3
+  }
+ },
+ "502": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 1,
+   "d3": 0
+  }
+ },
+ "503": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 2,
+   "d3": 0
+  }
+ },
+ "504": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "none",
+  "scores": {
+   "d1": 0,
+   "d2": 0,
+   "d3": 0
+  }
+ },
+ "505": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 0,
+   "d3": 0
+  }
+ },
+ "506": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "none",
+  "scores": {
+   "d1": 0,
+   "d2": 0,
+   "d3": 0
+  }
+ },
+ "507": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 0,
+   "d3": 1
+  }
+ },
+ "508": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 2,
+   "d2": 0,
+   "d3": 1
+  }
+ },
+ "509": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 2,
+   "d2": 1,
+   "d3": 0
+  }
+ },
+ "510": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 2,
+   "d3": 3
+  }
+ },
+ "511": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 1,
+   "d3": 0
+  }
+ },
+ "512": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 2,
+   "d2": 1,
+   "d3": 0
+  }
+ },
+ "513": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 0,
+   "d3": 1
+  }
+ },
+ "514": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 3,
+   "d2": 1,
+   "d3": 1
+  }
+ },
+ "515": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 3,
+   "d3": 0
+  }
+ },
+ "516": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 1,
+   "d2": 1,
+   "d3": 1
+  }
+ },
+ "517": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "none",
+  "scores": {
+   "d1": 0,
+   "d2": 0,
+   "d3": 0
+  }
+ },
+ "518": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 2,
+   "d2": 0,
+   "d3": 0
+  }
+ },
+ "519": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 1,
+   "d2": 1,
+   "d3": 1
+  }
+ },
+ "520": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 3,
+   "d2": 2,
+   "d3": 1
+  }
+ },
+ "521": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 1,
+   "d3": 0
+  }
+ },
+ "522": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 2,
+   "d3": 1
+  }
+ },
+ "523": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 1,
+   "d2": 1,
+   "d3": 0
+  }
+ },
+ "524": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 1,
+   "d3": 2
+  }
+ },
+ "525": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 3,
+   "d2": 2,
+   "d3": 0
+  }
+ },
+ "526": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 1,
+   "d3": 0
+  }
+ },
+ "527": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 4,
+   "d2": 1,
+   "d3": 0
+  }
+ },
+ "528": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 3,
+   "d2": 1,
+   "d3": 1
+  }
+ },
+ "529": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "high",
+  "scores": {
+   "d1": 1,
+   "d2": 0,
+   "d3": 4
+  }
+ },
+ "530": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 2,
+   "d2": 2,
+   "d3": 0
+  }
+ },
+ "531": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 0,
+   "d3": 0
+  }
+ },
+ "532": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 2,
+   "d3": 1
+  }
+ },
+ "533": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 2,
+   "d3": 0
+  }
+ },
+ "534": {
+  "domain": "d3",
+  "topic": "Perform Threat Hunting",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 0,
+   "d3": 3
+  }
+ },
+ "535": {
+  "domain": "d1",
+  "topic": "Manage a Security Operations Environment",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 2,
+   "d2": 1,
+   "d3": 2
+  }
+ },
+ "536": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "low",
+  "scores": {
+   "d1": 0,
+   "d2": 1,
+   "d3": 1
+  }
+ },
+ "537": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 1,
+   "d2": 2,
+   "d3": 0
+  }
+ },
+ "538": {
+  "domain": "d2",
+  "topic": "Respond to Security Incidents",
+  "method": "keyword",
+  "confidence": "medium",
+  "scores": {
+   "d1": 0,
+   "d2": 2,
+   "d3": 1
+  }
+ }
+}

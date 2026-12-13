@@ -1,0 +1,31 @@
+# Vercel deploys the static study-spa (see vercel.json buildCommand → public/).
+# Keep `content/question-bank/questions.json`,
+# `content/study-spa/index.html`, `content/study-spa/labs.js`, and `content/notebooks/`.
+
+node_modules
+db
+tests
+scripts
+lab-orchestrator
+question-importer
+uploads
+materials
+docs
+middleware
+.github
+.claude
+.codex
+Dockerfile.lms
+docker-compose.yml
+server.js
+package.json
+package-lock.json
+.env
+.env.local
+.env.*.local
+.env.example
+README.md
+CNAME
+content/study-spa/db-client.js
+content/study-spa/explanations.js
+content/study-spa/quiz_data.js

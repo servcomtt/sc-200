@@ -1,0 +1,958 @@
+{
+  "id": "d2-c-audit-search-graph",
+  "groupId": "d2.c",
+  "title": "Investigating Microsoft 365 activity: Purview Audit, content search and Graph activity logs",
+  "bullets": [
+    "d2.c.1",
+    "d2.c.2",
+    "d2.c.3"
+  ],
+  "verifiedOn": "2026-11-14",
+  "minutes": 50,
+  "overview": [
+    {
+      "id": "l17.ov.1",
+      "type": "p",
+      "text": "Once an account is known to be compromised, the questions change from \"is this an attack?\" to \"what did the attacker do, read and take?\". Three Microsoft 365 sources answer them. **Microsoft Purview Audit** records what users and administrators did across Microsoft 365 services. **Content search in Microsoft Purview eDiscovery** finds the actual items (messages, files, chats) wherever they are stored. **Microsoft Graph activity logs** record every HTTP request made to Microsoft Graph in the tenant, which is how scripted and application-driven activity becomes visible."
+    },
+    {
+      "id": "l17.ov.2",
+      "type": "p",
+      "text": "Each has a different shape. Audit answers who did what and when, as records. Content search answers where an item exists, as content. Graph activity logs answer which API calls were made with which token, as request logs you query with KQL. An investigation of a business email compromise usually needs all three."
+    }
+  ],
+  "objectives": [
+    "Search the unified audit log and interpret results, using the correct filters and roles.",
+    "Explain how licensing and audit log retention policies decide whether a record still exists.",
+    "Create and run a content search in eDiscovery, building queries with conditions and Keyword Query Language.",
+    "Use search statistics, samples and export to validate and hand over results.",
+    "Enable Microsoft Graph activity logs and query them with KQL to investigate application and token activity.",
+    "Choose the right source for a given investigative question."
+  ],
+  "prerequisites": [
+    "The **Audit Logs** or **View-Only Audit Logs** role to search the audit log.",
+    "Membership of the **eDiscovery Manager** role group (or a custom role group with eDiscovery permissions) to run content searches.",
+    "For Graph activity logs: a Microsoft Entra ID P1 or P2 tenant licence, the Security Administrator role to configure diagnostic settings, and an Azure subscription with a Log Analytics workspace, storage account or event hub as destination.",
+    "Basic KQL, as used in the Domain 3 lessons, for querying the `MicrosoftGraphActivityLogs` table."
+  ],
+  "topics": [
+    {
+      "id": "purview-audit",
+      "title": "Investigating threats with Microsoft Purview Audit",
+      "bullets": [
+        "d2.c.1"
+      ],
+      "sources": [
+        "purview-audit-overview",
+        "purview-audit-search",
+        "purview-audit-retention",
+        "purview-audit-mailbox-search",
+        "purview-audit-activities"
+      ],
+      "blocks": [
+        {
+          "id": "l17.t1.1",
+          "type": "p",
+          "text": "When a user or administrator performs an audited activity, the system generates an audit record and stores it in the organization's audit log. Microsoft Purview Audit has two tiers. **Audit (Standard)** is enabled by default and provides thousands of searchable audit events, the Audit search tool in the Microsoft Purview portal, the `Search-UnifiedAuditLog` cmdlet, the Audit Search Graph API, export to CSV, access through the Office 365 Management Activity API, and 180-day retention. **Audit (Premium)** adds audit log retention policies, longer retention, intelligent insights, and higher bandwidth access to the Management Activity API."
+        },
+        {
+          "id": "l17.t1.2",
+          "type": "table",
+          "headers": [
+            "Capability",
+            "Audit (Standard)",
+            "Audit (Premium)"
+          ],
+          "rows": [
+            [
+              "Enabled by default",
+              "Yes",
+              "Yes"
+            ],
+            [
+              "Audit search tool, `Search-UnifiedAuditLog`, CSV export",
+              "Yes",
+              "Yes"
+            ],
+            [
+              "Default retention",
+              "180 days",
+              "One year for Microsoft Entra ID, Exchange, OneDrive and SharePoint records; 180 days for other activities"
+            ],
+            [
+              "Audit log retention policies",
+              "No",
+              "Yes, up to one year, or up to 10 years with the add-on licence"
+            ],
+            [
+              "Intelligent insights",
+              "No",
+              "Yes"
+            ]
+          ]
+        },
+        {
+          "id": "l17.t1.3",
+          "type": "h",
+          "text": "Retention decides what you can still find"
+        },
+        {
+          "id": "l17.t1.4",
+          "type": "p",
+          "text": "Retention follows the licence of the user who performed the activity. For users with an E5 licence (or the Microsoft Purview Suite or E5 eDiscovery and Audit add-on), the default Audit (Premium) policy, which cannot be modified, keeps Microsoft Entra ID, Exchange, OneDrive and SharePoint records for one year. Records for non-E5 and guest users are kept for 180 days. Custom **audit log retention policies** can keep records by service, by specific activity, or by user, each with a priority; a custom policy takes precedence over the default. Ten-year retention needs the 10-Year Audit Log Retention add-on licence for the user."
+        },
+        {
+          "id": "l17.t1.5",
+          "type": "note",
+          "tone": "info",
+          "text": "The Audit (Standard) default changed from 90 to 180 days. Records generated before 17 October 2023 were kept for 90 days. Also note that the lifetime of a record is set when the auditing pipeline adds it: changing licences or policies afterwards does not extend records already committed."
+        },
+        {
+          "id": "l17.t1.6",
+          "type": "h",
+          "text": "Searching"
+        },
+        {
+          "id": "l17.t1.7",
+          "type": "p",
+          "text": "In the Microsoft Purview portal, open **Audit** and build a search from filters. Timestamps are always in UTC. The filters you will use most are the date and time range, **Users**, **Activities** (by operation name or by friendly name), and **Keywords**. After the search completes you can export the records to CSV; each record's detail is in an `AuditData` JSON property, which Excel Power Query can split into columns."
+        },
+        {
+          "id": "l17.t1.8",
+          "type": "list",
+          "items": [
+            "For a **shared mailbox**, enter its primary SMTP address or Exchange GUID under **Keywords**, not under Users.",
+            "For transport rule changes, search operation names such as `New-TransportRule`, `Set-TransportRule`, `Disable-TransportRule` and `Remove-TransportRule`.",
+            "Defender for Endpoint response actions are audited too, for example `IsolateDevice`, `CollectInvestigationPackage` and `RunLiveResponseSession`.",
+            "If audit search returns nothing at all, check that unified audit log ingestion has not been turned off: `Set-AdminAuditLogConfig -UnifiedAuditLogIngestionEnabled $true` turns it back on."
+          ]
+        },
+        {
+          "id": "l17.t1.9",
+          "type": "h",
+          "text": "The events that scope a mailbox compromise"
+        },
+        {
+          "id": "l17.t1.10",
+          "type": "p",
+          "text": "Audit (Premium) gives access to events that help you investigate possible breaches and determine the scope of compromise: when users access mail items (`MailItemsAccessed`), reply to and forward mail items, and search in Exchange Online and SharePoint Online (`SearchQueryInitiated`). The intelligent insight on `MailItemsAccessed` includes the `SensitivityLabel` of the items accessed. These events are generated for users assigned the appropriate Audit (Premium) licence. If mailbox auditing settings were customized previously, the events may not be logged until the mailbox audit configuration is reset or updated."
+        }
+      ]
+    },
+    {
+      "id": "content-search",
+      "title": "Investigating with Content search in eDiscovery",
+      "bullets": [
+        "d2.c.2"
+      ],
+      "sources": [
+        "edisc-overview",
+        "edisc-search-query",
+        "edisc-search-mailboxes",
+        "edisc-keyql",
+        "edisc-condition-builder",
+        "edisc-search-export",
+        "edisc-permissions",
+        "edisc-get-started"
+      ],
+      "blocks": [
+        {
+          "id": "l17.t2.1",
+          "type": "p",
+          "text": "Search in eDiscovery finds in-place content, such as email, documents and instant messaging conversations, in Exchange Online mailboxes, SharePoint sites, OneDrive accounts, Microsoft Teams, Microsoft 365 Groups and Viva Engage. For a security analyst it answers a different question from audit: not what was done, but where does this item exist right now. Typical uses are finding every copy of a phishing message, finding documents containing leaked data, and collecting a compromised user's messages for a time window."
+        },
+        {
+          "id": "l17.t2.2",
+          "type": "p",
+          "text": "In the current Microsoft Purview portal, **cases are the central organizing unit**. All Content Search functionality is included in a system-generated eDiscovery case, available by default to members of the eDiscovery Manager and Administrator role groups; selecting **Content Search** in eDiscovery opens it. Access to those searches is managed by adding or removing members in the case settings."
+        },
+        {
+          "id": "l17.t2.3",
+          "type": "h",
+          "text": "Permissions"
+        },
+        {
+          "id": "l17.t2.4",
+          "type": "p",
+          "text": "The primary role group is **eDiscovery Manager**, with two subgroups. An **eDiscovery Manager** can search content locations, preview and export results, and create and manage cases, but only the cases they create. An **eDiscovery Administrator** can do the same and additionally work across cases in the organization. Admins and users working with eDiscovery cases need a Microsoft 365 Enterprise E3 or E5 licence."
+        },
+        {
+          "id": "l17.t2.5",
+          "type": "h",
+          "text": "Building the query"
+        },
+        {
+          "id": "l17.t2.6",
+          "type": "p",
+          "text": "A search has **data sources** (the mailboxes, sites and groups to search) and a **query**. Build the query with the **condition builder**, which offers keywords and conditions for common, mail and document properties, or with the **Keyword Query Language (KeyQL)** editor, which autocompletes properties and operators and flags potential errors. A KeyQL condition must be used as a standalone condition; it cannot be combined with other condition cards. With Security Copilot you can draft a KeyQL query from a natural-language prompt."
+        },
+        {
+          "id": "l17.t2.7",
+          "type": "code",
+          "lang": "text",
+          "caption": "KeyQL: every copy of a phishing message received in a date range",
+          "code": "from:billing@invoice-portal.example AND subject:\"Invoice 4471\" AND received>=2026-11-09 AND received<=2026-11-10"
+        },
+        {
+          "id": "l17.t2.8",
+          "type": "table",
+          "headers": [
+            "Rule",
+            "Example"
+          ],
+          "rows": [
+            [
+              "Use `property:value` with no space after the operator",
+              "`to: pilarp` searches for the keyword pilarp instead of the recipient"
+            ],
+            [
+              "Quote multi-word values",
+              "`subject:\"budget Q1\"` matches the phrase in the subject; `subject:budget Q1` matches budget in the subject and Q1 anywhere"
+            ],
+            [
+              "A space between expressions means OR",
+              "`from:\"Sara Davis\" subject:reorganization` returns either; write `AND` when you mean both"
+            ],
+            [
+              "Only prefix wildcards work",
+              "`attachmentnames:annual*` works; suffix and infix wildcards are not supported"
+            ],
+            [
+              "Exclude with a minus sign",
+              "`-from:\"Sara Davis\"` excludes messages from that sender"
+            ],
+            [
+              "Recipients can be an address, alias or display name",
+              "`from:pilarp@contoso.com`, `participants:contoso.com`"
+            ]
+          ]
+        },
+        {
+          "id": "l17.t2.9",
+          "type": "p",
+          "text": "Useful email properties include `from`, `participants` (From, To, Cc and Bcc together), `received`, `subject`, `attachmentnames`, `hasattachment` and `kind` (for example `kind:email` or `kind:microsoftteams`). Two limits matter in investigations: message headers are not indexed, so you cannot search them, and you cannot search for an empty property value."
+        },
+        {
+          "id": "l17.t2.10",
+          "type": "h",
+          "text": "Validating and exporting"
+        },
+        {
+          "id": "l17.t2.11",
+          "type": "p",
+          "text": "After you run the query, **statistics** show estimated results: the number and total size of matching items, the locations with the most items, and hit counts for parts of the query. **Samples** show a representative set of items so you can verify that the query finds what you intended. Refine and rerun until it does. Then **export** the results, which copies items from their original location into a package you download, or add them to a review set for further analysis. Partially indexed items are handled by options chosen at export time, not by the settings on the search."
+        },
+        {
+          "id": "l17.t2.12",
+          "type": "note",
+          "tone": "exam",
+          "text": "The query language in eDiscovery is **Keyword Query Language**, not the Kusto Query Language used in advanced hunting and Microsoft Sentinel. Both are sometimes abbreviated KQL; Microsoft's eDiscovery documentation uses KeyQL to keep them apart. `from:user@contoso.com` is KeyQL; `| where SenderFromAddress == \"user@contoso.com\"` is Kusto."
+        }
+      ]
+    },
+    {
+      "id": "graph-activity-logs",
+      "title": "Investigating with Microsoft Graph activity logs",
+      "bullets": [
+        "d2.c.3"
+      ],
+      "sources": [
+        "graph-activity-logs",
+        "entra-diag-log-options",
+        "azmon-graph-activity-table"
+      ],
+      "blocks": [
+        {
+          "id": "l17.t3.1",
+          "type": "p",
+          "text": "Microsoft Graph activity logs are an audit trail of all HTTP requests that the Microsoft Graph service receives and processes for a tenant. They include requests from line-of-business applications, API clients, SDKs, AI clients, and Microsoft applications such as Outlook, Teams and the admin portals. Sign-in logs tell you a token was issued; Graph activity logs tell you what the token was then used for."
+        },
+        {
+          "id": "l17.t3.2",
+          "type": "p",
+          "text": "Microsoft lists these uses: see all transactions made by applications and API clients you have consented to, find activities a compromised user account conducted in the tenant, build detections for suspicious or unusual use of Graph APIs, investigate unexpected privileged assignment of application permissions, spot client behaviours such as extreme call volumes, and correlate Graph requests with sign-in information."
+        },
+        {
+          "id": "l17.t3.3",
+          "type": "h",
+          "text": "Enabling collection"
+        },
+        {
+          "id": "l17.t3.4",
+          "type": "p",
+          "text": "The logs are not collected until a tenant administrator turns them on with a **diagnostic setting** for Microsoft Entra ID, selecting `MicrosoftGraphActivityLogs` and a destination: a Log Analytics workspace for analysis, a storage account for long-term retention, or an event hub to stream to another SIEM. Security Administrator is the least privileged role that can configure the setting. Route them to the same workspace as the sign-in logs so the two can be joined."
+        },
+        {
+          "id": "l17.t3.5",
+          "type": "list",
+          "items": [
+            "Volume can be large. Microsoft's planning estimate is about 15 GiB of Azure Monitor Logs per month for a 1,000-user tenant and about 1,200 GiB for 100,000 users.",
+            "You **cannot filter** the logs in the diagnostic setting. To reduce cost, apply a workspace transformation to the table, or use the Basic table plan with its reduced capabilities.",
+            "Events usually arrive within 30 minutes; some can take up to 2 hours.",
+            "The logs cover the resource tenant only. You cannot see the activity of a multitenant application in another tenant."
+          ]
+        },
+        {
+          "id": "l17.t3.6",
+          "type": "h",
+          "text": "Columns to know"
+        },
+        {
+          "id": "l17.t3.7",
+          "type": "table",
+          "headers": [
+            "Column",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              "`TimeGenerated`",
+              "When the request was received"
+            ],
+            [
+              "`RequestMethod`, `RequestUri`",
+              "The HTTP method and the URI called, which shows the resource touched"
+            ],
+            [
+              "`ResponseStatusCode`",
+              "HTTP status; 401 and 403 show denied attempts"
+            ],
+            [
+              "`AppId`",
+              "The application that made the request"
+            ],
+            [
+              "`UserId`, `ServicePrincipalId`",
+              "The user, or the service principal, making the request"
+            ],
+            [
+              "`IPAddress`, `UserAgent`",
+              "Where the request came from and with what client"
+            ],
+            [
+              "`Scopes`, `Roles`",
+              "Delegated scopes and application roles in the token claims"
+            ],
+            [
+              "`SignInActivityId`",
+              "Identifier of the sign-in activity, used to join to sign-in logs"
+            ],
+            [
+              "`ClientAuthMethod`",
+              "0 public client, 1 client ID and secret, 2 client certificate"
+            ]
+          ]
+        },
+        {
+          "id": "l17.t3.8",
+          "type": "code",
+          "lang": "kql",
+          "caption": "Who is being denied access to groups? (from Microsoft's examples)",
+          "code": "MicrosoftGraphActivityLogs\n| where TimeGenerated >= ago(3d)\n| where ResponseStatusCode == 401 or ResponseStatusCode == 403\n| where RequestUri contains \"/groups\"\n| summarize UniqueRequests = count_distinct(RequestId) by AppId, ServicePrincipalId, UserId\n| sort by UniqueRequests desc\n| limit 20"
+        },
+        {
+          "id": "l17.t3.9",
+          "type": "code",
+          "lang": "kql",
+          "caption": "Correlate Graph requests with the sign-in that issued the token (from Microsoft's examples)",
+          "code": "MicrosoftGraphActivityLogs\n| where TimeGenerated > ago(7d)\n| join kind=leftouter (\n    union SigninLogs, AADNonInteractiveUserSignInLogs, AADServicePrincipalSignInLogs, AADManagedIdentitySignInLogs, ADFSSignInLogs\n    | where TimeGenerated > ago(7d)\n  ) on $left.SignInActivityId == $right.UniqueTokenIdentifier"
+        },
+        {
+          "id": "l17.t3.10",
+          "type": "p",
+          "text": "The join matters because it ties each API call to a sign-in with its location, device and Conditional Access result. Microsoft notes that activity from Microsoft applications might not always have a matching sign-in entry, which is why the example uses a left outer join: unmatched Graph requests are kept, not dropped."
+        },
+        {
+          "id": "l17.t3.11",
+          "type": "note",
+          "tone": "warning",
+          "text": "Request URIs are logged in full. Microsoft warns against placing secrets in directory object attributes or anything passed in a Graph request, because the values can be recorded in these logs and read wherever the logs are exported. Treat the workspace holding them as sensitive."
+        }
+      ]
+    }
+  ],
+  "implementation": [
+    {
+      "id": "l17.im.1",
+      "type": "h",
+      "text": "Scope a mailbox compromise with audit search"
+    },
+    {
+      "id": "l17.im.2",
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Confirm you hold the **Audit Logs** or **View-Only Audit Logs** role (Microsoft Purview portal, **Settings > Roles and scopes > Role groups**).",
+        "Open **Audit** and set the date and time range in UTC to cover the first suspicious sign-in until containment.",
+        "Under **Users**, enter the compromised account.",
+        "Under **Activities**, select the mailbox access, send, and inbox rule operations you need, or leave it broad for a first pass.",
+        "Run the search, then export to CSV and expand `AuditData` to read client IP addresses and item details.",
+        "If the window is older than 180 days, check the user's licence and any audit log retention policy before concluding there was no activity."
+      ]
+    },
+    {
+      "id": "l17.im.3",
+      "type": "code",
+      "lang": "powershell",
+      "caption": "Check and restore unified audit log ingestion (Exchange Online PowerShell)",
+      "code": "Set-AdminAuditLogConfig -UnifiedAuditLogIngestionEnabled $true"
+    },
+    {
+      "id": "l17.im.4",
+      "type": "h",
+      "text": "Find every copy of a message with content search"
+    },
+    {
+      "id": "l17.im.5",
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "In the Microsoft Purview portal, select **eDiscovery**, then open the Content Search case or a case for the incident.",
+        "Create a search and add **data sources**: all mailboxes, or the specific users and groups in scope.",
+        "On the **Query** tab, add a KeyQL condition such as `from:billing@invoice-portal.example AND subject:\"Invoice 4471\"`.",
+        "Select **Run query**. Review **statistics** for item counts by location and **samples** to confirm the right messages are found.",
+        "Refine and rerun if the sample contains unrelated items.",
+        "Export the results, or record the list of affected mailboxes in the incident."
+      ]
+    },
+    {
+      "id": "l17.im.6",
+      "type": "h",
+      "text": "Turn on and query Graph activity logs"
+    },
+    {
+      "id": "l17.im.7",
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "As Security Administrator, open the Microsoft Entra diagnostic settings and add a setting.",
+        "Select `MicrosoftGraphActivityLogs` and send it to the Log Analytics workspace that also receives the sign-in logs.",
+        "Wait for data to arrive (normally within 30 minutes).",
+        "Query the table, filtering first by time and then by `UserId`, `ServicePrincipalId` or `AppId`."
+      ]
+    },
+    {
+      "id": "l17.im.8",
+      "type": "code",
+      "lang": "kql",
+      "caption": "What did one identity call in Microsoft Graph?",
+      "code": "MicrosoftGraphActivityLogs\n| where TimeGenerated > ago(7d)\n| where UserId == \"<object id of the user>\"\n| summarize Requests = count() by AppId, RequestMethod, ResponseStatusCode\n| sort by Requests desc"
+    }
+  ],
+  "socExample": [
+    {
+      "id": "l17.soc.1",
+      "type": "p",
+      "text": "After the phishing incident, the analyst has contained `aisha.khan`'s account and now has to report what the attacker did during the four hours they held a session. Three sources, three questions."
+    },
+    {
+      "id": "l17.soc.2",
+      "type": "p",
+      "text": "**Audit.** A search for the user across the window shows mail items accessed from an IP address the user has never used, an inbox rule created to move replies containing the word \"invoice\" to a rarely used folder, and two sent messages. Because the user has an E5 licence the records will remain available for a year, which the analyst notes in the case for the legal team."
+    },
+    {
+      "id": "l17.soc.3",
+      "type": "p",
+      "text": "**Content search.** The two sent messages were internal phishing. A KeyQL search on the sender, subject and date across all mailboxes finds eleven recipients; statistics list the mailboxes and a sample confirms the content. The list goes to the email team, who remove the messages with Defender for Office 365 remediation."
+    },
+    {
+      "id": "l17.soc.4",
+      "type": "p",
+      "text": "**Graph activity logs.** Filtering `MicrosoftGraphActivityLogs` on the user's object ID for the window shows several hundred GET requests from an application ID that is not one of the organization's, enumerating users and groups, with a scripting user agent. Joining on `SignInActivityId` ties them to the attacker's sign-in. The report can now state precisely that directory information was enumerated in addition to mailbox access, and the analyst proposes a detection for that pattern."
+    }
+  ],
+  "diagram": {
+    "title": "Which source answers which question",
+    "origin": "original",
+    "caption": "Choosing between audit, content search and Graph activity logs during an investigation.",
+    "steps": [
+      {
+        "label": "What did the account do?",
+        "detail": "Purview Audit: records of user and admin activity. Filter by user, activity and UTC time range."
+      },
+      {
+        "label": "Is the record still there?",
+        "detail": "Check retention: 180 days by default, one year for core workloads with Audit (Premium) licensing, longer with retention policies."
+      },
+      {
+        "label": "Where does this item exist?",
+        "detail": "Content search in eDiscovery: data sources plus a condition or KeyQL query; validate with statistics and samples."
+      },
+      {
+        "label": "What did the token or app call?",
+        "detail": "Microsoft Graph activity logs in Log Analytics: `RequestUri`, `AppId`, `UserId`, `ResponseStatusCode`."
+      },
+      {
+        "label": "Tie it to a sign-in",
+        "detail": "Join `SignInActivityId` to `UniqueTokenIdentifier` in the sign-in logs."
+      }
+    ],
+    "sources": [
+      "purview-audit-overview",
+      "edisc-search-query",
+      "graph-activity-logs"
+    ]
+  },
+  "mistakes": [
+    {
+      "id": "l17.mk.1",
+      "problem": "An audit search for activity eight months ago returns nothing.",
+      "cause": "The user has no Audit (Premium) licence and no retention policy applies, so records were kept for 180 days.",
+      "fix": "Check licence and retention policies; plan retention policies before you need them, since they do not extend records already committed."
+    },
+    {
+      "id": "l17.mk.2",
+      "problem": "Shared mailbox activity is missing from results.",
+      "cause": "The mailbox address was entered in the Users filter.",
+      "fix": "Enter the shared mailbox's primary SMTP address or Exchange GUID in **Keywords**."
+    },
+    {
+      "id": "l17.mk.3",
+      "problem": "A content search returns far too many items.",
+      "cause": "Two `property:value` expressions were separated by a space, which means OR.",
+      "fix": "Join them with `AND`, and quote multi-word values."
+    },
+    {
+      "id": "l17.mk.4",
+      "problem": "A KeyQL search for a recipient finds unrelated items.",
+      "cause": "A space after the colon, as in `to: pilarp`, turned the value into a full-text keyword.",
+      "fix": "Remove the space: `to:pilarp`."
+    },
+    {
+      "id": "l17.mk.5",
+      "problem": "The `MicrosoftGraphActivityLogs` table is empty or missing.",
+      "cause": "No diagnostic setting sends the logs to the workspace, or the tenant lacks Microsoft Entra ID P1 or P2.",
+      "fix": "Create the diagnostic setting as Security Administrator; the logs are not retroactive."
+    },
+    {
+      "id": "l17.mk.6",
+      "problem": "Graph activity log ingestion costs are much higher than expected.",
+      "cause": "The diagnostic setting cannot filter the logs, and every Graph request in the tenant is ingested.",
+      "fix": "Apply a workspace transformation to drop rows or columns, or use the Basic table plan."
+    }
+  ],
+  "examConsiderations": [
+    "Know Audit (Standard) versus Audit (Premium): 180 days versus one year for Microsoft Entra ID, Exchange, OneDrive and SharePoint; retention policies and intelligent insights are Premium.",
+    "Know the roles: Audit Logs and View-Only Audit Logs for audit; eDiscovery Manager role group for content search.",
+    "Know that `MailItemsAccessed` and search events are used to determine the scope of a compromise.",
+    "Distinguish Keyword Query Language (eDiscovery) from Kusto Query Language (hunting).",
+    "Know content search data sources and how statistics and samples validate a query before export.",
+    "Know Graph activity log prerequisites (Entra ID P1 or P2, Security Administrator, diagnostic setting) and the table name `MicrosoftGraphActivityLogs`.",
+    "Be able to choose the source that fits a question: activity records, content location, or API requests."
+  ],
+  "scenarios": [
+    {
+      "id": "l17.sc.1",
+      "title": "Proving what was read",
+      "situation": "A finance director's mailbox was accessed by an attacker for two days, five months ago. Legal asks which messages were opened. The director has a Microsoft 365 E5 licence.",
+      "question": "Where do you look, and will the data still exist?",
+      "answer": "Search **Microsoft Purview Audit** for the director's account over the two days, looking at the mail access events (`MailItemsAccessed`), which are the events intended for determining the scope of a compromise. With E5 licensing the default Audit (Premium) retention policy keeps Exchange records for one year, so five-month-old records should be available, provided the events were being generated for the user at the time. Export to CSV and expand `AuditData` for the detail.",
+      "bullets": [
+        "d2.c.1"
+      ]
+    },
+    {
+      "id": "l17.sc.2",
+      "title": "An application nobody recognises",
+      "situation": "Identity Protection flags a user. The sign-in logs show a successful token issued to an unfamiliar application ID, but nothing in the mailbox audit records looks unusual.",
+      "question": "How do you find out what the application did with the token?",
+      "answer": "Query **Microsoft Graph activity logs**. Filter `MicrosoftGraphActivityLogs` by the `AppId` and the user's `UserId` for the period, and read `RequestMethod`, `RequestUri` and `ResponseStatusCode` to see which resources were read or changed. Join `SignInActivityId` to `UniqueTokenIdentifier` in the sign-in logs to tie the calls to that sign-in. This works only if a diagnostic setting was already sending the logs to the workspace; if not, enable it now for future incidents.",
+      "bullets": [
+        "d2.c.3"
+      ]
+    },
+    {
+      "id": "l17.sc.3",
+      "title": "How far did the message travel?",
+      "situation": "A user reports an internal email with a malicious attachment named `Q4-bonus.xlsm`. You need the list of every mailbox holding a copy.",
+      "question": "Which tool, and what query?",
+      "answer": "Use **content search in eDiscovery** with mailboxes as the data sources and a KeyQL condition such as `attachmentnames:Q4-bonus.xlsm AND kind:email`, adding a `received` date range to narrow it. Check statistics for the locations with hits and a sample to confirm, then pass the mailbox list to whoever will remediate the messages.",
+      "bullets": [
+        "d2.c.2"
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "l17.fc.1",
+      "front": "What is the default audit record retention in Audit (Standard)?",
+      "back": "180 days.",
+      "bullet": "d2.c.1"
+    },
+    {
+      "id": "l17.fc.2",
+      "front": "Which records does the default Audit (Premium) policy keep for one year?",
+      "back": "Microsoft Entra ID, Exchange, OneDrive and SharePoint records, for users with the required E5 or add-on licence.",
+      "bullet": "d2.c.1"
+    },
+    {
+      "id": "l17.fc.3",
+      "front": "Which two roles allow audit log search?",
+      "back": "Audit Logs and View-Only Audit Logs.",
+      "bullet": "d2.c.1"
+    },
+    {
+      "id": "l17.fc.4",
+      "front": "In which time zone are audit timestamps?",
+      "back": "UTC.",
+      "bullet": "d2.c.1"
+    },
+    {
+      "id": "l17.fc.5",
+      "front": "How do you search audit records for a shared mailbox?",
+      "back": "Put its primary SMTP address or Exchange GUID in the Keywords field, not Users.",
+      "bullet": "d2.c.1"
+    },
+    {
+      "id": "l17.fc.6",
+      "front": "What does KeyQL stand for, and where is it used?",
+      "back": "Keyword Query Language, used for eDiscovery search and hold queries.",
+      "bullet": "d2.c.2"
+    },
+    {
+      "id": "l17.fc.7",
+      "front": "In KeyQL, what does a space between two `property:value` expressions mean?",
+      "back": "OR.",
+      "bullet": "d2.c.2"
+    },
+    {
+      "id": "l17.fc.8",
+      "front": "What do search statistics and samples provide?",
+      "back": "Statistics: estimated counts, sizes and top locations. Samples: a representative set of items to verify the query.",
+      "bullet": "d2.c.2"
+    },
+    {
+      "id": "l17.fc.9",
+      "front": "Which role group is the primary one for eDiscovery?",
+      "back": "eDiscovery Manager, with the eDiscovery Manager and eDiscovery Administrator subgroups.",
+      "bullet": "d2.c.2"
+    },
+    {
+      "id": "l17.fc.10",
+      "front": "What do Microsoft Graph activity logs record?",
+      "back": "All HTTP requests the Microsoft Graph service receives and processes for the tenant.",
+      "bullet": "d2.c.3"
+    },
+    {
+      "id": "l17.fc.11",
+      "front": "What is needed to collect Graph activity logs?",
+      "back": "Entra ID P1 or P2, Security Administrator to create a diagnostic setting, and a destination (Log Analytics, storage or event hub).",
+      "bullet": "d2.c.3"
+    },
+    {
+      "id": "l17.fc.12",
+      "front": "Which column joins Graph activity logs to sign-in logs?",
+      "back": "`SignInActivityId`, matched to `UniqueTokenIdentifier` in the sign-in tables.",
+      "bullet": "d2.c.3"
+    }
+  ],
+  "knowledgeCheck": [
+    {
+      "id": "l17.q1",
+      "kind": "single",
+      "bullet": "d2.c.1",
+      "stem": "A user with a Microsoft 365 E3 licence performed a suspicious SharePoint download seven months ago. No audit log retention policies exist. Can you find the audit record today?",
+      "options": [
+        {
+          "id": "a",
+          "text": "No. Without Audit (Premium) licensing or a retention policy, the record was kept for 180 days",
+          "why": "Records for non-E5 users are retained for 180 days by default, so a seven-month-old record has expired."
+        },
+        {
+          "id": "b",
+          "text": "Yes. SharePoint records are always kept for one year",
+          "why": "The one-year default applies only to users with the required E5 or add-on licence."
+        },
+        {
+          "id": "c",
+          "text": "Yes. All audit records are kept for 10 years",
+          "why": "Ten-year retention needs an add-on licence and a retention policy."
+        },
+        {
+          "id": "d",
+          "text": "Yes, if you create a retention policy now",
+          "why": "Policies do not extend records that were already committed and have expired."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "For users assigned a non-E5 licence, audit records are retained for 180 days. The one-year default policy applies to users with E5 or the relevant add-on.",
+      "refs": [
+        "purview-audit-search",
+        "purview-audit-retention"
+      ],
+      "formats": [
+        "scenario"
+      ]
+    },
+    {
+      "id": "l17.q2",
+      "kind": "multi",
+      "bullet": "d2.c.1",
+      "stem": "Which two capabilities are available only with Audit (Premium)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Audit log retention policies",
+          "why": "Retention policies are part of Audit (Premium)."
+        },
+        {
+          "id": "b",
+          "text": "Intelligent insights",
+          "why": "Intelligent insights are an Audit (Premium) capability."
+        },
+        {
+          "id": "c",
+          "text": "The Audit search tool in the Microsoft Purview portal",
+          "why": "Available in both tiers."
+        },
+        {
+          "id": "d",
+          "text": "Export of audit records to CSV",
+          "why": "Available in both tiers."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "explanation": "Audit (Premium) builds on Standard with audit log retention policies, longer retention, intelligent insights and higher API bandwidth.",
+      "refs": [
+        "purview-audit-overview"
+      ]
+    },
+    {
+      "id": "l17.q3",
+      "kind": "single",
+      "bullet": "d2.c.2",
+      "stem": "You run this eDiscovery query and get thousands of unrelated results. What is wrong?",
+      "exhibit": {
+        "lang": "text",
+        "code": "from:\"Sara Davis\" subject:reorganization"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "The space between the two expressions is treated as OR",
+          "why": "A space between two property:value expressions is the same as OR, so either condition matches."
+        },
+        {
+          "id": "b",
+          "text": "Display names cannot be used with the from property",
+          "why": "Recipient properties accept an SMTP address, alias or display name."
+        },
+        {
+          "id": "c",
+          "text": "The subject property is not searchable",
+          "why": "Subject is an indexed, searchable email property."
+        },
+        {
+          "id": "d",
+          "text": "Quotation marks are not supported",
+          "why": "Quotes are required for multi-word values."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "The query returns all messages sent by Sara Davis or messages with reorganization in the subject. Use `AND` between the expressions.",
+      "refs": [
+        "edisc-search-query"
+      ],
+      "formats": [
+        "config"
+      ]
+    },
+    {
+      "id": "l17.q4",
+      "kind": "single",
+      "bullet": "d2.c.2",
+      "stem": "Before exporting the results of a content search to the legal team, you want to confirm that the query is returning the intended messages without exporting everything. What do you use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Search samples",
+          "why": "Samples show a representative set of the items returned so you can verify relevance."
+        },
+        {
+          "id": "b",
+          "text": "An audit log retention policy",
+          "why": "That controls how long audit records are kept."
+        },
+        {
+          "id": "c",
+          "text": "A diagnostic setting",
+          "why": "That routes Microsoft Entra logs to a destination."
+        },
+        {
+          "id": "d",
+          "text": "Event flagging",
+          "why": "That is a device timeline feature."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "After running a search you can view statistics of the estimated results and a representative sample of the items, then refine and rerun the query.",
+      "refs": [
+        "edisc-overview",
+        "edisc-search-query"
+      ]
+    },
+    {
+      "id": "l17.q5",
+      "kind": "single",
+      "bullet": "d2.c.3",
+      "stem": "You want to know which Microsoft Graph endpoints an application called using a compromised user's token. Which data source do you query?",
+      "options": [
+        {
+          "id": "a",
+          "text": "`MicrosoftGraphActivityLogs` in the Log Analytics workspace",
+          "why": "It records every HTTP request to Microsoft Graph, including the request URI, application and user."
+        },
+        {
+          "id": "b",
+          "text": "`SigninLogs` only",
+          "why": "Sign-in logs show the token being issued, not the API calls made with it."
+        },
+        {
+          "id": "c",
+          "text": "The device timeline",
+          "why": "That shows events on an endpoint."
+        },
+        {
+          "id": "d",
+          "text": "A content search",
+          "why": "Content search finds stored items, not API requests."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "Microsoft Graph activity logs give an audit trail of all HTTP requests the Graph service processes for the tenant; one listed use is finding activities a compromised user account conducted.",
+      "refs": [
+        "graph-activity-logs"
+      ],
+      "formats": [
+        "scenario"
+      ]
+    },
+    {
+      "id": "l17.q6",
+      "kind": "single",
+      "bullet": "d2.c.3",
+      "stem": "What does this query return?",
+      "exhibit": {
+        "lang": "kql",
+        "code": "MicrosoftGraphActivityLogs\n| where TimeGenerated >= ago(3d)\n| where ResponseStatusCode == 401 or ResponseStatusCode == 403\n| where RequestUri contains \"/groups\"\n| summarize UniqueRequests = count_distinct(RequestId) by AppId, ServicePrincipalId, UserId\n| sort by UniqueRequests desc\n| limit 20"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "The top 20 entities whose requests to groups resources failed authorization in the last three days",
+          "why": "It filters to 401 and 403 responses on group URIs, counts distinct requests per caller and keeps the top 20."
+        },
+        {
+          "id": "b",
+          "text": "The 20 most recently created groups",
+          "why": "The query reads request logs, not directory objects."
+        },
+        {
+          "id": "c",
+          "text": "All successful group membership changes",
+          "why": "It filters to failed, not successful, responses."
+        },
+        {
+          "id": "d",
+          "text": "The 20 users who signed in most often",
+          "why": "It does not read sign-in tables."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "This is Microsoft's example for identifying the top 20 entities making requests to groups resources that fail due to authorization, a pattern that can indicate permission probing.",
+      "refs": [
+        "graph-activity-logs"
+      ],
+      "formats": [
+        "kql"
+      ]
+    },
+    {
+      "id": "l17.q7",
+      "kind": "match",
+      "bullet": "d2.c.3",
+      "stem": "Match each investigative question to the source that answers it.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Which inbox rules did the account create?"
+        },
+        {
+          "id": "l2",
+          "text": "Which mailboxes contain a copy of this message?"
+        },
+        {
+          "id": "l3",
+          "text": "Which API requests did this application make?"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Microsoft Purview Audit"
+        },
+        {
+          "id": "r2",
+          "text": "Content search in eDiscovery"
+        },
+        {
+          "id": "r3",
+          "text": "Microsoft Graph activity logs"
+        }
+      ],
+      "pairs": {
+        "l1": "r1",
+        "l2": "r2",
+        "l3": "r3"
+      },
+      "explanation": "Audit holds records of user and admin activity; content search locates stored items; Graph activity logs record HTTP requests to Microsoft Graph.",
+      "refs": [
+        "purview-audit-overview",
+        "edisc-search-query",
+        "graph-activity-logs"
+      ]
+    }
+  ],
+  "summary": [
+    "Purview Audit records user and admin activity; search by user, activity, keywords and UTC time, then export and expand `AuditData`.",
+    "Retention follows licensing: 180 days by default, one year for core workloads with Audit (Premium), longer with retention policies and the 10-year add-on.",
+    "Content search in eDiscovery locates items across mailboxes, sites, Teams and groups, using the condition builder or Keyword Query Language.",
+    "Validate a content search with statistics and samples before exporting.",
+    "Microsoft Graph activity logs record every Graph request; enable them with a diagnostic setting and query `MicrosoftGraphActivityLogs` with KQL.",
+    "Join Graph activity to sign-in logs through `SignInActivityId` to attribute API calls to a sign-in."
+  ],
+  "references": [
+    "purview-audit-overview",
+    "purview-audit-search",
+    "purview-audit-retention",
+    "purview-audit-mailbox-search",
+    "purview-audit-activities",
+    "edisc-overview",
+    "edisc-search-query",
+    "edisc-search-mailboxes",
+    "edisc-keyql",
+    "edisc-condition-builder",
+    "edisc-search-export",
+    "edisc-permissions",
+    "edisc-get-started",
+    "graph-activity-logs",
+    "entra-diag-log-options",
+    "azmon-graph-activity-table"
+  ],
+  "labs": [
+    "lab-m365-audit-search"
+  ]
+}

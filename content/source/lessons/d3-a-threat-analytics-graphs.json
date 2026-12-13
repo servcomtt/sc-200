@@ -1,0 +1,1116 @@
+{
+  "id": "d3-a-threat-analytics-graphs",
+  "groupId": "d3.a",
+  "title": "Threat analytics, hunting graphs and Microsoft Sentinel graph",
+  "bullets": [
+    "d3.a.4",
+    "d3.a.5",
+    "d3.a.6"
+  ],
+  "verifiedOn": "2026-11-30",
+  "minutes": 45,
+  "overview": [
+    {
+      "id": "l19.ov.1",
+      "type": "p",
+      "text": "A hunt needs a starting point and a way to see connections. **Threat analytics** supplies the starting point: Microsoft's researchers describe a threat, and the report shows whether it is active in your organization and how exposed you are. **Hunting graphs** and **blast radius analysis** supply the connections: they draw entities as nodes and relationships as edges, so that paths an attacker could take become visible without writing a chain of joins. **Microsoft Sentinel graph** is the platform underneath, and it also lets you build and query your own graphs."
+    },
+    {
+      "id": "l19.ov.2",
+      "type": "p",
+      "text": "Several capabilities in this lesson were in preview when verified, and the graph features depend on the Microsoft Sentinel data lake. Where Microsoft's documentation marks something as preview, this lesson says so; check the linked sources for the current state before relying on a detail."
+    }
+  ],
+  "objectives": [
+    "Read each section of a threat analytics report and say what decision it supports.",
+    "Distinguish dynamically tracked mitigations from those described only in the analyst report.",
+    "Create a hunting graph from a predefined scenario, apply filters and interpret the result.",
+    "Explain what blast radius analysis shows and what it requires.",
+    "Describe Microsoft Sentinel graph and how custom graphs are authored, materialized and queried.",
+    "Read simple Graph Query Language (GQL) patterns used to analyse relationships between entities."
+  ],
+  "prerequisites": [
+    "A licence for at least one Microsoft Defender product for full threat analytics; Defender for Endpoint Plan 1 alone does not grant access.",
+    "For the hunting graph and blast radius: onboarding to the Microsoft Sentinel data lake, and at least read-only access in Microsoft Security Exposure Management for the hunting graph.",
+    "The previous lesson on KQL hunting, since graphs complement tabular queries and do not replace them.",
+    "For custom graphs: Visual Studio Code with the Microsoft Sentinel extension, covered in the notebooks lesson."
+  ],
+  "topics": [
+    {
+      "id": "threat-analytics",
+      "title": "Interpreting threat analytics",
+      "bullets": [
+        "d3.a.4"
+      ],
+      "sources": [
+        "xdr-threat-analytics",
+        "xdr-ta-analyst-report",
+        "sentinel-threat-analytics"
+      ],
+      "blocks": [
+        {
+          "id": "l19.t1.1",
+          "type": "p",
+          "text": "Threat analytics is an in-product threat intelligence solution from Microsoft security researchers. It covers active threat actors and their campaigns, popular and new attack techniques, critical vulnerabilities, common attack surfaces and prevalent malware, and it also surfaces curated open-source intelligence (OSINT) articles. Each report analyses a tracked threat, gives guidance on defending against it, and incorporates data from your own network indicating whether the threat is active and whether you have applicable protections in place."
+        },
+        {
+          "id": "l19.t1.2",
+          "type": "p",
+          "text": "Microsoft frames the questions it answers as: identify and react to emerging threats, learn if you are currently under attack, assess the impact of the threat on your assets, review your resilience against or exposure to it, and identify the mitigation, recovery or prevention actions to take. Reading a report well means matching each section to one of those questions."
+        },
+        {
+          "id": "l19.t1.3",
+          "type": "table",
+          "headers": [
+            "Section",
+            "What it shows",
+            "Question it answers"
+          ],
+          "rows": [
+            [
+              "Overview",
+              "A preview of the analyst report with aliases, origin, targets, related intelligence and MITRE attack techniques, plus impact and exposure charts",
+              "What is this, and does it concern us?"
+            ],
+            [
+              "Analyst report",
+              "The expert write-up: attack chains mapped to MITRE ATT&CK, recommendations, and hunting guidance",
+              "How does it work and how do we look for it?"
+            ],
+            [
+              "Related incidents",
+              "All incidents related to the tracked threat, which you can assign and manage",
+              "Are we under attack now?"
+            ],
+            [
+              "Impacted assets",
+              "Devices, users, mailboxes, apps and cloud resources affected by active and resolved alerts",
+              "What has it touched?"
+            ],
+            [
+              "Endpoints exposure",
+              "An exposure level and the deployment status of security updates for the vulnerabilities involved",
+              "How vulnerable are we?"
+            ],
+            [
+              "Recommended actions",
+              "Specific, trackable mitigations and their status across your devices",
+              "What should we fix?"
+            ],
+            [
+              "Indicators (preview)",
+              "The indicators of compromise associated with the threat, including expired ones",
+              "What do we hunt for and block?"
+            ]
+          ]
+        },
+        {
+          "id": "l19.t1.4",
+          "type": "h",
+          "text": "Reading the Overview charts"
+        },
+        {
+          "id": "l19.t1.5",
+          "type": "list",
+          "items": [
+            "**Related incidents** shows the number of active alerts, the number of active incidents they belong to, and the severity of those incidents.",
+            "**Alerts over time** shows active and resolved alerts. The resolved count indicates how quickly your organization responds; ideally alerts are resolved within a few days.",
+            "**Impacted assets** shows distinct assets that currently have at least one active alert for the threat. Mailboxes that received threat emails raise alerts, so review organization and user-level policy overrides that allowed delivery.",
+            "**Recommended actions** shows an action status: the points achieved towards the recommended posture.",
+            "**Endpoints exposure** shows the number of vulnerable devices. The exposure level is calculated from the severity of the vulnerabilities and misconfigurations the threat exploits and the number of devices that have them, using Defender Vulnerability Management data."
+          ]
+        },
+        {
+          "id": "l19.t1.6",
+          "type": "h",
+          "text": "The analyst report"
+        },
+        {
+          "id": "l19.t1.7",
+          "type": "p",
+          "text": "Most analyst reports contain an executive summary, a technical overview, **detections and hunting queries**, the MITRE ATT&CK techniques observed, recommendations, references and a change log. The hunting queries supplement detections, especially for components or behaviours that could not be dynamically assessed as malicious. That section is the bridge from intelligence to the previous lesson: copy a query into advanced hunting and run it against your own data."
+        },
+        {
+          "id": "l19.t1.8",
+          "type": "p",
+          "text": "Not every mitigation is tracked. The Endpoints exposure and Recommended actions tabs track certain security updates and secure configurations dynamically. The analyst report may also describe mitigations that are **not** dynamically monitored, for example blocking email with `.lnk` attachments, randomizing local administrator passwords, educating users, or turning on specific attack surface reduction rules. A fully green Recommended actions tab therefore does not mean every recommendation has been applied."
+        },
+        {
+          "id": "l19.t1.9",
+          "type": "h",
+          "text": "Access"
+        },
+        {
+          "id": "l19.t1.10",
+          "type": "p",
+          "text": "You can see all threat analytics reports with any one supported product, but you need each product and role to see that product's incidents, assets, exposure and recommended actions. Viewing reports, related incidents and impacted assets needs **Security data basics (read)**; exposure data and recommended actions need the **Vulnerability management (read)** and **Exposure Management (read)** permissions. Customers with only Microsoft Sentinel (preview) see the Overview, Analyst report and Indicators sections; the other four depend on Defender data. OSINT articles may also have empty environment-specific tabs."
+        },
+        {
+          "id": "l19.t1.11",
+          "type": "h",
+          "text": "Dashboard, filters and other report tabs"
+        },
+        {
+          "id": "l19.t1.12",
+          "type": "p",
+          "text": "The threat analytics dashboard highlights the reports most relevant to you in three lists: **Latest threats** (most recently published or updated), **High-impact threats** (highest number of active and resolved alerts first) and **Highest exposure threats**. Exposure level combines how severe the associated vulnerabilities are with how many of your devices they could affect."
+        },
+        {
+          "id": "l19.t1.12i",
+          "type": "image",
+          "ref": "ta-dashboard"
+        },
+        {
+          "id": "l19.t1.13",
+          "type": "p",
+          "text": "Filter the list with **threat tags** (Ransomware, Phishing, Activity group, Vulnerability) or by **category**, such as **Actor** for threat actor profiles and **OSINT** for curated open-source articles. Each report has the tabs **Overview**, **Analyst report**, **Related incidents**, **Impacted assets**, **Endpoints exposure**, **Recommended actions** and **Indicators** (preview)."
+        },
+        {
+          "id": "l19.t1.13i",
+          "type": "image",
+          "ref": "ta-overview"
+        },
+        {
+          "id": "l19.t1.14",
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "**Impacted assets** are grouped as devices, users, mailboxes, apps and cloud resources, split between assets with active alerts and assets with resolved alerts.",
+            "**Endpoints exposure** gives your exposure level and the deployment status of supported security updates, using data from Microsoft Defender Vulnerability Management.",
+            "**Recommended actions** lists only mitigations tracked in Microsoft Secure Score. Check the analyst report for further recommendations that are not tracked.",
+            "**Indicators** lists the indicators of compromise tied to the threat, including expired ones, and is available only to verified customers.",
+            "On the main page, **Misconfigured devices** and **Vulnerable devices** show *Not available* when researchers have not linked recommended actions or vulnerabilities to that threat. A report can therefore list exposed devices while there are no related alerts or incidents."
+          ]
+        },
+        {
+          "id": "l19.t1.14i",
+          "type": "image",
+          "ref": "ta-endpoints-exposure"
+        },
+        {
+          "id": "l19.t1.15",
+          "type": "p",
+          "text": "Access has two extra conditions: you need a license for at least one Microsoft Defender product, and **Defender for Endpoint Plan 1 is an exception that does not grant access**. Microsoft Sentinel SIEM customers see only certain sections or tabs."
+        },
+        {
+          "id": "l19.t1.16",
+          "type": "h",
+          "text": "Keeping up with new threats"
+        },
+        {
+          "id": "l19.t1.17",
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Export a report with **Download as PDF** and the browser print dialog (Save as PDF).",
+            "Set up the **Threat Intelligence Briefing Agent**, which appears as a banner on the threat analytics page.",
+            "**Link a custom detection rule to a threat analytics report**: when the rule raises an alert that becomes an incident, the report shows on that incident and the incident appears on the report's Related incidents tab.",
+            "Configure email notifications for report updates."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hunting-graph",
+      "title": "Creating hunting graphs, including blast radius",
+      "bullets": [
+        "d3.a.5"
+      ],
+      "sources": [
+        "xdr-hunting-graph",
+        "xdr-graph-icons",
+        "xdr-investigate-incidents",
+        "xdr-whats-new"
+      ],
+      "blocks": [
+        {
+          "id": "l19.t2.1",
+          "type": "p",
+          "text": "The **hunting graph** (preview) adds visualization to advanced hunting by rendering threat scenarios as interactive graphs. Analysts usually uncover relationships between entities with KQL, which Microsoft notes can be time-consuming and prone to oversights. A graph lets you trace paths and possible choke points and see connections that tabular queries might miss."
+        },
+        {
+          "id": "l19.t2.2",
+          "type": "p",
+          "text": "To create one, go to **Investigation & response > Hunting > Advanced hunting**, then select the hunting graph icon at the top of the page, or select **Create new** and choose **Hunting graph**. A tab labelled **New graph** opens. Select **Search with Predefined scenarios**, and a side panel takes you through three steps: select a scenario and enter its inputs, apply filters, and render the graph with **Run scenario**."
+        },
+        {
+          "id": "l19.t2.2i",
+          "type": "image",
+          "ref": "hg-predefined-scenarios"
+        },
+        {
+          "id": "l19.t2.3",
+          "type": "table",
+          "headers": [
+            "Predefined scenario",
+            "Use it to",
+            "Input"
+          ],
+          "rows": [
+            [
+              "Attack paths to critical asset",
+              "See potential routes through nodes leading to a target, to examine lateral movement that could reach a critical asset",
+              "Target critical asset"
+            ],
+            [
+              "Entity relationship map",
+              "Find the direct connections of an entity, incoming and outgoing",
+              "Source entity (any entity)"
+            ],
+            [
+              "Paths between two entities",
+              "Discover whether a path leads from one entity to another",
+              "Start and target"
+            ],
+            [
+              "Access to key vaults",
+              "See which entities have direct or indirect access to a key vault, for example after a breach",
+              "Target key vault"
+            ],
+            [
+              "Paths to domain compromise (DCSync)",
+              "Find non-privileged users with multi-step paths to high privileges over the domain",
+              "None"
+            ],
+            [
+              "Paths to domain admins",
+              "Find paths from non-privileged users to the Domain Admins group",
+              "None"
+            ],
+            [
+              "Exposed users with RDP to critical assets",
+              "Find non-privileged users exposed on multiple devices with paths to critical assets",
+              "None"
+            ],
+            [
+              "AS-REP roast paths to critical assets",
+              "Find AS-REP-vulnerable account paths to sensitive on-premises assets",
+              "None"
+            ]
+          ]
+        },
+        {
+          "id": "l19.t2.3a",
+          "type": "p",
+          "text": "Beyond the scenarios above, the list also includes identity and access scenarios for hybrid environments: **Kerberoast paths to critical assets**, **AS-REP roast paths to critical assets**, **Paths to domain admins**, **Paths to domain compromise (DCSync)**, **Paths to sensitive identities**, **OAuth applications with privileged access**, **Least privilege access**, **External users with cloud resource access**, **Service accounts with RDP to critical devices**, **Exposed users with RDP to critical assets**, and **Choke points to SQL data stores**. Most take no input and run across your environment. A choke point is a node that appears in the highest number of paths, which makes it a high-value place to apply a control."
+        },
+        {
+          "id": "l19.t2.4",
+          "type": "p",
+          "text": "Scenarios can be filtered by the MITRE technique they relate to. Each applies some filters by default, visible under **Advanced Filters**, and you can remove them or add your own. **Show only the shortest paths** is the simplest way to make a dense graph readable."
+        },
+        {
+          "id": "l19.t2.4i",
+          "type": "image",
+          "ref": "hg-rendered"
+        },
+        {
+          "id": "l19.t2.4a",
+          "type": "note",
+          "tone": "info",
+          "text": "Access: you need a suitable Microsoft Entra role for advanced hunting, at least **read-only** access in Microsoft Security Exposure Management, and a Microsoft Sentinel data lake. Learn states that customers who onboarded to the data lake before **23 September 2026** are eligible for this capability. A graph is a lead, not a verdict: a shared network indicator linking nodes does not by itself define the blast radius."
+        },
+        {
+          "id": "l19.t2.5",
+          "type": "table",
+          "headers": [
+            "Filter type",
+            "Options"
+          ],
+          "rows": [
+            [
+              "Source node",
+              "Is critical; Is vulnerable; Is exposed to the internet"
+            ],
+            [
+              "Target node",
+              "Has sensitive data; Has risk score; Is vulnerable"
+            ],
+            [
+              "Edge type",
+              "Relationship kinds such as has permissions to, member of, can authenticate as, has credentials of, frequently logged in by, routes traffic to"
+            ],
+            [
+              "Edge direction",
+              "Incoming; Outgoing; Both"
+            ]
+          ]
+        },
+        {
+          "id": "l19.t2.6",
+          "type": "h",
+          "text": "Reading the graph"
+        },
+        {
+          "id": "l19.t2.7",
+          "type": "p",
+          "text": "Graphs are made of **nodes** (entities such as a device, user account or IP address) and **edges** (their relationships). Selecting a node opens a side panel with the entity name, type, last updated date and discovery source, and, depending on the node, attack paths and blast radius. Similar entities may appear as a **grouped node** with a number; use the ungroup toggle to expand it."
+        },
+        {
+          "id": "l19.t2.8",
+          "type": "list",
+          "items": [
+            "A **golden crown** and halo mark a critical asset, as classified in critical asset management in Microsoft Security Exposure Management.",
+            "A **red bug** marks an entity with at least one detected vulnerability.",
+            "A **blue plus sign** means the node can be expanded to explore connected assets beyond the initial results.",
+            "The **discovery source** icon shows which Defender product provides the entity; it can be toggled under the graph's **Layers**."
+          ]
+        },
+        {
+          "id": "l19.t2.9",
+          "type": "h",
+          "text": "Blast radius analysis"
+        },
+        {
+          "id": "l19.t2.10",
+          "type": "p",
+          "text": "**Blast radius analysis** (preview) is a graph visualization integrated into incident investigation. Built on the Microsoft Sentinel data lake and graph infrastructure, it generates an interactive graph showing **possible propagation paths from the selected node to predefined critical targets**, scoped to the user's permissions. It extends and replaces attack path analysis."
+        },
+        {
+          "id": "l19.t2.11",
+          "type": "p",
+          "text": "Its value is that it puts pre-breach and post-breach information on one page. The incident graph shows what has happened; the blast radius shows what the attacker could reach next from a compromised node. That lets an analyst judge risk to high-value targets and business impact, and decide what to contain first. It requires onboarding to the Microsoft Sentinel data lake."
+        },
+        {
+          "id": "l19.t2.12",
+          "type": "note",
+          "tone": "exam",
+          "text": "Keep the two apart. The **hunting graph** is started from advanced hunting with a scenario you choose. **Blast radius** is started from a node in an incident and answers one question: where could this compromise spread to?"
+        }
+      ]
+    },
+    {
+      "id": "sentinel-graph",
+      "title": "Analysing entity relationships with Microsoft Sentinel graph",
+      "bullets": [
+        "d3.a.6"
+      ],
+      "sources": [
+        "sentinel-graph-overview",
+        "sentinel-custom-graphs",
+        "sentinel-graph-visualization",
+        "sentinel-gql-reference",
+        "sentinel-create-custom-graphs"
+      ],
+      "blocks": [
+        {
+          "id": "l19.t3.1",
+          "type": "p",
+          "text": "Microsoft Sentinel graph is a unified graph analytics capability within Microsoft Sentinel that powers graph-based experiences across Microsoft's security products. By representing users, devices, cloud resources, data flows and activities as nodes and edges, it lets defenders answer questions that are difficult or impossible with tables, such as what could happen if a specific user account is compromised, or what the blast radius of a compromised document is."
+        },
+        {
+          "id": "l19.t3.2",
+          "type": "table",
+          "headers": [
+            "Where",
+            "Capability built on Sentinel graph"
+          ],
+          "rows": [
+            [
+              "Microsoft Defender XDR",
+              "Incident graph extended with blast radius"
+            ],
+            [
+              "Microsoft Defender XDR",
+              "Hunting graph"
+            ],
+            [
+              "Microsoft Purview",
+              "Data risk graph in Insider Risk Management"
+            ],
+            [
+              "Microsoft Purview",
+              "Data risk graph in Data Security Investigations"
+            ]
+          ]
+        },
+        {
+          "id": "l19.t3.3",
+          "type": "h",
+          "text": "Custom graphs (preview)"
+        },
+        {
+          "id": "l19.t3.4",
+          "type": "p",
+          "text": "Custom graphs let you model your own security scenarios using data from the Microsoft Sentinel data lake and non-Microsoft sources. You author a graph in a Jupyter notebook with the Microsoft Sentinel extension for Visual Studio Code, defining nodes and edges from lake tables with the `sentinel_graph` Python library, either by writing code or with AI-assisted authoring."
+        },
+        {
+          "id": "l19.t3.5",
+          "type": "table",
+          "headers": [
+            "How the graph is created",
+            "How long it lasts"
+          ],
+          "rows": [
+            [
+              "Interactive notebook session",
+              "Temporary: available only in that session and removed when it closes"
+            ],
+            [
+              "On-demand graph job",
+              "Materialized for 30 days, then deleted"
+            ],
+            [
+              "Scheduled graph job",
+              "Rebuilt on the refresh schedule you configure"
+            ]
+          ]
+        },
+        {
+          "id": "l19.t3.6",
+          "type": "p",
+          "text": "A materialized graph can be reached from the graph experience under Microsoft Sentinel in the Defender portal (the **Graphs** page), from Visual Studio Code notebooks, and through graph query APIs. Creating and querying custom graphs is billed under the Microsoft Sentinel graph meter."
+        },
+        {
+          "id": "l19.t3.7",
+          "type": "h",
+          "text": "Querying with GQL"
+        },
+        {
+          "id": "l19.t3.8",
+          "type": "p",
+          "text": "In the graph experience, select **Query graph** on a graph tile. View the **schema** first to learn the node types, edge types and properties available. The editor suggests values from the schema as you type. Write a Graph Query Language (GQL) query and select **Run GQL query**. Results appear as a graph you can traverse to the next hop with a click and filter by node or edge type, and as a **Table** view you can search, sort and export to CSV."
+        },
+        {
+          "id": "l19.t3.9",
+          "type": "code",
+          "lang": "text",
+          "caption": "GQL: any one-hop connection (Microsoft's Visualize any graph query)",
+          "code": "MATCH (x)-[y]->(z)\nRETURN *\nLIMIT 100"
+        },
+        {
+          "id": "l19.t3.10",
+          "type": "table",
+          "headers": [
+            "Pattern",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              "`(n)`",
+              "Any node, bound to the variable n"
+            ],
+            [
+              "`(n:Person)`",
+              "A node with the Person label"
+            ],
+            [
+              "`-[e]->`",
+              "A directed outgoing edge of any label"
+            ],
+            [
+              "`-[e:works_at]->`",
+              "A directed edge with the works_at label"
+            ],
+            [
+              "`<-[e]-`",
+              "A directed incoming edge"
+            ],
+            [
+              "`-[e]-`",
+              "An edge in any direction"
+            ],
+            [
+              "`{1,8}` after an edge",
+              "A variable-length path of one to eight hops"
+            ],
+            [
+              "`p=()->()`",
+              "Captures the whole path in the variable p"
+            ]
+          ]
+        },
+        {
+          "id": "l19.t3.11",
+          "type": "code",
+          "lang": "text",
+          "caption": "GQL: nested group membership up to eight levels (from Microsoft's sample)",
+          "code": "MATCH p=(g1:EntraGroup)-[cg]->{1,8}(g2)\nWHERE g1.displayName = 'tmplevel3'\nRETURN *"
+        },
+        {
+          "id": "l19.t3.12",
+          "type": "p",
+          "text": "This is the kind of question a graph answers in one line and a table answers badly: which groups, through any depth of nesting, does this group lead to? In KQL it would need a join per level. Unbounded path queries are limited to eight hops, and predefined queries include a default `LIMIT` (for example 100) that caps results, so a graph may show only part of the data until you raise or remove it."
+        },
+        {
+          "id": "l19.t3.13",
+          "type": "note",
+          "tone": "info",
+          "text": "GQL is a different language from KQL. `MATCH ... RETURN` describes a pattern of nodes and edges; KQL pipes tables through operators. Both are used in Microsoft Sentinel, for different shapes of question."
+        }
+      ]
+    }
+  ],
+  "implementation": [
+    {
+      "id": "l19.im.1",
+      "type": "h",
+      "text": "Work a threat analytics report"
+    },
+    {
+      "id": "l19.im.2",
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Open **Threat analytics** from the Defender portal navigation and select a report with high impact or exposure for your organization.",
+        "On **Overview**, read the MITRE techniques, then the Related incidents and Alerts over time charts.",
+        "Open **Related incidents** and make sure each active incident is assigned.",
+        "Open **Impacted assets** and compare active with resolved.",
+        "Open **Endpoints exposure** and **Recommended actions**; hand outstanding updates and configurations to the owning team.",
+        "Read the **Analyst report**. Copy its hunting queries into advanced hunting and run them.",
+        "Note any mitigations in the analyst report that the tabs do not track, and raise them separately.",
+        "Use **Indicators** to hunt for and block the listed IOCs."
+      ]
+    },
+    {
+      "id": "l19.im.3",
+      "type": "h",
+      "text": "Create a hunting graph"
+    },
+    {
+      "id": "l19.im.4",
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Go to **Investigation & response > Hunting > Advanced hunting**.",
+        "Select **Create new > Hunting graph**.",
+        "Select **Search with Predefined scenarios** and choose, for example, **Paths between two entities**.",
+        "Enter the start (a compromised account) and the target (a critical server).",
+        "Under filters, select **Show only the shortest paths**; review **Advanced Filters**.",
+        "Select **Run scenario**.",
+        "Select nodes and edges to read details; expand nodes with the blue plus sign; look for a node that many paths pass through, which is a choke point worth hardening."
+      ]
+    },
+    {
+      "id": "l19.im.5",
+      "type": "h",
+      "text": "Query a Sentinel graph"
+    },
+    {
+      "id": "l19.im.6",
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "In the Defender portal, open the **Graphs** page under Microsoft Sentinel and select **Query graph** on a graph tile.",
+        "Open the schema and note node and edge labels.",
+        "On **Getting started**, select **Edit query** for **Visualize any graph**, then **Run GQL query**.",
+        "Narrow the pattern with a label and a `WHERE` clause, and adjust `LIMIT`.",
+        "Switch to **Table** to validate, sort and export; use **Share query** to send a link."
+      ]
+    }
+  ],
+  "socExample": [
+    {
+      "id": "l19.soc.1",
+      "type": "p",
+      "text": "A new threat analytics report describes a group that phishes users and then abuses service accounts to reach domain controllers. The Overview shows two active incidents in the organization and a medium exposure level. The hunter reads the analyst report, runs its two hunting queries, and finds the same service account, `svc-backup`, that appeared in last week's incident."
+    },
+    {
+      "id": "l19.soc.2",
+      "type": "p",
+      "text": "To see what that account could reach, the hunter creates a hunting graph with **Paths between two entities** from `svc-backup` to the domain controller `srv-dc01`, shortest paths only. The graph shows two routes, both passing through the file server `srv-file01`, where the account has credentials cached. That server is the choke point. In the open incident, blast radius analysis from the compromised workstation confirms the same server lies on the path to two crown-marked critical assets."
+    },
+    {
+      "id": "l19.soc.3",
+      "type": "p",
+      "text": "The outcome is concrete: the team removes the cached credentials on the file server, restricts where the service account may sign in, applies the two outstanding recommended actions from the report, and records in the case that one analyst-report recommendation, randomizing local administrator passwords, is not tracked by the tabs and needs its own ticket."
+    }
+  ],
+  "diagram": {
+    "title": "From intelligence to relationships",
+    "origin": "original",
+    "caption": "How the three capabilities in this lesson follow one another in a hunt.",
+    "steps": [
+      {
+        "label": "Threat analytics report",
+        "detail": "What the threat is, whether it is active here, and how exposed you are."
+      },
+      {
+        "label": "Analyst report queries",
+        "detail": "Run the provided hunting queries in advanced hunting to find matching activity."
+      },
+      {
+        "label": "Hunting graph",
+        "detail": "Pick a predefined scenario, set inputs and filters, and render paths between entities."
+      },
+      {
+        "label": "Blast radius",
+        "detail": "From a node in an incident, see possible propagation paths to critical targets."
+      },
+      {
+        "label": "Sentinel graph and GQL",
+        "detail": "For questions the predefined scenarios do not cover, query or build a custom graph."
+      },
+      {
+        "label": "Act",
+        "detail": "Harden choke points, apply recommended actions, contain what is on the path."
+      }
+    ],
+    "sources": [
+      "xdr-threat-analytics",
+      "xdr-hunting-graph",
+      "sentinel-graph-overview"
+    ]
+  },
+  "mistakes": [
+    {
+      "id": "l19.mk.1",
+      "problem": "The Related incidents and Impacted assets tabs of a report are empty.",
+      "cause": "The organization has only Microsoft Sentinel, the report is an OSINT article, or the user lacks the product or role for that data.",
+      "fix": "Check licences and roles; an empty tab does not prove the threat is absent."
+    },
+    {
+      "id": "l19.mk.2",
+      "problem": "A report is treated as fully mitigated because Recommended actions shows complete.",
+      "cause": "Some mitigations are described only in the analyst report and are not dynamically tracked.",
+      "fix": "Read the analyst report's recommendations and track the untracked ones yourself."
+    },
+    {
+      "id": "l19.mk.3",
+      "problem": "The hunting graph option is missing.",
+      "cause": "The tenant is not onboarded to the Microsoft Sentinel data lake, or the user lacks read access in Security Exposure Management.",
+      "fix": "Meet the prerequisites listed for the feature."
+    },
+    {
+      "id": "l19.mk.4",
+      "problem": "A rendered graph is too dense to read.",
+      "cause": "No path filter was applied and grouped nodes were expanded.",
+      "fix": "Use Show only the shortest paths, add node and edge filters, and keep nodes grouped."
+    },
+    {
+      "id": "l19.mk.5",
+      "problem": "A custom graph has disappeared.",
+      "cause": "It was created in an interactive notebook session, or by an on-demand job more than 30 days ago.",
+      "fix": "Publish a scheduled graph job to keep it materialized and refreshed."
+    },
+    {
+      "id": "l19.mk.6",
+      "problem": "A GQL query returns only part of the expected graph.",
+      "cause": "A default `LIMIT` clause caps the results, or an unbounded path stopped at eight hops.",
+      "fix": "Raise the limit step by step; bound the path explicitly."
+    }
+  ],
+  "examConsiderations": [
+    "Know the seven sections of a threat analytics report and what each is for.",
+    "Know that Endpoints exposure uses Defender Vulnerability Management data and that the exposure level reflects severity and number of affected devices.",
+    "Know that some analyst-report mitigations are not dynamically tracked.",
+    "Know where the hunting graph is created, the predefined scenarios and their inputs, and the Show only the shortest paths filter.",
+    "Know that blast radius shows possible propagation paths from a selected node to predefined critical targets, is part of incident investigation, and replaces attack path analysis.",
+    "Know that Sentinel graph underlies these experiences, that custom graphs are authored in notebooks and queried with GQL, and the lifetimes of interactive, on-demand and scheduled graphs."
+  ],
+  "scenarios": [
+    {
+      "id": "l19.sc.1",
+      "title": "Are we exposed to this vulnerability?",
+      "situation": "A critical vulnerability is being exploited in the wild and a threat analytics report has been published. Your manager wants to know how many devices are vulnerable and whether updates are being deployed.",
+      "question": "Which section of the report answers this?",
+      "answer": "**Endpoints exposure**. It gives the organization's exposure level, calculated from the severity of the vulnerabilities and misconfigurations the threat exploits and the number of devices that have them, and the deployment status of the relevant security updates on onboarded devices, drawing on Defender Vulnerability Management. Recommended actions then lists the configurations to apply.",
+      "bullets": [
+        "d3.a.4"
+      ]
+    },
+    {
+      "id": "l19.sc.2",
+      "title": "Can this account reach the key vault?",
+      "situation": "A developer's account is confirmed compromised. A key vault holds production secrets. You need to know quickly whether any route exists from the account to the vault.",
+      "question": "Which graph capability do you use, and how?",
+      "answer": "Create a **hunting graph** from advanced hunting. Either use **Paths between two entities** with the account as start and the key vault as target, or use **Access to key vaults** with the vault as target to see every entity with direct or indirect access. Apply **Show only the shortest paths**, run the scenario, and read the edges to see which permissions or credentials make up each route.",
+      "bullets": [
+        "d3.a.5"
+      ]
+    },
+    {
+      "id": "l19.sc.3",
+      "title": "A question no scenario covers",
+      "situation": "You want to know every nested group, to any depth, that a suspicious Microsoft Entra group ultimately belongs to. No predefined hunting graph scenario matches, and the KQL needs a join for each level.",
+      "question": "What do you use?",
+      "answer": "A **custom graph** in Microsoft Sentinel graph. Model groups as nodes and membership as edges from the Entra asset tables in the data lake, in a notebook with the Sentinel extension, then query it with GQL using a variable-length path such as `{1,8}` from the group. Publish a graph job if the graph should persist; an interactive-session graph is removed when the session closes.",
+      "bullets": [
+        "d3.a.6"
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "l19.fc.1",
+      "front": "What is threat analytics?",
+      "back": "An in-product threat intelligence solution from Microsoft security researchers, combining threat reports with data from your own environment.",
+      "bullet": "d3.a.4"
+    },
+    {
+      "id": "l19.fc.2",
+      "front": "Name the sections of a threat analytics report.",
+      "back": "Overview, Analyst report, Related incidents, Impacted assets, Endpoints exposure, Recommended actions, Indicators (preview).",
+      "bullet": "d3.a.4"
+    },
+    {
+      "id": "l19.fc.3",
+      "front": "What does the Alerts over time chart tell you?",
+      "back": "Active and resolved alerts for the threat; resolved counts show how quickly the organization responds.",
+      "bullet": "d3.a.4"
+    },
+    {
+      "id": "l19.fc.4",
+      "front": "Which sections can Sentinel-only customers see?",
+      "back": "Overview, Analyst report and Indicators.",
+      "bullet": "d3.a.4"
+    },
+    {
+      "id": "l19.fc.5",
+      "front": "Where do you create a hunting graph?",
+      "back": "Advanced hunting: the hunting graph icon, or Create new > Hunting graph.",
+      "bullet": "d3.a.5"
+    },
+    {
+      "id": "l19.fc.6",
+      "front": "What are the three steps of a predefined scenario?",
+      "back": "Select a scenario and enter inputs, apply filters, render the graph with Run scenario.",
+      "bullet": "d3.a.5"
+    },
+    {
+      "id": "l19.fc.7",
+      "front": "What does blast radius analysis show?",
+      "back": "Possible propagation paths from a selected node to predefined critical targets, scoped to the user's permissions.",
+      "bullet": "d3.a.5"
+    },
+    {
+      "id": "l19.fc.8",
+      "front": "What does a golden crown on a node mean?",
+      "back": "The entity is a critical asset, as classified in Security Exposure Management.",
+      "bullet": "d3.a.5"
+    },
+    {
+      "id": "l19.fc.9",
+      "front": "What is Microsoft Sentinel graph?",
+      "back": "A unified graph analytics capability in Microsoft Sentinel that powers graph experiences such as the hunting graph and blast radius.",
+      "bullet": "d3.a.6"
+    },
+    {
+      "id": "l19.fc.10",
+      "front": "Which language queries a Sentinel custom graph?",
+      "back": "Graph Query Language (GQL).",
+      "bullet": "d3.a.6"
+    },
+    {
+      "id": "l19.fc.11",
+      "front": "How long does an on-demand graph job keep a graph?",
+      "back": "30 days.",
+      "bullet": "d3.a.6"
+    },
+    {
+      "id": "l19.fc.12",
+      "front": "What does `MATCH (x)-[y]->(z) RETURN * LIMIT 100` return?",
+      "back": "Up to 100 one-hop connections: source node, directed edge and target node.",
+      "bullet": "d3.a.6"
+    }
+  ],
+  "knowledgeCheck": [
+    {
+      "id": "l19.q1",
+      "kind": "match",
+      "bullet": "d3.a.4",
+      "stem": "Match each question to the threat analytics section that answers it.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Which incidents in our tenant relate to this threat?"
+        },
+        {
+          "id": "l2",
+          "text": "How many devices lack the security update?"
+        },
+        {
+          "id": "l3",
+          "text": "Which hunting queries does Microsoft suggest?"
+        },
+        {
+          "id": "l4",
+          "text": "Which configurations should we apply, and what is their status?"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Related incidents"
+        },
+        {
+          "id": "r2",
+          "text": "Endpoints exposure"
+        },
+        {
+          "id": "r3",
+          "text": "Analyst report"
+        },
+        {
+          "id": "r4",
+          "text": "Recommended actions"
+        }
+      ],
+      "pairs": {
+        "l1": "r1",
+        "l2": "r2",
+        "l3": "r3",
+        "l4": "r4"
+      },
+      "explanation": "Related incidents lists incidents for the threat; Endpoints exposure shows update deployment status; the analyst report carries detections and hunting queries; Recommended actions lists tracked mitigations.",
+      "refs": [
+        "xdr-threat-analytics",
+        "xdr-ta-analyst-report"
+      ]
+    },
+    {
+      "id": "l19.q2",
+      "kind": "single",
+      "bullet": "d3.a.4",
+      "stem": "The Recommended actions tab of a report shows every action complete. The analyst report also advises randomizing local administrator passwords. What should you conclude?",
+      "options": [
+        {
+          "id": "a",
+          "text": "That mitigation may not be dynamically tracked, so it must be verified separately",
+          "why": "The analyst report can include mitigations specific to the threat that are not monitored by the tabs."
+        },
+        {
+          "id": "b",
+          "text": "The password recommendation is already applied",
+          "why": "The tab tracks only certain updates and configurations."
+        },
+        {
+          "id": "c",
+          "text": "The report is out of date",
+          "why": "Nothing indicates this; the change log shows updates."
+        },
+        {
+          "id": "d",
+          "text": "The organization is not affected",
+          "why": "Exposure and impact are shown elsewhere and are not implied by this tab."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "Threat analytics dynamically tracks certain security updates and secure configurations. Other mitigations discussed in the analyst report, such as randomizing local administrator passwords, are not dynamically monitored.",
+      "refs": [
+        "xdr-ta-analyst-report"
+      ],
+      "formats": [
+        "scenario"
+      ]
+    },
+    {
+      "id": "l19.q3",
+      "kind": "single",
+      "bullet": "d3.a.5",
+      "stem": "You want to see whether any route exists from a compromised user to a specific critical server. Which predefined hunting graph scenario fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Paths between two entities",
+          "why": "It takes a start and a target and shows the paths between them."
+        },
+        {
+          "id": "b",
+          "text": "Paths to domain admins",
+          "why": "That targets the Domain Admins group and takes no input."
+        },
+        {
+          "id": "c",
+          "text": "Access to key vaults",
+          "why": "That targets a key vault."
+        },
+        {
+          "id": "d",
+          "text": "AS-REP roast paths to critical assets",
+          "why": "That looks for AS-REP-vulnerable accounts, not a specific user."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "Paths between two entities lets you provide two nodes to discover whether a path leads from one to the other.",
+      "refs": [
+        "xdr-hunting-graph"
+      ],
+      "formats": [
+        "scenario"
+      ]
+    },
+    {
+      "id": "l19.q4",
+      "kind": "single",
+      "bullet": "d3.a.5",
+      "stem": "What does blast radius analysis add to an incident investigation?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A graph of possible propagation paths from a selected node to predefined critical targets",
+          "why": "It shows the possible future impact alongside the current impact of the breach."
+        },
+        {
+          "id": "b",
+          "text": "A list of the audit records for the incident",
+          "why": "Audit records are searched in Purview Audit."
+        },
+        {
+          "id": "c",
+          "text": "An automatic isolation of every device on the path",
+          "why": "It is a visualization; it does not take response actions."
+        },
+        {
+          "id": "d",
+          "text": "A KQL query that recreates the incident",
+          "why": "It renders a graph, not a query."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "Blast radius analysis generates an interactive graph showing possible propagation paths from the selected node to predefined critical targets, scoped to the user's permissions, combining pre-breach and post-breach information.",
+      "refs": [
+        "xdr-investigate-incidents"
+      ]
+    },
+    {
+      "id": "l19.q5",
+      "kind": "order",
+      "bullet": "d3.a.5",
+      "stem": "Put the steps for creating a hunting graph from a predefined scenario in order.",
+      "items": [
+        {
+          "id": "s1",
+          "text": "Open advanced hunting and choose Create new > Hunting graph"
+        },
+        {
+          "id": "s2",
+          "text": "Select Search with Predefined scenarios"
+        },
+        {
+          "id": "s3",
+          "text": "Select a scenario and enter its inputs"
+        },
+        {
+          "id": "s4",
+          "text": "Apply filters such as Show only the shortest paths"
+        },
+        {
+          "id": "s5",
+          "text": "Select Run scenario"
+        }
+      ],
+      "correctOrder": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "explanation": "A new graph tab is created in advanced hunting; the predefined scenarios panel then takes you through scenario and inputs, filters, and rendering.",
+      "refs": [
+        "xdr-hunting-graph"
+      ]
+    },
+    {
+      "id": "l19.q6",
+      "kind": "single",
+      "bullet": "d3.a.6",
+      "stem": "What does this graph query return?",
+      "exhibit": {
+        "lang": "text",
+        "code": "MATCH p=(g1:EntraGroup)-[cg]->{1,8}(g2)\nWHERE g1.displayName = 'Finance-Admins'\nRETURN *"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Paths of one to eight hops leading out from the group named Finance-Admins",
+          "why": "The pattern starts at an EntraGroup node with that display name and follows outgoing edges for one to eight hops."
+        },
+        {
+          "id": "b",
+          "text": "Exactly eight groups named Finance-Admins",
+          "why": "`{1,8}` is a path length range, not a result count."
+        },
+        {
+          "id": "c",
+          "text": "All users who signed in during the last eight days",
+          "why": "The query matches graph patterns; it has no time or sign-in element."
+        },
+        {
+          "id": "d",
+          "text": "The first eight rows of a table called EntraGroup",
+          "why": "This is GQL pattern matching, not a tabular query."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "`(g1:EntraGroup)` matches a labelled node, `-[cg]->{1,8}` a variable-length outgoing path, and `p=` captures each path. It is the shape used to traverse nested group membership.",
+      "refs": [
+        "sentinel-create-custom-graphs",
+        "sentinel-gql-reference"
+      ],
+      "formats": [
+        "config"
+      ]
+    },
+    {
+      "id": "l19.q7",
+      "kind": "single",
+      "bullet": "d3.a.6",
+      "stem": "You build a custom graph in an interactive notebook session and want colleagues to query it next week from the Defender portal. What must you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Publish a graph job to materialize the graph",
+          "why": "Interactive-session graphs are temporary; a graph job materializes the graph for continued access."
+        },
+        {
+          "id": "b",
+          "text": "Nothing; interactive graphs persist for 30 days",
+          "why": "Interactive-session graphs are removed when the session closes; 30 days applies to on-demand graph jobs."
+        },
+        {
+          "id": "c",
+          "text": "Export the notebook as a workbook",
+          "why": "Workbooks are a different visualization feature and do not materialize a graph."
+        },
+        {
+          "id": "d",
+          "text": "Create an analytics rule",
+          "why": "Analytics rules create alerts, not graphs."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "Graphs created in an interactive notebook session exist only in that session. An on-demand graph job materializes the graph for 30 days; a scheduled job rebuilds it on a schedule.",
+      "refs": [
+        "sentinel-custom-graphs"
+      ],
+      "formats": [
+        "scenario"
+      ]
+    }
+  ],
+  "summary": [
+    "Threat analytics joins Microsoft's analysis of a threat with your own incidents, assets, exposure and mitigations.",
+    "Read each section for its question: active attack, impact, exposure, actions, indicators; use the analyst report's hunting queries.",
+    "Not all mitigations are tracked dynamically; read the analyst report's recommendations.",
+    "The hunting graph renders predefined scenarios as nodes and edges from advanced hunting; filters and shortest paths keep it readable.",
+    "Blast radius analysis, in the incident, shows where a compromise could spread to critical targets.",
+    "Microsoft Sentinel graph underlies both, and custom graphs built in notebooks are queried with GQL; their lifetime depends on how they are created."
+  ],
+  "references": [
+    "xdr-threat-analytics",
+    "xdr-ta-analyst-report",
+    "sentinel-threat-analytics",
+    "xdr-hunting-graph",
+    "xdr-graph-icons",
+    "xdr-investigate-incidents",
+    "xdr-whats-new",
+    "sentinel-graph-overview",
+    "sentinel-custom-graphs",
+    "sentinel-graph-visualization",
+    "sentinel-gql-reference",
+    "sentinel-create-custom-graphs"
+  ],
+  "labs": []
+}

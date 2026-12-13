@@ -1,0 +1,7 @@
+node_modules
+dist
+.next
+coverage
+*.db
+content/study-spa
+package-lock.json

@@ -1,0 +1,5806 @@
+[
+ {
+  "num": 1,
+  "batch": 1,
+  "supplied": "B (sales)",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "B. sales",
+  "flags": [],
+  "note": "Revise the explanation to cite the iOS clue."
+ },
+ {
+  "num": 2,
+  "batch": 1,
+  "supplied": "B (marketing)",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "B. marketing",
+  "flags": [],
+  "note": "Add a sentence naming Safe Attachments for SharePoint."
+ },
+ {
+  "num": 3,
+  "batch": 1,
+  "supplied": "B (Azure Logic Apps)",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "B. Azure Logic Apps",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 4,
+  "batch": 1,
+  "supplied": "B (Azure Defender)",
+  "assessmentRaw": "Correct (stem is thin)",
+  "assessment": "correct",
+  "recommended": "B. Azure Defender (now Microsoft Defender for Cloud, Defender for Servers)",
+  "flags": [],
+  "note": "Reword the explanation around \"receive alerts\", not \"security posture\"."
+ },
+ {
+  "num": 5,
+  "batch": 1,
+  "supplied": "D (the query window of the Log Analytics workspace)",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "D",
+  "flags": [],
+  "note": "Say \"field\" not \"column\", and note it lives in ActivityInsights. I did not execute the query."
+ },
+ {
+  "num": 6,
+  "batch": 1,
+  "supplied": "",
+  "assessmentRaw": "Ambiguous (the selections are the best available, but the stem's query is defective)",
+  "assessment": "ambiguous",
+  "recommended": "",
+  "flags": [],
+  "note": "Replace the query with, for example: `CloudAppEvents | where Timestamp > ago(2d) | where ObjectType == \"File\" | summarize activityCount = count() by ObjectName, ActionType, AccountDisplayName | where activityCount > 5`. Not executed. The exact ObjectType value should be confirmed in a tenant."
+ },
+ {
+  "num": 7,
+  "batch": 1,
+  "supplied": "",
+  "assessmentRaw": "Correct (with an RBAC caveat)",
+  "assessment": "correct",
+  "recommended": "as supplied.",
+  "flags": [],
+  "note": "Add \"The key vault uses the access policy permission model.\""
+ },
+ {
+  "num": 8,
+  "batch": 1,
+  "supplied": "",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "1; workspace",
+  "flags": [],
+  "note": "Add a note about Azure Lighthouse in the explanation."
+ },
+ {
+  "num": 9,
+  "batch": 2,
+  "supplied": "D",
+  "assessmentRaw": "Correct (case-dependent)",
+  "assessment": "correct",
+  "recommended": "D Logic App Contributor",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 10,
+  "batch": 2,
+  "supplied": "C",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "C",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 11,
+  "batch": 2,
+  "supplied": "C",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "C",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 12,
+  "batch": 2,
+  "supplied": "D",
+  "assessmentRaw": "Correct (terminology outdated)",
+  "assessment": "correct",
+  "recommended": "D",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 13,
+  "batch": 2,
+  "supplied": "D",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "D",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 14,
+  "batch": 2,
+  "supplied": "A, D",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "A, D",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 15,
+  "batch": 2,
+  "supplied": "image",
+  "assessmentRaw": "Correct (legacy terminology)",
+  "assessment": "correct",
+  "recommended": "same",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 16,
+  "batch": 2,
+  "supplied": "image",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "same",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 17,
+  "batch": 2,
+  "supplied": "image",
+  "assessmentRaw": "Incorrect (conflicts with Q19)",
+  "assessment": "incorrect",
+  "recommended": "LA1 + Common events",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 18,
+  "batch": 2,
+  "supplied": "image",
+  "assessmentRaw": "Correct (legacy terminology; duplicate of Q15)",
+  "assessment": "correct",
+  "recommended": "same",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 19,
+  "batch": 2,
+  "supplied": "image",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "LA1 + Common events",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 20,
+  "batch": 2,
+  "supplied": "image",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "run query, select result, bookmark and map IP entity",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 21,
+  "batch": 2,
+  "supplied": "image",
+  "assessmentRaw": "Ambiguous",
+  "assessment": "ambiguous",
+  "recommended": "see note",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 22,
+  "batch": 2,
+  "supplied": "A",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "A IdentityInfo",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 23,
+  "batch": 2,
+  "supplied": "A",
+  "assessmentRaw": "Partially correct (explanation wrong)",
+  "assessment": "partial",
+  "recommended": "A",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 24,
+  "batch": 2,
+  "supplied": "B",
+  "assessmentRaw": "Ambiguous",
+  "assessment": "ambiguous",
+  "recommended": "see note",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 25,
+  "batch": 2,
+  "supplied": "C",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "C",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 26,
+  "batch": 2,
+  "supplied": "C",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "C",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 27,
+  "batch": 2,
+  "supplied": "D",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "D",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 28,
+  "batch": 2,
+  "supplied": "C",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "C",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 29,
+  "batch": 2,
+  "supplied": "A",
+  "assessmentRaw": "Incorrect (outdated)",
+  "assessment": "incorrect",
+  "recommended": "D, or the CloudFormation/OIDC role method",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 30,
+  "batch": 2,
+  "supplied": "image",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "`_Im_Dns(starttime=ago(7d), responsecodename='NXDOMAIN')`",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 31,
+  "batch": 2,
+  "supplied": "image",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Azure Monitor Agent",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 32,
+  "batch": 2,
+  "supplied": "image",
+  "assessmentRaw": "Partially correct (explanation wrong)",
+  "assessment": "partial",
+  "recommended": "same selections",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 33,
+  "batch": 2,
+  "supplied": "image",
+  "assessmentRaw": "Ambiguous",
+  "assessment": "ambiguous",
+  "recommended": "see note",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 34,
+  "batch": 2,
+  "supplied": "image",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "same",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 35,
+  "batch": 2,
+  "supplied": "C",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "C",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 36,
+  "batch": 2,
+  "supplied": "B",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "B",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 37,
+  "batch": 2,
+  "supplied": "C",
+  "assessmentRaw": "Partially correct (explanation wrong)",
+  "assessment": "partial",
+  "recommended": "C",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 38,
+  "batch": 2,
+  "supplied": "A",
+  "assessmentRaw": "Correct (option text defective)",
+  "assessment": "correct",
+  "recommended": "A",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 39,
+  "batch": 2,
+  "supplied": "B",
+  "assessmentRaw": "Correct (case-dependent)",
+  "assessment": "correct",
+  "recommended": "B",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 40,
+  "batch": 2,
+  "supplied": "A",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "A",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 41,
+  "batch": 2,
+  "supplied": "D",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "D",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 42,
+  "batch": 2,
+  "supplied": "image",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "custom endpoint + CORS",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 43,
+  "batch": 3,
+  "supplied": "image",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "`lookup` + `_GetWatchlist`",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 44,
+  "batch": 3,
+  "supplied": "image",
+  "assessmentRaw": "Correct (version-suffix note)",
+  "assessment": "correct",
+  "recommended": "`_Im_Dns_InfobloxNIOS` + filtering parameter",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 45,
+  "batch": 3,
+  "supplied": "image",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Defender for Identity + UEBA",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 46,
+  "batch": 3,
+  "supplied": "C",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "C Activity from infrequent country",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 47,
+  "batch": 3,
+  "supplied": "D",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "D RegEx pattern matching",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 48,
+  "batch": 3,
+  "supplied": "A",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Yes (Honeytoken tag)",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 49,
+  "batch": 3,
+  "supplied": "B",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "No",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 50,
+  "batch": 3,
+  "supplied": "B",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "No",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 51,
+  "batch": 3,
+  "supplied": "A",
+  "assessmentRaw": "Correct (UI wording not re-fetched)",
+  "assessment": "correct",
+  "recommended": "Yes",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 52,
+  "batch": 3,
+  "supplied": "B",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "B Enable Key Vault firewall",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 53,
+  "batch": 3,
+  "supplied": "C",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "C Contributor on RG1",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 54,
+  "batch": 3,
+  "supplied": "A",
+  "assessmentRaw": "Ambiguous (outdated model)",
+  "assessment": "ambiguous",
+  "recommended": "see note",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 55,
+  "batch": 3,
+  "supplied": "C",
+  "assessmentRaw": "Correct (legacy UI name)",
+  "assessment": "correct",
+  "recommended": "C",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 56,
+  "batch": 3,
+  "supplied": "B",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "No",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 57,
+  "batch": 3,
+  "supplied": "B",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "B `bin`",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 58,
+  "batch": 3,
+  "supplied": "A",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "A notebooks",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 59,
+  "batch": 3,
+  "supplied": "C",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "C `count`",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 60,
+  "batch": 3,
+  "supplied": "D",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "D modify the trigger",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 61,
+  "batch": 3,
+  "supplied": "C",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "C notebooks",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 62,
+  "batch": 3,
+  "supplied": "D",
+  "assessmentRaw": "Needs verification",
+  "assessment": "needs-verification",
+  "recommended": "see note",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 63,
+  "batch": 3,
+  "supplied": "D",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "D Incidents",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 64,
+  "batch": 3,
+  "supplied": "D",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "D",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 65,
+  "batch": 3,
+  "supplied": "A",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "A Responder",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 66,
+  "batch": 3,
+  "supplied": "B",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "B add data connectors",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 67,
+  "batch": 3,
+  "supplied": "B",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "B playbook",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 68,
+  "batch": 3,
+  "supplied": "C",
+  "assessmentRaw": "Needs verification",
+  "assessment": "needs-verification",
+  "recommended": "see note",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 69,
+  "batch": 3,
+  "supplied": "A",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Yes",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 70,
+  "batch": 3,
+  "supplied": "B",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "No",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 71,
+  "batch": 3,
+  "supplied": "A",
+  "assessmentRaw": "Correct (case-dependent)",
+  "assessment": "correct",
+  "recommended": "Yes",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 72,
+  "batch": 3,
+  "supplied": "C",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "C Event Hubs",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 73,
+  "batch": 3,
+  "supplied": "A",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "A Key Vault firewalls and virtual networks",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 74,
+  "batch": 3,
+  "supplied": "A",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "A subscription level",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 75,
+  "batch": 3,
+  "supplied": "A",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "A Dynamic Delivery",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 76,
+  "batch": 4,
+  "supplied": "C",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "C file hash indicator, Alert and block",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 77,
+  "batch": 4,
+  "supplied": "C",
+  "assessmentRaw": "Correct (see note)",
+  "assessment": "correct",
+  "recommended": "C Sentinel Contributor",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 78,
+  "batch": 4,
+  "supplied": "B",
+  "assessmentRaw": "Incorrect",
+  "assessment": "incorrect",
+  "recommended": "A (Prevent future attacks)",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 79,
+  "batch": 4,
+  "supplied": "C",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "C filter the alerts page",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 80,
+  "batch": 4,
+  "supplied": "D",
+  "assessmentRaw": "Ambiguous",
+  "assessment": "ambiguous",
+  "recommended": "see note",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 81,
+  "batch": 4,
+  "supplied": "C",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "C named location",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 82,
+  "batch": 4,
+  "supplied": "B",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "No (Sensitive ≠ honeytoken)",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 83,
+  "batch": 4,
+  "supplied": "A",
+  "assessmentRaw": "Correct (dup of Q77)",
+  "assessment": "correct",
+  "recommended": "A",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 84,
+  "batch": 4,
+  "supplied": "C",
+  "assessmentRaw": "Correct (feature retired)",
+  "assessment": "correct",
+  "recommended": "C livestream (legacy)",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 85,
+  "batch": 4,
+  "supplied": "A",
+  "assessmentRaw": "Correct (dup of Q46)",
+  "assessment": "correct",
+  "recommended": "A",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 86,
+  "batch": 4,
+  "supplied": "B",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "No",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 87,
+  "batch": 4,
+  "supplied": "A",
+  "assessmentRaw": "Correct (legacy model)",
+  "assessment": "correct",
+  "recommended": "A",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 88,
+  "batch": 4,
+  "supplied": "A",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "A severity of email notifications",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 89,
+  "batch": 4,
+  "supplied": "C",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "C trigger the alert first",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 90,
+  "batch": 4,
+  "supplied": "A",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Yes (Azure Arc)",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 91,
+  "batch": 4,
+  "supplied": "A",
+  "assessmentRaw": "Correct (see note)",
+  "assessment": "correct",
+  "recommended": "A",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 92,
+  "batch": 4,
+  "supplied": "A",
+  "assessmentRaw": "Ambiguous (agent retired)",
+  "assessment": "ambiguous",
+  "recommended": "see note",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 93,
+  "batch": 4,
+  "supplied": "B",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "B ASR rules",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 94,
+  "batch": 4,
+  "supplied": "B",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "B stream to Event Hubs",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 95,
+  "batch": 4,
+  "supplied": "C",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "C MDI sensitive-group modifications report",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 96,
+  "batch": 4,
+  "supplied": "B",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "B custom network indicators",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 97,
+  "batch": 4,
+  "supplied": "A",
+  "assessmentRaw": "Correct (terminology)",
+  "assessment": "correct",
+  "recommended": "A (now: Azure Monitor storage resource logs)",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 98,
+  "batch": 4,
+  "supplied": "C",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "C Azure Connected Machine agent",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 99,
+  "batch": 4,
+  "supplied": "A",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "A watchlist",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 100,
+  "batch": 4,
+  "supplied": "A",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "A Azure Policy assignment",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 101,
+  "batch": 4,
+  "supplied": "A",
+  "assessmentRaw": "Correct (dup of Q91)",
+  "assessment": "correct",
+  "recommended": "A",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 102,
+  "batch": 4,
+  "supplied": "D",
+  "assessmentRaw": "Correct (dup of Q64)",
+  "assessment": "correct",
+  "recommended": "D",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 103,
+  "batch": 4,
+  "supplied": "C",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "C Activity explorer",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 104,
+  "batch": 4,
+  "supplied": "A",
+  "assessmentRaw": "Correct (dup of Q55, legacy UI)",
+  "assessment": "correct",
+  "recommended": "A",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 105,
+  "batch": 4,
+  "supplied": "C",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "C msticpy",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 106,
+  "batch": 4,
+  "supplied": "C",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "C modify the analytics rule",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 107,
+  "batch": 4,
+  "supplied": "C",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "C Evidence and Response",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 108,
+  "batch": 4,
+  "supplied": "D",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "D `take`",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 109,
+  "batch": 5,
+  "supplied": "D",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "D insider risk policy (Data theft by departing users)",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 110,
+  "batch": 5,
+  "supplied": "B",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "B IP entity details",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 111,
+  "batch": 5,
+  "supplied": "B",
+  "assessmentRaw": "Needs verification",
+  "assessment": "needs-verification",
+  "recommended": "see note (dup Q136)",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 112,
+  "batch": 5,
+  "supplied": "B",
+  "assessmentRaw": "Ambiguous (legacy method)",
+  "assessment": "ambiguous",
+  "recommended": "see note",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 113,
+  "batch": 5,
+  "supplied": "B",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "B Connected Machine agent",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 114,
+  "batch": 5,
+  "supplied": "A",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "A workbook",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 115,
+  "batch": 5,
+  "supplied": "B",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "B Action center > History > Undo",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 116,
+  "batch": 5,
+  "supplied": "D",
+  "assessmentRaw": "Incorrect",
+  "assessment": "incorrect",
+  "recommended": "A",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 117,
+  "batch": 5,
+  "supplied": "A",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "A Sentinel Responder",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 118,
+  "batch": 5,
+  "supplied": "B",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "B Threat analytics",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 119,
+  "batch": 5,
+  "supplied": "C",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "C scheduled query rule",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 120,
+  "batch": 5,
+  "supplied": "B",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "B",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 121,
+  "batch": 5,
+  "supplied": "A",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "A remove line 2",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 122,
+  "batch": 5,
+  "supplied": "C",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "C analytics rule",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 123,
+  "batch": 5,
+  "supplied": "D",
+  "assessmentRaw": "Ambiguous",
+  "assessment": "ambiguous",
+  "recommended": "see note",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 124,
+  "batch": 5,
+  "supplied": "A",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "A Fusion",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 125,
+  "batch": 5,
+  "supplied": "A",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "A Events tab",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 126,
+  "batch": 5,
+  "supplied": "B",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "B Advanced hunting",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 127,
+  "batch": 5,
+  "supplied": "C",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "C Azure Arc agent",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 128,
+  "batch": 5,
+  "supplied": "B",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "B logic app",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 129,
+  "batch": 5,
+  "supplied": "B",
+  "assessmentRaw": "Incorrect",
+  "assessment": "incorrect",
+  "recommended": "D (YAML)",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 130,
+  "batch": 5,
+  "supplied": "C",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "C Medium",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 131,
+  "batch": 5,
+  "supplied": "B",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "B Intent",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 132,
+  "batch": 5,
+  "supplied": "B",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "B Security Admin",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 133,
+  "batch": 5,
+  "supplied": "B",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "B risky users report",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 134,
+  "batch": 5,
+  "supplied": "C",
+  "assessmentRaw": "Ambiguous",
+  "assessment": "ambiguous",
+  "recommended": "see note",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 135,
+  "batch": 5,
+  "supplied": "D",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "D automation rule",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 136,
+  "batch": 5,
+  "supplied": "B",
+  "assessmentRaw": "Needs verification (dup Q111)",
+  "assessment": "needs-verification",
+  "recommended": "see note",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 137,
+  "batch": 5,
+  "supplied": "B",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "B Connected Machine agent",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 138,
+  "batch": 5,
+  "supplied": "C",
+  "assessmentRaw": "Correct (dup Q99)",
+  "assessment": "correct",
+  "recommended": "C watchlist",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 139,
+  "batch": 5,
+  "supplied": "D",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "D alert automation settings",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 140,
+  "batch": 5,
+  "supplied": "B",
+  "assessmentRaw": "Ambiguous",
+  "assessment": "ambiguous",
+  "recommended": "see note",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 141,
+  "batch": 5,
+  "supplied": "D",
+  "assessmentRaw": "Needs verification",
+  "assessment": "needs-verification",
+  "recommended": "see note",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 142,
+  "batch": 5,
+  "supplied": "A",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "A IP address",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 143,
+  "batch": 6,
+  "supplied": "C",
+  "assessmentRaw": "Correct (renamed)",
+  "assessment": "correct",
+  "recommended": "C: Microsoft 365 app connector",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 144,
+  "batch": 6,
+  "supplied": "A",
+  "assessmentRaw": "Partially correct",
+  "assessment": "partial",
+  "recommended": "A, but stem premise is invalid",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 145,
+  "batch": 6,
+  "supplied": "D",
+  "assessmentRaw": "Ambiguous",
+  "assessment": "ambiguous",
+  "recommended": "D or incidents",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 146,
+  "batch": 6,
+  "supplied": "C",
+  "assessmentRaw": "Needs verification",
+  "assessment": "needs-verification",
+  "recommended": "see note",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 147,
+  "batch": 6,
+  "supplied": "A",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "A",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 148,
+  "batch": 6,
+  "supplied": "C",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "C",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 149,
+  "batch": 6,
+  "supplied": "D",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "D",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 150,
+  "batch": 6,
+  "supplied": "D",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "D",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 151,
+  "batch": 6,
+  "supplied": "D",
+  "assessmentRaw": "Incorrect",
+  "assessment": "incorrect",
+  "recommended": "B",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 152,
+  "batch": 6,
+  "supplied": "A",
+  "assessmentRaw": "Ambiguous",
+  "assessment": "ambiguous",
+  "recommended": "see note",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 153,
+  "batch": 6,
+  "supplied": "B",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "B Common",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 154,
+  "batch": 6,
+  "supplied": "A",
+  "assessmentRaw": "Needs verification",
+  "assessment": "needs-verification",
+  "recommended": "see note",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 155,
+  "batch": 6,
+  "supplied": "A",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "A",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 156,
+  "batch": 6,
+  "supplied": "A",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "A Event Hubs",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 157,
+  "batch": 6,
+  "supplied": "A",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "A",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 158,
+  "batch": 6,
+  "supplied": "E",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "E",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 159,
+  "batch": 6,
+  "supplied": "D",
+  "assessmentRaw": "Needs verification",
+  "assessment": "needs-verification",
+  "recommended": "see note",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 160,
+  "batch": 6,
+  "supplied": "D",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "D",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 161,
+  "batch": 6,
+  "supplied": "C",
+  "assessmentRaw": "Partially correct",
+  "assessment": "partial",
+  "recommended": "C, explanation weak",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 162,
+  "batch": 6,
+  "supplied": "E",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "E Prefetch",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 163,
+  "batch": 6,
+  "supplied": "D",
+  "assessmentRaw": "Needs verification",
+  "assessment": "needs-verification",
+  "recommended": "see note",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 164,
+  "batch": 6,
+  "supplied": "B",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "B (nuance below)",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 165,
+  "batch": 6,
+  "supplied": "C",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "C",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 166,
+  "batch": 6,
+  "supplied": "C",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "C",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 167,
+  "batch": 6,
+  "supplied": "B",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "B every 24 hours",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 168,
+  "batch": 6,
+  "supplied": "D",
+  "assessmentRaw": "Ambiguous",
+  "assessment": "ambiguous",
+  "recommended": "see note",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 169,
+  "batch": 6,
+  "supplied": "B",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "B",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 170,
+  "batch": 6,
+  "supplied": "B",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "B (No)",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 171,
+  "batch": 6,
+  "supplied": "A",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "A (Yes)",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 172,
+  "batch": 6,
+  "supplied": "C",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "C",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 173,
+  "batch": 6,
+  "supplied": "D",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "D",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 174,
+  "batch": 6,
+  "supplied": "D",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "D",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 175,
+  "batch": 6,
+  "supplied": "D",
+  "assessmentRaw": "Needs verification",
+  "assessment": "needs-verification",
+  "recommended": "see note",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 176,
+  "batch": 6,
+  "supplied": "A",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "A",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 177,
+  "batch": 7,
+  "supplied": "A",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "A SeenBy()",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 178,
+  "batch": 7,
+  "supplied": "B",
+  "assessmentRaw": "Ambiguous",
+  "assessment": "ambiguous",
+  "recommended": "see note",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 179,
+  "batch": 7,
+  "supplied": "B",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "B",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 180,
+  "batch": 7,
+  "supplied": "B",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "B (No)",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 181,
+  "batch": 7,
+  "supplied": "B",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "B (No)",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 182,
+  "batch": 7,
+  "supplied": "C",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "C",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 183,
+  "batch": 7,
+  "supplied": "A",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "A (Yes)",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 184,
+  "batch": 7,
+  "supplied": "A",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "A SecurityIncident",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 185,
+  "batch": 7,
+  "supplied": "D",
+  "assessmentRaw": "Incorrect",
+  "assessment": "incorrect",
+  "recommended": "E",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 186,
+  "batch": 7,
+  "supplied": "A",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "A Copilot owner",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 187,
+  "batch": 7,
+  "supplied": "B",
+  "assessmentRaw": "Needs verification",
+  "assessment": "needs-verification",
+  "recommended": "see note",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 188,
+  "batch": 7,
+  "supplied": "D",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "D Conditional Access",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 189,
+  "batch": 7,
+  "supplied": "A",
+  "assessmentRaw": "Ambiguous",
+  "assessment": "ambiguous",
+  "recommended": "see note",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 190,
+  "batch": 7,
+  "supplied": "A",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "A (terminology note)",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 191,
+  "batch": 7,
+  "supplied": "F",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "F",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 192,
+  "batch": 7,
+  "supplied": "B",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "B",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 193,
+  "batch": 7,
+  "supplied": "A",
+  "assessmentRaw": "Needs verification",
+  "assessment": "needs-verification",
+  "recommended": "see note",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 194,
+  "batch": 7,
+  "supplied": "A",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "A `<IncidentID>`",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 195,
+  "batch": 7,
+  "supplied": "B",
+  "assessmentRaw": "Ambiguous",
+  "assessment": "ambiguous",
+  "recommended": "see note",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 196,
+  "batch": 7,
+  "supplied": "C",
+  "assessmentRaw": "Needs verification",
+  "assessment": "needs-verification",
+  "recommended": "stem incomplete",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 197,
+  "batch": 7,
+  "supplied": "B",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "B",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 198,
+  "batch": 7,
+  "supplied": "A",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "A",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 199,
+  "batch": 7,
+  "supplied": "B",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "B",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 200,
+  "batch": 7,
+  "supplied": "B",
+  "assessmentRaw": "Incorrect",
+  "assessment": "incorrect",
+  "recommended": "A (stem flawed)",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 201,
+  "batch": 7,
+  "supplied": "A",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "A",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 202,
+  "batch": 7,
+  "supplied": "D",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "D",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 203,
+  "batch": 7,
+  "supplied": "B",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "B",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 204,
+  "batch": 7,
+  "supplied": "A",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "A Every hour",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 205,
+  "batch": 7,
+  "supplied": "B",
+  "assessmentRaw": "Needs verification",
+  "assessment": "needs-verification",
+  "recommended": "see note",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 206,
+  "batch": 7,
+  "supplied": "D",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "D",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 207,
+  "batch": 7,
+  "supplied": "C",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "C",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 208,
+  "batch": 7,
+  "supplied": "B",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "B (No)",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 209,
+  "batch": 7,
+  "supplied": "A",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "A Azure Activity",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 210,
+  "batch": 7,
+  "supplied": "D",
+  "assessmentRaw": "Incorrect",
+  "assessment": "incorrect",
+  "recommended": "A Responder",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 211,
+  "batch": 8,
+  "supplied": "A",
+  "assessmentRaw": "Needs verification",
+  "assessment": "needs-verification",
+  "recommended": "see note",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 212,
+  "batch": 8,
+  "supplied": "C",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "C",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 213,
+  "batch": 8,
+  "supplied": "D",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "D",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 214,
+  "batch": 8,
+  "supplied": "D",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "D",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 215,
+  "batch": 8,
+  "supplied": "C",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "C",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 216,
+  "batch": 8,
+  "supplied": "C",
+  "assessmentRaw": "Incorrect",
+  "assessment": "incorrect",
+  "recommended": "A (frequency)",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 217,
+  "batch": 8,
+  "supplied": "A",
+  "assessmentRaw": "Ambiguous",
+  "assessment": "ambiguous",
+  "recommended": "see note",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 218,
+  "batch": 8,
+  "supplied": "D",
+  "assessmentRaw": "Ambiguous",
+  "assessment": "ambiguous",
+  "recommended": "see note",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 219,
+  "batch": 8,
+  "supplied": "B",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "B",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 220,
+  "batch": 8,
+  "supplied": "A",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "A",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 221,
+  "batch": 8,
+  "supplied": "A",
+  "assessmentRaw": "Incorrect",
+  "assessment": "incorrect",
+  "recommended": "no valid option",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 222,
+  "batch": 8,
+  "supplied": "A",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "A",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 223,
+  "batch": 8,
+  "supplied": "D",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "D",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 224,
+  "batch": 8,
+  "supplied": "A",
+  "assessmentRaw": "Ambiguous",
+  "assessment": "ambiguous",
+  "recommended": "see note",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 225,
+  "batch": 8,
+  "supplied": "C",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "C (1 hour)",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 226,
+  "batch": 8,
+  "supplied": "C",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "C",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 227,
+  "batch": 8,
+  "supplied": "A",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "A",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 228,
+  "batch": 8,
+  "supplied": "A",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "A Sentinel Reader",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 229,
+  "batch": 8,
+  "supplied": "C",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "C CommonSecurityLog",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 230,
+  "batch": 8,
+  "supplied": "D",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "D (File2.pdf + File3.txt)",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 231,
+  "batch": 8,
+  "supplied": "B",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "B",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 232,
+  "batch": 8,
+  "supplied": "D",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "D",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 233,
+  "batch": 8,
+  "supplied": "B",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "B",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 234,
+  "batch": 8,
+  "supplied": "D",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "D",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 235,
+  "batch": 8,
+  "supplied": "C",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "C",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 236,
+  "batch": 8,
+  "supplied": "B",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "B",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 237,
+  "batch": 8,
+  "supplied": "A",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "A",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 238,
+  "batch": 8,
+  "supplied": "D",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "D",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 239,
+  "batch": 8,
+  "supplied": "D",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "D",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 240,
+  "batch": 8,
+  "supplied": "A",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "A",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 241,
+  "batch": 8,
+  "supplied": "B",
+  "assessmentRaw": "Ambiguous",
+  "assessment": "ambiguous",
+  "recommended": "see note",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 242,
+  "batch": 8,
+  "supplied": "B",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "B",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 243,
+  "batch": 8,
+  "supplied": "A",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "A",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 244,
+  "batch": 8,
+  "supplied": "C",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "C",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 245,
+  "batch": 8,
+  "supplied": "B",
+  "assessmentRaw": "Ambiguous",
+  "assessment": "ambiguous",
+  "recommended": "see note",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 246,
+  "batch": 9,
+  "supplied": "E",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "E",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 247,
+  "batch": 9,
+  "supplied": "C",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "C",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 248,
+  "batch": 9,
+  "supplied": "C",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "C Action center",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 249,
+  "batch": 9,
+  "supplied": "D",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "D",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 250,
+  "batch": 9,
+  "supplied": "B",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "B",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 251,
+  "batch": 9,
+  "supplied": "C",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "C",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 252,
+  "batch": 9,
+  "supplied": "D",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "D Action center",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 253,
+  "batch": 9,
+  "supplied": "B",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "B",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 254,
+  "batch": 9,
+  "supplied": "A",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "A Security operations efficiency",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 255,
+  "batch": 9,
+  "supplied": "A",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "A EDR in block mode",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 256,
+  "batch": 9,
+  "supplied": "C",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "C device group",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 257,
+  "batch": 9,
+  "supplied": "D",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "D remediate",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 258,
+  "batch": 9,
+  "supplied": "B",
+  "assessmentRaw": "Partially correct",
+  "assessment": "partial",
+  "recommended": "see note",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 259,
+  "batch": 9,
+  "supplied": "B",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "B data-exploration",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 260,
+  "batch": 9,
+  "supplied": "D",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "D KQL job",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 261,
+  "batch": 9,
+  "supplied": "B",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "B scheduled notebook job",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 262,
+  "batch": 9,
+  "supplied": "A",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "A Audit",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 263,
+  "batch": 9,
+  "supplied": "D",
+  "assessmentRaw": "Ambiguous",
+  "assessment": "ambiguous",
+  "recommended": "see note",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 264,
+  "batch": 9,
+  "supplied": "B",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "B",
+  "flags": [
+   "caveat"
+  ],
+  "note": ""
+ },
+ {
+  "num": 265,
+  "batch": 9,
+  "supplied": "D",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "D",
+  "flags": [
+   "caveat"
+  ],
+  "note": ""
+ },
+ {
+  "num": 266,
+  "batch": 9,
+  "supplied": "A",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "A automation rule",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 267,
+  "batch": 9,
+  "supplied": "C",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "C",
+  "flags": [
+   "caveat"
+  ],
+  "note": ""
+ },
+ {
+  "num": 268,
+  "batch": 9,
+  "supplied": "C",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "C",
+  "flags": [
+   "caveat"
+  ],
+  "note": ""
+ },
+ {
+  "num": 269,
+  "batch": 9,
+  "supplied": "A",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "A",
+  "flags": [
+   "caveat"
+  ],
+  "note": ""
+ },
+ {
+  "num": 270,
+  "batch": 9,
+  "supplied": "D",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "D",
+  "flags": [
+   "caveat"
+  ],
+  "note": ""
+ },
+ {
+  "num": 271,
+  "batch": 9,
+  "supplied": "B",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "B",
+  "flags": [
+   "caveat"
+  ],
+  "note": ""
+ },
+ {
+  "num": 272,
+  "batch": 9,
+  "supplied": "D",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "D",
+  "flags": [
+   "caveat"
+  ],
+  "note": ""
+ },
+ {
+  "num": 273,
+  "batch": 9,
+  "supplied": "B",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "B KQL job",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 274,
+  "batch": 9,
+  "supplied": "A",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "A",
+  "flags": [
+   "caveat"
+  ],
+  "note": ""
+ },
+ {
+  "num": 275,
+  "batch": 9,
+  "supplied": "C",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "C Logic Apps playbook",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 276,
+  "batch": 9,
+  "supplied": "B",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "B",
+  "flags": [
+   "caveat"
+  ],
+  "note": ""
+ },
+ {
+  "num": 277,
+  "batch": 9,
+  "supplied": "C",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "C",
+  "flags": [
+   "caveat"
+  ],
+  "note": ""
+ },
+ {
+  "num": 278,
+  "batch": 9,
+  "supplied": "D",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "D",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 279,
+  "batch": 9,
+  "supplied": "A",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "A",
+  "flags": [
+   "caveat"
+  ],
+  "note": ""
+ },
+ {
+  "num": 280,
+  "batch": 9,
+  "supplied": "C",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "C NRT rule",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 281,
+  "batch": 10,
+  "supplied": "A",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "A",
+  "flags": [
+   "caveat"
+  ],
+  "note": ""
+ },
+ {
+  "num": 282,
+  "batch": 10,
+  "supplied": "B",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "B",
+  "flags": [
+   "caveat"
+  ],
+  "note": ""
+ },
+ {
+  "num": 283,
+  "batch": 10,
+  "supplied": "D",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "D",
+  "flags": [
+   "caveat"
+  ],
+  "note": ""
+ },
+ {
+  "num": 284,
+  "batch": 10,
+  "supplied": "B",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "B SignInActivityId",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 285,
+  "batch": 10,
+  "supplied": "C",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "C tag",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 286,
+  "batch": 10,
+  "supplied": "C",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "C Audit log search",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 287,
+  "batch": 10,
+  "supplied": "A",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "A (terminology note)",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 288,
+  "batch": 10,
+  "supplied": "B",
+  "assessmentRaw": "Ambiguous",
+  "assessment": "ambiguous",
+  "recommended": "see note",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 289,
+  "batch": 10,
+  "supplied": "D",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "D",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 290,
+  "batch": 10,
+  "supplied": "C",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "C",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 291,
+  "batch": 10,
+  "supplied": "D",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "D",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 292,
+  "batch": 10,
+  "supplied": "B",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "B Soft delete",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 293,
+  "batch": 10,
+  "supplied": "A",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "A UrlClickEvents",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 294,
+  "batch": 10,
+  "supplied": "C",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "C",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 295,
+  "batch": 10,
+  "supplied": "A",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "A",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 296,
+  "batch": 10,
+  "supplied": "B",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "B",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 297,
+  "batch": 10,
+  "supplied": "C",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "C Responder",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 298,
+  "batch": 10,
+  "supplied": "C",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "C True positive",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 299,
+  "batch": 10,
+  "supplied": "A",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "A",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 300,
+  "batch": 10,
+  "supplied": "D",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "D Audit",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 301,
+  "batch": 10,
+  "supplied": "B",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "B AnonymousLinkCreated",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 302,
+  "batch": 10,
+  "supplied": "A",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "A",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 303,
+  "batch": 10,
+  "supplied": "C",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "C `arg_max`",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 304,
+  "batch": 10,
+  "supplied": "B",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "B AppId",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 305,
+  "batch": 10,
+  "supplied": "A",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "A",
+  "flags": [
+   "caveat"
+  ],
+  "note": ""
+ },
+ {
+  "num": 306,
+  "batch": 10,
+  "supplied": "D",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "D remediation task",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 307,
+  "batch": 10,
+  "supplied": "C",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "C",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 308,
+  "batch": 10,
+  "supplied": "A",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "A",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 309,
+  "batch": 10,
+  "supplied": "D",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "D",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 310,
+  "batch": 10,
+  "supplied": "B",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "B",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 311,
+  "batch": 10,
+  "supplied": "C",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "C",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 312,
+  "batch": 10,
+  "supplied": "C",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "C Isolate",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 313,
+  "batch": 10,
+  "supplied": "B",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "B",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 314,
+  "batch": 10,
+  "supplied": "D",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "D",
+  "flags": [
+   "caveat"
+  ],
+  "note": ""
+ },
+ {
+  "num": 315,
+  "batch": 10,
+  "supplied": "A",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "A",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 316,
+  "batch": 11,
+  "supplied": "BC",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "BC (both commands set rule D4F940AB… to AuditMode; Add- appends, Set- overwrites)",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 317,
+  "batch": 11,
+  "supplied": "BDE",
+  "assessmentRaw": "Ambiguous",
+  "assessment": "ambiguous",
+  "recommended": "Stem uses retired \"suppression rule\"; current model is alert tuning (Hide alert). Rewrite stem",
+  "flags": [
+   "caveat"
+  ],
+  "note": ""
+ },
+ {
+  "num": 318,
+  "batch": 11,
+  "supplied": "AE",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "AE",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 319,
+  "batch": 11,
+  "supplied": "CDE",
+  "assessmentRaw": "Incorrect",
+  "assessment": "incorrect",
+  "recommended": "ABE (same scenario as Q335; \"new admin role\" is not needed)",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 320,
+  "batch": 11,
+  "supplied": "AD",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "AD",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 321,
+  "batch": 11,
+  "supplied": "AB",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "AB",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 322,
+  "batch": 11,
+  "supplied": "BC",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "BC (analytics rule for immediate alerting)",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 323,
+  "batch": 11,
+  "supplied": "AD",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "AD",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 324,
+  "batch": 11,
+  "supplied": "BE",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "BE",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 325,
+  "batch": 11,
+  "supplied": "AD",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "AD",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 326,
+  "batch": 11,
+  "supplied": "AC",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "AC (uses retired \"Security Center\" names)",
+  "flags": [
+   "caveat"
+  ],
+  "note": ""
+ },
+ {
+  "num": 327,
+  "batch": 11,
+  "supplied": "BD",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "BD",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 328,
+  "batch": 11,
+  "supplied": "CE",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "CE",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 329,
+  "batch": 11,
+  "supplied": "AD",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "AD",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 330,
+  "batch": 11,
+  "supplied": "AB",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "AB (Corporate category for IP ranges)",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 331,
+  "batch": 11,
+  "supplied": "BD",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "BD",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 332,
+  "batch": 11,
+  "supplied": "CD",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "CD",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 333,
+  "batch": 11,
+  "supplied": "CD",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "CD",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 334,
+  "batch": 11,
+  "supplied": "BC",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "BC (explanation imprecise: Learn pins a parser via a custom unifying parser + `ASim Disabled Parsers` watchlist, not by redeploying)",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 335,
+  "batch": 11,
+  "supplied": "ABE",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "ABE (tag device group, rank-1 group, tag machines)",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 336,
+  "batch": 11,
+  "supplied": "AE",
+  "assessmentRaw": "Ambiguous",
+  "assessment": "ambiguous",
+  "recommended": "Stem relies on MMA-era auto-provisioning (deprecated); Common data collection level is the current concept",
+  "flags": [
+   "caveat"
+  ],
+  "note": ""
+ },
+ {
+  "num": 337,
+  "batch": 11,
+  "supplied": "DE",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "DE",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 338,
+  "batch": 11,
+  "supplied": "AE",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "AE",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 339,
+  "batch": 11,
+  "supplied": "BC",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "BC (alert tuning: Hide, Resolve)",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 340,
+  "batch": 11,
+  "supplied": "AC",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "AC (Learn prerequisite is the Microsoft 365 connector)",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 341,
+  "batch": 11,
+  "supplied": "AE",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "AE (explanation's Security Operator claim not directly confirmed)",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 342,
+  "batch": 11,
+  "supplied": "CD",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "CD",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 343,
+  "batch": 11,
+  "supplied": "CF",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "CF",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 344,
+  "batch": 11,
+  "supplied": "CD",
+  "assessmentRaw": "Ambiguous",
+  "assessment": "ambiguous",
+  "recommended": "Same scenario as Q322 (BC). Learn favours an analytics rule for an immediate alert; livestream is a hunting aid. Key inconsistent",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 345,
+  "batch": 11,
+  "supplied": "(hotspot)",
+  "assessmentRaw": "Needs verification",
+  "assessment": "needs-verification",
+  "recommended": "Timeline for bookmarks supported; \"hover shows running processes\" not confirmed on Learn",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 346,
+  "batch": 11,
+  "supplied": "Recommendation trigger / Recommendations",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same (manual trigger from a recommendation)",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 347,
+  "batch": 11,
+  "supplied": "Yes / No / Yes",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same (exhibit: Restrict network access 2 of 2 unhealthy; Secure management ports 1 of 2, +4 points). Legacy Security Center UI",
+  "flags": [
+   "caveat"
+  ],
+  "note": ""
+ },
+ {
+  "num": 348,
+  "batch": 11,
+  "supplied": "join / project / project",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 349,
+  "batch": 11,
+  "supplied": "0 alerts / 1 alert",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same (one row per Caller vs threshold >2; all events grouped into one alert). Uses \"Azure Sentinel\"",
+  "flags": [
+   "caveat"
+  ],
+  "note": ""
+ },
+ {
+  "num": 350,
+  "batch": 11,
+  "supplied": "Microsoft.Security / Microsoft.Logic",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same (Microsoft.Security/automations; callback URI under Microsoft.Logic/workflows). Uses \"Security Center\"",
+  "flags": [
+   "caveat"
+  ],
+  "note": ""
+ },
+ {
+  "num": 351,
+  "batch": 12,
+  "supplied": "EmailEvents / IdentityLogonEvents / top 20",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same. Stem uses `MalwareFilterVerdict`, replaced by `ThreatTypes` in Feb 2021",
+  "flags": [
+   "caveat"
+  ],
+  "note": ""
+ },
+ {
+  "num": 352,
+  "batch": 12,
+  "supplied": "SHA256 / SHA256",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same. Learn notes EmailAttachmentInfo `SHA256` is often unpopulated",
+  "flags": [
+   "caveat"
+  ],
+  "note": ""
+ },
+ {
+  "num": 353,
+  "batch": 12,
+  "supplied": "Activity policy / IP address tag",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same (botnet = Risky IP tag). Uses \"Cloud App Security\"",
+  "flags": [
+   "caveat"
+  ],
+  "note": ""
+ },
+ {
+  "num": 354,
+  "batch": 12,
+  "supplied": "1 / workspace",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same. Case-study facts not in the item; `workspace()` for cross-workspace is documented",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 355,
+  "batch": 12,
+  "supplied": "Office 365 / Syslog",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same (Syslog via AMA is the current mechanism)",
+  "flags": [
+   "caveat"
+  ],
+  "note": ""
+ },
+ {
+  "num": 356,
+  "batch": 12,
+  "supplied": "Azure Resource / Resource Id",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same. Suppression rules support entity conditions",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 357,
+  "batch": 12,
+  "supplied": "DeployIfNotExists / Logic Apps \"alert created or triggered\"",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same. Trigger now named \"When a Defender for Cloud Alert is created or triggered\"; legacy \"response to alert\" trigger no longer opens logic apps",
+  "flags": [
+   "caveat"
+  ],
+  "note": ""
+ },
+ {
+  "num": 358,
+  "batch": 12,
+  "supplied": "summarize / arg_max",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same. Stem has typo `LasModifiedTime`",
+  "flags": [
+   "caveat"
+  ],
+  "note": ""
+ },
+ {
+  "num": 359,
+  "batch": 12,
+  "supplied": "Yes / No / No",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same. Called a \"SQL query\"; it is KQL. Uses legacy `*CustomEntity` columns",
+  "flags": [
+   "caveat"
+  ],
+  "note": ""
+ },
+ {
+  "num": 360,
+  "batch": 12,
+  "supplied": "join / project",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 361,
+  "batch": 12,
+  "supplied": "Live Response / No automated response group",
+  "assessmentRaw": "Ambiguous",
+  "assessment": "ambiguous",
+  "recommended": "Live response is right. Device-group automation level is doubtful: Learn notes a device group with no remediation level must be given at least the minimum level for live response API use",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 362,
+  "batch": 12,
+  "supplied": "AzureActivity / autocluster()",
+  "assessmentRaw": "Ambiguous",
+  "assessment": "ambiguous",
+  "recommended": "Table and autocluster are plausible, but the query as shown has no `ResourceIdCount > 1` filter, so it does not exclude single-account users",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 363,
+  "batch": 12,
+  "supplied": "`_Im_Dns` / `(starttime=ago(1d), responsecodename='NXDOMAIN')`",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same (matches Learn example)",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 364,
+  "batch": 12,
+  "supplied": "AzureActivity / extend",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same (legacy `AccountCustomEntity`; entity mapping now in rule settings)",
+  "flags": [
+   "caveat"
+  ],
+  "note": ""
+ },
+ {
+  "num": 365,
+  "batch": 12,
+  "supplied": "Yes / No / No",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Duplicate of Q359 (consistent)",
+  "flags": [
+   "caveat"
+  ],
+  "note": ""
+ },
+ {
+  "num": 366,
+  "batch": 12,
+  "supplied": "PAYG / 90 days",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same (commitment tiers start at 100 GB/day)",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 367,
+  "batch": 12,
+  "supplied": "Event hub / Azure Policy at root management group",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 368,
+  "batch": 12,
+  "supplied": "No / No / Yes",
+  "assessmentRaw": "Ambiguous",
+  "assessment": "ambiguous",
+  "recommended": "Query joins Entra `AuditLogs` to `AzureActivity` \"Create role assignment\" (Azure RBAC). Entra role assignments are not logged there. Key's \"Yes\" for User5 is unsupported; lean No/No/No",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 369,
+  "batch": 12,
+  "supplied": "getschema / invoke",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same (`<parser> \\| getschema \\| invoke ASimSchemaTester('<schema>')`)",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 370,
+  "batch": 12,
+  "supplied": "join kind=inner / IdentityInfo",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same (matches Learn UEBA example)",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 371,
+  "batch": 12,
+  "supplied": "imAuthentication / SrcGeoCountry",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 372,
+  "batch": 12,
+  "supplied": "Managed identity / Sentinel Responder",
+  "assessmentRaw": "Partially correct",
+  "assessment": "partial",
+  "recommended": "Managed identity right. Role: Learn says Reader if the playbook only receives incidents; Responder only if it updates incidents. Least privilege points to Reader",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 373,
+  "batch": 12,
+  "supplied": "render / bin",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 374,
+  "batch": 12,
+  "supplied": "Log Analytics agent / Log Analytics workspace settings",
+  "assessmentRaw": "Ambiguous",
+  "assessment": "ambiguous",
+  "recommended": "Retired MMA custom-logs model. Current: Azure Connected Machine agent (Arc) + AMA, configured via the Custom Logs via AMA data connector (DCR)",
+  "flags": [
+   "caveat"
+  ],
+  "note": ""
+ },
+ {
+  "num": 375,
+  "batch": 12,
+  "supplied": "Investigate / Comments",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same. Investigation graph is opened with Investigate; Comments tab records analyst notes",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 376,
+  "batch": 12,
+  "supplied": "`where Timestamp > ago(1h)` / `join kind=inner (DeviceFileEvents \\| where Timestamp > ago(1h)) on SHA256`",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same. Stem filters `Subject`, which is not a column of EmailAttachmentInfo (it is in EmailEvents)",
+  "flags": [
+   "caveat"
+  ],
+  "note": ""
+ },
+ {
+  "num": 377,
+  "batch": 12,
+  "supplied": "Microsoft.Security/automations / triggers",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 378,
+  "batch": 12,
+  "supplied": "Management project + custom role / GCP Cloud Shell script",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same. Learn: gcloud script run in GCP; org onboarding enables APIs on the management project",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 379,
+  "batch": 12,
+  "supplied": "Recommendation trigger / Recommendations",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Duplicate of Q346 (consistent). \"Security Center\" wording",
+  "flags": [
+   "caveat"
+  ],
+  "note": ""
+ },
+ {
+  "num": 380,
+  "batch": 12,
+  "supplied": "BehaviorAnalytics / AuditLogs",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 381,
+  "batch": 12,
+  "supplied": "Responder / Directory readers",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same (guest users assigning incidents need Directory Readers)",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 382,
+  "batch": 12,
+  "supplied": "Security administrator / Sentinel Contributor",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same (Learn also lists Log Analytics Contributor, not offered)",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 383,
+  "batch": 12,
+  "supplied": "inner / IdentityInfo",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same as Q370",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 384,
+  "batch": 12,
+  "supplied": "AzureActivity / extend",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Duplicate of Q364 (consistent)",
+  "flags": [
+   "caveat"
+  ],
+  "note": ""
+ },
+ {
+  "num": 385,
+  "batch": 12,
+  "supplied": "join / make-series",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 386,
+  "batch": 13,
+  "supplied": "IdentityLogonEvents / union",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same (\"Azure AD\" wording)",
+  "flags": [
+   "caveat"
+  ],
+  "note": ""
+ },
+ {
+  "num": 387,
+  "batch": 13,
+  "supplied": "IdentityQueryEvents / isnotempty",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same (\"Azure AD\" wording)",
+  "flags": [
+   "caveat"
+  ],
+  "note": ""
+ },
+ {
+  "num": 388,
+  "batch": 13,
+  "supplied": "No / Yes / No",
+  "assessmentRaw": "Partially correct",
+  "assessment": "partial",
+  "recommended": "No / Yes / **Yes**. Learn: Quarantine file works on `SHA1`, `InitiatingProcessSHA1`, `SHA256` or `InitiatingProcessSHA256`. Key explanation (\"require SHA1\") is outdated",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 389,
+  "batch": 13,
+  "supplied": "IdentityInfo / IdentityLogonEvents",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same. \"Interactive\" logon filter not shown in the item",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 390,
+  "batch": 13,
+  "supplied": "Share file, folder, or site / MicrosoftTeams / OneDrive",
+  "assessmentRaw": "Ambiguous",
+  "assessment": "ambiguous",
+  "recommended": "Activity and workload OK. Record type: Learn lists `OneDrive` for OneDrive for Business and `MicrosoftTeams` for Teams activity; sharing of a OneDrive file is a OneDrive/SharePoint sharing event. Lean OneDrive",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 391,
+  "batch": 13,
+  "supplied": "Add an environment / Configure OAuth",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same. Learn: Authorize, and \"Third-party application access via OAuth\" must be On. Secret detection now relies on GitHub Advanced Security for Azure DevOps",
+  "flags": [
+   "caveat"
+  ],
+  "note": ""
+ },
+ {
+  "num": 392,
+  "batch": 13,
+  "supplied": "MDI sensors / Security Events",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same. Learn: on-prem AD sync needs MDI sensor on DCs; Security Events is a listed UEBA source",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 393,
+  "batch": 13,
+  "supplied": "summarize / bin",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 394,
+  "batch": 13,
+  "supplied": "Diagnostic settings / remediation task",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same (Policy wizard + \"Create a remediation task\")",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 395,
+  "batch": 13,
+  "supplied": "Exchange mailboxes / Kind",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same. Classic Content Search retired Aug 31, 2025; use new eDiscovery",
+  "flags": [
+   "caveat"
+  ],
+  "note": ""
+ },
+ {
+  "num": 396,
+  "batch": 13,
+  "supplied": "MSCA extension / Steps",
+  "assessmentRaw": "Incorrect",
+  "assessment": "incorrect",
+  "recommended": "Install **Microsoft Security DevOps** extension, Steps. MSCA is not the extension Learn documents for Defender for Cloud. Note: MSDO secrets scanning (CredScan) deprecated Sep 20, 2023 → GitHub Advanced Security for Azure DevOps",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 397,
+  "batch": 13,
+  "supplied": "Investigate / Comments",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same (duplicate of Q375)",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 398,
+  "batch": 13,
+  "supplied": "inputs: / categories:",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same syntax, but CredScan secrets scanning in MSDO is deprecated",
+  "flags": [
+   "caveat"
+  ],
+  "note": ""
+ },
+ {
+  "num": 399,
+  "batch": 13,
+  "supplied": "Yes / No / No",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 400,
+  "batch": 13,
+  "supplied": "Isolate / Contain",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same (Learn: containment is for unmanaged devices)",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 401,
+  "batch": 13,
+  "supplied": "VM extension / AMA + extension",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same (not re-fetched)",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 402,
+  "batch": 13,
+  "supplied": "Defender CSPM / Tagging",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 403,
+  "batch": 13,
+  "supplied": "Audit Reader / Data Investigator",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same (role-group docs not re-fetched)",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 404,
+  "batch": 13,
+  "supplied": "Template Analyzer / Terrascan",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same (not re-fetched)",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 405,
+  "batch": 13,
+  "supplied": "Live Response for Servers / Automation level",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same. Device-group automation level cannot be \"No automated response\" for live response (see Q361)",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 406,
+  "batch": 13,
+  "supplied": "FilterXPath expression",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 407,
+  "batch": 13,
+  "supplied": "Tasks / Automated response",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same (tasks via automation rules or playbooks)",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 408,
+  "batch": 13,
+  "supplied": "MicrosoftGraphActivityLogs / parse_url(RequestUri).Path",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same. Stem says \"Azure resources\" but the query analyses Graph requests",
+  "flags": [
+   "caveat"
+  ],
+  "note": ""
+ },
+ {
+  "num": 409,
+  "batch": 13,
+  "supplied": "remediate / analyze",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same (Learn command table)",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 410,
+  "batch": 13,
+  "supplied": "Entities / Action type",
+  "assessmentRaw": "Needs verification",
+  "assessment": "needs-verification",
+  "recommended": "Detection-event timeline fields not found on Learn",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 411,
+  "batch": 13,
+  "supplied": "putfile / &",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same. Learn: library limit 250 MB; `&` backgrounds long commands",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 412,
+  "batch": 13,
+  "supplied": "Network connections / Prefetch files",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 413,
+  "batch": 13,
+  "supplied": "MpCmdRun.exe / -Restore",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 414,
+  "batch": 13,
+  "supplied": "jobs / fg",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same (Learn: `fg` takes a command ID from `jobs`)",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 415,
+  "batch": 13,
+  "supplied": "No / Yes / Yes",
+  "assessmentRaw": "Ambiguous",
+  "assessment": "ambiguous",
+  "recommended": "S1 No is sound. S2 uses lowercase `and` (KeyQL operators must be uppercase). S3 uses `..` on a text property (range supports DateTime/number only). Rewrite queries",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 416,
+  "batch": 13,
+  "supplied": "imAuthentication / targetusername_has",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 417,
+  "batch": 13,
+  "supplied": "RequestUri / \"GET\"",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 418,
+  "batch": 13,
+  "supplied": "`\"{Operations:label}\" == \"All\" or Operation in ({Operations})` / `where SiteUrl != \"\"`",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same. Bank text has typos (`:lable`, \"AH\")",
+  "flags": [
+   "caveat"
+  ],
+  "note": ""
+ },
+ {
+  "num": 419,
+  "batch": 13,
+  "supplied": "bin / TimeGenerated",
+  "assessmentRaw": "Ambiguous",
+  "assessment": "ambiguous",
+  "recommended": "Query bins at `7d` (weekly), but stem asks for count by day; no option fixes it. Fix stem to `1d`",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 420,
+  "batch": 13,
+  "supplied": "join / inner",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 421,
+  "batch": 14,
+  "supplied": "ReportId / ReportId",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same (custom detections need Timestamp, DeviceId, ReportId)",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 422,
+  "batch": 14,
+  "supplied": "Microsoft.Security / Microsoft.Logic",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 423,
+  "batch": 14,
+  "supplied": "distinct DeviceId / project Timestamp, DeviceId, ReportId",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 424,
+  "batch": 14,
+  "supplied": "where EventID == 4624 → summarize arg_max",
+  "assessmentRaw": "Ambiguous",
+  "assessment": "ambiguous",
+  "recommended": "Stem (\"last record … with EventID 4624\") reads as *last record per account is 4624*, which is arg_max first, then where. Key does the reverse (last 4624 record per account). Both are plausible; fix the stem",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 425,
+  "batch": 14,
+  "supplied": "Fabrikam workspaces = 1 / workspace",
+  "assessmentRaw": "Needs verification",
+  "assessment": "needs-verification",
+  "recommended": "The case study is not in this item. `workspace()` is the cross-workspace element, but the count cannot be verified",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 426,
+  "batch": 14,
+  "supplied": "Yes / No / Yes",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same. ID3 (SHA-1, Block execution) expires Jan 1, 2026, which has passed as of the review date; the key assumes it is valid. Update the dates",
+  "flags": [
+   "partly-unverified",
+   "caveat"
+  ],
+  "note": ""
+ },
+ {
+  "num": 427,
+  "batch": 14,
+  "supplied": "Conditional Access / Defender for Cloud Apps",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 428,
+  "batch": 14,
+  "supplied": "Azure Resource / Resource Id",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same. Learn confirms entity conditions in suppression rules; the specific field is not shown",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 429,
+  "batch": 14,
+  "supplied": "MicrosoftGraphActivityLogs / 401",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same. Learn's own example uses `ResponseStatusCode == 401 or == 403`",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 430,
+  "batch": 14,
+  "supplied": "System[ / EventData",
+  "assessmentRaw": "Ambiguous",
+  "assessment": "ambiguous",
+  "recommended": "Defective item. Learn shows `Keywords` as a child of `System`, e.g. `Security!*[System[(band(Keywords,…))]]`. `EventData` is not a valid wrapper. No option set yields valid syntax",
+  "flags": [
+   "caveat"
+  ],
+  "note": ""
+ },
+ {
+  "num": 431,
+  "batch": 14,
+  "supplied": "LOG_DAEMON / LOG_ERR",
+  "assessmentRaw": "Ambiguous",
+  "assessment": "ambiguous",
+  "recommended": "Stem says \"critical\", but no LOG_CRIT option exists. Learn: a level collects that level **and higher**, so LOG_ERR also collects Error. Facility choice is an assumption",
+  "flags": [
+   "caveat"
+  ],
+  "note": ""
+ },
+ {
+  "num": 432,
+  "batch": 14,
+  "supplied": "No / Yes / No",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same (on-prem servers need Azure Arc to be DCR resources)",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 433,
+  "batch": 14,
+  "supplied": "Defender portal / Session",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 434,
+  "batch": 14,
+  "supplied": "When incident is created / Change status",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same. Learn: time-limited automation rules can close noisy incidents; wording \"configure the Fusion rule\" is loose",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 435,
+  "batch": 14,
+  "supplied": "putfile / remediate",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 436,
+  "batch": 14,
+  "supplied": "Microsoft Sentinel Automation Contributor / RG2",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same (role goes on the playbook's resource group)",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 437,
+  "batch": 14,
+  "supplied": "No / No / Yes",
+  "assessmentRaw": "Ambiguous",
+  "assessment": "ambiguous",
+  "recommended": "S1 No and S3 Yes are supported (provisioning needs Azure Owner/Contributor **and** Entra Security Administrator or higher). S2: Learn says Copilot owners can view the usage dashboard, and Entra Security Administrator inherits Copilot owner, so User2 may be able to view usage. Key's \"Reader\" reasoning is not supported",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 438,
+  "batch": 14,
+  "supplied": "BIN / {HOME}",
+  "assessmentRaw": "Needs verification",
+  "assessment": "needs-verification",
+  "recommended": "**Conflicts with Q444** (XLSX and PDF only). Lure file types not found on Learn",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 439,
+  "batch": 14,
+  "supplied": "AADServicePrincipalSignInLogs / UniqueTokenIdentifier",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same (Learn joins `SignInActivityId` to `UniqueTokenIdentifier`)",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 440,
+  "batch": 14,
+  "supplied": "MicrosoftGraphActivityLogs / AuditLogs and MicrosoftGraphActivityLogs",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same. Admin-center updates are certain in AuditLogs; Graph log coverage is assumed",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 441,
+  "batch": 14,
+  "supplied": "No / Yes / Yes",
+  "assessmentRaw": "Ambiguous",
+  "assessment": "ambiguous",
+  "recommended": "Stem defect. `ItemClass` is an Exchange property, not a documented site property. `filetype` is not in the Learn site-property table (`FileExtension` is), and `doc` ≠ `docx`. Learn also says `author` takes display names, not email addresses",
+  "flags": [
+   "caveat"
+  ],
+  "note": ""
+ },
+ {
+  "num": 442,
+  "batch": 14,
+  "supplied": "\"{text1}\" / {grouptime1}",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 443,
+  "batch": 14,
+  "supplied": "Yes / No / Yes",
+  "assessmentRaw": "Ambiguous",
+  "assessment": "ambiguous",
+  "recommended": "S1, S2 are consistent with isolation. S3: live response `processes` lists running processes, not all startup processes",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 444,
+  "batch": 14,
+  "supplied": "XLSX and PDF only / the active user",
+  "assessmentRaw": "Needs verification",
+  "assessment": "needs-verification",
+  "recommended": "**Conflicts with Q438**. Not found on Learn",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 445,
+  "batch": 14,
+  "supplied": "No / No / Yes",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same. Learn: Azure Firewall plugin needs resource-specific structured IDPS logs in Log Analytics plus Azure RBAC. AFW3 RBAC scope is not shown",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 446,
+  "batch": 14,
+  "supplied": "Yes / No / Yes",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same. Learn: blocked files are blocked on all devices, with device-group control. \"Mark user as compromised\" → High risk (not re-fetched)",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 447,
+  "batch": 14,
+  "supplied": "Security Administrator / Microsoft Sentinel Reader",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same. Learn: Sentinel Reader gives Copilot access to incidents; Security Administrator inherits Copilot owner (needed for data sharing)",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 448,
+  "batch": 14,
+  "supplied": "Yes / Yes / No",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same. `=` is exact match in KeyQL; property list for mailboxes not re-fetched",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 449,
+  "batch": 14,
+  "supplied": "run / &",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 450,
+  "batch": 14,
+  "supplied": "\"ZAP\" / AccountUpn",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 451,
+  "batch": 14,
+  "supplied": "DeviceFileEvents / project-keep",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 452,
+  "batch": 14,
+  "supplied": "Microsoft.Logic",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same (duplicate of Q422)",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 453,
+  "batch": 14,
+  "supplied": "AzureActivity / make-series",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 454,
+  "batch": 14,
+  "supplied": "Secret1: User1 and User3 / Secret2: User1 only",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same (built-in Key Vault roles, not re-fetched)",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 455,
+  "batch": 14,
+  "supplied": "Incident trigger / FullIncidentProperties only",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same. Learn confirms **Entities – Get Hosts** works on the Entities field in incident-trigger playbooks; the parameter choice is not documented",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 456,
+  "batch": 15,
+  "supplied": "System-assigned managed identity / Key Vault Secrets User",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same (identity lifecycle tied to the Automation account; least-privilege secret read role; role definitions not re-fetched)",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 457,
+  "batch": 15,
+  "supplied": "Grid / Thresholds",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same (workbook grid column renderer; not re-fetched)",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 458,
+  "batch": 15,
+  "supplied": "(ingestion_delay + rule_look_back) / (rule_look_back)",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same. Matches Learn's ingestion-delay pattern: `TimeGenerated >= ago(delay + lookback)` then `ingestion_time() > ago(lookback)`",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 459,
+  "batch": 15,
+  "supplied": "Logs (Analytics) / Microsoft Sentinel",
+  "assessmentRaw": "Incorrect",
+  "assessment": "incorrect",
+  "recommended": "Logs (Analytics) / **Log Analytics**. Learn's Sentinel workbook steps: Data source = Logs, Resource type = Log Analytics, then pick workspace(s)",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 460,
+  "batch": 15,
+  "supplied": "\"204\" / RequestUri",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same (POST adding a role member returns 204; `split(RequestUri,\"/\")[-3]`)",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 461,
+  "batch": 15,
+  "supplied": "innerunique / SHA256",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same. \"Opened\" is not strictly shown by DeviceFileEvents; join logic is plausible",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 462,
+  "batch": 15,
+  "supplied": "30 days / 2 years",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same (interactive 30 days minimum, total retention maximum offered is 2 years; Learn allows up to 12 years but option list stops at 2)",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 463,
+  "batch": 15,
+  "supplied": "datatable / isfuzzy=true",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same (`union isfuzzy=true` tolerates a missing table)",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 464,
+  "batch": 15,
+  "supplied": "Live Response in Advanced features / Device groups",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same (automation level is set per device group)",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 465,
+  "batch": 15,
+  "supplied": "Device1: Group2 only / Device2: Group1 only",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same. Learn: a device is added only to the highest-ranked matching group",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 466,
+  "batch": 15,
+  "supplied": "Microsoft-CommonSecurityLog / facilityNames: [",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 467,
+  "batch": 15,
+  "supplied": "Content hub / Data connectors",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 468,
+  "batch": 15,
+  "supplied": "Subscription picker / Allow multiple selections",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same. Subscription picker is a documented parameter type; \"All\" special selection is available with multi-select",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 469,
+  "batch": 15,
+  "supplied": "Sentinel Contributor and Logic App Contributor / Resource group",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 470,
+  "batch": 15,
+  "supplied": "2 years / 12 years",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same. Learn: analytics retention up to 2 years, total retention up to 12 years",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 471,
+  "batch": 15,
+  "supplied": "Windows Forwarded Events connector / Windows Event Forwarding",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 472,
+  "batch": 15,
+  "supplied": "1440 / 15m",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same (delay must exceed 10-minute ingestion lateness)",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 473,
+  "batch": 15,
+  "supplied": "SentinelBehaviorInfo / AdditionalFields",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same. Learn: workbooks and workspace artifacts use `SentinelBehaviorInfo`; `AdditionalFields` holds `SupportingEvidence` for raw-log drill-down",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 474,
+  "batch": 15,
+  "supplied": "RG1: Sentinel Responder / RG2: Sentinel Playbook Operator",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 475,
+  "batch": 15,
+  "supplied": "REST API calls / Logs Ingestion API",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same. Learn documents Auxiliary table creation via REST, CLI, PowerShell, Bicep and ARM, with a DCR for Logs Ingestion API",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 476,
+  "batch": 15,
+  "supplied": "File1.exe only / Device1 and Device2 only",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same. Deep analysis supports PE files only; Windows 10/11 and Server 2012 R2+",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 477,
+  "batch": 15,
+  "supplied": "v1.0/security/alerts_v2 / $select=id,title,severity,createdDateTime",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 478,
+  "batch": 15,
+  "supplied": "Audit Reader / SendAs",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same. Learn: Audit Reader grants View-Only Audit Logs; `SendAs` is audited for delegates",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 479,
+  "batch": 15,
+  "supplied": "alerts_v2 / $filter=createdDateTime ge {DATE-3days}",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same. Filtering to MDI and MDE sources is not offered by the options",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 480,
+  "batch": 15,
+  "supplied": "No / Yes / No",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same (app-only call: ServicePrincipalId set, no UserId)",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 481,
+  "batch": 15,
+  "supplied": "User1 Responder / User2 Contributor",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 482,
+  "batch": 15,
+  "supplied": "Assets / Alerts",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same. Learn: Assets lists devices; Alerts lists alerts chronologically. The Activities tab is a timeline of actions, so \"timeline\" is ambiguous",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 483,
+  "batch": 15,
+  "supplied": "Security Administrator / Microsoft Sentinel Contributor",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same. Learn: enabling UEBA behaviors needs at least Security Administrator plus Sentinel Contributor",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 484,
+  "batch": 15,
+  "supplied": "make-series / default=0 on TimeGenerated step 1d",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 485,
+  "batch": 15,
+  "supplied": "MicrosoftGraphActivityLogs / GET (`!=`)",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 486,
+  "batch": 15,
+  "supplied": "let / split",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 487,
+  "batch": 15,
+  "supplied": "matches / RequestUri",
+  "assessmentRaw": "Ambiguous",
+  "assessment": "ambiguous",
+  "recommended": "Stem defect. The join is on the **deleted** user's ID, so AccountDisplayName/AccountUPN describe the deleted user, not the initiator. Initiator would be `UserId`/`AppId`. Key explanation is inaccurate",
+  "flags": [
+   "caveat"
+  ],
+  "note": ""
+ },
+ {
+  "num": 488,
+  "batch": 15,
+  "supplied": "now() - delay / endTime - lookback",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 489,
+  "batch": 15,
+  "supplied": "ServiceSource / ==",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same. Learn: `ServiceSource == \"Microsoft Sentinel\"` filters UEBA behaviors",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 490,
+  "batch": 15,
+  "supplied": ">= ago(24h) / asc",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same. `DeviceCount` is never defined in the shown query",
+  "flags": [
+   "partly-unverified",
+   "caveat"
+  ],
+  "note": ""
+ },
+ {
+  "num": 491,
+  "batch": 16,
+  "supplied": "Extend / summarize",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same (`extend` creates entity columns, `summarize` groups by account and IP)",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 492,
+  "batch": 16,
+  "supplied": "project / summarize",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same. `Isolated` is unquoted in the shown query; `IsolationStatus` field not verified",
+  "flags": [
+   "partly-unverified",
+   "caveat"
+  ],
+  "note": ""
+ },
+ {
+  "num": 493,
+  "batch": 16,
+  "supplied": "AttachmentNames:File1.xlsx / recipients:contoso-partner.com",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same (keyword properties not re-fetched; `kind:email` in the option text is odd)",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 494,
+  "batch": 16,
+  "supplied": "BehaviorInfo / leftouter",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same. Stem defect: `where EntityType == \"User\"` after the join removes rows with no user, which defeats \"even when there is no UPN\"",
+  "flags": [
+   "partly-unverified",
+   "caveat"
+  ],
+  "note": ""
+ },
+ {
+  "num": 495,
+  "batch": 16,
+  "supplied": "Private: mailbox of each Team1 member / Shared: mailbox of Team1",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same, but Learn is inconsistent for private channels: one page says members' mailboxes, another says a dedicated private-channel mailbox, and the Teams admin page says the group mailbox. Shared channels use the parent team's mailbox (consistent)",
+  "flags": [
+   "partly-unverified",
+   "caveat"
+  ],
+  "note": ""
+ },
+ {
+  "num": 496,
+  "batch": 16,
+  "supplied": "BehaviorId / Project AccountUpn from BehaviorEntities",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same. Learn joins `BehaviorInfo` to `BehaviorEntities` on `BehaviorId` and projects `AccountUpn`",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 497,
+  "batch": 16,
+  "supplied": "Azure Event Hub / Azure Policy assignment at the root management group",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same. Learn: stream to syslog via Event Hubs; assign the \"Deploy export to Event Hub\" policy at the root management group",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 498,
+  "batch": 16,
+  "supplied": "Windows Security Events via AMA / CEF via AMA",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 499,
+  "batch": 16,
+  "supplied": "\"x-mcp-client-tenant-id\" / Use '1111…' as the workspaceId",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same. Learn's troubleshooting page gives the `x-mcp-client-tenant-id` header for guest sign-in; the prompt-suffix pattern is documented for `'default'`, so the specific-ID form is inferred",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 500,
+  "batch": 16,
+  "supplied": "Paused pending approval or device availability / Action center",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same. **Date caveat:** Learn says that from Sep 1, 2026 AIR no longer runs as a separate experience for Defender for Endpoint alerts",
+  "flags": [
+   "caveat"
+  ],
+  "note": ""
+ },
+ {
+  "num": 501,
+  "batch": 16,
+  "supplied": "where DeviceName in… / ActionType==\"LogonFailed\" / summarize… / where ActionType==FailureReason / project count()",
+  "assessmentRaw": "Incorrect",
+  "assessment": "incorrect",
+  "recommended": "Defective key: no table name, a `where ActionType` after `summarize` (column no longer exists), and `project …=count()` is invalid. Use the Q510 structure",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 502,
+  "batch": 16,
+  "supplied": "Select the app; Tag as Unsanctioned; Generate block script; Run script on the source appliance",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same. Product is now Microsoft Defender for Cloud Apps (\"Cloud App Security\" retired); steps not re-fetched",
+  "flags": [
+   "partly-unverified",
+   "caveat"
+  ],
+  "note": ""
+ },
+ {
+  "num": 503,
+  "batch": 16,
+  "supplied": "Weaknesses → Security recommendations → Create remediation request",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same. TVM is now Microsoft Defender Vulnerability Management",
+  "flags": [
+   "caveat"
+  ],
+  "note": ""
+ },
+ {
+  "num": 504,
+  "batch": 16,
+  "supplied": "Enable Azure Defender; copy exe renamed ASC_AlertTest_662jfi039N.exe; run with arguments",
+  "assessmentRaw": "Needs verification",
+  "assessment": "needs-verification",
+  "recommended": "Current Learn alert-validation page uses sample alerts or a PowerShell/EICAR test, not the `ASC_AlertTest` file. Legacy method",
+  "flags": [
+   "caveat"
+  ],
+  "note": ""
+ },
+ {
+  "num": 505,
+  "batch": 16,
+  "supplied": "SCC configure → Security Health Analytics → SCC API → service account/key → add cloud connectors",
+  "assessmentRaw": "Needs verification",
+  "assessment": "needs-verification",
+  "recommended": "Legacy Security Center/SCC connector flow. Current onboarding uses the multicloud GCP connector in Defender for Cloud; not verified",
+  "flags": [
+   "caveat"
+  ],
+  "note": ""
+ },
+ {
+  "num": 506,
+  "batch": 16,
+  "supplied": "Install Log Analytics agent → listen on 25226 → configure syslog daemon",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same for the legacy flow. The Log Analytics agent (MMA) is retired; current flow is CEF via AMA",
+  "flags": [
+   "partly-unverified",
+   "caveat"
+  ],
+  "note": ""
+ },
+ {
+  "num": 507,
+  "batch": 16,
+  "supplied": "Hunting → Filter by tactics → Run All Queries",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same (\"Azure Sentinel\" is now Microsoft Sentinel)",
+  "flags": [
+   "partly-unverified",
+   "caveat"
+  ],
+  "note": ""
+ },
+ {
+  "num": 508,
+  "batch": 16,
+  "supplied": "Playbooks: Logic App Contributor / Workbooks and rules: Sentinel Contributor",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same",
+  "flags": [
+   "caveat"
+  ],
+  "note": ""
+ },
+ {
+  "num": 509,
+  "batch": 16,
+  "supplied": "Add AWS connector → scheduled query rule → set alert logic",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same",
+  "flags": [
+   "caveat"
+  ],
+  "note": ""
+ },
+ {
+  "num": 510,
+  "batch": 16,
+  "supplied": "DeviceLogonEvents / where DeviceName in / ActionType==\"LogonFailed\" / summarize",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 511,
+  "batch": 16,
+  "supplied": "Security alerts → Suppression rules → Azure Resource entity + ID",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same. Learn confirms entity-condition suppression; \"Pricing & settings\" is old navigation",
+  "flags": [
+   "partly-unverified",
+   "caveat"
+  ],
+  "note": ""
+ },
+ {
+  "num": 512,
+  "batch": 16,
+  "supplied": "Subscription Contributor / Resource Group Owner",
+  "assessmentRaw": "Incorrect",
+  "assessment": "incorrect",
+  "recommended": "**Security Admin** / Resource Group Owner. Learn: Security Admin can enable/disable Defender plans; Subscription Contributor is broader. Q527 (same stem) answers Security Admin",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 513,
+  "batch": 16,
+  "supplied": "Server1 / CEF1",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same for the legacy flow (remove CEF facilities on the CEF source; disable Syslog synchronization on the forwarder)",
+  "flags": [
+   "partly-unverified",
+   "caveat"
+  ],
+  "note": ""
+ },
+ {
+  "num": 514,
+  "batch": 16,
+  "supplied": "Create logic app → add workflow automation → create sample alert",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same. Learn: sample alerts validate workflow automation and email notifications",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 515,
+  "batch": 16,
+  "supplied": "Investigate → entity VM1 → Timeline",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same (legacy investigation graph)",
+  "flags": [
+   "partly-unverified",
+   "caveat"
+  ],
+  "note": ""
+ },
+ {
+  "num": 516,
+  "batch": 16,
+  "supplied": "User1 Owner / User2 Contributor",
+  "assessmentRaw": "Needs verification",
+  "assessment": "needs-verification",
+  "recommended": "Learn's role table supports Security Admin for \"assign initiatives\" and \"edit policy\". The role needed for \"enable automatic provisioning\" is not shown",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 517,
+  "batch": 16,
+  "supplied": "Editor / Tap / Similarity checker",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same. Not an SC-200 topic; not verified on Learn",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 518,
+  "batch": 16,
+  "supplied": "Arc install script → Connected Machine agent → Azure Monitor agent",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 519,
+  "batch": 16,
+  "supplied": "Filter by alert title → Take action → Trigger automated response",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 520,
+  "batch": 16,
+  "supplied": "Logs blade / Hunting blade",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same (bookmark created from Logs, added to an incident from Hunting)",
+  "flags": [
+   "partly-unverified",
+   "caveat"
+  ],
+  "note": ""
+ },
+ {
+  "num": 521,
+  "batch": 16,
+  "supplied": "Add Sentinel → Syslog connector → install Log Analytics agent for Linux",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Legacy; AMA with DCR is current",
+  "flags": [
+   "partly-unverified",
+   "caveat"
+  ],
+  "note": ""
+ },
+ {
+  "num": 522,
+  "batch": 16,
+  "supplied": "User1 / User3",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same. Learn: Security Admin can enable plans; Contributor can apply recommendations. User3 (Contributor) could also enable plans",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 523,
+  "batch": 16,
+  "supplied": "Enable enhanced security; copy renamed exe; run",
+  "assessmentRaw": "Needs verification",
+  "assessment": "needs-verification",
+  "recommended": "Same concern as Q504",
+  "flags": [
+   "caveat"
+  ],
+  "note": ""
+ },
+ {
+  "num": 524,
+  "batch": 16,
+  "supplied": "WEF on AD DS → Windows Forwarded Events connector → enable UEBA",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 525,
+  "batch": 16,
+  "supplied": "User1 Sentinel Responder / User2 Sentinel Contributor",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same (Learn RBAC mapping)",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 526,
+  "batch": 17,
+  "supplied": "Connect-IPPSSession → New-ComplianceSearch → Start-ComplianceSearch",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same. Classic Content Search / Security & Compliance PowerShell is legacy; current guidance is eDiscovery (new experience) in Purview. Cmdlet sequence not re-fetched",
+  "flags": [
+   "partly-unverified",
+   "caveat"
+  ],
+  "note": ""
+ },
+ {
+  "num": 527,
+  "batch": 17,
+  "supplied": "Enable/disable plans: Security Admin; Apply recommendations: Resource Group Owner",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same. Learn: Security Admin can enable/disable plans; apply (Fix) needs Contributor or Owner (resource group or higher). Least privilege met",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 528,
+  "batch": 17,
+  "supplied": "Call all ProcessCreate parsers: vimProcessCreate; Standardize to Process schema: imProcessCreate",
+  "assessmentRaw": "Incorrect",
+  "assessment": "incorrect",
+  "recommended": "Call all → **imProcessCreate** (workspace unifying parser, which calls source-specific parsers); Standardize fields → **vimProcessCreate** (the new source-specific parser does the normalization). `_Im_ProcessCreate` is built-in and not editable. Key looks swapped; explanation also reversed",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 529,
+  "batch": 17,
+  "supplied": "View entity data: BehaviorAnalytics; Assess rule quality: Anomalies",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same. `BehaviorAnalytics` holds enriched entity behavior; `Anomalies` holds detected anomalies. `IdentityInfo` is the entity-profile table but is not offered",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 530,
+  "batch": 17,
+  "supplied": "Logic app with recommendation trigger → configure workflow automation → configure trigger condition",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same order is plausible (other orders may also work). Learn: workflow automation triggers on alerts, recommendations, regulatory compliance changes. \"Microsoft Secure Score action\" wording is loose",
+  "flags": [
+   "partly-unverified",
+   "caveat"
+  ],
+  "note": ""
+ },
+ {
+  "num": 531,
+  "batch": 17,
+  "supplied": "Navigate to device page → collect investigation package → Action center invoke action → extract ZIP",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same. Learn also documents live response (`processes` command); alternative path, but package route fits \"minimize effort\"",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 532,
+  "batch": 17,
+  "supplied": "Install Entra ID solution (Content hub) → Workbooks, View Template → Save",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 533,
+  "batch": 17,
+  "supplied": "Assign device tag → Advanced features, Deception On → create advanced lure",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same. Learn search did not return the Deception page; not verified. Distractors (Honeytoken accounts, device group) fit Identities and a different scope",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 534,
+  "batch": 17,
+  "supplied": "Select Logs → Search job mode On → KQL + Search job → new table name → Run a search job",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same order. Current Learn UI is Logs → Run → \"Run as Search job\" (or ellipsis → Search job) → time range → name → Run. Results table needs `_SRCH` suffix",
+  "flags": [
+   "partly-unverified",
+   "caveat"
+  ],
+  "note": ""
+ },
+ {
+  "num": 535,
+  "batch": 17,
+  "supplied": "Run two search jobs → query Log Analytics tables → delete `_SRCH` tables",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same. Learn: search jobs are single-table and don't support join; results go to an Analytics table",
+  "flags": [],
+  "note": ""
+ },
+ {
+  "num": 536,
+  "batch": 17,
+  "supplied": "Create session (standalone portal) → enter four prompts → select prompts → create promptbook",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same (not re-fetched)",
+  "flags": [
+   "partly-unverified"
+  ],
+  "note": ""
+ },
+ {
+  "num": 537,
+  "batch": 17,
+  "supplied": "Advanced features → upload Script1.ps1 to library → `library` command",
+  "assessmentRaw": "Ambiguous",
+  "assessment": "ambiguous",
+  "recommended": "Steps 1–2 supported (script must be in the library; unsigned scripts need the Advanced features setting). Step 3 should be the **`run`** command: Learn says `library` only lists library files and `putfile` copies a file to the device. No `run` option is offered; explanation is inaccurate",
+  "flags": [
+   "caveat"
+  ],
+  "note": ""
+ },
+ {
+  "num": 538,
+  "batch": 17,
+  "supplied": "Advanced hunting → Query in builder → data domain and filter",
+  "assessmentRaw": "Correct",
+  "assessment": "correct",
+  "recommended": "Same. Learn: query builder (guided mode) needs no KQL; choose domain, then filters",
+  "flags": [],
+  "note": ""
+ }
+]

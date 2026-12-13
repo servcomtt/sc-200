@@ -1,0 +1,1451 @@
+[
+  {
+    "id": "sc200-study-guide",
+    "title": "Study guide for Exam SC-200: Microsoft Security Operations Analyst",
+    "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-200",
+    "verifiedOn": "2026-11-13",
+    "method": "mcp"
+  },
+  {
+    "id": "xdr-notif-incidents",
+    "title": "Get incident notifications by email in Microsoft Defender XDR",
+    "url": "https://learn.microsoft.com/en-us/defender-xdr/m365d-notifications-incidents",
+    "verifiedOn": "2026-11-13",
+    "method": "mcp"
+  },
+  {
+    "id": "xdr-notif-actions",
+    "title": "Get email notifications for response actions in Microsoft Defender XDR",
+    "url": "https://learn.microsoft.com/en-us/defender-xdr/m365d-response-actions-notifications",
+    "verifiedOn": "2026-11-13",
+    "method": "mcp"
+  },
+  {
+    "id": "xdr-notif-ta",
+    "title": "Get email notifications for Threat analytics updates in Microsoft Defender XDR",
+    "url": "https://learn.microsoft.com/en-us/defender-xdr/m365d-threat-analytics-notifications",
+    "verifiedOn": "2026-11-13",
+    "method": "mcp"
+  },
+  {
+    "id": "xdr-alert-notifications",
+    "title": "Configure alert notifications in Microsoft Defender XDR",
+    "url": "https://learn.microsoft.com/en-us/defender-xdr/configure-email-notifications",
+    "verifiedOn": "2026-11-13",
+    "method": "mcp"
+  },
+  {
+    "id": "xdr-investigate-alerts",
+    "title": "Investigate alerts in Microsoft Defender XDR",
+    "url": "https://learn.microsoft.com/en-us/defender-xdr/investigate-alerts",
+    "verifiedOn": "2026-11-13",
+    "method": "mcp"
+  },
+  {
+    "id": "xdr-dlp-alerts",
+    "title": "Investigate data loss prevention alerts with Microsoft Defender XDR",
+    "url": "https://learn.microsoft.com/en-us/defender-xdr/dlp-investigate-alerts-defender",
+    "verifiedOn": "2026-11-13",
+    "method": "mcp"
+  },
+  {
+    "id": "xdr-correlation",
+    "title": "Alert correlation and incident merging in the Microsoft Defender portal",
+    "url": "https://learn.microsoft.com/en-us/defender-xdr/alerts-incidents-correlation",
+    "verifiedOn": "2026-11-13",
+    "method": "mcp"
+  },
+  {
+    "id": "xdr-correlation-settings",
+    "title": "Manage detection rule correlation settings in Microsoft Defender XDR",
+    "url": "https://learn.microsoft.com/en-us/defender-xdr/exclude-analytics-rules-correlation",
+    "verifiedOn": "2026-11-13",
+    "method": "mcp"
+  },
+  {
+    "id": "mde-advanced-features",
+    "title": "Configure advanced features in Defender for Endpoint",
+    "url": "https://learn.microsoft.com/en-us/defender-endpoint/advanced-features",
+    "verifiedOn": "2026-11-30",
+    "method": "mcp"
+  },
+  {
+    "id": "mde-indicators",
+    "title": "Overview of indicators in Microsoft Defender for Endpoint",
+    "url": "https://learn.microsoft.com/en-us/defender-endpoint/indicators-overview",
+    "verifiedOn": "2026-11-13",
+    "method": "mcp"
+  },
+  {
+    "id": "mde-indicator-file",
+    "title": "Create file indicators in Microsoft Defender for Endpoint",
+    "url": "https://learn.microsoft.com/en-us/defender-endpoint/indicator-file",
+    "verifiedOn": "2026-11-13",
+    "method": "mcp"
+  },
+  {
+    "id": "mde-indicator-ip",
+    "title": "Create indicators for IPs and URLs/domains",
+    "url": "https://learn.microsoft.com/en-us/defender-endpoint/indicator-ip-domain",
+    "verifiedOn": "2026-11-30",
+    "method": "mcp"
+  },
+  {
+    "id": "mde-exclusions-overview",
+    "title": "Overview of exclusions and indicators in Microsoft Defender for Endpoint",
+    "url": "https://learn.microsoft.com/en-us/defender-endpoint/defender-endpoint-exclusions-overview",
+    "verifiedOn": "2026-11-13",
+    "method": "mcp"
+  },
+  {
+    "id": "mde-automation-uploads",
+    "title": "Manage automation file uploads in Microsoft Defender for Endpoint",
+    "url": "https://learn.microsoft.com/en-us/defender-endpoint/manage-automation-file-uploads",
+    "verifiedOn": "2026-11-13",
+    "method": "mcp"
+  },
+  {
+    "id": "mde-automation-exclusions",
+    "title": "Configure automation folder exclusions",
+    "url": "https://learn.microsoft.com/en-us/defender-endpoint/automation-folder-exclusions-configure",
+    "verifiedOn": "2026-11-13",
+    "method": "mcp"
+  },
+  {
+    "id": "mde-cdc-overview",
+    "title": "Custom data collection in Microsoft Defender for Endpoint",
+    "url": "https://learn.microsoft.com/en-us/defender-endpoint/custom-data-collection",
+    "verifiedOn": "2026-11-13",
+    "method": "mcp"
+  },
+  {
+    "id": "mde-cdc-rules",
+    "title": "Create and manage custom data collection rules in Microsoft Defender for Endpoint",
+    "url": "https://learn.microsoft.com/en-us/defender-endpoint/create-custom-data-collection-rules",
+    "verifiedOn": "2026-11-13",
+    "method": "mcp"
+  },
+  {
+    "id": "mde-whats-new",
+    "title": "New features in Microsoft Defender for Endpoint",
+    "url": "https://learn.microsoft.com/en-us/defender-endpoint/whats-new-in-microsoft-defender-endpoint",
+    "verifiedOn": "2026-11-13",
+    "method": "mcp"
+  },
+  {
+    "id": "mde-security-policies",
+    "title": "Manage endpoint security policies in Microsoft Defender for Endpoint",
+    "url": "https://learn.microsoft.com/en-us/defender-endpoint/endpoint-security-policies-configure",
+    "verifiedOn": "2026-11-13",
+    "method": "mcp"
+  },
+  {
+    "id": "mde-asr-overview",
+    "title": "Attack surface reduction (ASR) rules overview",
+    "url": "https://learn.microsoft.com/en-us/defender-endpoint/attack-surface-reduction-rules-overview",
+    "verifiedOn": "2026-11-13",
+    "method": "mcp"
+  },
+  {
+    "id": "mde-asr-deployment",
+    "title": "Attack surface reduction (ASR) rules deployment guide",
+    "url": "https://learn.microsoft.com/en-us/defender-endpoint/attack-surface-reduction-rules-deployment",
+    "verifiedOn": "2026-11-13",
+    "method": "mcp"
+  },
+  {
+    "id": "mde-asr-test",
+    "title": "Test your attack surface reduction (ASR) rules deployment",
+    "url": "https://learn.microsoft.com/en-us/defender-endpoint/attack-surface-reduction-rules-deployment-test",
+    "verifiedOn": "2026-11-13",
+    "method": "mcp"
+  },
+  {
+    "id": "mde-asr-faq",
+    "title": "Attack surface reduction frequently asked questions (FAQ)",
+    "url": "https://learn.microsoft.com/en-us/defender-endpoint/attack-surface-reduction-faq",
+    "verifiedOn": "2026-11-13",
+    "method": "mcp"
+  },
+  {
+    "id": "mde-asr-monitor",
+    "title": "Monitor attack surface reduction rules",
+    "url": "https://learn.microsoft.com/en-us/defender-endpoint/attack-surface-reduction-rules-monitor",
+    "verifiedOn": "2026-11-13",
+    "method": "mcp"
+  },
+  {
+    "id": "mde-asr-report",
+    "title": "Attack surface reduction rules report",
+    "url": "https://learn.microsoft.com/en-us/defender-endpoint/attack-surface-reduction-rules-report",
+    "verifiedOn": "2026-11-13",
+    "method": "mcp"
+  },
+  {
+    "id": "mde-asr-troubleshoot",
+    "title": "Troubleshoot attack surface reduction rules",
+    "url": "https://learn.microsoft.com/en-us/defender-endpoint/troubleshoot-asr",
+    "verifiedOn": "2026-11-13",
+    "method": "mcp"
+  },
+  {
+    "id": "intune-asr-settings",
+    "title": "Attack surface reduction policy settings for endpoint security in Intune",
+    "url": "https://learn.microsoft.com/en-us/intune/device-configuration/endpoint-security/ref-attack-surface-reduction-settings",
+    "verifiedOn": "2026-11-13",
+    "method": "mcp"
+  },
+  {
+    "id": "mde-automation-levels",
+    "title": "Automation levels in automated investigation and remediation capabilities",
+    "url": "https://learn.microsoft.com/en-us/defender-endpoint/automation-levels",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "mde-manage-air",
+    "title": "Review remediation actions following an automated investigation",
+    "url": "https://learn.microsoft.com/en-us/defender-endpoint/manage-auto-investigation",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "mde-configure-air",
+    "title": "Configure automated investigation and remediation capabilities in Microsoft Defender for Endpoint",
+    "url": "https://learn.microsoft.com/en-us/defender-endpoint/configure-automated-investigations-remediation",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "xdr-configure-air",
+    "title": "Configure automated investigation and response capabilities in Microsoft Defender XDR",
+    "url": "https://learn.microsoft.com/en-us/defender-xdr/m365d-configure-auto-investigation-response",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "xdr-attack-disruption",
+    "title": "Automatic attack disruption in Microsoft Defender",
+    "url": "https://learn.microsoft.com/en-us/defender-xdr/automatic-attack-disruption",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "xdr-configure-disruption",
+    "title": "Configure automatic attack disruption in Microsoft Defender XDR",
+    "url": "https://learn.microsoft.com/en-us/defender-xdr/configure-attack-disruption",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "xdr-disruption-exclusions",
+    "title": "Exclude assets from automated responses in automatic attack disruption",
+    "url": "https://learn.microsoft.com/en-us/defender-xdr/automatic-attack-disruption-exclusions",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "mde-device-groups",
+    "title": "Create and manage device groups in Microsoft Defender for Endpoint",
+    "url": "https://learn.microsoft.com/en-us/defender-endpoint/machine-groups",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "mde-devices-overview",
+    "title": "Devices in Microsoft Defender for Endpoint",
+    "url": "https://learn.microsoft.com/en-us/defender-endpoint/devices-overview",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "sentinel-automation-rules",
+    "title": "Automate threat response in Microsoft Sentinel with automation rules",
+    "url": "https://learn.microsoft.com/en-us/azure/sentinel/automate-incident-handling-with-automation-rules",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "sentinel-playbooks",
+    "title": "Automate threat response with playbooks in Microsoft Sentinel",
+    "url": "https://learn.microsoft.com/en-us/azure/sentinel/automation/automate-responses-with-playbooks",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "sentinel-create-playbooks",
+    "title": "Create and manage Microsoft Sentinel playbooks",
+    "url": "https://learn.microsoft.com/en-us/azure/sentinel/automation/create-playbooks",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "sentinel-run-playbooks",
+    "title": "Automate and run Microsoft Sentinel playbooks",
+    "url": "https://learn.microsoft.com/en-us/azure/sentinel/automation/run-playbooks",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "sentinel-roles",
+    "title": "Roles and permissions in the Microsoft Sentinel platform",
+    "url": "https://learn.microsoft.com/en-us/azure/sentinel/roles",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "xdr-compare-rbac",
+    "title": "Map existing RBAC permissions to Microsoft Defender unified RBAC permissions",
+    "url": "https://learn.microsoft.com/en-us/defender-xdr/compare-rbac-roles",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "sentinel-manage-data",
+    "title": "Manage data in Microsoft Sentinel and Defender",
+    "url": "https://learn.microsoft.com/en-us/azure/sentinel/manage-data-overview",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "sentinel-table-settings",
+    "title": "Configure table settings in Microsoft Sentinel",
+    "url": "https://learn.microsoft.com/en-us/azure/sentinel/manage-table-tiers-retention",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "sentinel-lake-connectors",
+    "title": "Set up connectors for the Microsoft Sentinel data lake",
+    "url": "https://learn.microsoft.com/en-us/azure/sentinel/datalake/sentinel-lake-connectors",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "sentinel-workbooks",
+    "title": "Visualize and monitor your data by using workbooks in Microsoft Sentinel",
+    "url": "https://learn.microsoft.com/en-us/azure/sentinel/monitor-your-data",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "sentinel-ti-work",
+    "title": "Work with Microsoft Sentinel threat intelligence",
+    "url": "https://learn.microsoft.com/en-us/azure/sentinel/work-with-threat-indicators",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "sentinel-soc-opt",
+    "title": "Optimize your security operations",
+    "url": "https://learn.microsoft.com/en-us/azure/sentinel/soc-optimization/soc-optimization-access",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "sentinel-soc-opt-ref",
+    "title": "SOC optimization recommendations types",
+    "url": "https://learn.microsoft.com/en-us/azure/sentinel/soc-optimization/soc-optimization-reference",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "sentinel-connectors-ref",
+    "title": "Find your Microsoft Sentinel data connector",
+    "url": "https://learn.microsoft.com/en-us/azure/sentinel/data-connectors-reference",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "sentinel-windows-connectors",
+    "title": "Connect Microsoft Sentinel to other Microsoft services with a Windows agent-based data connector",
+    "url": "https://learn.microsoft.com/en-us/azure/sentinel/connect-services-windows-based",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "sentinel-event-sets",
+    "title": "Windows security event sets that can be sent to Microsoft Sentinel",
+    "url": "https://learn.microsoft.com/en-us/azure/sentinel/windows-security-event-id-reference",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "azmon-windows-events",
+    "title": "Collect Windows events from virtual machine with Azure Monitor",
+    "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/vm/data-collection-windows-events",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "sentinel-ama-migrate",
+    "title": "AMA migration for Microsoft Sentinel",
+    "url": "https://learn.microsoft.com/en-us/azure/sentinel/ama-migrate",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "windows-wef",
+    "title": "Use Windows Event Forwarding to help with intrusion detection",
+    "url": "https://learn.microsoft.com/en-us/windows/security/operating-system-security/device-management/use-windows-event-forwarding-to-assist-in-intrusion-detection",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "windows-wec",
+    "title": "Windows Event Collector",
+    "url": "https://learn.microsoft.com/en-us/windows/win32/wec/windows-event-collector",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "sentinel-cef-syslog-overview",
+    "title": "Syslog and Common Event Format (CEF) via AMA connectors for Microsoft Sentinel",
+    "url": "https://learn.microsoft.com/en-us/azure/sentinel/cef-syslog-ama-overview",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "sentinel-cef-syslog-ama",
+    "title": "Ingest syslog and CEF messages to Microsoft Sentinel with the Azure Monitor Agent",
+    "url": "https://learn.microsoft.com/en-us/azure/sentinel/connect-cef-syslog-ama",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "sentinel-syslog-tutorial",
+    "title": "Tutorial: Forward Syslog data to a Log Analytics workspace with Microsoft Sentinel by using Azure Monitor Agent",
+    "url": "https://learn.microsoft.com/en-us/azure/sentinel/forward-syslog-monitor-agent",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "sentinel-cef-troubleshoot",
+    "title": "Troubleshoot CEF and Syslog via AMA connectors",
+    "url": "https://learn.microsoft.com/en-us/azure/sentinel/cef-syslog-ama-troubleshooting",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "sentinel-diagnostic-connectors",
+    "title": "Connect Microsoft Sentinel to other Microsoft services by using diagnostic settings-based connections",
+    "url": "https://learn.microsoft.com/en-us/azure/sentinel/connect-services-diagnostic-setting-based",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "azmon-activity-troubleshoot",
+    "title": "Troubleshoot pushing subscription level Activity Logs to Sentinel",
+    "url": "https://learn.microsoft.com/en-us/troubleshoot/azure/azure-monitor/activity-logs/config-export/push-subscription-activity-logs-to-sentinel",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "sentinel-ti-overview",
+    "title": "Threat intelligence in Microsoft Sentinel",
+    "url": "https://learn.microsoft.com/en-us/azure/sentinel/understand-threat-intelligence",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "sentinel-ti-taxii",
+    "title": "Use STIX/TAXII to import and export threat intelligence in Microsoft Sentinel",
+    "url": "https://learn.microsoft.com/en-us/azure/sentinel/connect-threat-intelligence-taxii",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "sentinel-ti-stix",
+    "title": "Work with STIX objects and indicators to enhance threat intelligence and threat hunting in Microsoft Sentinel",
+    "url": "https://learn.microsoft.com/en-us/azure/sentinel/work-with-stix-objects-indicators",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "sentinel-ti-integration",
+    "title": "Threat intelligence integration in Microsoft Sentinel",
+    "url": "https://learn.microsoft.com/en-us/azure/sentinel/threat-intelligence-integration",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "azmon-custom-table",
+    "title": "Add or delete tables and columns in Azure Monitor Logs",
+    "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/create-custom-table",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "azmon-logs-ingestion",
+    "title": "Logs Ingestion API in Azure Monitor",
+    "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/logs-ingestion-api-overview",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "azmon-logs-ingestion-tutorial",
+    "title": "Tutorial: Send data to Azure Monitor Logs by using the Logs ingestion API (Azure portal)",
+    "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/tutorial-logs-ingestion-portal",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "xdr-custom-detection-rules",
+    "title": "Create custom detection rules in Microsoft Defender XDR",
+    "url": "https://learn.microsoft.com/en-us/defender-xdr/custom-detection-rules",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "xdr-custom-detections-overview",
+    "title": "Custom detections overview",
+    "url": "https://learn.microsoft.com/en-us/defender-xdr/custom-detections-overview",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "xdr-custom-detection-manage",
+    "title": "Manage existing custom detection rules",
+    "url": "https://learn.microsoft.com/en-us/defender-xdr/custom-detection-manage",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "xdr-custom-rules-sentinel",
+    "title": "Use Microsoft Sentinel functions, saved queries, and custom rules",
+    "url": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-defender-use-custom-rules",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "xdr-threat-analytics",
+    "title": "Threat analytics in Microsoft Defender",
+    "url": "https://learn.microsoft.com/en-us/defender-xdr/threat-analytics",
+    "verifiedOn": "2026-11-30",
+    "method": "mcp"
+  },
+  {
+    "id": "sentinel-threat-detection",
+    "title": "Threat detection in Microsoft Sentinel",
+    "url": "https://learn.microsoft.com/en-us/azure/sentinel/threat-detection",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "sentinel-scheduled-rules",
+    "title": "Scheduled analytics rules in Microsoft Sentinel",
+    "url": "https://learn.microsoft.com/en-us/azure/sentinel/scheduled-rules-overview",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "sentinel-create-analytics",
+    "title": "Create a scheduled analytics rule from scratch",
+    "url": "https://learn.microsoft.com/en-us/azure/sentinel/create-analytics-rules",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "sentinel-analytics-isv",
+    "title": "Create and publish analytics rules for Microsoft Sentinel solutions",
+    "url": "https://learn.microsoft.com/en-us/azure/sentinel/isv/sentinel-analytic-rules-creation",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "sentinel-nrt-rules",
+    "title": "Work with near-real-time (NRT) detection analytics rules in Microsoft Sentinel",
+    "url": "https://learn.microsoft.com/en-us/azure/sentinel/create-nrt-rules",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "sentinel-fusion",
+    "title": "Advanced multistage attack detection in Microsoft Sentinel",
+    "url": "https://learn.microsoft.com/en-us/azure/sentinel/fusion",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "sentinel-mitre",
+    "title": "View MITRE ATT&CK framework coverage in Microsoft Sentinel",
+    "url": "https://learn.microsoft.com/en-us/azure/sentinel/mitre-coverage",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "sentinel-anomaly-rules",
+    "title": "Work with anomaly detection analytics rules in Microsoft Sentinel",
+    "url": "https://learn.microsoft.com/en-us/azure/sentinel/work-with-anomaly-rules",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "mdo-threat-hunting",
+    "title": "Threat hunting in Threat Explorer and Real-time detections in Microsoft Defender for Office 365",
+    "url": "https://learn.microsoft.com/en-us/defender-office-365/threat-explorer-threat-hunting",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "mdo-explorer-about",
+    "title": "About Threat Explorer and Real-time detections in Microsoft Defender for Office 365",
+    "url": "https://learn.microsoft.com/en-us/defender-office-365/threat-explorer-real-time-detections-about",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "mdo-secops-incidents",
+    "title": "Manage incidents and alerts from Microsoft Defender for Office 365 in Microsoft Defender XDR",
+    "url": "https://learn.microsoft.com/en-us/defender-office-365/mdo-sec-ops-manage-incidents-and-alerts",
+    "verifiedOn": "2026-11-13",
+    "method": "mcp"
+  },
+  {
+    "id": "mdo-remediate",
+    "title": "Remediate malicious email delivered in Office 365",
+    "url": "https://learn.microsoft.com/en-us/defender-office-365/remediate-malicious-email-delivered-office-365",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "mdo-manual-remediation",
+    "title": "Steps to use manual email remediation in Threat Explorer",
+    "url": "https://learn.microsoft.com/en-us/defender-office-365/step-by-step-guides/search-for-emails-and-remediate-threats",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "purview-dlp-investigate",
+    "title": "Learn about investigating data loss prevention alerts",
+    "url": "https://learn.microsoft.com/en-us/purview/dlp-alert-investigation-learn",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "xdr-irm-alerts",
+    "title": "Investigate insider risk threats in the Microsoft Defender portal",
+    "url": "https://learn.microsoft.com/en-us/defender-xdr/irm-investigate-alerts-defender",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "purview-irm-share",
+    "title": "Share Insider Risk Management data with other solutions",
+    "url": "https://learn.microsoft.com/en-us/purview/insider-risk-management-settings-share-data",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "mdc-xdr-integration",
+    "title": "Microsoft Defender for Cloud alerts and incidents in Microsoft Defender XDR",
+    "url": "https://learn.microsoft.com/en-us/azure/defender-for-cloud/concept-integration-365",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "mdc-alerts-overview",
+    "title": "Security alerts and incidents",
+    "url": "https://learn.microsoft.com/en-us/azure/defender-for-cloud/alerts-overview",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "mdc-manage-alerts",
+    "title": "Manage and respond to security alerts",
+    "url": "https://learn.microsoft.com/en-us/azure/defender-for-cloud/manage-respond-alerts",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "mdca-anomaly-alerts",
+    "title": "How to investigate anomaly detection alerts",
+    "url": "https://learn.microsoft.com/en-us/defender-cloud-apps/investigate-anomaly-alerts",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "mdca-app-governance-alerts",
+    "title": "Investigate OAuth app threat detection alerts",
+    "url": "https://learn.microsoft.com/en-us/defender-cloud-apps/app-governance-anomaly-detection-alerts",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "entra-idp-overview",
+    "title": "What is Microsoft Entra ID Protection?",
+    "url": "https://learn.microsoft.com/en-us/entra/id-protection/overview-identity-protection",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "entra-risk-reports",
+    "title": "Microsoft Entra ID Protection risk reports",
+    "url": "https://learn.microsoft.com/en-us/entra/id-protection/concept-risk-reports",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "entra-risk-policies",
+    "title": "Risk-based access policies",
+    "url": "https://learn.microsoft.com/en-us/entra/id-protection/concept-identity-protection-policies",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "entra-investigate-risk",
+    "title": "How to investigate risk",
+    "url": "https://learn.microsoft.com/en-us/entra/id-protection/howto-identity-protection-investigate-risk",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "entra-remediate",
+    "title": "Remediate risks and unblock users",
+    "url": "https://learn.microsoft.com/en-us/entra/id-protection/howto-identity-protection-remediate-unblock",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "mdi-alerts-overview",
+    "title": "Security alerts in Microsoft Defender for Identity",
+    "url": "https://learn.microsoft.com/en-us/defender-for-identity/alerts-overview",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "mdi-alerts-xdr",
+    "title": "Microsoft Defender for Identity alerts in Microsoft Defender format",
+    "url": "https://learn.microsoft.com/en-us/defender-for-identity/alerts-xdr",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "mdi-alerts-classic",
+    "title": "Microsoft Defender for Identity classic alerts",
+    "url": "https://learn.microsoft.com/en-us/defender-for-identity/alerts-mdi-classic",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "mdi-investigate-alerts",
+    "title": "Investigate alerts in Microsoft Defender for Identity",
+    "url": "https://learn.microsoft.com/en-us/defender-for-identity/investigate-security-alerts",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "xdr-investigate-users",
+    "title": "Investigate an identity",
+    "url": "https://learn.microsoft.com/en-us/defender-xdr/investigate-users",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "xdr-incidents-overview",
+    "title": "Incidents and alerts in the Microsoft Defender portal",
+    "url": "https://learn.microsoft.com/en-us/defender-xdr/incidents-overview",
+    "verifiedOn": "2026-11-13",
+    "method": "mcp"
+  },
+  {
+    "id": "xdr-copilot-defender",
+    "title": "Microsoft Security Copilot and Chat in Microsoft Defender",
+    "url": "https://learn.microsoft.com/en-us/defender-xdr/security-copilot-in-microsoft-365-defender",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "xdr-copilot-card",
+    "title": "Application card: Microsoft Copilot in Microsoft Defender",
+    "url": "https://learn.microsoft.com/en-us/defender-xdr/application-card-copilot-defender",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "xdr-copilot-guided",
+    "title": "Triage and investigate incidents with guided responses from Microsoft Copilot in Microsoft Defender",
+    "url": "https://learn.microsoft.com/en-us/defender-xdr/security-copilot-m365d-guided-response",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "xdr-copilot-script",
+    "title": "Script analysis with Microsoft Copilot in Microsoft Defender",
+    "url": "https://learn.microsoft.com/en-us/defender-xdr/security-copilot-m365d-script-analysis",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "copilot-experiences",
+    "title": "Microsoft Security Copilot experiences",
+    "url": "https://learn.microsoft.com/en-us/copilot/security/experiences-security-copilot",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "copilot-agents-card",
+    "title": "Application card: Microsoft Security Copilot agents",
+    "url": "https://learn.microsoft.com/en-us/copilot/security/security-copilot-application-card-agents",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "xdr-case-management",
+    "title": "Case management in the Microsoft Defender portal",
+    "url": "https://learn.microsoft.com/en-us/defender-xdr/siem-defender-case-management",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "xdr-incident-cases",
+    "title": "Manage incident cases in the Microsoft Defender portal (preview)",
+    "url": "https://learn.microsoft.com/en-us/defender-xdr/manage-incident-cases",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "xdr-case-tasks",
+    "title": "Manage incident case tasks in the Microsoft Defender portal (preview)",
+    "url": "https://learn.microsoft.com/en-us/defender-xdr/manage-incident-case-tasks",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "xdr-case-templates",
+    "title": "Configure case templates in the Microsoft Defender portal",
+    "url": "https://learn.microsoft.com/en-us/defender-xdr/manage-case-templates",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "xdr-generic-cases",
+    "title": "Manage generic cases in the Microsoft Defender portal",
+    "url": "https://learn.microsoft.com/en-us/defender-xdr/manage-cases",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "mde-investigate-devices",
+    "title": "Investigate devices in Microsoft Defender for Endpoint",
+    "url": "https://learn.microsoft.com/en-us/defender-endpoint/investigate-machines",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "xdr-device-entity",
+    "title": "Device entity page in Microsoft Defender",
+    "url": "https://learn.microsoft.com/en-us/defender-xdr/entity-page-device",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "mde-respond-device",
+    "title": "Take response actions on a device",
+    "url": "https://learn.microsoft.com/en-us/defender-endpoint/respond-machine-alerts",
+    "verifiedOn": "2026-11-30",
+    "method": "mcp"
+  },
+  {
+    "id": "mde-live-response",
+    "title": "Investigate entities on devices using live response",
+    "url": "https://learn.microsoft.com/en-us/defender-endpoint/live-response",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "mde-restrict-actions",
+    "title": "Restrict response actions on high-value assets",
+    "url": "https://learn.microsoft.com/en-us/defender-endpoint/restrict-response-actions-high-value-assets",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "purview-audit-activities",
+    "title": "Audit log activities",
+    "url": "https://learn.microsoft.com/en-us/purview/audit-log-activities",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "mde-respond-file",
+    "title": "Take response actions on a file",
+    "url": "https://learn.microsoft.com/en-us/defender-endpoint/respond-file-alerts",
+    "verifiedOn": "2026-11-13",
+    "method": "mcp"
+  },
+  {
+    "id": "mdb-remediation-actions",
+    "title": "Review remediation actions in the Action Center",
+    "url": "https://learn.microsoft.com/en-us/defender-business/mdb-review-remediation-actions",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "purview-audit-overview",
+    "title": "Learn about auditing solutions in Microsoft Purview",
+    "url": "https://learn.microsoft.com/en-us/purview/audit-solutions-overview",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "purview-audit-search",
+    "title": "Search the audit log",
+    "url": "https://learn.microsoft.com/en-us/purview/audit-search",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "purview-audit-retention",
+    "title": "Manage audit log retention policies",
+    "url": "https://learn.microsoft.com/en-us/purview/audit-log-retention-policies",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "purview-audit-mailbox-search",
+    "title": "Search the audit log for mailbox activities in specific mailboxes",
+    "url": "https://learn.microsoft.com/en-us/purview/audit-log-search-for-mailbox-activities",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "edisc-overview",
+    "title": "Learn about eDiscovery",
+    "url": "https://learn.microsoft.com/en-us/purview/edisc",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "edisc-search-query",
+    "title": "Create a search for a case in eDiscovery",
+    "url": "https://learn.microsoft.com/en-us/purview/edisc-search-query",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "edisc-search-mailboxes",
+    "title": "Finding content in mailboxes in eDiscovery",
+    "url": "https://learn.microsoft.com/en-us/purview/edisc-search-mailboxes",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "edisc-keyql",
+    "title": "Use Keyword Query Language to create search queries in eDiscovery",
+    "url": "https://learn.microsoft.com/en-us/purview/edisc-keyword-query-language",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "edisc-condition-builder",
+    "title": "Use the condition builder to create search queries in eDiscovery",
+    "url": "https://learn.microsoft.com/en-us/purview/edisc-condition-builder",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "edisc-search-export",
+    "title": "Export search results in eDiscovery",
+    "url": "https://learn.microsoft.com/en-us/purview/edisc-search-export",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "edisc-permissions",
+    "title": "Assign permissions in eDiscovery",
+    "url": "https://learn.microsoft.com/en-us/purview/edisc-permissions",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "edisc-get-started",
+    "title": "Get started with eDiscovery",
+    "url": "https://learn.microsoft.com/en-us/purview/edisc-get-started",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "graph-activity-logs",
+    "title": "Access Microsoft Graph activity logs",
+    "url": "https://learn.microsoft.com/en-us/graph/microsoft-graph-activity-logs-overview",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "entra-diag-log-options",
+    "title": "What are the identity logs you can stream to an endpoint?",
+    "url": "https://learn.microsoft.com/en-us/entra/identity/monitoring-health/concept-diagnostic-settings-logs-options",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "azmon-graph-activity-table",
+    "title": "MicrosoftGraphActivityLogs table reference",
+    "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/microsoftgraphactivitylogs",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "xdr-ah-schema",
+    "title": "Understand the advanced hunting schema",
+    "url": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-schema-tables",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "xdr-ah-migrate",
+    "title": "Migrate advanced hunting queries from Microsoft Defender for Endpoint",
+    "url": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-migrate-from-mde",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "ah-alertevidence",
+    "title": "AlertEvidence table in the advanced hunting schema",
+    "url": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-alertevidence-table",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "ah-identitylogonevents",
+    "title": "IdentityLogonEvents table in the advanced hunting schema",
+    "url": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-identitylogonevents-table",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "xdr-ah-query-language",
+    "title": "Learn the advanced hunting query language",
+    "url": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-query-language",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "xdr-ah-best-practices",
+    "title": "Advanced hunting query best practices",
+    "url": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-best-practices",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "xdr-ah-errors",
+    "title": "Handle advanced hunting errors",
+    "url": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-errors",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "xdr-ah-api",
+    "title": "Microsoft Defender XDR Advanced hunting API",
+    "url": "https://learn.microsoft.com/en-us/defender-xdr/api-advanced-hunting",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "xdr-ah-limits",
+    "title": "Use the advanced hunting query resource report",
+    "url": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-limits",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "xdr-password-spray-classification",
+    "title": "Alert classification for password spray attacks",
+    "url": "https://learn.microsoft.com/en-us/defender-xdr/alert-classification-password-spray-attack",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "xdr-ta-analyst-report",
+    "title": "Understand the analyst report in threat analytics in Microsoft Defender",
+    "url": "https://learn.microsoft.com/en-us/defender-xdr/threat-analytics-analyst-reports",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "sentinel-threat-analytics",
+    "title": "Track and respond to threats with threat analytics in Microsoft Defender (preview)",
+    "url": "https://learn.microsoft.com/en-us/azure/sentinel/threat-analytics-sentinel",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "xdr-hunting-graph",
+    "title": "Hunt for threats using the hunting graph",
+    "url": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-graph",
+    "verifiedOn": "2026-11-30",
+    "method": "mcp"
+  },
+  {
+    "id": "xdr-graph-icons",
+    "title": "Understanding graphs and visualizations in Microsoft Defender",
+    "url": "https://learn.microsoft.com/en-us/defender-xdr/understand-graph-icons",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "xdr-investigate-incidents",
+    "title": "Investigate incidents in the Microsoft Defender portal",
+    "url": "https://learn.microsoft.com/en-us/defender-xdr/investigate-incidents",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "xdr-whats-new",
+    "title": "What's new in Microsoft Defender XDR",
+    "url": "https://learn.microsoft.com/en-us/defender-xdr/whats-new",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "sentinel-graph-overview",
+    "title": "What is Microsoft Sentinel graph?",
+    "url": "https://learn.microsoft.com/en-us/azure/sentinel/datalake/sentinel-graph-overview",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "sentinel-custom-graphs",
+    "title": "Custom Graph overview (preview)",
+    "url": "https://learn.microsoft.com/en-us/azure/sentinel/datalake/custom-graphs-overview",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "sentinel-graph-visualization",
+    "title": "Visualize graphs in Microsoft Sentinel (preview)",
+    "url": "https://learn.microsoft.com/en-us/azure/sentinel/datalake/graph-visualization",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "sentinel-gql-reference",
+    "title": "Graph Query Language (GQL) reference for Microsoft Sentinel graph (preview)",
+    "url": "https://learn.microsoft.com/en-us/azure/sentinel/datalake/gql-reference-for-sentinel-custom-graph",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "sentinel-create-custom-graphs",
+    "title": "Get started with custom graphs in Microsoft Sentinel (preview)",
+    "url": "https://learn.microsoft.com/en-us/azure/sentinel/datalake/create-custom-graphs",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "sentinel-hunting",
+    "title": "Threat hunting in Microsoft Sentinel",
+    "url": "https://learn.microsoft.com/en-us/azure/sentinel/hunting",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "sentinel-hunts-custom-queries",
+    "title": "Create custom hunting queries in Microsoft Sentinel",
+    "url": "https://learn.microsoft.com/en-us/azure/sentinel/hunts-custom-queries",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "sentinel-hunts",
+    "title": "Conduct end-to-end proactive threat hunting in Microsoft Sentinel",
+    "url": "https://learn.microsoft.com/en-us/azure/sentinel/hunts",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "sentinel-bookmarks",
+    "title": "Keep track of data during hunting with Microsoft Sentinel",
+    "url": "https://learn.microsoft.com/en-us/azure/sentinel/bookmarks",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "xdr-ah-overview",
+    "title": "Proactively hunt for threats with advanced hunting in Microsoft Defender",
+    "url": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-overview",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "sentinel-kql-jobs",
+    "title": "Create KQL jobs in the Microsoft Sentinel data lake",
+    "url": "https://learn.microsoft.com/en-us/azure/sentinel/datalake/kql-jobs",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "sentinel-kql-manage-jobs",
+    "title": "Manage jobs in the Microsoft Sentinel data lake",
+    "url": "https://learn.microsoft.com/en-us/azure/sentinel/datalake/kql-manage-jobs",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "sentinel-lake-kql-queries",
+    "title": "Run KQL queries on the Microsoft Sentinel data lake",
+    "url": "https://learn.microsoft.com/en-us/azure/sentinel/datalake/kql-queries",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "sentinel-summary-rules",
+    "title": "Aggregate Microsoft Sentinel data with summary rules",
+    "url": "https://learn.microsoft.com/en-us/azure/sentinel/summary-rules",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "azmon-summary-rules",
+    "title": "Aggregate data in a Log Analytics workspace by using summary rules",
+    "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/summary-rules",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "sentinel-notebooks-overview",
+    "title": "Jupyter notebooks and the Microsoft Sentinel data lake",
+    "url": "https://learn.microsoft.com/en-us/azure/sentinel/datalake/notebooks-overview",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "sentinel-notebooks",
+    "title": "Run notebooks on the Microsoft Sentinel data lake",
+    "url": "https://learn.microsoft.com/en-us/azure/sentinel/datalake/notebooks",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "sentinel-provider-class",
+    "title": "Microsoft Sentinel Provider class",
+    "url": "https://learn.microsoft.com/en-us/azure/sentinel/datalake/sentinel-provider-class-reference",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "sentinel-notebook-solutions",
+    "title": "Develop a notebook solution for Microsoft Sentinel",
+    "url": "https://learn.microsoft.com/en-us/azure/sentinel/isv/develop-notebook-platform-solutions",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "sentinel-mcp-vscode",
+    "title": "Use an MCP tool in Visual Studio Code",
+    "url": "https://learn.microsoft.com/en-us/azure/sentinel/datalake/sentinel-mcp-use-tool-visual-studio-code",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "sentinel-mcp-app-card",
+    "title": "Application card: Microsoft Sentinel MCP server",
+    "url": "https://learn.microsoft.com/en-us/azure/sentinel/datalake/sentinel-mcp-application-card",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "kql-where",
+    "title": "where operator",
+    "url": "https://learn.microsoft.com/en-us/kusto/query/where-operator",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "kql-project",
+    "title": "project operator",
+    "url": "https://learn.microsoft.com/en-us/kusto/query/project-operator",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "kql-extend",
+    "title": "extend operator",
+    "url": "https://learn.microsoft.com/en-us/kusto/query/extend-operator",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "kql-summarize",
+    "title": "summarize operator",
+    "url": "https://learn.microsoft.com/en-us/kusto/query/summarize-operator",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "kql-join",
+    "title": "join operator",
+    "url": "https://learn.microsoft.com/en-us/kusto/query/join-operator",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "kql-union",
+    "title": "union operator",
+    "url": "https://learn.microsoft.com/en-us/kusto/query/union-operator",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "kql-sort",
+    "title": "sort operator",
+    "url": "https://learn.microsoft.com/en-us/kusto/query/sort-operator",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "kql-take",
+    "title": "take operator",
+    "url": "https://learn.microsoft.com/en-us/kusto/query/take-operator",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "kql-distinct",
+    "title": "distinct operator",
+    "url": "https://learn.microsoft.com/en-us/kusto/query/distinct-operator",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "kql-parse",
+    "title": "parse operator",
+    "url": "https://learn.microsoft.com/en-us/kusto/query/parse-operator",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "kql-mv-expand",
+    "title": "mv-expand operator",
+    "url": "https://learn.microsoft.com/en-us/kusto/query/mv-expand-operator",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "kql-let",
+    "title": "let statement",
+    "url": "https://learn.microsoft.com/en-us/kusto/query/let-statement",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "kql-ago",
+    "title": "ago()",
+    "url": "https://learn.microsoft.com/en-us/kusto/query/ago-function",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "kql-bin",
+    "title": "bin()",
+    "url": "https://learn.microsoft.com/en-us/kusto/query/bin-function",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "kql-iff",
+    "title": "iff()",
+    "url": "https://learn.microsoft.com/en-us/kusto/query/iff-function",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "kql-in",
+    "title": "in~ operator",
+    "url": "https://learn.microsoft.com/en-us/kusto/query/in-operator",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "kql-count-agg",
+    "title": "count() (aggregation function)",
+    "url": "https://learn.microsoft.com/en-us/kusto/query/count-aggregation-function",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "kql-dcount",
+    "title": "dcount() (aggregation function)",
+    "url": "https://learn.microsoft.com/en-us/kusto/query/dcount-aggregation-function",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "kql-make-set",
+    "title": "make_set() (aggregation function)",
+    "url": "https://learn.microsoft.com/en-us/kusto/query/make-set-aggregation-function",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "kql-tostring",
+    "title": "tostring()",
+    "url": "https://learn.microsoft.com/en-us/kusto/query/tostring-function",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "kql-dynamic",
+    "title": "The dynamic data type",
+    "url": "https://learn.microsoft.com/en-us/kusto/query/scalar-data-types/dynamic",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "kql-best-practices",
+    "title": "Best practices for Kusto Query Language queries",
+    "url": "https://learn.microsoft.com/en-us/kusto/query/best-practices",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "ah-deviceprocessevents",
+    "title": "DeviceProcessEvents table in the advanced hunting schema",
+    "url": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceprocessevents-table",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "ah-devicelogonevents",
+    "title": "DeviceLogonEvents table in the advanced hunting schema",
+    "url": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicelogonevents-table",
+    "verifiedOn": "2026-11-14",
+    "method": "mcp"
+  },
+  {
+    "id": "mde-troubleshooting-mode",
+    "title": "Enable and use troubleshooting mode in Microsoft Defender for Endpoint",
+    "url": "https://learn.microsoft.com/defender-endpoint/troubleshooting-mode-enable",
+    "verifiedOn": "2026-11-30",
+    "method": "mcp"
+  },
+  {
+    "id": "mde-troubleshooting-scenarios",
+    "title": "Troubleshooting mode scenarios in Microsoft Defender for Endpoint",
+    "url": "https://learn.microsoft.com/defender-endpoint/troubleshooting-mode-scenarios",
+    "verifiedOn": "2026-11-30",
+    "method": "mcp"
+  },
+  {
+    "id": "mde-tamper-overview",
+    "title": "Tamper protection overview",
+    "url": "https://learn.microsoft.com/defender-endpoint/tamper-protection-overview",
+    "verifiedOn": "2026-11-30",
+    "method": "mcp"
+  },
+  {
+    "id": "mde-tamper-config",
+    "title": "Configure tamper protection for Microsoft Defender Antivirus on Windows",
+    "url": "https://learn.microsoft.com/defender-endpoint/tamper-protection-windows-configure",
+    "verifiedOn": "2026-11-30",
+    "method": "mcp"
+  },
+  {
+    "id": "mde-mac-troubleshooting-mode",
+    "title": "Troubleshooting mode in Microsoft Defender for Endpoint on macOS",
+    "url": "https://learn.microsoft.com/defender-endpoint/mac-troubleshoot-mode",
+    "verifiedOn": "2026-11-30",
+    "method": "mcp"
+  }
+]

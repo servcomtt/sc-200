@@ -1,0 +1,803 @@
+{
+  "id": "d1-a-notifications-tuning",
+  "groupId": "d1.a",
+  "title": "Notifications, alert tuning and correlation in Microsoft Defender XDR",
+  "bullets": [
+    "d1.a.1",
+    "d1.a.2"
+  ],
+  "verifiedOn": "2026-12-10",
+  "minutes": 45,
+  "overview": [
+    {
+      "id": "l01.ov.1",
+      "type": "p",
+      "text": "A security operations center (SOC) is only as fast as the signal that reaches its analysts. Microsoft Defender XDR produces alerts from every Defender workload, groups them into incidents, takes automated response actions, and publishes threat analytics reports. This lesson covers the settings that decide **who is told** about each of those things, **which alerts are allowed to reach the queue**, and **how alerts are grouped into incidents**."
+    },
+    {
+      "id": "l01.ov.2",
+      "type": "p",
+      "text": "These settings matter operationally because both failure modes are expensive. If nobody is notified, a high-severity incident waits until someone opens the portal. If everything notifies and nothing is tuned, analysts spend their shift closing expected activity and stop reading the email. The SC-200 study guide asks you to configure email notifications for incidents, actions and threat analytics, and to configure alert notifications including tuning, suppression and correlation."
+    }
+  ],
+  "objectives": [
+    "Create email notification rules for incidents, response actions and threat analytics reports, and state what each rule can be scoped by.",
+    "Create an alert notification rule for Microsoft Defender for Endpoint alerts and explain how device groups limit who can manage and receive it.",
+    "Build an alert tuning rule and choose correctly between **Hide alert**, **Resolve alert** and **Set as behavior**.",
+    "Explain how Defender XDR correlates alerts into incidents, when incidents are merged, and when a merge is blocked.",
+    "Control whether alerts from an analytics rule or custom detection take part in correlation."
+  ],
+  "prerequisites": [
+    "Access to the Microsoft Defender portal (`https://security.microsoft.com`) in a tenant with at least one Defender workload.",
+    "The **Manage security settings** permission, or the Security Administrator role when the tenant uses basic permissions management.",
+    "Familiarity with the difference between an alert and an incident.",
+    "For device-group scoping: Microsoft Defender for Endpoint Plan 1 or Plan 2 with device groups created."
+  ],
+  "topics": [
+    {
+      "id": "incident-notifications",
+      "title": "Email notifications for incidents",
+      "bullets": [
+        "d1.a.1"
+      ],
+      "sources": [
+        "xdr-notif-incidents"
+      ],
+      "blocks": [
+        {
+          "id": "l01.t1.1",
+          "type": "p",
+          "text": "An incident notification rule sends email when a new incident is created or an existing incident is updated. Rules live in the Defender portal under **Settings > Microsoft Defender XDR > Email notifications**, on the **Incidents** tab. You create one with **Add incident notification rule**, which walks through four pages: Basics, Notification settings, Recipients and Review rule."
+        },
+        {
+          "id": "l01.t1.2",
+          "type": "p",
+          "text": "The rule decides when to send by evaluating the alerts inside the incident. You can filter on three things: **alert severity**, **alert sources** and **device group**. Sources can be chosen at the level of a whole service source, or more precisely as a specific detection source, and severity can be set per source. Microsoft's own example is to be notified of Medium and High alerts from EDR but of every severity from Microsoft Defender Experts."
+        },
+        {
+          "id": "l01.t1.3",
+          "type": "list",
+          "items": [
+            "**Alert severity**: the severities that trigger a notification, for example only High.",
+            "**Device group scope**: all device groups, or selected groups in the tenant.",
+            "**Send only one notification per incident**: stops repeat email as more alerts are added to the same incident.",
+            "**Include organization name in the email**: useful when one mailbox receives notifications from several tenants.",
+            "**Include tenant-specific portal link**: adds a link that carries the tenant ID so the recipient lands in the right tenant."
+          ]
+        },
+        {
+          "id": "l01.t1.4",
+          "type": "p",
+          "text": "On the Recipients page you add addresses one at a time and can select **Send test email** to prove delivery before saving. New recipients are notified only about incidents that occur after they are added. The message contains the incident name, severity and categories, and a link straight to the incident."
+        },
+        {
+          "id": "l01.t1.5",
+          "type": "note",
+          "tone": "warning",
+          "text": "You need the **Manage security settings** permission to configure email notifications. With role-based access control (RBAC) in use, you can only create, edit, delete and receive notifications for device groups you are allowed to manage. Deleting a rule is permanent and cannot be undone."
+        }
+      ]
+    },
+    {
+      "id": "action-ta-notifications",
+      "title": "Email notifications for response actions and threat analytics",
+      "bullets": [
+        "d1.a.1"
+      ],
+      "sources": [
+        "xdr-notif-actions",
+        "xdr-notif-ta"
+      ],
+      "blocks": [
+        {
+          "id": "l01.t2.1",
+          "type": "p",
+          "text": "The same Email notifications page has two more tabs. The **Actions** tab notifies people about response actions. Manual response actions are the ones a security team takes to stop a threat or help an investigation. Automated response actions come from automatic attack disruption and from automated investigation and response. A SOC lead usually wants to know when an automated action **fails**, and when anyone manually isolates a device or disables a user."
+        },
+        {
+          "id": "l01.t2.2",
+          "type": "p",
+          "text": "Select **Add notification rule** on the Actions tab. In Notification settings you choose the **Action source** (manual, automated, or both), tick the specific actions in the **Action** checklist, set the **Device groups scope**, and choose the **Action status** to be told about: completed, failed, or both. The actions offered depend on which Defender workloads are enabled in the tenant. Recipients can be entered as a comma-separated list, and **Send test email** is available here too. The rule name and description accept letters, numbers and spaces only."
+        },
+        {
+          "id": "l01.t2.3",
+          "type": "note",
+          "tone": "info",
+          "text": "Response-action email notifications do not currently cover response actions that are attached to **custom detection rules**. If a custom detection isolates a device, this rule does not send mail for it."
+        },
+        {
+          "id": "l01.t2.4",
+          "type": "p",
+          "text": "The **Threat analytics** tab sends mail when Microsoft publishes a new threat analytics report or updates an existing one. Select **Create a notification rule**, name it, and choose whether to be told about every new or updated report or only reports of a certain type or carrying a specific tag, such as Ransomware. At least one recipient is required, and the rule can be switched on or off with a checkbox without deleting it."
+        },
+        {
+          "id": "l01.t2.5",
+          "type": "table",
+          "headers": [
+            "Tab",
+            "What triggers the mail",
+            "What you can filter on",
+            "Naming rule"
+          ],
+          "rows": [
+            [
+              "Incidents",
+              "A new incident or an update to one",
+              "Alert severity, alert source, device group",
+              "Name and description"
+            ],
+            [
+              "Actions",
+              "A manual or automated response action",
+              "Action source, specific action, action status, device group",
+              "Letters, numbers and spaces only"
+            ],
+            [
+              "Threat analytics",
+              "A new or updated threat analytics report",
+              "All reports, report type, or report tag",
+              "English letters and numbers only; no spaces or punctuation"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alert-notifications",
+      "title": "Alert notification rules for Defender for Endpoint",
+      "bullets": [
+        "d1.a.2"
+      ],
+      "sources": [
+        "xdr-alert-notifications"
+      ],
+      "blocks": [
+        {
+          "id": "l01.t3.1",
+          "type": "p",
+          "text": "Alert notifications are a separate, older mechanism that works at the level of the individual alert rather than the incident. They are configured under **Settings > Endpoints > General > Email notifications**. Use them when a team needs to act on single endpoint alerts immediately, for example a server operations team that should hear about any High alert on its own servers."
+        },
+        {
+          "id": "l01.t3.2",
+          "type": "p",
+          "text": "Select **Add item** and fill in the general information: a rule name, whether to include the organization name, whether to include a tenant-specific portal link, whether to include device information (the device name in the body), which **Devices** the rule covers, and the **Alert severity**. Then add recipients, select **Send test email**, and select **Save notification rule**."
+        },
+        {
+          "id": "l01.t3.3",
+          "type": "p",
+          "text": "The Devices setting is where RBAC shows up. A rule can cover all devices or selected device groups, and only a Global Administrator can manage rules configured for all device groups. Recipients receive notifications only for the device groups configured in the rule, and a user can only create, edit or delete rules inside their own device-group scope. Microsoft recommends using roles with fewer permissions and keeping Global Administrator for emergencies."
+        },
+        {
+          "id": "l01.t3.4",
+          "type": "note",
+          "tone": "warning",
+          "text": "Selecting **Include device information** puts the device name in the email body. Microsoft notes that this information might be processed by recipient mail servers outside the geographic location you selected for your Defender data."
+        },
+        {
+          "id": "l01.t3.5",
+          "type": "p",
+          "text": "If recipients say they are not receiving mail, the documented checks are: look in the Junk Email folder and mark the messages as not junk, confirm that the organization's email security product is not blocking them, and check for mailbox rules that move or delete them."
+        }
+      ]
+    },
+    {
+      "id": "alert-tuning",
+      "title": "Alert tuning: hide, resolve, or set as behavior",
+      "bullets": [
+        "d1.a.2"
+      ],
+      "sources": [
+        "xdr-investigate-alerts",
+        "xdr-dlp-alerts",
+        "xdr-alert-tuning"
+      ],
+      "blocks": [
+        {
+          "id": "l01.t4.1",
+          "type": "p",
+          "text": "Alert tuning, which was previously called **alert suppression**, lets you deal with expected activity automatically. A tuning rule holds conditions based on evidence types (files, processes, scheduled tasks, AMSI scripts, WMI events and other indicators that trigger alerts) and an action to take when an alert matches. Each rule can hold up to **200 conditions**. Conditions are combined with AND, OR and grouping; values are not case sensitive, and some properties accept wildcards."
+        },
+        {
+          "id": "l01.t4.2",
+          "type": "table",
+          "headers": [
+            "Action",
+            "What happens to a matching alert",
+            "Where the data remains",
+            "Limits"
+          ],
+          "rows": [
+            [
+              "Hide alert",
+              "The alert is suppressed and no incident is created",
+              "`AlertInfo` and `AlertEvidence` tables",
+              "Defender for Endpoint alerts only"
+            ],
+            [
+              "Resolve alert",
+              "The alert and related incidents are created already in a resolved state",
+              "Alert and incident queues, as resolved",
+              "None stated"
+            ],
+            [
+              "Set as behavior",
+              "The signal becomes a behavior; it does not appear in the alert queue or create an incident",
+              "`BehaviorInfo` and `BehaviorEntities` tables",
+              "Not supported for Defender for Cloud or Defender for Office 365 alerts"
+            ]
+          ]
+        },
+        {
+          "id": "l01.t4.3",
+          "type": "p",
+          "text": "You can create a rule in two places. From **Settings > Microsoft Defender XDR > Alert tuning**, select **Add new rule**, choose the service sources (and, in preview, specific detection sources) the rule applies to, then add conditions and an action. Or open an alert, select **Tune alert**, and choose whether the rule applies only to alerts of that type or to **any alert type based on certain conditions**. Starting from a real alert is usually safer because the evidence is filled in for you."
+        },
+        {
+          "id": "l01.t4.4",
+          "type": "p",
+          "text": "Choosing a whole service source applies the rule to every detection source under it, **including custom detections**. That is easy to miss: a broad rule on the Defender for Endpoint service source can silence your own custom detection rules as well as Microsoft's."
+        },
+        {
+          "id": "l01.t4.5",
+          "type": "p",
+          "text": "When a rule is created from an alert, the success page offers to add the alert's indicators to an **allow list**. Tuning changes what you see; allowing an indicator changes what is blocked. A tuning rule on its own does not stop Defender for Endpoint from blocking a file."
+        },
+        {
+          "id": "l01.t4.6",
+          "type": "h",
+          "text": "Built-in tuning rules"
+        },
+        {
+          "id": "l01.t4.7",
+          "type": "p",
+          "text": "Defender XDR ships with built-in alert tuning rules that reduce noise from common benign activity. They suppress alerts without affecting automated investigation and response (AIR) or email notifications, and if the AIR investigation finds malicious or suspicious activity the alert is reactivated. Built-in rules do not apply to alerts from custom detection rules or custom threat intelligence indicators. You can review them on the Alert tuning page and select **Disable** on any of them."
+        },
+        {
+          "id": "l01.t4.8",
+          "type": "note",
+          "tone": "exam",
+          "text": "Know which action keeps the data where. **Hide** keeps it in the alert tables. **Set as behavior** moves it to the behavior tables. **Resolve** leaves a resolved alert and incident that an auditor can still see in the queue."
+        },
+        {
+          "id": "l01.t4.9",
+          "type": "note",
+          "tone": "warning",
+          "text": "Microsoft's guidance is to use alert tuning with caution, for known internal business applications or security tests that produce expected activity. A rule that is too broad hides real attacks that happen to match."
+        },
+        {
+          "type": "note",
+          "tone": "exam",
+          "text": "Know the three custom tuning actions: **Hide alert** (Defender for Endpoint alerts only; also prevents incident creation), **Resolve alert**, and **Set as behavior** (not supported for Defender for Cloud or Defender for Office 365 alerts). Tuning rules cannot delete, merge or assign alerts. Built-in tuning rules do not apply to custom detection or custom TI alerts, and they leave AIR investigations and email notifications unaffected: if AIR finds malicious or suspicious activity, a suppressed alert is reactivated. If the Security Copilot triage agent should handle user-reported phish, disable the built-in \"Auto-Resolve - Email reported by user as malware or phish\" rule.",
+          "id": "l01.t4.10x"
+        }
+      ]
+    },
+    {
+      "id": "correlation",
+      "title": "Alert correlation and incident merging",
+      "bullets": [
+        "d1.a.2"
+      ],
+      "sources": [
+        "xdr-correlation",
+        "xdr-correlation-settings"
+      ],
+      "blocks": [
+        {
+          "id": "l01.t5.1",
+          "type": "p",
+          "text": "Every alert in the Defender portal belongs to an incident. When an alert is generated, Defender XDR either creates a new incident for it, if it is sufficiently unique within a time frame, or adds it to an existing incident, if it is sufficiently related to other alerts from the same or another source. The correlation criteria are proprietary internal logic; the same logic also names the incident."
+        },
+        {
+          "id": "l01.t5.2",
+          "type": "p",
+          "text": "Correlation continues after incidents exist. If Defender later recognizes common elements between alerts in separate incidents, it **merges** them. The elements it looks at include shared entities (users, devices, mailboxes), shared artifacts (files, processes, email senders), time frames, and sequences that indicate a multistage attack, such as a malicious link click shortly after a phishing detection."
+        },
+        {
+          "id": "l01.t5.3",
+          "type": "p",
+          "text": "A merge does not create a third incident. The contents of the **source incident** move into the **target incident**, the source is closed automatically and tagged `Redirected`, and references to it redirect to the target. Alerts, tags and the recorded detection rules move across. Defender decides which incident is the source and which is the target; you cannot choose the direction, even in a manual merge."
+        },
+        {
+          "id": "l01.t5.4",
+          "type": "h",
+          "text": "When incidents are not merged"
+        },
+        {
+          "id": "l01.t5.5",
+          "type": "list",
+          "items": [
+            "One of the incidents is closed. Resolved incidents are not reopened.",
+            "The two incidents are assigned to different people.",
+            "The two incidents have different classifications or determinations.",
+            "Merging would push the target incident over the maximum number of entities.",
+            "The incidents contain devices in different device groups. This condition is off by default and must be enabled."
+          ]
+        },
+        {
+          "id": "l01.t5.6",
+          "type": "p",
+          "text": "If a merge was blocked for one of these reasons, fix the cause and merge manually. For example, remove the assignment from one incident, then select both in the queue and choose **Merge incidents**. Up to five incidents can be merged manually at a time. You can also move a single alert from one incident to another, but merging is preferred because the incident's information, such as its activity log, is kept."
+        },
+        {
+          "id": "l01.t5.7",
+          "type": "h",
+          "text": "Controlling which rules take part"
+        },
+        {
+          "id": "l01.t5.8",
+          "type": "p",
+          "text": "For Microsoft Sentinel analytics rules, and in preview for custom detections, you can control participation in correlation. The tenant-wide switch is under **Settings > Microsoft Defender XDR > Rules > Incident correlation**, named **Incident correlation default setting**, and it is turned off by default. You override the default per rule with a tag in the rule's description: `#INC_CORR#` includes a rule in correlation when the default is off, and `#DONT_CORR#` excludes a rule when the default is on."
+        },
+        {
+          "id": "l01.t5.9",
+          "type": "p",
+          "text": "When Microsoft Sentinel is connected to the Defender portal with several workspaces, only alerts from the **primary workspace** are correlated with Defender alerts. Alerts from secondary workspaces are kept separate and are not correlated with Defender alerts or with other workspaces."
+        }
+      ]
+    }
+  ],
+  "implementation": [
+    {
+      "id": "l01.im.1",
+      "type": "p",
+      "text": "The following procedure sets up a sensible baseline for a new SOC: one incident rule for the on-call mailbox, one action rule for failed automated actions, and one tuning rule for a known scanner."
+    },
+    {
+      "id": "l01.im.2",
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "In the Defender portal, go to **Settings > Microsoft Defender XDR > Email notifications**.",
+        "On the **Incidents** tab select **Add incident notification rule**. Name it, select **Next**, choose **High** severity, **All device groups**, and tick **Send only one notification per incident**.",
+        "On **Recipients**, add the on-call distribution address, select **Send test email**, confirm it arrived, then **Next** and **Create rule**.",
+        "On the **Actions** tab select **Add notification rule**. Under **Action source** choose automated, tick the actions you care about, and under **Action status** choose failed. Add recipients and **Submit**.",
+        "Open a recent alert that your vulnerability scanner caused and select **Tune alert**.",
+        "Keep **Only this alert type**, and in **Conditions** narrow the rule to the scanner's process and the scanner's device or account, so that the same behavior from any other source still alerts.",
+        "Choose **Resolve alert** as the action so the activity remains visible and auditable, give the rule a name and a comment that records who approved it, and **Save**."
+      ]
+    },
+    {
+      "id": "l01.im.3",
+      "type": "p",
+      "text": "After a tuning rule has run for a few days, check what it matched. Hidden alerts stay in the advanced hunting alert tables, so a query like the one below shows how many alerts of each title were raised in the last week. Compare it with what reached the queue."
+    },
+    {
+      "id": "l01.im.4",
+      "type": "code",
+      "lang": "kql",
+      "caption": "Count alerts by title and service source over seven days (advanced hunting)",
+      "code": "AlertInfo\n| where Timestamp > ago(7d)\n| summarize Alerts = count() by Title, ServiceSource, Severity\n| sort by Alerts desc"
+    },
+    {
+      "id": "l01.im.5",
+      "type": "p",
+      "text": "`AlertInfo` holds one row per alert with its title, severity, category and service source. `summarize ... by` groups the rows, and `sort by Alerts desc` puts the noisiest alert titles first, which is where tuning effort pays off."
+    }
+  ],
+  "socExample": [
+    {
+      "id": "l01.soc.1",
+      "type": "p",
+      "text": "A retailer's SOC receives about forty alerts a day titled for suspicious PowerShell activity. Almost all come from an approved software-deployment tool that runs encoded PowerShell on every workstation. Analysts close them by habit, and last month a genuine encoded-PowerShell alert from a compromised kiosk was closed the same way."
+    },
+    {
+      "id": "l01.soc.2",
+      "type": "p",
+      "text": "The analyst opens one of the benign alerts and selects **Tune alert**. Instead of matching on the alert title alone, they add conditions for the deployment tool's parent process and its signed file, so the rule only matches PowerShell launched by that tool. They choose **Resolve alert** instead of **Hide alert**: the alerts still exist as resolved records, which lets the team prove later what was auto-closed. They record the change-approval reference in the rule comment."
+    },
+    {
+      "id": "l01.soc.3",
+      "type": "p",
+      "text": "The kiosk scenario still alerts, because PowerShell launched by anything other than the deployment tool does not meet the conditions. The team then adds an incident notification rule for High severity scoped to the Kiosks device group, with the store-systems duty mailbox as a recipient."
+    }
+  ],
+  "diagram": {
+    "title": "From detection to notification",
+    "origin": "original",
+    "caption": "The order in which tuning, correlation and notification rules act on a new alert.",
+    "steps": [
+      {
+        "label": "A detection source raises an alert",
+        "detail": "Any Defender workload, a custom detection rule, or a Microsoft Sentinel analytics rule."
+      },
+      {
+        "label": "Alert tuning rules are evaluated",
+        "detail": "A matching rule hides the alert, resolves it, or converts it to a behavior. Unmatched alerts continue unchanged."
+      },
+      {
+        "label": "Correlation places the alert in an incident",
+        "detail": "A new incident is created, or the alert joins an existing one. Related incidents can later be merged into a target incident."
+      },
+      {
+        "label": "Notification rules are evaluated",
+        "detail": "Incident rules check severity, source and device group. Alert rules under **Settings > Endpoints** act on individual endpoint alerts."
+      },
+      {
+        "label": "Recipients receive email with a portal link",
+        "detail": "Response actions and threat analytics updates are notified by their own rules on the Actions and Threat analytics tabs."
+      }
+    ],
+    "sources": [
+      "xdr-investigate-alerts",
+      "xdr-correlation",
+      "xdr-notif-incidents"
+    ]
+  },
+  "mistakes": [
+    {
+      "id": "l01.mk.1",
+      "problem": "Recipients never receive notification email.",
+      "cause": "The mail is in Junk, blocked by the email security product, or moved by a mailbox rule.",
+      "fix": "Use **Send test email**, check Junk and mark as not junk, check the mail filter, and review mailbox rules."
+    },
+    {
+      "id": "l01.mk.2",
+      "problem": "A user cannot see or edit a notification rule that others can.",
+      "cause": "With RBAC, rules are limited to the device groups a user manages. Rules for all device groups need Global Administrator.",
+      "fix": "Scope the rule to device groups the team manages, or have an appropriately privileged administrator own tenant-wide rules."
+    },
+    {
+      "id": "l01.mk.3",
+      "problem": "A custom detection stopped producing alerts after a tuning rule was added.",
+      "cause": "The tuning rule was applied to a whole service source, which includes custom detections under it.",
+      "fix": "Edit the rule to target the specific alert type or detection source and tighten its conditions."
+    },
+    {
+      "id": "l01.mk.4",
+      "problem": "A file is still blocked after its alerts were tuned.",
+      "cause": "Alert tuning changes alert visibility. It does not allow the file.",
+      "fix": "Add the indicator to the allow list, which the tuning workflow offers on its success page."
+    },
+    {
+      "id": "l01.mk.5",
+      "problem": "Two obviously related incidents were not merged.",
+      "cause": "They have different assignees, different classifications, or one is already closed.",
+      "fix": "Align or clear the assignment and classification, then merge manually from the incident queue."
+    },
+    {
+      "id": "l01.mk.6",
+      "problem": "Chose **Hide alert** for a Defender for Office 365 alert and the option was not available.",
+      "cause": "**Hide alert** applies only to Defender for Endpoint alerts.",
+      "fix": "Use **Resolve alert** for other workloads."
+    }
+  ],
+  "examConsiderations": [
+    "Match each notification type to its location: incidents, actions and threat analytics are under **Settings > Microsoft Defender XDR > Email notifications**; endpoint alert and vulnerability notifications are under **Settings > Endpoints > Email notifications**.",
+    "Know the three tuning actions, which workloads each supports, and which advanced hunting tables keep the data afterwards.",
+    "Expect scenarios that ask for the least disruptive way to stop noise from an approved tool: a narrowly conditioned tuning rule, not disabling the detection.",
+    "Be able to list the conditions that block an automatic incident merge and how to merge manually afterwards.",
+    "Remember that device groups scope who receives and who can manage notification rules.",
+    "Distinguish tuning (visibility of alerts) from indicators and allow lists (whether something is blocked)."
+  ],
+  "scenarios": [
+    {
+      "id": "l01.sc.1",
+      "title": "The red team exercise",
+      "situation": "Your company runs a two-week authorized red team exercise from three known jump hosts. The SOC manager wants the exercise activity to stay out of the incident queue but wants to be able to hunt through it afterwards to measure detection coverage.",
+      "question": "Which alert tuning action fits, and what is the limitation to check first?",
+      "answer": "Use **Set as behavior** with conditions that match the three jump hosts. Matching signals do not appear in the alert queue or create incidents, but remain in `BehaviorInfo` and `BehaviorEntities` for hunting. Check the service source first: this action is not supported for Defender for Cloud or Defender for Office 365 alerts. Remove or disable the rule when the exercise ends.",
+      "bullets": [
+        "d1.a.2"
+      ]
+    },
+    {
+      "id": "l01.sc.2",
+      "title": "Split incidents during a phishing wave",
+      "situation": "During a phishing campaign, two analysts each pick up an incident. Both incidents involve the same sender and overlapping mailboxes, but the portal has not merged them.",
+      "question": "Why were they not merged, and how do you combine them?",
+      "answer": "Incidents assigned to two different people are not merged automatically. Remove the assignment from one incident (and make sure classification and determination do not conflict), then select both incidents in the queue and choose **Merge incidents**. Defender decides which becomes the target; the other is closed and tagged `Redirected`.",
+      "bullets": [
+        "d1.a.2"
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "l01.fc.1",
+      "front": "Where do you configure email notifications for incidents, response actions and threat analytics?",
+      "back": "**Settings > Microsoft Defender XDR > Email notifications**, on the Incidents, Actions and Threat analytics tabs.",
+      "bullet": "d1.a.1"
+    },
+    {
+      "id": "l01.fc.2",
+      "front": "What three things can an incident notification rule filter on?",
+      "back": "Alert severity, alert sources (service or detection source) and device group.",
+      "bullet": "d1.a.1"
+    },
+    {
+      "id": "l01.fc.3",
+      "front": "Which alert tuning action is limited to Defender for Endpoint alerts?",
+      "back": "**Hide alert**. It suppresses the alert and prevents incident creation; the data stays in `AlertInfo` and `AlertEvidence`.",
+      "bullet": "d1.a.2"
+    },
+    {
+      "id": "l01.fc.4",
+      "front": "Where does data go when a tuning rule uses **Set as behavior**?",
+      "back": "The `BehaviorInfo` and `BehaviorEntities` advanced hunting tables. No alert or incident is created.",
+      "bullet": "d1.a.2"
+    },
+    {
+      "id": "l01.fc.5",
+      "front": "How many conditions can one alert tuning rule contain?",
+      "back": "Up to 200.",
+      "bullet": "d1.a.2"
+    },
+    {
+      "id": "l01.fc.6",
+      "front": "What happens to the source incident in a merge?",
+      "back": "Its alerts and tags move to the target incident, it is closed automatically, and it is tagged `Redirected`.",
+      "bullet": "d1.a.2"
+    },
+    {
+      "id": "l01.fc.7",
+      "front": "Name three reasons Defender XDR will not merge two related incidents.",
+      "back": "One is closed; they are assigned to different people; they have different classifications or determinations. Also: exceeding the entity limit, or (if enabled) devices in different device groups.",
+      "bullet": "d1.a.2"
+    },
+    {
+      "id": "l01.fc.8",
+      "front": "Which description tags control whether a rule's alerts are correlated?",
+      "back": "`#INC_CORR#` includes the rule when the tenant default is off; `#DONT_CORR#` excludes it when the default is on.",
+      "bullet": "d1.a.2"
+    }
+  ],
+  "knowledgeCheck": [
+    {
+      "id": "l01.q1",
+      "kind": "single",
+      "bullet": "d1.a.1",
+      "stem": "Your SOC lead wants an email whenever an automated remediation action fails on devices in the Servers device group. Which notification rule should you create?",
+      "options": [
+        {
+          "id": "a",
+          "text": "An incident notification rule on the Incidents tab, filtered to High severity",
+          "why": "Incident rules trigger on new or updated incidents by alert severity, source and device group. They do not report the status of response actions."
+        },
+        {
+          "id": "b",
+          "text": "A notification rule on the Actions tab with action source automated, action status failed, scoped to the Servers device group",
+          "why": "Action rules filter on action source, specific action, action status and device group, which is exactly this requirement."
+        },
+        {
+          "id": "c",
+          "text": "An alert notification rule under Settings > Endpoints > Email notifications",
+          "why": "Endpoint alert rules notify on individual alerts by severity and device group, not on response action outcomes."
+        },
+        {
+          "id": "d",
+          "text": "A notification rule on the Threat analytics tab",
+          "why": "Threat analytics rules notify about new or updated threat analytics reports."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "Response-action notifications are configured on the **Actions** tab of **Settings > Microsoft Defender XDR > Email notifications**. The rule can be limited by action source (manual or automated), by specific action, by action status (completed or failed) and by device group.",
+      "refs": [
+        "xdr-notif-actions"
+      ],
+      "formats": [
+        "scenario"
+      ]
+    },
+    {
+      "id": "l01.q2",
+      "kind": "single",
+      "bullet": "d1.a.2",
+      "stem": "An approved penetration test produces Defender for Endpoint alerts. You want matching alerts to be suppressed with no incident created, while keeping the records available in `AlertInfo` for later hunting. Which alert tuning action do you choose?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hide alert",
+          "why": "Hide alert suppresses the alert and prevents incident creation, and hidden alerts remain in `AlertInfo` and `AlertEvidence`. It applies to Defender for Endpoint alerts, which these are."
+        },
+        {
+          "id": "b",
+          "text": "Resolve alert",
+          "why": "Resolve alert still creates the alert and related incident, in a resolved state."
+        },
+        {
+          "id": "c",
+          "text": "Set as behavior",
+          "why": "Set as behavior keeps the data in `BehaviorInfo` and `BehaviorEntities`, not in `AlertInfo`."
+        },
+        {
+          "id": "d",
+          "text": "Disable the detection in the alert policy",
+          "why": "That is not an alert tuning action and would stop detection for all sources, not just the test."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "**Hide alert** suppresses the alert and prevents incident creation while leaving the data in the `AlertInfo` and `AlertEvidence` tables. It is only available for Defender for Endpoint alerts.",
+      "refs": [
+        "xdr-investigate-alerts"
+      ],
+      "formats": [
+        "scenario"
+      ]
+    },
+    {
+      "id": "l01.q3",
+      "kind": "multi",
+      "bullet": "d1.a.2",
+      "stem": "Two incidents clearly belong to the same attack but Defender XDR did not merge them automatically. Which two conditions could explain this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The incidents are assigned to two different analysts",
+          "why": "Incidents assigned to different people are not merged automatically."
+        },
+        {
+          "id": "b",
+          "text": "One incident is classified as true positive and the other as false positive",
+          "why": "Different classifications or determinations block an automatic merge."
+        },
+        {
+          "id": "c",
+          "text": "Both incidents are active and unassigned",
+          "why": "Nothing about this state blocks a merge."
+        },
+        {
+          "id": "d",
+          "text": "The incidents contain alerts from different Defender workloads",
+          "why": "Correlation works across sources; alerts from different workloads are routinely placed in one incident."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "explanation": "Defender does not merge incidents when one is closed, when they are assigned to different people, when classification or determination differ, when the merge would exceed the entity limit, or (if enabled) when devices are in different device groups.",
+      "refs": [
+        "xdr-correlation"
+      ]
+    },
+    {
+      "id": "l01.q4",
+      "kind": "single",
+      "bullet": "d1.a.1",
+      "stem": "A member of the regional SOC, who manages only the EMEA device group under RBAC, reports that they cannot edit a notification rule that applies to all device groups. What is the reason?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Notification rules cannot be edited after creation",
+          "why": "Rules can be edited; select the rule and choose to edit it."
+        },
+        {
+          "id": "b",
+          "text": "With RBAC, users can only manage notification rules within the device groups they are allowed to manage",
+          "why": "Notification management follows device-group scope. A rule covering all device groups is outside this user's scope."
+        },
+        {
+          "id": "c",
+          "text": "The user needs a Microsoft Defender for Office 365 Plan 2 license",
+          "why": "Licensing for a different workload does not control who can edit notification rules."
+        },
+        {
+          "id": "d",
+          "text": "The rule must first be disabled by its creator",
+          "why": "There is no such requirement in the documented procedure."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "When RBAC is in use, you can only create, edit, delete and receive notifications based on device groups you are allowed to manage. Rules configured for all device groups require a tenant-wide administrator.",
+      "refs": [
+        "xdr-notif-incidents",
+        "xdr-alert-notifications"
+      ],
+      "formats": [
+        "scenario"
+      ]
+    },
+    {
+      "id": "l01.q5",
+      "kind": "match",
+      "bullet": "d1.a.2",
+      "stem": "Match each outcome to the alert tuning action that produces it.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Signal is kept in `BehaviorInfo`; no alert or incident"
+        },
+        {
+          "id": "l2",
+          "text": "Alert and related incident are created with resolved status"
+        },
+        {
+          "id": "l3",
+          "text": "No incident; record kept in `AlertInfo`; Defender for Endpoint only"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Set as behavior"
+        },
+        {
+          "id": "r2",
+          "text": "Resolve alert"
+        },
+        {
+          "id": "r3",
+          "text": "Hide alert"
+        }
+      ],
+      "pairs": {
+        "l1": "r1",
+        "l2": "r2",
+        "l3": "r3"
+      },
+      "explanation": "**Set as behavior** converts signals to behaviors stored in the behavior tables. **Resolve alert** creates alerts and incidents already resolved. **Hide alert** suppresses the alert and incident but leaves rows in the alert tables, and is limited to Defender for Endpoint.",
+      "refs": [
+        "xdr-investigate-alerts"
+      ]
+    },
+    {
+      "id": "l01.q6",
+      "kind": "single",
+      "bullet": "d1.a.2",
+      "stem": "The tenant's **Incident correlation default setting** is turned off. You want alerts from one specific Microsoft Sentinel analytics rule to be correlated with other alerts into incidents. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Add `#DONT_CORR#` to the rule description",
+          "why": "That tag excludes a rule from correlation; it is used when the default is on."
+        },
+        {
+          "id": "b",
+          "text": "Add `#INC_CORR#` to the rule description",
+          "why": "With the default off, rules are excluded unless they carry the include tag in their description."
+        },
+        {
+          "id": "c",
+          "text": "Create an alert tuning rule with the Resolve alert action",
+          "why": "Alert tuning changes alert state and visibility, not correlation participation."
+        },
+        {
+          "id": "d",
+          "text": "Move the rule to a secondary workspace",
+          "why": "Alerts from secondary workspaces are not correlated with Defender alerts at all."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "When the default is off, Defender excludes analytics rules from correlation unless a rule is explicitly included with the `#INC_CORR#` tag in its description. `#DONT_CORR#` does the opposite when the default is on.",
+      "refs": [
+        "xdr-correlation-settings"
+      ],
+      "formats": [
+        "config"
+      ]
+    }
+  ],
+  "summary": [
+    "Incident, action and threat analytics email rules are created under **Settings > Microsoft Defender XDR > Email notifications**; endpoint alert rules are under **Settings > Endpoints > Email notifications**.",
+    "Incident rules filter on alert severity, alert source and device group. Action rules filter on action source, action, status and device group. Threat analytics rules filter on report type or tag.",
+    "Device groups limit both who receives a notification and who can manage the rule.",
+    "Alert tuning has three actions: **Hide alert** (Defender for Endpoint only, data stays in alert tables), **Resolve alert**, and **Set as behavior** (data moves to behavior tables).",
+    "Tuning changes visibility only. Allowing or blocking an indicator is a separate decision.",
+    "Defender XDR correlates every alert into an incident and merges related incidents into a target incident, unless assignment, classification, closure, entity limits or device-group separation prevent it.",
+    "Correlation participation for analytics rules is controlled by a tenant default plus `#INC_CORR#` and `#DONT_CORR#` tags."
+  ],
+  "references": [
+    "xdr-notif-incidents",
+    "xdr-notif-actions",
+    "xdr-notif-ta",
+    "xdr-alert-notifications",
+    "xdr-investigate-alerts",
+    "xdr-dlp-alerts",
+    "xdr-correlation",
+    "xdr-correlation-settings"
+  ],
+  "labs": [],
+  "laterChanges": [
+    "Microsoft Learn now describes **incident cases** as the recommended experience for managing incidents in the Defender portal, with the existing incident experience still available. The study guide objective wording is unchanged; correlation and merge rules above are documented for the existing experience.",
+    "A built-in alert tuning rule that sets Microsoft Purview DLP signals as behaviors took effect in early October 2026. Disable it under Alert tuning if you need DLP signals to appear as alerts."
+  ]
+}

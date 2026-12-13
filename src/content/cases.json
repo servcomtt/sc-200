@@ -1,0 +1,23 @@
+[
+  {
+    "id": "case-northbridge-onboarding",
+    "title": "Case study: Northbridge Logistics onboards a new site",
+    "body": [
+      "This case study is an original teaching scenario written for this course. It is not taken from any Microsoft examination.",
+      "Northbridge Logistics runs Microsoft Sentinel, onboarded to the Microsoft Defender portal. It has acquired a warehouse site with 40 Windows servers hosted on-premises, a pair of firewalls that emit Common Event Format (CEF) messages, and six Linux servers. None of these report to Sentinel yet.",
+      "Requirements: collect Windows security events from the servers, but only sign-in and process-creation events to control cost. Collect firewall and Linux logs without installing anything on the firewalls. Detect password spray against Microsoft Entra accounts, raising one alert per source address and grouping repeat alerts for the same address into one incident. New high-severity incidents from that detection must be assigned to the identity team and have a comment added automatically.",
+      "Constraints: the SOC engineer has Microsoft Sentinel Contributor on the workspace resource group and Logic App Contributor on a separate automation resource group, where they are not an Owner. Leadership wants a report of which MITRE ATT&CK techniques are covered before and after the work."
+    ]
+  },
+  {
+    "id": "case-harbourline-intrusion",
+    "title": "Case study: Harbourline Insurance investigates an intrusion",
+    "body": [
+      "This case study is an original teaching scenario written for this course. It is not taken from any Microsoft examination.",
+      "Harbourline Insurance uses Microsoft Defender XDR with Defender for Endpoint Plan 2, Defender for Office 365, Defender for Identity and Microsoft Sentinel with the data lake. Most users have Microsoft 365 E3; executives have E5.",
+      "At 21:35 an incident tagged as attack disruption appears. Defender has contained the service account svc-backup and contained workstation wks-014. The Action center shows a third action, isolation of file server srv-file01, with the status Skipped. The file servers' device group is excluded from automated response.",
+      "Earlier that evening a finance user on wks-014, who has an E3 licence, opened an attachment from an external sender. Word then started PowerShell with an encoded command. An unmanaged laptop belonging to a contractor has also been seen scanning the server subnet; it is not onboarded to Defender for Endpoint.",
+      "The CISO asks four things: what must be done about the file server, how to preserve evidence on the workstation, which mailboxes received the message, and whether the same sender contacted the organization at any time in the past two years, given that email and network logs older than 90 days are held only in the data lake tier."
+    ]
+  }
+]

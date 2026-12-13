@@ -1,0 +1,853 @@
+{
+  "id": "d1-d-custom-detections",
+  "groupId": "d1.d",
+  "title": "Custom detection rules in Microsoft Defender XDR",
+  "bullets": [
+    "d1.d.1",
+    "d1.d.2"
+  ],
+  "verifiedOn": "2026-11-14",
+  "minutes": 45,
+  "overview": [
+    {
+      "id": "l10.ov.1",
+      "type": "p",
+      "text": "Microsoft's built-in detections cover known attacker behavior across many customers. They cannot know that in your environment a particular service account should never sign in interactively, or that a specific folder should never receive executables. **Custom detection rules** close that gap. A custom detection is an advanced hunting query that Microsoft Defender XDR runs for you on a schedule, raising an alert, and optionally taking a response action, whenever the query returns results."
+    },
+    {
+      "id": "l10.ov.2",
+      "type": "p",
+      "text": "This is where threat hunting turns into detection engineering: a query that found something once becomes a rule that finds it every time. The SC-200 objectives ask you to create custom detection rules from advanced hunting and to manage them afterwards. Microsoft now positions custom detections as the unified way to create new rules across Microsoft Sentinel SIEM and Defender XDR data."
+    }
+  ],
+  "objectives": [
+    "Write an advanced hunting query that returns the columns a custom detection needs.",
+    "Create a custom detection rule, choosing an appropriate frequency and understanding the lookback period it implies.",
+    "Decide whether a query qualifies for Continuous (NRT) frequency.",
+    "Configure impacted entities, alert details and automated response actions.",
+    "View, run, edit, turn off and delete custom detection rules, and review the alerts and actions they triggered."
+  ],
+  "prerequisites": [
+    "Access to advanced hunting in the Microsoft Defender portal.",
+    "For Defender data: the Security settings (manage) permission, or Security Administrator; Security Operator is sufficient only if Defender for Endpoint RBAC is off, otherwise it also needs Manage security settings.",
+    "For Microsoft Sentinel data: Microsoft Sentinel Contributor or higher on the workspace, resource group or subscription.",
+    "Permissions for the devices in the rule's device scope.",
+    "Working knowledge of KQL `where`, `summarize` and `project`."
+  ],
+  "topics": [
+    {
+      "id": "query-requirements",
+      "title": "Preparing the query",
+      "bullets": [
+        "d1.d.1"
+      ],
+      "sources": [
+        "xdr-custom-detection-rules",
+        "xdr-custom-detections-overview",
+        "xdr-custom-rules-sentinel"
+      ],
+      "blocks": [
+        {
+          "id": "l10.t1.1",
+          "type": "p",
+          "text": "A rule is only as good as its query. There are two entry points: from **Advanced hunting**, where you run the query first and then select **Create detection rule**, or from the **Custom detection rules** list with **+ Create detection rule**, which opens the wizard so you can paste a query. Starting in advanced hunting is better practice, because you see what the query returns before it starts generating alerts."
+        },
+        {
+          "id": "l10.t1.2",
+          "type": "h",
+          "text": "Columns the result should contain"
+        },
+        {
+          "id": "l10.t1.3",
+          "type": "list",
+          "items": [
+            "`Timestamp` or `TimeGenerated`: sets the alert's time. Without it, the alert's first and last event times are taken from the rule's lookback window.",
+            "For **Defender for Endpoint tables**: `DeviceId` and `ReportId`, so that alerts are tagged with the correct device group scope and the process tree view can be built.",
+            "For **other Defender tables**: `Timestamp` and `ReportId` **from the same event**, so that Defender can identify the original event, scope the alert correctly and enrich the alert timeline.",
+            "A **strong identifier for an impacted asset**, so that the wizard can map it automatically: for a device `DeviceId`, `DeviceName` or `RemoteDeviceName`; for a mailbox `RecipientEmailAddress`, `SenderFromAddress`, `SenderMailFromAddress`, `SenderObjectId` or `RecipientObjectId`; for an account `AccountObjectId`, `AccountSid`, `AccountUpn`, `InitiatingProcessAccountSid` or `InitiatingProcessAccountUpn`."
+          ]
+        },
+        {
+          "id": "l10.t1.4",
+          "type": "p",
+          "text": "Simple queries that do not use `project` or `summarize` usually return these columns already. The difficulty comes with aggregation: `summarize count() by DeviceId` discards `Timestamp` and `ReportId`. The documented fix is to carry them through with `arg_max`, taking both from the most recent event for each entity."
+        },
+        {
+          "id": "l10.t1.5",
+          "type": "code",
+          "lang": "kql",
+          "caption": "Devices with more than five antivirus detections, keeping Timestamp and ReportId (from Microsoft Learn)",
+          "code": "DeviceEvents\n| where ingestion_time() > ago(1d)\n| where ActionType == \"AntivirusDetection\"\n| summarize (Timestamp, ReportId)=arg_max(Timestamp, ReportId), count() by DeviceId\n| where count_ > 5"
+        },
+        {
+          "id": "l10.t1.6",
+          "type": "p",
+          "text": "`arg_max(Timestamp, ReportId)` finds the row with the latest `Timestamp` in each group and returns that timestamp with its `ReportId`. `count()` adds the number of detections, named `count_` by default, and the final `where` applies the threshold. The result has one row per device with all three required columns. This query references a single table and uses only supported operators, which also makes it eligible for Continuous (NRT) frequency."
+        },
+        {
+          "id": "l10.t1.7",
+          "type": "note",
+          "tone": "warning",
+          "text": "Each rule can generate at most **150 alerts each time it runs**. Tune the query so it does not alert on normal day-to-day activity before you turn it into a rule."
+        },
+        {
+          "id": "l10.t1.8",
+          "type": "p",
+          "text": "Microsoft advises against filtering custom detections on `Timestamp` or `TimeGenerated`, because the service already pre-filters data according to the rule's lookback. The service evaluates `ingestion_time()` to account for ingestion delay, which is why the sample filters on `ingestion_time()`. Add a timestamp filter only if you want to restrict evaluation to part of the lookback window."
+        },
+        {
+          "id": "l10.t1.9",
+          "type": "p",
+          "text": "Rules can query Defender tables, Microsoft Sentinel tables, or both. Only data ingested as **analytics logs** can be queried; rule creation does not proceed for basic or auxiliary logs. If Microsoft Sentinel scoping is configured, project the `SentinelScope_CF` column so that triggered alerts are visible to scoped analysts."
+        }
+      ]
+    },
+    {
+      "id": "frequency",
+      "title": "Frequency, lookback and Continuous (NRT)",
+      "bullets": [
+        "d1.d.1"
+      ],
+      "sources": [
+        "xdr-custom-detection-rules"
+      ],
+      "blocks": [
+        {
+          "id": "l10.t2.1",
+          "type": "p",
+          "text": "When you save a new rule it runs immediately and checks the **past 30 days** of data. After that it runs at the interval you chose. Each frequency has a lookback period, the span of data the run examines. Results outside the lookback are ignored."
+        },
+        {
+          "id": "l10.t2.2",
+          "type": "table",
+          "headers": [
+            "Frequency",
+            "Lookback when the rule includes Defender XDR data"
+          ],
+          "rows": [
+            [
+              "Every 24 hours",
+              "30 days"
+            ],
+            [
+              "Every 12 hours",
+              "48 hours"
+            ],
+            [
+              "Every 3 hours",
+              "12 hours"
+            ],
+            [
+              "Every hour",
+              "4 hours"
+            ],
+            [
+              "Continuous (NRT)",
+              "Events are checked as they are collected and processed"
+            ],
+            [
+              "Custom",
+              "Available only when the rule uses Microsoft Sentinel data alone: any value from 5 minutes to 14 days"
+            ]
+          ]
+        },
+        {
+          "id": "l10.t2.3",
+          "type": "p",
+          "text": "Because the lookback is longer than the interval, the same events can be evaluated more than once. Custom detections group and deduplicate them automatically. For rules that target Sentinel data only, you set the lookback yourself within limits: less than 48 hours for frequencies more frequent than hourly, up to 14 days for frequencies more frequent than daily, and up to 30 days for a frequency of one day or less."
+        },
+        {
+          "id": "l10.t2.4",
+          "type": "h",
+          "text": "Continuous (NRT)"
+        },
+        {
+          "id": "l10.t2.5",
+          "type": "p",
+          "text": "Continuous frequency runs the rule in near real time, with minimal to no impact on resource usage, and Microsoft suggests using it for any rule that qualifies. A query qualifies when:"
+        },
+        {
+          "id": "l10.t2.6",
+          "type": "list",
+          "items": [
+            "It references **one table only**.",
+            "It uses only operators from the supported KQL features list. For `matches regex`, the regular expression must be encoded as a string literal.",
+            "It does **not** use joins, unions, or the `externaldata` operator.",
+            "It contains **no comment lines**.",
+            "The table supports NRT. On the Defender side these include `AlertEvidence`, `CloudAppEvents`, the main `Device*` tables, `EmailEvents`, `EmailAttachmentInfo`, `EmailUrlInfo`, `EmailPostDeliveryEvents`, the `Identity*` event tables and `UrlClickEvents`; on the Sentinel side tables such as `SigninLogs`, `AuditLogs`, `SecurityEvent`, `AzureActivity`, `CommonSecurityLog`, `OfficeActivity` and `MicrosoftGraphActivityLogs`."
+          ]
+        },
+        {
+          "id": "l10.t2.7",
+          "type": "p",
+          "text": "Only generally available columns support NRT. On the Custom detection rules page, **Migrate now** lists existing rules whose queries are compatible so that you can switch them to Continuous."
+        },
+        {
+          "id": "l10.t2.8",
+          "type": "note",
+          "tone": "exam",
+          "text": "If a requirement says 'detect as quickly as possible' and the query joins two tables, Continuous is not available. Either restructure the query to use one table, or accept an hourly rule."
+        }
+      ]
+    },
+    {
+      "id": "alert-actions",
+      "title": "Alert details, enrichment, actions and scope",
+      "bullets": [
+        "d1.d.1"
+      ],
+      "sources": [
+        "xdr-custom-detection-rules",
+        "xdr-threat-analytics"
+      ],
+      "blocks": [
+        {
+          "id": "l10.t3.1",
+          "type": "p",
+          "text": "After the query, the wizard follows five further steps: provide alert details, define alert enrichment, specify actions, set the rule scope, and review and turn on the rule."
+        },
+        {
+          "id": "l10.t3.2",
+          "type": "table",
+          "headers": [
+            "Setting",
+            "Purpose"
+          ],
+          "rows": [
+            [
+              "Detection name",
+              "Unique name of the rule"
+            ],
+            [
+              "Frequency and Lookback",
+              "How often the query runs and how much data each run covers"
+            ],
+            [
+              "Alert title",
+              "Title shown on alerts; plain text only, as HTML and Markdown are sanitized"
+            ],
+            [
+              "Severity and Category",
+              "Potential risk, and the threat component or activity identified"
+            ],
+            [
+              "Tactic, Techniques, Sub-techniques",
+              "MITRE ATT&CK mapping for the detection"
+            ],
+            [
+              "Threat analytics report",
+              "Links generated alerts to an existing report so they appear on its Related incidents tab"
+            ],
+            [
+              "Description and Recommended actions",
+              "Context and guidance for responders"
+            ]
+          ]
+        },
+        {
+          "id": "l10.t3.3",
+          "type": "p",
+          "text": "**Alert enrichment** lets you create a dynamic alert title and description that include values from the query result, and add custom details that appear in the alert side panel. A title such as 'Service account signed in interactively on' followed by the device name is far more useful in a queue than a fixed string."
+        },
+        {
+          "id": "l10.t3.4",
+          "type": "p",
+          "text": "**Impacted entities** tell Defender which column identifies the affected device, mailbox or user. This drives where the alert appears, which incident it correlates into, and which entity automated actions are taken on."
+        },
+        {
+          "id": "l10.t3.5",
+          "type": "p",
+          "text": "**Actions** are optional automated responses applied to the entities the query returns, such as isolating a device, collecting an investigation package, running an antivirus scan or restricting app execution on devices; quarantining files; acting on user accounts; and acting on email messages. Treat automated actions with care: a rule that isolates devices on a false positive causes its own outage. Run a new rule without actions first, review its alerts, and add actions once it has proved accurate."
+        },
+        {
+          "id": "l10.t3.6",
+          "type": "p",
+          "text": "The **rule scope** limits which devices the rule covers: all devices or specific device groups. Only data from devices in scope is queried and only they receive actions. A user cannot create or edit a rule scoped to all devices unless they have permissions for all devices."
+        },
+        {
+          "id": "l10.t3.7",
+          "type": "note",
+          "tone": "info",
+          "text": "Email notifications for response actions do not currently cover actions taken by custom detections. If you need to be told when a rule isolates a device, alert on the rule's incident instead."
+        }
+      ]
+    },
+    {
+      "id": "manage-rules",
+      "title": "Managing custom detection rules",
+      "bullets": [
+        "d1.d.2"
+      ],
+      "sources": [
+        "xdr-custom-detection-manage",
+        "xdr-custom-detection-rules",
+        "xdr-correlation-settings"
+      ],
+      "blocks": [
+        {
+          "id": "l10.t4.1",
+          "type": "p",
+          "text": "Existing rules are listed under **Hunting > Custom detection rules**. If a Microsoft Sentinel workspace is onboarded to the Defender portal, this list also includes analytics rules. For each rule the page shows **Last run**, **Last run status** (custom detections only), **Next run**, and **Status** (on or off). You can filter by any column, search by rule name or rule ID, and in multi-workspace organizations filter by Workspace ID or name."
+        },
+        {
+          "id": "l10.t4.2",
+          "type": "table",
+          "headers": [
+            "Action",
+            "Effect"
+          ],
+          "rows": [
+            [
+              "Run",
+              "Runs the rule immediately and resets the interval for the next run"
+            ],
+            [
+              "Edit",
+              "Opens the rule wizard to change settings and the query"
+            ],
+            [
+              "Modify query",
+              "Opens the query in advanced hunting for editing"
+            ],
+            [
+              "Turn on / Turn off",
+              "Enables the rule or stops it running, without deleting it"
+            ],
+            [
+              "Delete",
+              "Turns the rule off and permanently removes it"
+            ],
+            [
+              "Include or exclude from correlation",
+              "Controls whether the rule's alerts take part in Defender correlation (per-rule setting in preview for custom detections)"
+            ]
+          ]
+        },
+        {
+          "id": "l10.t4.3",
+          "type": "p",
+          "text": "When you edit a rule, the changes take effect at the next scheduled run. Custom detections are **included in correlation by default**, unlike Sentinel analytics rules, which are excluded at tenant level by default when you first onboard to the Defender portal."
+        },
+        {
+          "id": "l10.t4.4",
+          "type": "p",
+          "text": "Selecting a rule's name opens its details page with general information, run status and scope, and two lists. **Triggered alerts** shows every alert the rule produced; from an alert you can set its status and classification, link it to an incident, or run the query that triggered it in advanced hunting. **Triggered actions** shows the response actions taken because of matches. These two lists are the evidence for tuning: many false-positive classifications mean the query needs tightening."
+        },
+        {
+          "id": "l10.t4.5",
+          "type": "p",
+          "text": "Permissions follow the data. To manage rules over several data sources you need the applicable role for each. With manage permission only for Defender for Office 365, you can create rules on `Email*` tables but not `Identity*` tables. Because `IdentityLogonEvents` holds authentication activity from both Defender for Cloud Apps and Defender for Identity, managing a rule on that table needs manage permissions for both services."
+        },
+        {
+          "id": "l10.t4.6",
+          "type": "p",
+          "text": "Alerts raised by custom detections are available through the alerts and incidents APIs. In preview, custom detection rules can also be managed as code in a GitHub or Azure DevOps repository using the Microsoft Security Bicep extension."
+        }
+      ]
+    }
+  ],
+  "implementation": [
+    {
+      "id": "l10.im.1",
+      "type": "h",
+      "text": "Create a rule from advanced hunting"
+    },
+    {
+      "id": "l10.im.2",
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "In the Defender portal open **Advanced hunting** and write the query. Run it and review the results for false positives.",
+        "Confirm the results contain `Timestamp`, `ReportId`, and an entity identifier such as `DeviceId`.",
+        "Select **Create detection rule**.",
+        "Enter the **Detection name**, **Frequency**, **Alert title**, **Severity**, **Category**, and MITRE ATT&CK **Tactic** and **Techniques**. Add a description and recommended actions.",
+        "Define enrichment: a dynamic title or description and any custom details.",
+        "Select the **impacted entities** column or columns.",
+        "On actions, leave everything unselected for the first deployment.",
+        "Set the scope to the device groups the rule should cover, review, and turn on the rule."
+      ]
+    },
+    {
+      "id": "l10.im.3",
+      "type": "h",
+      "text": "A single-table query suitable for Continuous (NRT)"
+    },
+    {
+      "id": "l10.im.4",
+      "type": "code",
+      "lang": "kql",
+      "caption": "Office application starting a script interpreter",
+      "code": "DeviceProcessEvents\n| where InitiatingProcessFileName in~ (\"winword.exe\", \"excel.exe\", \"powerpnt.exe\")\n| where FileName in~ (\"powershell.exe\", \"cmd.exe\", \"wscript.exe\", \"cscript.exe\")\n| project Timestamp, ReportId, DeviceId, DeviceName, AccountName, FileName, ProcessCommandLine, InitiatingProcessFileName"
+    },
+    {
+      "id": "l10.im.5",
+      "type": "p",
+      "text": "The query reads one table, uses `where`, `in~` and `project`, has no joins or unions and no comment lines, so it meets the conditions for Continuous frequency. `in~` matches file names regardless of letter case. `project` keeps the three columns the rule needs (`Timestamp`, `ReportId`, `DeviceId`) plus the context an analyst wants on the alert. A reduced version of this query, without `ReportId` and `DeviceId`, can be run against the sample `DeviceProcessEvents` table in the course's KQL lab."
+    },
+    {
+      "id": "l10.im.6",
+      "type": "h",
+      "text": "Review and tune an existing rule"
+    },
+    {
+      "id": "l10.im.7",
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Go to **Hunting > Custom detection rules** and check **Last run status** for failures.",
+        "Open the rule and read **Triggered alerts**. Classify alerts as true or false.",
+        "If false positives dominate, select **Modify query**, tighten the conditions in advanced hunting, and save.",
+        "Select **Run** to test immediately instead of waiting for the next interval.",
+        "Once accurate, **Edit** the rule to add response actions, or use **Migrate now** if the query qualifies for Continuous."
+      ]
+    }
+  ],
+  "socExample": [
+    {
+      "id": "l10.soc.1",
+      "type": "p",
+      "text": "During a hunt, an analyst at a law firm finds that a backup service account, `svc-backup`, performed a remote interactive logon to a database server. That account is meant only for scheduled batch jobs. The finding turns out to be an intruder using stolen credentials. After the incident, the team wants this never to go unnoticed again."
+    },
+    {
+      "id": "l10.soc.2",
+      "type": "p",
+      "text": "The analyst writes a query on `DeviceLogonEvents` for accounts whose names start with `svc-` and whose `LogonType` is `RemoteInteractive` or `Interactive`, projecting `Timestamp`, `ReportId`, `DeviceId`, `DeviceName` and `AccountName`. It uses a single table and simple operators, so they choose **Continuous (NRT)**. The alert title is made dynamic to include the account and device, severity is High, and the tactic is mapped to Lateral Movement. The impacted entities are the device and the account."
+    },
+    {
+      "id": "l10.soc.3",
+      "type": "p",
+      "text": "For the first two weeks the rule has no actions. **Triggered alerts** shows three alerts, all from an administrator who had been using a service account for convenience, which is itself a finding the team corrects. With the noise gone, they edit the rule to add device isolation for the Servers device group, and record in the description who approved the automated action."
+    }
+  ],
+  "diagram": {
+    "title": "Life cycle of a custom detection rule",
+    "origin": "original",
+    "caption": "From hunting query to tuned, automated detection.",
+    "steps": [
+      {
+        "label": "Hunt",
+        "detail": "Write and run a query in advanced hunting; confirm it returns `Timestamp`, `ReportId` and an entity identifier."
+      },
+      {
+        "label": "Create the rule",
+        "detail": "Set name, frequency, alert details, MITRE ATT&CK mapping, enrichment, impacted entities and scope."
+      },
+      {
+        "label": "First run",
+        "detail": "On saving, the rule checks the past 30 days of data, then runs at its interval with the matching lookback."
+      },
+      {
+        "label": "Alerts are raised",
+        "detail": "Up to 150 per run. Alerts are correlated into incidents by default."
+      },
+      {
+        "label": "Review",
+        "detail": "Use Triggered alerts and Triggered actions on the rule's page to classify and tune."
+      },
+      {
+        "label": "Automate",
+        "detail": "Add response actions once the rule is accurate; move qualifying rules to Continuous (NRT)."
+      }
+    ],
+    "sources": [
+      "xdr-custom-detection-rules",
+      "xdr-custom-detection-manage"
+    ]
+  },
+  "mistakes": [
+    {
+      "id": "l10.mk.1",
+      "problem": "The Create detection rule wizard cannot map an impacted device, or alerts lack a process tree.",
+      "cause": "The query aggregates and drops `DeviceId`, `ReportId` or `Timestamp`.",
+      "fix": "Carry them through with `summarize (Timestamp, ReportId)=arg_max(Timestamp, ReportId) by DeviceId`."
+    },
+    {
+      "id": "l10.mk.2",
+      "problem": "Continuous (NRT) is not offered for a rule.",
+      "cause": "The query uses a join or union, references more than one table, contains a comment line, or uses an unsupported table or operator.",
+      "fix": "Reduce the query to one supported table and supported operators, and remove comments."
+    },
+    {
+      "id": "l10.mk.3",
+      "problem": "A rule fired 150 alerts in one run and then stopped alerting for that run.",
+      "cause": "Each rule can generate only 150 alerts per run, and the query matches normal activity.",
+      "fix": "Tighten the query or aggregate per entity so one alert covers many events."
+    },
+    {
+      "id": "l10.mk.4",
+      "problem": "A new rule isolated several healthy devices.",
+      "cause": "Response actions were enabled before the rule's accuracy was known.",
+      "fix": "Release the devices, remove the action, review Triggered alerts, and add actions only after tuning."
+    },
+    {
+      "id": "l10.mk.5",
+      "problem": "An analyst cannot edit a rule that a colleague created.",
+      "cause": "The rule is scoped to all devices and the analyst does not have permissions for all devices, or lacks manage permission for the workload the rule queries.",
+      "fix": "Grant the needed permissions, or scope the rule to device groups the analyst manages."
+    },
+    {
+      "id": "l10.mk.6",
+      "problem": "A rule misses events that arrived late.",
+      "cause": "The query filters on `Timestamp` with a narrow window, although the service evaluates ingestion time.",
+      "fix": "Remove the timestamp filter or filter on `ingestion_time()`, and let the lookback do the work."
+    },
+    {
+      "id": "l10.mk.7",
+      "problem": "Rule creation fails for a Sentinel table.",
+      "cause": "The table is ingested as basic or auxiliary logs, not analytics logs.",
+      "fix": "Use a table in the Analytics tier, or a summary table derived from it."
+    }
+  ],
+  "examConsiderations": [
+    "Know the required result columns by table family, and the `arg_max` pattern for aggregated queries.",
+    "Match each frequency to its lookback for Defender data: 24 hours and 30 days, 12 hours and 48 hours, 3 hours and 12 hours, 1 hour and 4 hours.",
+    "List the conditions for Continuous (NRT): one table, supported operators, no joins, unions or `externaldata`, no comments.",
+    "Remember the limit of 150 alerts per run and the initial 30-day check on save.",
+    "Know the management actions and that Run resets the next run interval.",
+    "Permissions depend on the data queried: Defender roles for Defender data, Microsoft Sentinel Contributor for Sentinel data, and both for mixed rules."
+  ],
+  "scenarios": [
+    {
+      "id": "l10.sc.1",
+      "title": "Fastest detection for a risky inbox rule",
+      "situation": "You want an alert within minutes when a mailbox forwarding rule to an external address is created. Your draft query joins `CloudAppEvents` with `IdentityInfo` to add the user's department to the alert.",
+      "question": "Can this run as Continuous (NRT)? If not, what do you change?",
+      "answer": "No. A continuous query must reference one table and cannot use joins. Remove the join so the rule reads only `CloudAppEvents`, which supports NRT, and add the department later as enrichment during triage, or accept an hourly rule if the department must be on the alert. Also remove any comment lines from the query.",
+      "bullets": [
+        "d1.d.1"
+      ]
+    },
+    {
+      "id": "l10.sc.2",
+      "title": "A rule that needs an immediate retest",
+      "situation": "You corrected a typo in a rule's query at 09:05. The rule runs every 24 hours and its next run is at 08:00 tomorrow. An incident is in progress and you need to know now whether the corrected rule matches.",
+      "question": "What do you do, and what side effect should you expect?",
+      "answer": "Open the rule under **Hunting > Custom detection rules** and select **Run**. The rule runs immediately with the edited query. As a side effect, running it resets the interval, so the next scheduled run is counted from now instead of 08:00 tomorrow. Then check **Triggered alerts** on the rule's page.",
+      "bullets": [
+        "d1.d.2"
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "l10.fc.1",
+      "front": "What is a custom detection rule?",
+      "back": "An advanced hunting query that Defender XDR runs at intervals, generating alerts and optionally response actions when there are matches.",
+      "bullet": "d1.d.1"
+    },
+    {
+      "id": "l10.fc.2",
+      "front": "Which columns should a rule on Defender for Endpoint tables return?",
+      "back": "`Timestamp`, `DeviceId` and `ReportId`.",
+      "bullet": "d1.d.1"
+    },
+    {
+      "id": "l10.fc.3",
+      "front": "How do you keep `Timestamp` and `ReportId` after `summarize`?",
+      "back": "`summarize (Timestamp, ReportId)=arg_max(Timestamp, ReportId), count() by DeviceId`.",
+      "bullet": "d1.d.1"
+    },
+    {
+      "id": "l10.fc.4",
+      "front": "How many alerts can one rule generate per run?",
+      "back": "150.",
+      "bullet": "d1.d.1"
+    },
+    {
+      "id": "l10.fc.5",
+      "front": "What is the lookback for a rule that runs every hour on Defender data?",
+      "back": "Four hours.",
+      "bullet": "d1.d.1"
+    },
+    {
+      "id": "l10.fc.6",
+      "front": "What happens when a new rule is saved?",
+      "back": "It runs and checks for matches in the past 30 days of data, then runs at its set interval.",
+      "bullet": "d1.d.1"
+    },
+    {
+      "id": "l10.fc.7",
+      "front": "Name three things that disqualify a query from Continuous (NRT).",
+      "back": "More than one table; joins, unions or `externaldata`; comment lines; unsupported operators or tables.",
+      "bullet": "d1.d.1"
+    },
+    {
+      "id": "l10.fc.8",
+      "front": "Where are custom detection rules managed?",
+      "back": "**Hunting > Custom detection rules** in the Defender portal.",
+      "bullet": "d1.d.2"
+    },
+    {
+      "id": "l10.fc.9",
+      "front": "What does the Run action do besides running the rule?",
+      "back": "It resets the interval for the next run.",
+      "bullet": "d1.d.2"
+    },
+    {
+      "id": "l10.fc.10",
+      "front": "Are custom detections correlated into incidents by default?",
+      "back": "Yes. Custom detections are included in correlation by default.",
+      "bullet": "d1.d.2"
+    }
+  ],
+  "knowledgeCheck": [
+    {
+      "id": "l10.q1",
+      "kind": "single",
+      "bullet": "d1.d.1",
+      "stem": "You are turning this query into a custom detection rule. The wizard reports that it cannot identify the event that triggered the alert. What should you change?",
+      "exhibit": {
+        "lang": "kql",
+        "code": "DeviceEvents\n| where ActionType == \"AntivirusDetection\"\n| summarize count() by DeviceId\n| where count_ > 5"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Add `| take 150` at the end",
+          "why": "Limiting rows does not restore the missing columns."
+        },
+        {
+          "id": "b",
+          "text": "Change the summarize to `summarize (Timestamp, ReportId)=arg_max(Timestamp, ReportId), count() by DeviceId`",
+          "why": "This returns the latest Timestamp and its ReportId for each device, which the rule needs to identify the event and build the alert."
+        },
+        {
+          "id": "c",
+          "text": "Replace `summarize` with `distinct DeviceId`",
+          "why": "This still drops Timestamp and ReportId and also loses the count."
+        },
+        {
+          "id": "d",
+          "text": "Join the result to `AlertInfo`",
+          "why": "A join does not supply the triggering event's ReportId and would rule out Continuous frequency."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "Aggregation removes `Timestamp` and `ReportId`. Microsoft's sample uses `arg_max` to return the latest `Timestamp` and the corresponding `ReportId` per device alongside the count.",
+      "refs": [
+        "xdr-custom-detection-rules"
+      ],
+      "formats": [
+        "kql"
+      ]
+    },
+    {
+      "id": "l10.q2",
+      "kind": "single",
+      "bullet": "d1.d.1",
+      "stem": "A custom detection that queries Defender for Endpoint data is set to run every 3 hours. How much data does each run examine?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The past 3 hours",
+          "why": "The lookback is longer than the interval to allow for late-arriving data."
+        },
+        {
+          "id": "b",
+          "text": "The past 12 hours",
+          "why": "For rules that include Defender XDR data, a 3-hour frequency has a fixed 12-hour lookback."
+        },
+        {
+          "id": "c",
+          "text": "The past 48 hours",
+          "why": "That is the lookback for a 12-hour frequency."
+        },
+        {
+          "id": "d",
+          "text": "The past 30 days",
+          "why": "That is the lookback for a 24-hour frequency, and the range of the first run on save."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "Fixed lookbacks for Defender XDR data are: 24 hours gives 30 days, 12 hours gives 48 hours, 3 hours gives 12 hours, and hourly gives 4 hours.",
+      "refs": [
+        "xdr-custom-detection-rules"
+      ]
+    },
+    {
+      "id": "l10.q3",
+      "kind": "multi",
+      "bullet": "d1.d.1",
+      "stem": "Which two queries can run with Continuous (NRT) frequency?",
+      "exhibit": {
+        "lang": "kql",
+        "code": "// A\nDeviceProcessEvents | where FileName =~ \"psexec.exe\"\n\n// B\nDeviceProcessEvents | join DeviceNetworkEvents on DeviceId\n\n// C\nSigninLogs | where ResultType == \"50126\"\n\n// D\nunion DeviceFileEvents, DeviceRegistryEvents | where ActionType has \"Created\""
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Query A",
+          "why": "One supported table and a supported operator."
+        },
+        {
+          "id": "b",
+          "text": "Query B",
+          "why": "It uses a join and two tables."
+        },
+        {
+          "id": "c",
+          "text": "Query C",
+          "why": "`SigninLogs` is a supported Sentinel table and the query uses one table with a supported operator."
+        },
+        {
+          "id": "d",
+          "text": "Query D",
+          "why": "It uses a union."
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "explanation": "A continuous query references one table, uses supported KQL features, and does not use joins, unions or `externaldata`. (The comment lines in the exhibit only label the options; a real NRT query must contain no comments.)",
+      "refs": [
+        "xdr-custom-detection-rules"
+      ],
+      "formats": [
+        "kql"
+      ]
+    },
+    {
+      "id": "l10.q4",
+      "kind": "single",
+      "bullet": "d1.d.2",
+      "stem": "You need to stop a custom detection rule from running during a migration weekend and resume it afterwards with its history intact. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Delete the rule and recreate it on Monday",
+          "why": "Delete turns the rule off and permanently removes it."
+        },
+        {
+          "id": "b",
+          "text": "Turn off the rule, then turn it on again afterwards",
+          "why": "Turn off stops the rule from running without removing it."
+        },
+        {
+          "id": "c",
+          "text": "Change the frequency to every 24 hours",
+          "why": "The rule would still run."
+        },
+        {
+          "id": "d",
+          "text": "Create an alert tuning rule that hides its alerts",
+          "why": "The rule would keep running and any actions would still be taken."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "**Turn on / Turn off** enables the rule or stops it from running. **Delete** permanently removes it.",
+      "refs": [
+        "xdr-custom-detection-manage"
+      ],
+      "formats": [
+        "scenario"
+      ]
+    },
+    {
+      "id": "l10.q5",
+      "kind": "single",
+      "bullet": "d1.d.2",
+      "stem": "A user holds manage permissions for Microsoft Defender for Office 365 only. Which custom detection can they create?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A rule that queries `EmailEvents`",
+          "why": "With manage permissions for Defender for Office 365 you can create custom detections using `Email*` tables."
+        },
+        {
+          "id": "b",
+          "text": "A rule that queries `IdentityLogonEvents`",
+          "why": "That table needs manage permissions for both Defender for Cloud Apps and Defender for Identity."
+        },
+        {
+          "id": "c",
+          "text": "A rule that queries `DeviceProcessEvents`",
+          "why": "That requires Defender for Endpoint permissions."
+        },
+        {
+          "id": "d",
+          "text": "A rule that queries `SigninLogs` in Microsoft Sentinel",
+          "why": "Sentinel data requires Microsoft Sentinel Contributor."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "You can manage custom detections on data from the Defender solutions you have manage permissions for. Office 365 permissions cover `Email*` tables but not `Identity*` tables.",
+      "refs": [
+        "xdr-custom-detection-rules"
+      ],
+      "formats": [
+        "scenario"
+      ]
+    },
+    {
+      "id": "l10.q6",
+      "kind": "order",
+      "bullet": "d1.d.1",
+      "stem": "Put the steps of creating a custom detection rule in the order the wizard follows.",
+      "items": [
+        {
+          "id": "s1",
+          "text": "Prepare the query"
+        },
+        {
+          "id": "s2",
+          "text": "Provide alert details"
+        },
+        {
+          "id": "s3",
+          "text": "Define alert enrichment details"
+        },
+        {
+          "id": "s4",
+          "text": "Specify actions"
+        },
+        {
+          "id": "s5",
+          "text": "Set the rule scope"
+        },
+        {
+          "id": "s6",
+          "text": "Review and turn on the rule"
+        }
+      ],
+      "correctOrder": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "explanation": "Microsoft Learn lists the steps as: prepare the query, create the rule and provide alert details, define alert enrichment details, specify actions, set the rule scope, and review and turn on the rule.",
+      "refs": [
+        "xdr-custom-detection-rules"
+      ]
+    }
+  ],
+  "summary": [
+    "A custom detection rule is a scheduled advanced hunting query that raises alerts and can take response actions.",
+    "Results should include `Timestamp`, `ReportId`, and an entity identifier; use `arg_max` to keep them through aggregation.",
+    "Frequencies of 24, 12, 3 and 1 hours have fixed lookbacks of 30 days, 48 hours, 12 hours and 4 hours for Defender data; Sentinel-only rules can use a custom frequency.",
+    "Continuous (NRT) needs a single supported table, supported operators, no joins, unions or `externaldata`, and no comments.",
+    "A rule raises at most 150 alerts per run, and checks 30 days of data when first saved.",
+    "Rules are managed under **Hunting > Custom detection rules**: run, edit, modify query, turn on or off, delete, and review triggered alerts and actions.",
+    "Add automated actions only after a rule has proved accurate."
+  ],
+  "references": [
+    "xdr-custom-detection-rules",
+    "xdr-custom-detections-overview",
+    "xdr-custom-detection-manage",
+    "xdr-custom-rules-sentinel",
+    "xdr-correlation-settings",
+    "xdr-threat-analytics"
+  ],
+  "labs": []
+}

@@ -1,0 +1,776 @@
+{
+  "id": "d1-a-security-policies-asr",
+  "groupId": "d1.a",
+  "title": "Endpoint security policies and attack surface reduction rules",
+  "bullets": [
+    "d1.a.6"
+  ],
+  "verifiedOn": "2026-12-10",
+  "minutes": 40,
+  "overview": [
+    {
+      "id": "l03.ov.1",
+      "type": "p",
+      "text": "Detection tells you an attack is under way. Security policy decides how much of that attack was possible in the first place. In Microsoft Defender for Endpoint, **endpoint security policies** carry the preventive settings to devices: antivirus configuration, endpoint detection and response settings, firewall, and **attack surface reduction (ASR) rules**. ASR rules block specific risky software behaviors that malware relies on, such as an Office application starting a child process or a script launching a downloaded executable."
+    },
+    {
+      "id": "l03.ov.2",
+      "type": "p",
+      "text": "A security operations analyst is rarely the person who owns device policy, but is the person who sees its results: ASR block events in the timeline, a line-of-business application that suddenly stops working, or an incident that an enabled rule would have prevented. The SC-200 objective is to configure security policies for Defender for Endpoint, including ASR rules, which means knowing where policies are created, how ASR modes behave, and how to roll rules out without breaking the business."
+    }
+  ],
+  "objectives": [
+    "Create and assign an endpoint security policy from the Microsoft Defender portal and explain which devices it can reach.",
+    "Describe the ASR rule modes and choose the right mode for each stage of a deployment.",
+    "Distinguish standard protection rules from other ASR rules and state Microsoft's deployment recommendation for each.",
+    "Use advanced hunting to measure the effect of ASR rules in audit and block mode.",
+    "Verify on a device which ASR rules are active and what policy configured them."
+  ],
+  "prerequisites": [
+    "Devices onboarded to Microsoft Defender for Endpoint, with Microsoft Defender Antivirus as the active antivirus for ASR rules.",
+    "Either Microsoft Intune enrollment, or Defender for Endpoint security settings management enabled (the Intune connection configured in both products).",
+    "A Defender for Endpoint role that permits managing security settings, or an Intune endpoint security role.",
+    "Microsoft Entra device groups to assign policies to."
+  ],
+  "topics": [
+    {
+      "id": "policies",
+      "title": "Endpoint security policies in the Defender portal",
+      "bullets": [
+        "d1.a.6"
+      ],
+      "sources": [
+        "mde-security-policies"
+      ],
+      "blocks": [
+        {
+          "id": "l03.t1.1",
+          "type": "p",
+          "text": "Endpoint security policies are usually created in the Microsoft Intune admin center, and Intune applies them to enrolled devices. With **Defender for Endpoint security settings management**, Intune can also apply supported policies to devices that are onboarded to Defender for Endpoint but **not** enrolled in Intune, such as servers. Once the connection between Intune and Defender for Endpoint is configured and security settings management is enabled, the same policies can be created and managed from the Defender portal on the **Endpoint security policies** page."
+        },
+        {
+          "id": "l03.t1.2",
+          "type": "list",
+          "items": [
+            "You work from a single console.",
+            "One policy can apply to both Intune-enrolled devices and devices managed through security settings management.",
+            "Security settings are managed with Defender for Endpoint permissions, without needing a full Intune administrator role."
+          ]
+        },
+        {
+          "id": "l03.t1.3",
+          "type": "p",
+          "text": "To create a policy, select **Create new policy**, choose a **platform** (Windows, macOS or Linux), then a **template** for that platform, such as Microsoft Defender Antivirus, Endpoint detection and response, or Attack Surface Reduction Rules. The wizard has four pages: **Basics** (name and description), **Configuration settings**, **Assignments**, and **Review + create**. On Assignments you search for a Microsoft Entra group and set its target type to **Include** or **Exclude**."
+        },
+        {
+          "id": "l03.t1.4",
+          "type": "note",
+          "tone": "warning",
+          "text": "For devices managed through security settings management (onboarded but not Intune-enrolled), assignments support **device objects only**. Assign the policy to Microsoft Entra device groups; user targeting is not supported for these devices. The Defender portal wizard also does not support Intune scope tags or assignment filters; use the Intune admin center if you need those."
+        },
+        {
+          "id": "l03.t1.5",
+          "type": "p",
+          "text": "Devices managed through security settings management check in with Intune every **90 minutes** for policy updates. To push sooner, open the device page, select **More actions**, then **Policy sync**; the policy should apply in about 10 minutes. During an investigation, the device page's **Configuration management** section shows the **Security policies** applied to the device and its **Effective settings**, including which source configured each value."
+        },
+        {
+          "id": "l03.t1.6",
+          "type": "p",
+          "text": "Device control policies are a special case: they can be seen in the Defender portal but apply only to Intune-enrolled devices, not to devices managed only through security settings management."
+        }
+      ]
+    },
+    {
+      "id": "asr-rules",
+      "title": "ASR rules: what they block and how they are grouped",
+      "bullets": [
+        "d1.a.6"
+      ],
+      "sources": [
+        "mde-asr-overview",
+        "mde-asr-faq",
+        "intune-asr-settings"
+      ],
+      "blocks": [
+        {
+          "id": "l03.t2.1",
+          "type": "p",
+          "text": "ASR rules target behavior, not specific malware. Each rule constrains something legitimate software rarely needs but attackers commonly use: launching scripts that download files, running obfuscated scripts, injecting code into other processes, or stealing credentials from the Local Security Authority Subsystem Service (LSASS). Because they act on behavior, they can stop an attack chain whose individual files are not yet known to be malicious."
+        },
+        {
+          "id": "l03.t2.2",
+          "type": "p",
+          "text": "Microsoft groups the rules into two categories. **Standard protection rules** offer significant benefit with minimal user impact, so Microsoft recommends enabling them in Block mode without extensive testing. **Other ASR rules** also provide important protection but should be tested in Audit mode first."
+        },
+        {
+          "id": "l03.t2.3",
+          "type": "table",
+          "headers": [
+            "Standard protection rule",
+            "Caveat"
+          ],
+          "rows": [
+            [
+              "Block abuse of exploited vulnerable signed drivers",
+              "None listed"
+            ],
+            [
+              "Block credential stealing from the Windows local security authority subsystem",
+              "Redundant if LSA protection is enabled (which Microsoft recommends, with Credential Guard). Does not support Warn mode"
+            ],
+            [
+              "Block persistence through WMI event subscription",
+              "The Configuration Manager client relies heavily on WMI: test in Audit mode first on devices it manages"
+            ]
+          ]
+        },
+        {
+          "id": "l03.t2.4",
+          "type": "p",
+          "text": "Examples of the other rules, each identified by a GUID outside Intune and Configuration Manager:"
+        },
+        {
+          "id": "l03.t2.5",
+          "type": "list",
+          "items": [
+            "Block all Office applications from creating child processes (`d4f940ab-401b-4efc-aadc-ad5f3c50688a`)",
+            "Block Office applications from creating executable content (`3b576869-a4ec-4529-8536-b80a7769e899`)",
+            "Block Office applications from injecting code into other processes (does not support Warn mode)",
+            "Block Win32 API calls from Office macros (`92e97fa1-2edf-4476-bdd6-9dd0b4dddc7b`)",
+            "Block execution of potentially obfuscated scripts (`5beb7efe-fd9a-4556-801d-275e5ffc04cc`)",
+            "Block JavaScript or VBScript from launching downloaded executable content (`d3e037e1-3eb8-44c8-a917-57927947596d`)",
+            "Block process creations originating from PSExec and WMI commands (`d1e49aac-8f56-4280-b9ba-993a6d77406c`)",
+            "Block untrusted and unsigned processes that run from USB (`b2b3f03d-6a65-4f7b-a9c7-1c7ef74a9ba4`)",
+            "Block executable content from email client and webmail",
+            "Block executable files from running unless they meet a prevalence, age, or trusted list criterion",
+            "Use advanced protection against ransomware (`c1db55ab-c21a-4637-bb3f-a12568109d35`)"
+          ]
+        },
+        {
+          "id": "l03.t2.6",
+          "type": "note",
+          "tone": "exam",
+          "text": "You are not expected to memorise GUIDs. You are expected to map a described attack step to the rule that stops it: a macro spawning PowerShell is the Office child-process rule; credential dumping from LSASS is the LSASS rule; remote execution with PsExec is the PSExec and WMI rule."
+        }
+      ]
+    },
+    {
+      "id": "asr-modes",
+      "title": "ASR rule modes and exclusions",
+      "bullets": [
+        "d1.a.6"
+      ],
+      "sources": [
+        "mde-asr-overview",
+        "mde-asr-test",
+        "intune-asr-settings",
+        "mde-asr-reference"
+      ],
+      "blocks": [
+        {
+          "id": "l03.t3.1",
+          "type": "table",
+          "headers": [
+            "Mode",
+            "Effect on the device",
+            "When to use it"
+          ],
+          "rows": [
+            [
+              "Not configured / Disabled",
+              "The rule is off (the Windows default)",
+              "Rule not yet evaluated, or deliberately excluded"
+            ],
+            [
+              "Audit",
+              "Nothing is blocked; events are logged for what would have been blocked",
+              "Testing: find which business activity a rule would affect"
+            ],
+            [
+              "Warn",
+              "Behaves as Block, but the user can select **Unblock** to bypass for 24 hours",
+              "Transition for rules where occasional legitimate use exists"
+            ],
+            [
+              "Block",
+              "The behavior is blocked",
+              "Standard protection rules immediately; other rules after testing"
+            ]
+          ]
+        },
+        {
+          "id": "l03.t3.2",
+          "type": "p",
+          "text": "**Warn mode** has specific conditions. It is supported on Windows 10 version 1809 or later; on older, unsupported versions a rule set to Warn is effectively in Block mode because the bypass is unavailable. It is not available in Microsoft Configuration Manager. Two rules do not support it: the LSASS credential-stealing rule and the Office code-injection rule. Its numeric mode code, used when rules are configured by value, is 6."
+        },
+        {
+          "id": "l03.t3.3",
+          "type": "note",
+          "tone": "warning",
+          "text": "Since Microsoft Defender Antivirus platform version 4.18.26060, **administrator approval is required** for a user to use the Unblock option on a rule in Warn mode. Unblock is a temporary suppression. If an application needs a lasting exception, configure a per-rule exclusion."
+        },
+        {
+          "id": "l03.t3.4",
+          "type": "p",
+          "text": "Rules in Audit mode do not affect users, which is why Microsoft's deployment guidance is to enable all the non-standard rules in Audit at the same time, starting with a first ring of devices, and read the resulting events to see what everyday business activity triggers them. From that you add exclusions for required applications, then move rules to Block and widen to further rings."
+        },
+        {
+          "id": "l03.t3.5",
+          "type": "p",
+          "text": "ASR supports **global** ASR rule exclusions and **per-rule** exclusions. Some rules also honor Microsoft Defender Antivirus exclusions, and ASR rules respect allow indicators. Prefer per-rule exclusions: a global exclusion removes the application from every rule's protection, where a per-rule exclusion removes it from only the rule it conflicts with."
+        },
+        {
+          "id": "l03.t3.6",
+          "type": "p",
+          "text": "ASR rules can be deployed through Intune endpoint security policy, Microsoft Configuration Manager, any MDM solution using the Policy CSP, Group Policy, or PowerShell. The deployment method does not affect reporting, provided the devices are onboarded to Defender for Endpoint."
+        },
+        {
+          "type": "h",
+          "text": "Notifications and alerts per rule",
+          "id": "l03.t3.7x"
+        },
+        {
+          "type": "p",
+          "text": "Not every rule behaves the same when it fires in Block or Warn mode. Microsoft Learn lists two separate attributes per rule: whether it raises an **EDR alert** in Defender for Endpoint, and whether it shows a **user notification** pop-up. For example, **Block process creations originating from PSExec and WMI commands** and **Block all Office applications from creating child processes** show user notifications but raise no EDR alert; **Block Win32 API calls from Office macros** raises an EDR alert but no user notification; **Block credential stealing from LSASS** and **Block rebooting machine in Safe Mode** do neither. If a requirement says users must be notified, check that the chosen rule supports user notifications.",
+          "id": "l03.t3.8x"
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "PSExec and WMI rule: it blocks processes created through PsExec and WMI, which attackers use for remote code execution and spreading. If you use Microsoft Configuration Manager, do not enable this rule through another deployment method, because the Configuration Manager client relies heavily on WMI. It is supported on Windows 10 1803 or later, Windows 11 and supported servers, and is deployed with Intune, MDM CSP or Group Policy (not Configuration Manager).",
+          "id": "l03.t3.9x"
+        },
+        {
+          "type": "note",
+          "tone": "exam",
+          "text": "Mode selection: to observe what a rule would block without interrupting users or prompting them, use **Audit**. To enforce while letting users bypass, use **Warn**. Standard protection rules can go straight to **Block**; the other rules should be tested in Audit first. To check whether an ASR rule breaks a required plugin, Microsoft Defender for Endpoint troubleshooting mode lets you temporarily test with tamper protection and rules relaxed on a device (see the tamper protection and troubleshooting mode topic in the MDE settings lesson).",
+          "id": "l03.t3.10x"
+        }
+      ]
+    },
+    {
+      "id": "asr-monitoring",
+      "title": "Monitoring ASR rules",
+      "bullets": [
+        "d1.a.6"
+      ],
+      "sources": [
+        "mde-asr-monitor",
+        "mde-asr-report",
+        "mde-asr-troubleshoot"
+      ],
+      "blocks": [
+        {
+          "id": "l03.t4.1",
+          "type": "p",
+          "text": "ASR activity is recorded in the `DeviceEvents` advanced hunting table. Every ASR event has an `ActionType` that begins with `Asr`, and the name tells you both the rule and whether it was audited or blocked. The `AdditionalFields` column is JSON that includes the rule ID and an `IsAudit` flag."
+        },
+        {
+          "id": "l03.t4.2",
+          "type": "code",
+          "lang": "kql",
+          "caption": "Count ASR events by rule and outcome over 30 days (from Microsoft Learn)",
+          "code": "DeviceEvents\n| where Timestamp > ago(30d)\n| where ActionType startswith \"Asr\"\n| summarize EventCount=count() by ActionType"
+        },
+        {
+          "id": "l03.t4.3",
+          "type": "p",
+          "text": "Start with this query during the audit phase. A rule with thousands of audited events from a handful of processes is a candidate for a per-rule exclusion. A rule with no audited events can usually move to Block with little risk."
+        },
+        {
+          "id": "l03.t4.4",
+          "type": "code",
+          "lang": "kql",
+          "caption": "Detail for one file's ASR events in the last day (from Microsoft Learn)",
+          "code": "DeviceEvents\n| where Timestamp >= ago(1d)\n| where FileName == 'svchost.exe'\n| where ActionType startswith 'Asr'\n| extend ParsedFields=parse_json(AdditionalFields)\n| distinct ActionType, Audit=tostring(ParsedFields.IsAudit), InitiatingProcessParentFileName, InitiatingProcessFolderPath, InitiatingProcessFileName, InitiatingProcessCommandLine, FolderPath, FileName, ProcessCommandLine, ASRRuleId=tostring(ParsedFields.RuleId)\n| take 1000"
+        },
+        {
+          "id": "l03.t4.5",
+          "type": "p",
+          "text": "`parse_json(AdditionalFields)` turns the JSON text into a dynamic value so that `ParsedFields.IsAudit` and `ParsedFields.RuleId` can be read as properties. `distinct` collapses repeated identical events, and the initiating-process columns show which parent triggered the rule, which is the information you need to write a precise exclusion."
+        },
+        {
+          "id": "l03.t4.6",
+          "type": "p",
+          "text": "The Defender portal also has an attack surface reduction rules report with detections, configuration and exclusion views. On an individual device, an administrator can confirm the active rules and their actions with PowerShell (shown in the hands-on section), or check **Effective settings** on the device page."
+        }
+      ]
+    }
+  ],
+  "implementation": [
+    {
+      "id": "l03.im.1",
+      "type": "h",
+      "text": "Deploy ASR rules in Audit mode with an endpoint security policy"
+    },
+    {
+      "id": "l03.im.2",
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "In the Defender portal open **Endpoint security policies** and select **Create new policy**.",
+        "Select platform **Windows** and the **Attack Surface Reduction Rules** template, then **Create policy**.",
+        "On **Basics**, name the policy, for example `ASR - Audit - Ring 1`.",
+        "On **Configuration settings**, set the three standard protection rules to **Block** and the remaining rules to **Audit mode**. Use the search box to find rules by name.",
+        "On **Assignments**, add the Microsoft Entra device group for your first ring with target type **Include**.",
+        "On **Review + create**, select **Save**. Use **Policy sync** on a test device to apply within about 10 minutes."
+      ]
+    },
+    {
+      "id": "l03.im.3",
+      "type": "h",
+      "text": "Check what a device actually has"
+    },
+    {
+      "id": "l03.im.4",
+      "type": "code",
+      "lang": "powershell",
+      "caption": "List configured ASR rule IDs and their actions on a device (from Microsoft Learn)",
+      "code": "$p = Get-MpPreference;0..([math]::Min($p.AttackSurfaceReductionRules_Ids.Count,$p.AttackSurfaceReductionRules_Actions.Count)-1) | % {[pscustomobject]@{Id=$p.AttackSurfaceReductionRules_Ids[$_];Action=$p.AttackSurfaceReductionRules_Actions[$_]}} | Format-Table -AutoSize"
+    },
+    {
+      "id": "l03.im.5",
+      "type": "p",
+      "text": "`Get-MpPreference` returns the Defender Antivirus configuration. ASR rules are held as two parallel lists, `AttackSurfaceReductionRules_Ids` and `AttackSurfaceReductionRules_Actions`; the command pairs each rule ID with its action so you can read them side by side. Run it in an elevated PowerShell window on the device."
+    },
+    {
+      "id": "l03.im.6",
+      "type": "h",
+      "text": "Set a rule locally for a test"
+    },
+    {
+      "id": "l03.im.7",
+      "type": "code",
+      "lang": "powershell",
+      "caption": "Put one ASR rule into Audit mode on a test device (from Microsoft Learn)",
+      "code": "Add-MpPreference -AttackSurfaceReductionRules_Ids <rule ID> -AttackSurfaceReductionRules_Actions AuditMode"
+    },
+    {
+      "id": "l03.im.8",
+      "type": "p",
+      "text": "`Add-MpPreference` adds the rule to the existing list, where `Set-MpPreference` would replace the whole list. The action values are `Enabled` (Block), `AuditMode`, `Warn` and `Disabled`. Local PowerShell configuration is for testing; managed policy will overwrite conflicting local values."
+    }
+  ],
+  "socExample": [
+    {
+      "id": "l03.soc.1",
+      "type": "p",
+      "text": "After a phishing incident in which a macro-enabled document launched PowerShell, the SOC recommends enabling the rule that blocks Office applications from creating child processes. The desktop team is worried about a finance add-in that might do the same thing legitimately."
+    },
+    {
+      "id": "l03.soc.2",
+      "type": "p",
+      "text": "The analyst checks the current state first: the rule has been in Audit mode for a month through an existing policy. Running the 30-day summary query shows several hundred `AsrOfficeChildProcessAudited` events. A second query, filtered to that action type and projecting the initiating process and command line, shows that all but four events come from one signed add-in executable in a fixed folder. The four others are the phishing incident."
+    },
+    {
+      "id": "l03.soc.3",
+      "type": "p",
+      "text": "The team adds a per-rule exclusion for the add-in's path, moves the rule to Block for the pilot ring, and watches for `AsrOfficeChildProcessBlocked` events for a week before widening the assignment. The evidence from audit data turned an argument about risk into a list of one exclusion."
+    }
+  ],
+  "diagram": {
+    "title": "ASR rule deployment cycle",
+    "origin": "original",
+    "caption": "The plan, test, enable and maintain phases described in Microsoft's ASR deployment guide.",
+    "steps": [
+      {
+        "label": "Plan",
+        "detail": "Confirm infrastructure requirements, choose business units and champions, and define rings of devices."
+      },
+      {
+        "label": "Enable standard protection rules",
+        "detail": "Set the three standard protection rules to **Block**; they typically need no testing."
+      },
+      {
+        "label": "Test other rules in Audit",
+        "detail": "Enable the remaining rules in **Audit** for ring 1 and review `DeviceEvents` where `ActionType startswith \"Asr\"`."
+      },
+      {
+        "label": "Add exclusions",
+        "detail": "Create per-rule exclusions for required applications identified from audit events."
+      },
+      {
+        "label": "Move to Block or Warn and expand",
+        "detail": "Switch tested rules to **Block** (or **Warn**), then extend the policy to the next ring."
+      },
+      {
+        "label": "Maintain",
+        "detail": "Monitor blocked events, handle false positives, and review exclusions regularly."
+      }
+    ],
+    "sources": [
+      "mde-asr-deployment",
+      "mde-asr-test"
+    ]
+  },
+  "mistakes": [
+    {
+      "id": "l03.mk.1",
+      "problem": "A policy assigned to a user group never reaches servers that are onboarded but not Intune-enrolled.",
+      "cause": "Devices managed through security settings management support device-object assignment only.",
+      "fix": "Assign the policy to a Microsoft Entra device group that contains the servers."
+    },
+    {
+      "id": "l03.mk.2",
+      "problem": "All ASR rules were set to Block on day one and several applications broke.",
+      "cause": "Only the standard protection rules are recommended for Block without testing.",
+      "fix": "Move the non-standard rules to Audit, review events, add per-rule exclusions, then re-enable Block in rings."
+    },
+    {
+      "id": "l03.mk.3",
+      "problem": "Users on older Windows builds cannot bypass a rule that is set to Warn.",
+      "cause": "Warn mode needs Windows 10 version 1809 or later; on unsupported versions it behaves as Block.",
+      "fix": "Use Audit for those devices or update them; do not rely on Warn there."
+    },
+    {
+      "id": "l03.mk.4",
+      "problem": "A new policy has not applied an hour after creation.",
+      "cause": "Security settings management devices check in every 90 minutes.",
+      "fix": "Use **Policy sync** from the device page's More actions menu, then confirm under Effective settings."
+    },
+    {
+      "id": "l03.mk.5",
+      "problem": "A global ASR exclusion was added for a developer tool, and later the tool was used in an attack with no ASR block.",
+      "cause": "A global exclusion removes the path from every ASR rule.",
+      "fix": "Replace it with a per-rule exclusion for the single rule the tool conflicts with."
+    },
+    {
+      "id": "l03.mk.6",
+      "problem": "The WMI persistence rule broke software distribution.",
+      "cause": "The Configuration Manager client relies heavily on WMI.",
+      "fix": "Test that rule in Audit mode on Configuration Manager-managed devices before blocking."
+    }
+  ],
+  "examConsiderations": [
+    "Know that endpoint security policies can be created in the Defender portal once security settings management is enabled, and that non-enrolled devices need device-group assignment.",
+    "Be able to name the four ASR modes and what each does to the user and to logging.",
+    "Know the three standard protection rules and the recommendation to block them without extended testing, plus the caveats for the LSASS and WMI rules.",
+    "Recognise Warn mode limits: Windows 10 1809 or later, not in Configuration Manager, not for the LSASS or Office injection rules, and a 24-hour bypass.",
+    "Know where ASR events are hunted: `DeviceEvents`, `ActionType startswith \"Asr\"`, details in `AdditionalFields`.",
+    "Prefer per-rule exclusions over global exclusions in any 'least reduction in protection' scenario."
+  ],
+  "scenarios": [
+    {
+      "id": "l03.sc.1",
+      "title": "Rolling out to servers",
+      "situation": "Your organization has 300 Windows servers onboarded to Defender for Endpoint that are not enrolled in Intune. You created an ASR policy in the Defender portal and assigned it to the 'Server Admins' user group. A week later no server shows the policy.",
+      "question": "What is wrong and how do you fix it?",
+      "answer": "Devices managed through Defender for Endpoint security settings management accept assignments to device objects only; user targeting is not supported. Create or use a Microsoft Entra device group containing the servers, assign the policy to it, and use **Policy sync** on a test server. Then confirm the rules under **Effective settings** on the device page.",
+      "bullets": [
+        "d1.a.6"
+      ]
+    },
+    {
+      "id": "l03.sc.2",
+      "title": "Choosing a mode for a noisy rule",
+      "situation": "The rule that blocks execution of potentially obfuscated scripts produced 40 audited events in two weeks, all from one internally developed deployment script that the infrastructure team runs monthly. Leadership wants the rule enforcing as soon as possible.",
+      "question": "Which configuration gives enforcement with the least loss of protection?",
+      "answer": "Add a **per-rule exclusion** for the deployment script's path on that one rule, then set the rule to **Block**. A global exclusion would exempt the script from every ASR rule, and Warn mode would let any user bypass the block. Keep watching `DeviceEvents` for blocked events after the change.",
+      "bullets": [
+        "d1.a.6"
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "l03.fc.1",
+      "front": "What lets Intune policies reach devices that are onboarded to Defender for Endpoint but not enrolled in Intune?",
+      "back": "Defender for Endpoint security settings management.",
+      "bullet": "d1.a.6"
+    },
+    {
+      "id": "l03.fc.2",
+      "front": "How often do security settings management devices check in for policy, and how do you force it?",
+      "back": "Every 90 minutes. Use **Policy sync** under More actions on the device page.",
+      "bullet": "d1.a.6"
+    },
+    {
+      "id": "l03.fc.3",
+      "front": "Name the three standard protection ASR rules.",
+      "back": "Block abuse of exploited vulnerable signed drivers; Block credential stealing from LSASS; Block persistence through WMI event subscription.",
+      "bullet": "d1.a.6"
+    },
+    {
+      "id": "l03.fc.4",
+      "front": "What does Audit mode do?",
+      "back": "Blocks nothing and logs events for what would have been blocked. It does not affect users.",
+      "bullet": "d1.a.6"
+    },
+    {
+      "id": "l03.fc.5",
+      "front": "How long does a Warn mode bypass last?",
+      "back": "24 hours, after which the user must bypass again. Administrator approval is now required to use Unblock.",
+      "bullet": "d1.a.6"
+    },
+    {
+      "id": "l03.fc.6",
+      "front": "Which two ASR rules do not support Warn mode?",
+      "back": "Block credential stealing from LSASS, and Block Office applications from injecting code into other processes.",
+      "bullet": "d1.a.6"
+    },
+    {
+      "id": "l03.fc.7",
+      "front": "Where do you hunt for ASR events?",
+      "back": "`DeviceEvents` where `ActionType startswith \"Asr\"`; rule ID and `IsAudit` are in `AdditionalFields`.",
+      "bullet": "d1.a.6"
+    },
+    {
+      "id": "l03.fc.8",
+      "front": "Global versus per-rule ASR exclusion: which is safer?",
+      "back": "Per-rule. A global exclusion exempts the path from every ASR rule.",
+      "bullet": "d1.a.6"
+    }
+  ],
+  "knowledgeCheck": [
+    {
+      "id": "l03.q1",
+      "kind": "single",
+      "bullet": "d1.a.6",
+      "stem": "You are starting an ASR deployment. Which approach follows Microsoft's recommendation?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Enable every rule in Block mode and remove rules that cause problems",
+          "why": "Non-standard rules should be tested in Audit mode before Block or Warn."
+        },
+        {
+          "id": "b",
+          "text": "Enable the standard protection rules in Block mode and the other rules in Audit mode, then review events",
+          "why": "Standard protection rules can typically be blocked without testing; other rules are tested in Audit first."
+        },
+        {
+          "id": "c",
+          "text": "Enable every rule in Warn mode so users decide what to allow",
+          "why": "Warn is not supported by every rule and is not the recommended starting point."
+        },
+        {
+          "id": "d",
+          "text": "Leave all rules not configured until an incident shows which are needed",
+          "why": "This gives no protection and no audit data to plan with."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "Microsoft recommends Block mode for the standard protection rules, and initial testing in Audit mode for other ASR rules before activating them in Block or Warn mode.",
+      "refs": [
+        "mde-asr-overview",
+        "mde-asr-deployment"
+      ]
+    },
+    {
+      "id": "l03.q2",
+      "kind": "single",
+      "bullet": "d1.a.6",
+      "stem": "Which query lists ASR rule activity for the last 30 days, grouped so that you can see audited and blocked counts per rule?",
+      "exhibit": {
+        "lang": "kql",
+        "code": "// A\nDeviceEvents\n| where Timestamp > ago(30d)\n| where ActionType startswith \"Asr\"\n| summarize EventCount=count() by ActionType\n\n// B\nDeviceProcessEvents\n| where Timestamp > ago(30d)\n| where FileName startswith \"Asr\"\n| summarize count() by FileName\n\n// C\nAlertInfo\n| where Timestamp > ago(30d)\n| where Category == \"Asr\"\n| count"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "Query A",
+          "why": "ASR events are in `DeviceEvents` with an `ActionType` beginning `Asr`; the action type name carries the rule and whether it was audited or blocked."
+        },
+        {
+          "id": "b",
+          "text": "Query B",
+          "why": "`DeviceProcessEvents` records process creation, and ASR is not identified by file name."
+        },
+        {
+          "id": "c",
+          "text": "Query C",
+          "why": "`AlertInfo` holds alerts, not ASR rule events, and this returns only a single count."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "Microsoft Learn's monitoring guidance queries `DeviceEvents` for `ActionType startswith \"Asr\"` and summarizes by `ActionType`.",
+      "refs": [
+        "mde-asr-monitor"
+      ],
+      "formats": [
+        "kql"
+      ]
+    },
+    {
+      "id": "l03.q3",
+      "kind": "multi",
+      "bullet": "d1.a.6",
+      "stem": "Which two statements about Warn mode for ASR rules are correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A user's bypass lasts 24 hours",
+          "why": "After 24 hours the user needs to bypass the block again."
+        },
+        {
+          "id": "b",
+          "text": "It is not available for the rule that blocks credential stealing from LSASS",
+          "why": "That rule and the Office code-injection rule do not support Warn mode."
+        },
+        {
+          "id": "c",
+          "text": "It can be configured through Microsoft Configuration Manager",
+          "why": "Warn mode is not available in Configuration Manager."
+        },
+        {
+          "id": "d",
+          "text": "On unsupported Windows versions it behaves as Audit mode",
+          "why": "On unsupported versions a Warn rule is effectively in Block mode, because the bypass is unavailable."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "explanation": "In Warn mode the rule acts as Block but users can unblock for 24 hours. It is supported on Windows 10 version 1809 or later, is not available in Configuration Manager, and is not supported by the LSASS and Office code-injection rules.",
+      "refs": [
+        "mde-asr-overview"
+      ]
+    },
+    {
+      "id": "l03.q4",
+      "kind": "order",
+      "bullet": "d1.a.6",
+      "stem": "Put the steps for creating an endpoint security policy in the Defender portal in order.",
+      "items": [
+        {
+          "id": "s1",
+          "text": "Select **Create new policy** on the Endpoint security policies page"
+        },
+        {
+          "id": "s2",
+          "text": "Select the platform, then the template"
+        },
+        {
+          "id": "s3",
+          "text": "Enter the name and description on **Basics**"
+        },
+        {
+          "id": "s4",
+          "text": "Choose values on **Configuration settings**"
+        },
+        {
+          "id": "s5",
+          "text": "Add groups on **Assignments**"
+        },
+        {
+          "id": "s6",
+          "text": "Review and select **Save**"
+        }
+      ],
+      "correctOrder": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "explanation": "The wizard starts with platform and template selection, then Basics, Configuration settings, Assignments, and Review + create.",
+      "refs": [
+        "mde-security-policies"
+      ]
+    },
+    {
+      "id": "l03.q5",
+      "kind": "single",
+      "bullet": "d1.a.6",
+      "stem": "An incident shows that a Word macro started `powershell.exe`, which downloaded a payload. Which ASR rule, in Block mode, would have stopped the first step?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Block all Office applications from creating child processes",
+          "why": "Word starting PowerShell is an Office application creating a child process."
+        },
+        {
+          "id": "b",
+          "text": "Block untrusted and unsigned processes that run from USB",
+          "why": "Nothing in the scenario involves removable media."
+        },
+        {
+          "id": "c",
+          "text": "Block abuse of exploited vulnerable signed drivers",
+          "why": "This concerns vulnerable drivers, not Office child processes."
+        },
+        {
+          "id": "d",
+          "text": "Block persistence through WMI event subscription",
+          "why": "This addresses a persistence technique, not the initial process launch."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "The rule that blocks Office applications from creating child processes prevents Word, Excel and other Office apps from launching processes such as PowerShell.",
+      "refs": [
+        "mde-asr-overview",
+        "intune-asr-settings"
+      ],
+      "formats": [
+        "scenario"
+      ]
+    },
+    {
+      "id": "l03.q6",
+      "kind": "single",
+      "bullet": "d1.a.6",
+      "stem": "You assigned an endpoint security policy 20 minutes ago to a device group of servers managed through security settings management. A server has not received it. What is the fastest supported way to apply it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Offboard and re-onboard the server",
+          "why": "Unnecessary and disruptive; policy delivery does not require re-onboarding."
+        },
+        {
+          "id": "b",
+          "text": "On the device page, select More actions, then Policy sync",
+          "why": "Policy sync requests an on-demand check-in; the policy should apply in about 10 minutes."
+        },
+        {
+          "id": "c",
+          "text": "Reassign the policy to a user group",
+          "why": "User targeting is not supported for these devices."
+        },
+        {
+          "id": "d",
+          "text": "Run a full antivirus scan",
+          "why": "A scan does not trigger a policy check-in."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "Devices managed through security settings management check in every 90 minutes. **Policy sync** on the device page requests an on-demand sync.",
+      "refs": [
+        "mde-security-policies"
+      ],
+      "formats": [
+        "scenario"
+      ]
+    }
+  ],
+  "summary": [
+    "Endpoint security policies can be created in the Defender portal once the Intune connection and security settings management are enabled, and can reach both Intune-enrolled and non-enrolled onboarded devices.",
+    "Non-enrolled devices accept assignment to Microsoft Entra device groups only, check in every 90 minutes, and can be synced on demand.",
+    "ASR rules block risky behaviors; three standard protection rules are recommended for Block without extended testing, and the rest are tested in Audit first.",
+    "Modes are Not configured or Disabled, Audit, Warn and Block. Warn allows a 24-hour bypass and has version, tooling and per-rule limits.",
+    "Per-rule exclusions are preferred to global exclusions.",
+    "ASR events are in `DeviceEvents` with an `ActionType` that starts with `Asr`; `AdditionalFields` holds the rule ID and audit flag."
+  ],
+  "references": [
+    "mde-security-policies",
+    "mde-asr-overview",
+    "mde-asr-deployment",
+    "mde-asr-test",
+    "mde-asr-faq",
+    "mde-asr-monitor",
+    "mde-asr-report",
+    "mde-asr-troubleshoot",
+    "intune-asr-settings"
+  ],
+  "labs": []
+}

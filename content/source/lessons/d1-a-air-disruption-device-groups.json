@@ -1,0 +1,835 @@
+{
+  "id": "d1-a-air-disruption-device-groups",
+  "groupId": "d1.a",
+  "title": "Automated investigation and response, attack disruption and device groups",
+  "bullets": [
+    "d1.a.7",
+    "d1.a.8",
+    "d1.a.9"
+  ],
+  "verifiedOn": "2026-12-10",
+  "minutes": 50,
+  "overview": [
+    {
+      "id": "l04.ov.1",
+      "type": "p",
+      "text": "Human-operated attacks move faster than a queue of analysts can. Microsoft Defender XDR answers this with two layers of automation. **Automated investigation and response (AIR)** examines the evidence behind an alert, reaches a verdict on each item, and remediates what is malicious. **Automatic attack disruption** goes further during an in-progress, high-confidence attack: it contains the compromised user or device so the attacker cannot move on, while the SOC investigates."
+    },
+    {
+      "id": "l04.ov.2",
+      "type": "p",
+      "text": "Both are governed by the same control: the **device group** and its **automation (remediation) level**. A device group also decides which analysts can see a device and its alerts. So this one object ties together three SC-200 objectives: managing AIR, configuring attack disruption, and managing device groups, permissions and automation levels."
+    }
+  ],
+  "objectives": [
+    "Explain how an automated investigation reaches verdicts and what each automation level does with them.",
+    "Review, approve, reject and undo remediation actions in the Action center.",
+    "State the prerequisites for automatic attack disruption and configure exclusions for users, device groups and IP addresses.",
+    "Create a device group with a matching rule, remediation level and user access, and predict which group a device lands in.",
+    "Describe how device groups scope role-based access to devices and alerts."
+  ],
+  "prerequisites": [
+    "Microsoft Defender for Endpoint Plan 2 (device groups can also be created with Plan 1).",
+    "Security Administrator, or equivalent Defender permissions, to change device groups and automated response settings.",
+    "Microsoft Entra user groups that have been assigned Defender for Endpoint RBAC roles, if you will restrict access to device groups.",
+    "For identity disruption: Microsoft Defender for Identity sensors on domain controllers, with auditing and action accounts configured."
+  ],
+  "topics": [
+    {
+      "id": "air",
+      "title": "How automated investigation and response works",
+      "bullets": [
+        "d1.a.7"
+      ],
+      "sources": [
+        "mde-automation-levels",
+        "mde-manage-air",
+        "mde-configure-air",
+        "xdr-configure-air",
+        "xdr-remediation-actions",
+        "mdo-air-review"
+      ],
+      "blocks": [
+        {
+          "id": "l04.t1.1",
+          "type": "p",
+          "text": "When an alert triggers an automated investigation, the investigation examines each piece of evidence (files, processes, services, registry keys and so on) and gives it one of three verdicts: **Malicious**, **Suspicious**, or **No threats found**. What happens next depends on the verdict and on the automation level of the device group the device belongs to."
+        },
+        {
+          "id": "l04.t1.2",
+          "type": "table",
+          "headers": [
+            "Automation level",
+            "Malicious verdict",
+            "Suspicious verdict"
+          ],
+          "rows": [
+            [
+              "Full - remediate threats automatically (recommended)",
+              "Remediated automatically",
+              "No automatic remediation"
+            ],
+            [
+              "Semi - require approval for core folders",
+              "Automatic, unless the file is in an operating system directory such as Windows or Program Files, where approval is required",
+              "Pending approval"
+            ],
+            [
+              "Semi - require approval for non-temp folders",
+              "Automatic only for files in temporary folders such as temp or downloads; everything else pending approval",
+              "Pending approval"
+            ],
+            [
+              "Semi - require approval for all folders",
+              "Pending approval",
+              "Pending approval"
+            ],
+            [
+              "No automated response (not recommended)",
+              "No investigation runs",
+              "No investigation runs"
+            ]
+          ]
+        },
+        {
+          "id": "l04.t1.3",
+          "type": "p",
+          "text": "With **No automated response**, automated investigations do not occur at all: no verdicts, no pending actions, and nothing logged in the Action center for those devices. Microsoft recommends full automation, and reports that customers using it had 40% more high-confidence malware samples removed than customers on lower levels. Full automation is the default for Defender for Endpoint tenants created on or after August 16, 2020 that have no device groups defined; older tenants default to semi-automation requiring approval for all folders."
+        },
+        {
+          "id": "l04.t1.4",
+          "type": "p",
+          "text": "Whether automatic or approved, an investigation can result in these remediation actions: quarantine a file, remove a registry key, kill a process, stop a service, disable a driver, and remove a scheduled task."
+        },
+        {
+          "id": "l04.t1.5",
+          "type": "h",
+          "text": "The Action center"
+        },
+        {
+          "id": "l04.t1.6",
+          "type": "p",
+          "text": "Every remediation action, pending or completed, is tracked in the **Action center** in the Defender portal. The **Pending** tab lists actions waiting for approval; you approve or reject each one. Pending actions **time out after seven days**, and a timed-out action is treated as rejected. The **History** tab lists completed actions, and where necessary an action can be undone from there, for example to release a quarantined file."
+        },
+        {
+          "id": "l04.t1.7",
+          "type": "note",
+          "tone": "warning",
+          "text": "Microsoft Learn states that as of September 1, 2026, AIR no longer runs as a separate investigation experience and cannot be triggered manually in Microsoft Defender. Its detection and response capabilities run automatically as part of Defender's default antivirus protection stack; for an on-demand check, run a full antivirus scan. Automation levels on device groups still decide whether remediation is automatic or needs approval."
+        },
+        {
+          "type": "h",
+          "text": "Which actions wait for approval?",
+          "id": "l04.t1.8x"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Verdict",
+            "Affected entity",
+            "Outcome"
+          ],
+          "rows": [
+            [
+              "Malicious",
+              "Devices",
+              "Remediated automatically if the device group is Full - remediate threats automatically"
+            ],
+            [
+              "Compromised",
+              "Users",
+              "Remediated automatically"
+            ],
+            [
+              "Malicious",
+              "Email content (URLs, attachments)",
+              "Recommended actions pending approval"
+            ],
+            [
+              "Suspicious",
+              "Devices or email content",
+              "Recommended actions pending approval"
+            ],
+            [
+              "No threats found",
+              "Devices or email content",
+              "No action needed"
+            ]
+          ],
+          "id": "l04.t1.9x"
+        },
+        {
+          "type": "p",
+          "text": "In Defender for Office 365 Plan 2, actions such as soft deleting email messages or turning off external mail forwarding are not taken automatically by default; a SecOps member approves them in the Action center (**Pending** tab), and pending email actions time out after one week. Admins can opt specific actions into automatic remediation, and AIR automatically approves its remediation of malicious URL and file similarity clusters. Device remediation timeouts follow the device rule above (seven days).",
+          "id": "l04.t1.10x"
+        }
+      ]
+    },
+    {
+      "id": "attack-disruption",
+      "title": "Configuring automatic attack disruption",
+      "bullets": [
+        "d1.a.8"
+      ],
+      "sources": [
+        "xdr-attack-disruption",
+        "xdr-configure-disruption",
+        "xdr-disruption-exclusions"
+      ],
+      "blocks": [
+        {
+          "id": "l04.t2.1",
+          "type": "p",
+          "text": "Automatic attack disruption uses high-fidelity signals correlated across email, identity, applications, devices, networks and files to recognise an in-progress attack at incident level, and then contains the compromised assets. For containment actions Defender maintains a confidence level of 99% or higher, validates detectors in audit mode before release, and lets your security team undo every automatic action."
+        },
+        {
+          "id": "l04.t2.2",
+          "type": "p",
+          "text": "With Defender for Endpoint deployed, attack disruption can **contain devices** (including unmanaged ones) and **contain users**, and can automatically **isolate a compromised workstation** from the network (device isolation is in preview and applies only to onboarded end-user workstations; it is undone automatically after a defined time window or released earlier by an operator). With Defender for Identity it can disable a compromised on-premises Active Directory account."
+        },
+        {
+          "id": "l04.t2.3",
+          "type": "h",
+          "text": "Prerequisites"
+        },
+        {
+          "id": "l04.t2.4",
+          "type": "list",
+          "items": [
+            "**Sense client version**: the Contain User action needs Defender for Endpoint sensor (Sense Agent) version 10.8470 or later.",
+            "**Device group automation**: review the **Remediation level** column under **Settings > Endpoints > Device groups**. Full is recommended. A semi-automation level still allows attack disruption to trigger without manual approval. Setting a group to **No automated response** excludes it from automated containment.",
+            "**Defender for Identity**: required audit events configured on domain controllers where the sensor runs, a sensor on the domain controller where the account is to be disabled, and an action account with the needed permissions (by default the sensor impersonates the domain controller's LocalSystem account).",
+            "**Roles**: configuring attack disruption needs a suitable Microsoft Entra role such as Security Administrator or Security Operator."
+          ]
+        },
+        {
+          "id": "l04.t2.5",
+          "type": "note",
+          "tone": "info",
+          "text": "Attack disruption can act on a device regardless of Microsoft Defender Antivirus operating state: Active, Passive, or EDR block mode."
+        },
+        {
+          "id": "l04.t2.6",
+          "type": "h",
+          "text": "Exclusions"
+        },
+        {
+          "id": "l04.t2.7",
+          "type": "p",
+          "text": "Exclusions are set under **Settings > Microsoft Defender XDR**, in the **Automated responses** section. Use them sparingly, for assets where automatic containment would cause more harm than the attack."
+        },
+        {
+          "id": "l04.t2.8",
+          "type": "table",
+          "headers": [
+            "Exclusion",
+            "Where",
+            "Use for"
+          ],
+          "rows": [
+            [
+              "User accounts",
+              "Automated response > **Identities** > **Add user exclusion**",
+              "Service accounts, emergency admin accounts, identities behind critical business processes"
+            ],
+            [
+              "Device groups",
+              "Automated responses > **Devices** > **Device groups** tab: set the group's automation level",
+              "Critical infrastructure, legacy systems, mission-critical applications"
+            ],
+            [
+              "IP addresses",
+              "Automated responses > **Devices** > **Exclude IP** (address, range or subnet)",
+              "Critical infrastructure ranges or external services you depend on"
+            ],
+            [
+              "Policy application (preview)",
+              "**Policy application** tab, by dynamic tag",
+              "Switching off one specific control, such as Isolate device, for tagged devices"
+            ]
+          ]
+        },
+        {
+          "id": "l04.t2.9",
+          "type": "note",
+          "tone": "warning",
+          "text": "Excluding a device group from automated responses also affects automated investigation and response actions for that group. It is one automation level, not two."
+        },
+        {
+          "id": "l04.t2.10",
+          "type": "p",
+          "text": "When an excluded device is identified as compromised, the excluded action is not performed and appears in the Action center with a **Skipped** status. Microsoft suggests temporarily excluding the Isolate device action during a breach and attack simulation exercise so that the simulation can proceed."
+        }
+      ]
+    },
+    {
+      "id": "device-groups",
+      "title": "Device groups, permissions and automation levels",
+      "bullets": [
+        "d1.a.9"
+      ],
+      "sources": [
+        "mde-device-groups",
+        "mde-devices-overview"
+      ],
+      "blocks": [
+        {
+          "id": "l04.t3.1",
+          "type": "p",
+          "text": "A device group is a set of devices selected by a matching rule. You use device groups to limit access to alerts and data to specific Microsoft Entra user groups, to give different sets of devices different auto-remediation settings, and to filter the device list during an investigation. A tenant can hold up to **2,000** device groups."
+        },
+        {
+          "id": "l04.t3.2",
+          "type": "p",
+          "text": "Create one under **Settings > Endpoints > Permissions > Device groups > Add device group**. The wizard has these pages:"
+        },
+        {
+          "id": "l04.t3.3",
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "**General**: the name, the **Remediation level** (No automated response, three Semi levels, or Full remediation), and a description.",
+            "**Devices**: the matching rule, built from conditions on device name, domain, tags and OS platform. A device must match **all** the specified conditions. Within one condition type you can add up to 10 values, which are combined with OR.",
+            "**Preview devices**: shows up to 10 devices that match the rule.",
+            "**User access**: the Microsoft Entra user groups that may access the device group. Only user groups already assigned to RBAC roles can be granted access."
+          ]
+        },
+        {
+          "id": "l04.t3.4",
+          "type": "h",
+          "text": "Rank decides membership"
+        },
+        {
+          "id": "l04.t3.5",
+          "type": "p",
+          "text": "A device belongs to exactly one device group. If it matches several, it is added only to the **highest ranked** group; rank 1 is the highest. You promote or demote groups after creating them. Devices that match no group go to the built-in **Ungrouped devices (default)** group, which cannot be re-ranked or deleted, though you can change its remediation level and the user groups that can access it."
+        },
+        {
+          "id": "l04.t3.6",
+          "type": "h",
+          "text": "Access"
+        },
+        {
+          "id": "l04.t3.7",
+          "type": "p",
+          "text": "By default a device group is accessible to **all** users with portal access. It becomes restricted only when you assign Microsoft Entra user groups to it. Once assigned, a user sees the devices, alerts and related data for the groups their role covers, and can only manage notification rules and take actions within that scope."
+        },
+        {
+          "id": "l04.t3.8",
+          "type": "p",
+          "text": "Device groups are different from device tags. A **tag** is a label, manual or dynamic, that captures business context; all users can see tagged devices and tags alone do not control access. A **device group** often uses tags in its matching rule and adds access control and an automation level on top."
+        },
+        {
+          "id": "l04.t3.9",
+          "type": "note",
+          "tone": "warning",
+          "text": "Deleting a device group can affect email notification rules. The group is removed from any rule it was configured in, and if it was the only group in a rule, the rule is deleted with it. Group changes can take several minutes to apply and in some environments several hours to fully propagate."
+        },
+        {
+          "type": "p",
+          "text": "When you create a device group, the wizard asks for a name and remediation level (No automated response, Semi for all folders, Semi for non-temporary folders, Semi for system folders, or Full), then a matching rule on device name, domain, tags and OS platform (devices must match all conditions), an optional preview of up to 10 matching devices, and the user groups that can access it. To pilot automatic remediation on a subset of devices, create a device group for just those devices (for example matched by tag) with Full remediation; an Intune endpoint security policy, playbook or automation rule is not the mechanism for setting the automation level.",
+          "id": "l04.t3.10x"
+        }
+      ]
+    }
+  ],
+  "implementation": [
+    {
+      "id": "l04.im.1",
+      "type": "h",
+      "text": "Create a device group for servers with semi-automation"
+    },
+    {
+      "id": "l04.im.2",
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Confirm the Microsoft Entra user group for the server team is assigned to a Defender for Endpoint RBAC role.",
+        "Go to **Settings > Endpoints > Permissions > Device groups** and select **Add device group**.",
+        "On **General**, name the group `Servers - Tier 1`, set **Remediation level** to **Semi - Approval required for system folders**, and add a description.",
+        "On **Devices**, add a condition on the tag the servers carry (or on OS platform), then **Next**.",
+        "On **Preview devices**, select **Show preview** and check that the listed devices are the ones you expect.",
+        "On **User access**, select the server team's user group, then **Submit**.",
+        "Back in the list, promote the group above any broader group that would also match these servers, so that it wins on rank."
+      ]
+    },
+    {
+      "id": "l04.im.3",
+      "type": "h",
+      "text": "Review and act on remediation actions"
+    },
+    {
+      "id": "l04.im.4",
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Open the **Action center** in the Defender portal.",
+        "On the **Pending** tab, open an action to see the entity, the investigation it came from and the reason. Select **Approve** or **Reject**. Remember that pending actions expire after seven days.",
+        "On the **History** tab, filter to the device or time period you care about. To reverse an action, select it and choose **Undo**."
+      ]
+    },
+    {
+      "id": "l04.im.5",
+      "type": "h",
+      "text": "Check the sensor version needed for Contain User"
+    },
+    {
+      "id": "l04.im.6",
+      "type": "code",
+      "lang": "powershell",
+      "caption": "Read the Defender for Endpoint sensor version from the registry (from Microsoft Learn)",
+      "code": "Get-ItemProperty -Path 'Registry::HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows Advanced Threat Protection\\Status' -Name \"MsSenseDllVersion\""
+    },
+    {
+      "id": "l04.im.7",
+      "type": "p",
+      "text": "`Get-ItemProperty` reads a registry value. `MsSenseDllVersion` under the Defender for Endpoint `Status` key holds the installed sensor version; it must be 10.8470 or later for the Contain User action."
+    },
+    {
+      "id": "l04.im.8",
+      "type": "h",
+      "text": "Exclude an emergency account from attack disruption"
+    },
+    {
+      "id": "l04.im.9",
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Go to **Settings > Microsoft Defender XDR**, and under **Automated response** select **Identities**.",
+        "Select **Add user exclusion**, enter the account name in **Select users**, select it, and choose **Exclude users**.",
+        "Record the exclusion and its owner; review the list regularly, because every excluded account is one an attacker can use without being contained."
+      ]
+    }
+  ],
+  "socExample": [
+    {
+      "id": "l04.soc.1",
+      "type": "p",
+      "text": "At 02:10 a hospital's Defender XDR incident is tagged as attack disruption. A compromised helpdesk account was being used for hands-on-keyboard activity from an unmanaged device, and Defender contained the user and the device within minutes. Ransomware deployment did not start."
+    },
+    {
+      "id": "l04.soc.2",
+      "type": "p",
+      "text": "The on-call analyst opens the incident and the Action center **History** tab to see exactly what was done automatically. They notice one action with status **Skipped**: an imaging workstation in the radiology device group was involved, but that group is excluded from device isolation by a policy application because isolation would interrupt patient scans. The analyst therefore treats that workstation as still exposed and has the on-site team restrict it manually."
+    },
+    {
+      "id": "l04.soc.3",
+      "type": "p",
+      "text": "In the morning review, the team finds that the radiology group's automation level had also been set to **No automated response**, so no automated investigation ran on those machines either. They move the group to a semi-automation level, which restores investigations and approval-based remediation, and keep only the narrow Isolate device exclusion. The contained helpdesk account stays contained until its credentials are reset, after which the analyst undoes the containment action."
+    }
+  ],
+  "diagram": {
+    "title": "From alert to remediation under a device group's automation level",
+    "origin": "original",
+    "caption": "How the device group a device belongs to determines what automation does.",
+    "steps": [
+      {
+        "label": "Device is matched to one device group",
+        "detail": "The highest ranked matching group wins; unmatched devices fall into Ungrouped devices (default)."
+      },
+      {
+        "label": "An alert triggers an automated investigation",
+        "detail": "Skipped entirely if the group's level is **No automated response**."
+      },
+      {
+        "label": "Each piece of evidence gets a verdict",
+        "detail": "Malicious, Suspicious, or No threats found."
+      },
+      {
+        "label": "The automation level is applied",
+        "detail": "Full remediates malicious items automatically; Semi levels send some or all actions to **Pending** for approval."
+      },
+      {
+        "label": "Actions are recorded in the Action center",
+        "detail": "Pending actions expire after seven days. Completed actions appear in **History** and can be undone."
+      },
+      {
+        "label": "Attack disruption acts on high-confidence in-progress attacks",
+        "detail": "Contains users and devices unless an exclusion applies, in which case the action shows as **Skipped**."
+      }
+    ],
+    "sources": [
+      "mde-manage-air",
+      "mde-device-groups",
+      "xdr-disruption-exclusions"
+    ]
+  },
+  "mistakes": [
+    {
+      "id": "l04.mk.1",
+      "problem": "No automated investigations ever appear for a set of devices.",
+      "cause": "Their device group is set to **No automated response**.",
+      "fix": "Change the group's remediation level to Full or a Semi level."
+    },
+    {
+      "id": "l04.mk.2",
+      "problem": "A device has the wrong automation level and the wrong analysts can see it.",
+      "cause": "It matches two device groups and the broader one is ranked higher.",
+      "fix": "Promote the more specific group above the broader one."
+    },
+    {
+      "id": "l04.mk.3",
+      "problem": "A restricted device group is visible to every analyst.",
+      "cause": "No Microsoft Entra user group was assigned, so the group is accessible to all users with portal access.",
+      "fix": "Assign the intended user group on the User access page; the user group must already have an RBAC role."
+    },
+    {
+      "id": "l04.mk.4",
+      "problem": "Remediation actions were never applied although an investigation found malware.",
+      "cause": "The actions sat on the Pending tab for more than seven days and timed out, which counts as rejection.",
+      "fix": "Monitor the Pending tab, set an Actions notification rule, or move the group to Full automation."
+    },
+    {
+      "id": "l04.mk.5",
+      "problem": "Attack disruption did not disable a compromised on-premises account.",
+      "cause": "No Defender for Identity sensor on the relevant domain controller, missing auditing, or an action account without permissions.",
+      "fix": "Deploy the sensor, configure the required audit events, and validate the action account."
+    },
+    {
+      "id": "l04.mk.6",
+      "problem": "An email notification rule vanished.",
+      "cause": "Its only device group was deleted.",
+      "fix": "Recreate the rule. Before deleting a device group, check which notification rules reference it."
+    }
+  ],
+  "examConsiderations": [
+    "Match each automation level to its behavior for Malicious and Suspicious verdicts, especially the two folder-based Semi levels.",
+    "Remember that Full automation is the recommendation and that No automated response switches investigations off.",
+    "Know the Action center tabs, the seven-day expiry of pending actions, and that completed actions can be undone.",
+    "For attack disruption, recall the prerequisites by product and that Semi levels still allow disruption while No automated response excludes a group.",
+    "Know the three exclusion types and where each is configured.",
+    "Device group facts: one group per device, rank 1 wins, Ungrouped devices cannot be deleted, default access is everyone, user groups need RBAC roles."
+  ],
+  "scenarios": [
+    {
+      "id": "l04.sc.1",
+      "title": "Which group does the device join?",
+      "situation": "You have three device groups in this rank order: 1 'All Windows', 2 'Finance laptops' (tag Finance), 3 'Executives' (tag VIP). A laptop carries both the Finance and VIP tags and runs Windows 11. The Executives group is set to Semi - require approval for all folders; All Windows is set to Full.",
+      "question": "Which group does the laptop belong to, what automation does it get, and how do you make it follow the Executives policy?",
+      "answer": "It belongs to **All Windows**, because a device that matches several groups is added only to the highest ranked one, and it therefore gets Full automation. To apply the Executives policy, promote Executives to rank 1 (and Finance laptops above All Windows), so the most specific groups are evaluated first and the catch-all group is last.",
+      "bullets": [
+        "d1.a.9"
+      ]
+    },
+    {
+      "id": "l04.sc.2",
+      "title": "Protecting a break-glass account",
+      "situation": "Your organization keeps two emergency access accounts. The identity team worries that attack disruption could disable them during an incident, locking everyone out, but does not want to weaken disruption for anyone else.",
+      "question": "What do you configure?",
+      "answer": "Add the two accounts as **user exclusions** under **Settings > Microsoft Defender XDR > Automated response > Identities**. User account exclusions prevent specific identities from being automatically disabled or contained while disruption continues for all other accounts. Do not change device group automation levels for this; that would also affect automated investigation and response.",
+      "bullets": [
+        "d1.a.8"
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "l04.fc.1",
+      "front": "What are the three verdicts of an automated investigation?",
+      "back": "Malicious, Suspicious, and No threats found.",
+      "bullet": "d1.a.7"
+    },
+    {
+      "id": "l04.fc.2",
+      "front": "Which automation level does Microsoft recommend?",
+      "back": "Full - remediate threats automatically.",
+      "bullet": "d1.a.7"
+    },
+    {
+      "id": "l04.fc.3",
+      "front": "How long does a pending remediation action wait before timing out?",
+      "back": "Seven days. A timed-out action is treated as rejected.",
+      "bullet": "d1.a.7"
+    },
+    {
+      "id": "l04.fc.4",
+      "front": "With 'Semi - require approval for non-temp folders', what is remediated automatically?",
+      "back": "Malicious files in temporary folders, such as temp or downloads. Everything else needs approval.",
+      "bullet": "d1.a.7"
+    },
+    {
+      "id": "l04.fc.5",
+      "front": "What minimum sensor version does the Contain User action need?",
+      "back": "Sense Agent version 10.8470.",
+      "bullet": "d1.a.8"
+    },
+    {
+      "id": "l04.fc.6",
+      "front": "Where are attack disruption exclusions configured?",
+      "back": "**Settings > Microsoft Defender XDR**, under Automated responses: Identities for users; Devices for device groups, IP addresses and policy applications.",
+      "bullet": "d1.a.8"
+    },
+    {
+      "id": "l04.fc.7",
+      "front": "How does an excluded action appear when disruption would have taken it?",
+      "back": "In the Action center with a status of **Skipped**.",
+      "bullet": "d1.a.8"
+    },
+    {
+      "id": "l04.fc.8",
+      "front": "A device matches three device groups. Which one is it in?",
+      "back": "Only the highest ranked group. Rank 1 is highest.",
+      "bullet": "d1.a.9"
+    },
+    {
+      "id": "l04.fc.9",
+      "front": "Who can access a device group with no user groups assigned?",
+      "back": "All users with portal access.",
+      "bullet": "d1.a.9"
+    },
+    {
+      "id": "l04.fc.10",
+      "front": "How many device groups can a tenant have?",
+      "back": "Up to 2,000.",
+      "bullet": "d1.a.9"
+    }
+  ],
+  "knowledgeCheck": [
+    {
+      "id": "l04.q1",
+      "kind": "single",
+      "bullet": "d1.a.7",
+      "stem": "Devices in a device group are set to **Semi - require approval for core folders**. An automated investigation reaches a **Malicious** verdict for an executable in `C:\\Users\\Public\\Downloads`. What happens?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The remediation action is taken automatically",
+          "why": "The file is not in an operating system directory such as Windows or Program Files, so with this level remediation is automatic."
+        },
+        {
+          "id": "b",
+          "text": "The remediation action waits on the Pending tab for approval",
+          "why": "Approval is required at this level only for artifacts in operating system directories, or for Suspicious verdicts."
+        },
+        {
+          "id": "c",
+          "text": "No investigation runs",
+          "why": "That is the behavior of No automated response."
+        },
+        {
+          "id": "d",
+          "text": "The file is allowed because Semi levels never remediate",
+          "why": "Semi levels remediate some items automatically and queue the rest for approval."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "With approval required for core folders, a Malicious artifact outside operating system directories is remediated automatically. Artifacts in directories such as Windows or Program Files, and Suspicious verdicts, are pending approval.",
+      "refs": [
+        "mde-manage-air"
+      ],
+      "formats": [
+        "config"
+      ]
+    },
+    {
+      "id": "l04.q2",
+      "kind": "single",
+      "bullet": "d1.a.9",
+      "stem": "A regional analyst should see only devices in the 'APAC' device group. After you create the group with the right matching rule, every analyst can still see those devices. What did you miss?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The group's remediation level is Full",
+          "why": "The remediation level controls automation, not visibility."
+        },
+        {
+          "id": "b",
+          "text": "No Microsoft Entra user group was assigned to the device group",
+          "why": "A device group is accessible to all users unless Microsoft Entra user groups are assigned to it."
+        },
+        {
+          "id": "c",
+          "text": "The group is ranked 1",
+          "why": "Rank decides which group a device joins, not who can see it."
+        },
+        {
+          "id": "d",
+          "text": "The devices use dynamic tags",
+          "why": "Tag type does not affect access."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "By default, device groups are accessible to all users with portal access. Restricting access requires assigning Microsoft Entra user groups (which must already have RBAC roles) on the User access page.",
+      "refs": [
+        "mde-device-groups"
+      ],
+      "formats": [
+        "scenario"
+      ]
+    },
+    {
+      "id": "l04.q3",
+      "kind": "multi",
+      "bullet": "d1.a.8",
+      "stem": "Which two are prerequisites for automatic attack disruption to disable a compromised on-premises Active Directory account?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A Defender for Identity sensor on the domain controller where the account is to be disabled",
+          "why": "The sensor must be deployed on the domain controller where the account is turned off."
+        },
+        {
+          "id": "b",
+          "text": "A Defender for Identity action account with the required permissions (or the default LocalSystem impersonation)",
+          "why": "Defender for Identity needs permissions to take remediation actions on on-premises accounts."
+        },
+        {
+          "id": "c",
+          "text": "Microsoft Defender Antivirus in active mode on the domain controller",
+          "why": "Attack disruption can act regardless of Defender Antivirus operating state."
+        },
+        {
+          "id": "d",
+          "text": "An alert tuning rule that resolves identity alerts",
+          "why": "Tuning rules reduce alert noise; they are not a prerequisite for disruption."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "explanation": "For identity actions, Defender for Identity requires domain controller auditing, a sensor on the relevant domain controller, and properly configured action accounts.",
+      "refs": [
+        "xdr-configure-disruption"
+      ]
+    },
+    {
+      "id": "l04.q4",
+      "kind": "single",
+      "bullet": "d1.a.8",
+      "stem": "You must keep automatic attack disruption active across the organization but prevent it from isolating a small set of lab workstations, without changing how automated investigation behaves on them. Which option fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Set the lab device group's automation level to No automated response",
+          "why": "This also stops automated investigation and response for the group."
+        },
+        {
+          "id": "b",
+          "text": "Create a policy application exclusion for the Isolate device action on a tag applied to the lab workstations",
+          "why": "Policy applications and exclusions (preview) disable a specific disruption control for tagged devices while keeping other protections active."
+        },
+        {
+          "id": "c",
+          "text": "Turn off Automatic attack disruption under Advanced features",
+          "why": "That disables the capability for everyone."
+        },
+        {
+          "id": "d",
+          "text": "Add the lab users as user exclusions",
+          "why": "User exclusions stop accounts being disabled or contained; they do not stop device isolation."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "Policy application exclusions let you keep most disruption controls active while selectively disabling specific protections, such as Isolate device, for devices carrying a tag.",
+      "refs": [
+        "xdr-disruption-exclusions"
+      ],
+      "formats": [
+        "scenario"
+      ]
+    },
+    {
+      "id": "l04.q5",
+      "kind": "order",
+      "bullet": "d1.a.9",
+      "stem": "Put the pages of the **Add device group** wizard in order.",
+      "items": [
+        {
+          "id": "s1",
+          "text": "**General**: name, remediation level, description"
+        },
+        {
+          "id": "s2",
+          "text": "**Devices**: matching rule"
+        },
+        {
+          "id": "s3",
+          "text": "**Preview devices**: show matching devices"
+        },
+        {
+          "id": "s4",
+          "text": "**User access**: assign Microsoft Entra user groups"
+        }
+      ],
+      "correctOrder": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "explanation": "The wizard collects general settings and the remediation level, then the matching rule, then previews up to 10 matching devices, then assigns user access.",
+      "refs": [
+        "mde-device-groups"
+      ]
+    },
+    {
+      "id": "l04.q6",
+      "kind": "single",
+      "bullet": "d1.a.7",
+      "stem": "An analyst finds that a legitimate file was quarantined automatically by an investigation three days ago. Where do they reverse it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Action center, Pending tab",
+          "why": "Pending lists actions awaiting approval, not completed ones."
+        },
+        {
+          "id": "b",
+          "text": "Action center, History tab, then undo the action",
+          "why": "Completed actions are listed on History, and a remediation action can be undone there."
+        },
+        {
+          "id": "c",
+          "text": "Settings > Endpoints > Automation uploads",
+          "why": "That page controls cloud content analysis."
+        },
+        {
+          "id": "d",
+          "text": "Delete the device group",
+          "why": "Deleting a group does not reverse actions and can remove notification rules."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "All remediation actions taken can be viewed in the Action center on the History tab, and if necessary an action can be undone.",
+      "refs": [
+        "mde-automation-levels"
+      ],
+      "formats": [
+        "scenario"
+      ]
+    }
+  ],
+  "summary": [
+    "Automated investigations give each piece of evidence a verdict of Malicious, Suspicious or No threats found.",
+    "The device group's automation level decides what is remediated automatically and what waits for approval; Full is recommended and No automated response disables investigations.",
+    "The Action center tracks pending and completed actions. Pending actions expire after seven days; completed actions can be undone.",
+    "Automatic attack disruption contains users and devices during high-confidence attacks and depends on sensor version, device group automation and, for identities, Defender for Identity configuration.",
+    "Exclusions exist for user accounts, device groups, IP addresses and specific policy applications; excluded actions show as Skipped.",
+    "A device belongs to one device group, chosen by rank. Groups are open to everyone until Microsoft Entra user groups are assigned."
+  ],
+  "references": [
+    "mde-automation-levels",
+    "mde-manage-air",
+    "mde-configure-air",
+    "xdr-configure-air",
+    "xdr-attack-disruption",
+    "xdr-configure-disruption",
+    "xdr-disruption-exclusions",
+    "mde-device-groups",
+    "mde-devices-overview"
+  ],
+  "labs": [],
+  "laterChanges": [
+    "As of September 1, 2026, Microsoft Learn states that AIR no longer runs as a separate investigation experience and cannot be manually triggered; its capabilities run within Defender's default antivirus protection stack. The study guide objective still refers to managing automated investigation and response capabilities.",
+    "Automatic device isolation and policy application exclusions for attack disruption are documented as preview features."
+  ]
+}

@@ -1,0 +1,121 @@
+/* Semantic token contract from H:\COURSES\STUDY_APP_STANDARD.md, section 4. */
+:root {
+  --font-sans: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-8: 3rem;
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+  --radius-pill: 999px;
+
+  --color-canvas: #f6f8fa;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #eef2f6;
+  --color-text: #1f2328;
+  --color-text-muted: #57606a;
+  --color-border: #d0d7de;
+  --color-action: #0969a8;
+  --color-action-hover: #075985;
+  --color-action-subtle: #e8f3fb;
+  --color-success: #1a7f37;
+  --color-success-subtle: #dafbe1;
+  --color-warning: #8a5d00;
+  --color-warning-subtle: #fff8c5;
+  --color-danger: #cf222e;
+  --color-danger-subtle: #ffebe9;
+  --color-focus: #0969da;
+  --shadow-1: 0 1px 2px rgb(31 35 40 / 0.08);
+  --shadow-2: 0 4px 12px rgb(31 35 40 / 0.12);
+  --content-max: 80rem;
+  --reading-max: 72ch;
+
+  /* Extensions used only by this app's content features. */
+  --color-on-action: #ffffff;
+  --color-border-strong: #6e7781;
+  --hl-yellow: #fff1a8;
+  --hl-green: #c8f2d0;
+  --hl-blue: #cfe6ff;
+  --hl-pink: #ffd6e7;
+  --code-kw: #0550ae;
+  --code-fn: #6639ba;
+  --code-str: #0a3069;
+  --code-num: #953800;
+  --code-com: #57606a;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --color-canvas: #0d1117;
+  --color-surface: #161b22;
+  --color-surface-subtle: #21262d;
+  --color-text: #e6edf3;
+  --color-text-muted: #9da7b3;
+  --color-border: #30363d;
+  --color-action: #58a6ff;
+  --color-action-hover: #79b8ff;
+  --color-action-subtle: #12283f;
+  --color-success: #56d364;
+  --color-success-subtle: #12261a;
+  --color-warning: #e3b341;
+  --color-warning-subtle: #2b2208;
+  --color-danger: #ff7b72;
+  --color-danger-subtle: #2d1215;
+  --color-focus: #79b8ff;
+  --shadow-1: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-2: 0 4px 12px rgb(0 0 0 / 0.5);
+  --color-on-action: #0d1117;
+  --color-border-strong: #8b949e;
+  --hl-yellow: #5c4a00;
+  --hl-green: #1a4d2a;
+  --hl-blue: #173a63;
+  --hl-pink: #5c1f3d;
+  --code-kw: #79c0ff;
+  --code-fn: #d2a8ff;
+  --code-str: #a5d6ff;
+  --code-num: #ffa657;
+  --code-com: #9da7b3;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-canvas: #0d1117;
+    --color-surface: #161b22;
+    --color-surface-subtle: #21262d;
+    --color-text: #e6edf3;
+    --color-text-muted: #9da7b3;
+    --color-border: #30363d;
+    --color-action: #58a6ff;
+    --color-action-hover: #79b8ff;
+    --color-action-subtle: #12283f;
+    --color-success: #56d364;
+    --color-success-subtle: #12261a;
+    --color-warning: #e3b341;
+    --color-warning-subtle: #2b2208;
+    --color-danger: #ff7b72;
+    --color-danger-subtle: #2d1215;
+    --color-focus: #79b8ff;
+    --shadow-1: 0 1px 2px rgb(0 0 0 / 0.4);
+    --shadow-2: 0 4px 12px rgb(0 0 0 / 0.5);
+    --color-on-action: #0d1117;
+    --color-border-strong: #8b949e;
+    --hl-yellow: #5c4a00;
+    --hl-green: #1a4d2a;
+    --hl-blue: #173a63;
+    --hl-pink: #5c1f3d;
+    --code-kw: #79c0ff;
+    --code-fn: #d2a8ff;
+    --code-str: #a5d6ff;
+    --code-num: #ffa657;
+    --code-com: #9da7b3;
+    color-scheme: dark;
+  }
+}

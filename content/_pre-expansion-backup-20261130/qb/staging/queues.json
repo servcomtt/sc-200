@@ -1,0 +1,565 @@
+{
+  "staged": 464,
+  "held": 74,
+  "queues": [
+    {
+      "id": "A",
+      "title": "Case-study / exhibit missing",
+      "action": "Extract case-study text (PDF pages 1, 7, 20, 33) into case-studies.json and attach it; for exhibit images, transcribe the exhibit into the stem.",
+      "items": []
+    },
+    {
+      "id": "B",
+      "title": "HOTSPOT / DRAG DROP to transcribe",
+      "action": "Render the question page and the next page(s); transcribe the answer area into structured-items.json; add an explanation.",
+      "items": [
+        {
+          "num": 418,
+          "type": "HOTSPOT",
+          "page": 302,
+          "reason": "HOTSPOT: not yet authored in structured-items.json",
+          "assessment": "correct"
+        },
+        {
+          "num": 423,
+          "type": "HOTSPOT",
+          "page": 311,
+          "reason": "HOTSPOT: not yet authored in structured-items.json",
+          "assessment": "correct"
+        },
+        {
+          "num": 517,
+          "type": "DRAG DROP",
+          "page": 451,
+          "reason": "DRAG DROP: not yet authored in structured-items.json",
+          "assessment": "correct"
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "title": "Stem needs rewrite",
+      "action": "Rewrite for the current product model with stemOverrides {stem, opts, ans}; verify against Microsoft Learn; add an explanation.",
+      "items": [
+        {
+          "num": 54,
+          "type": "MC",
+          "page": 46,
+          "reason": "stem needs rewrite",
+          "assessment": "ambiguous"
+        },
+        {
+          "num": 62,
+          "type": "MC",
+          "page": 50,
+          "reason": "stem needs rewrite",
+          "assessment": "needs-verification"
+        },
+        {
+          "num": 92,
+          "type": "MC",
+          "page": 65,
+          "reason": "stem needs rewrite",
+          "assessment": "ambiguous"
+        },
+        {
+          "num": 112,
+          "type": "MC",
+          "page": 75,
+          "reason": "stem needs rewrite",
+          "assessment": "ambiguous"
+        },
+        {
+          "num": 152,
+          "type": "MC",
+          "page": 95,
+          "reason": "stem needs rewrite",
+          "assessment": "ambiguous"
+        },
+        {
+          "num": 168,
+          "type": "MC",
+          "page": 103,
+          "reason": "stem needs rewrite",
+          "assessment": "ambiguous"
+        },
+        {
+          "num": 195,
+          "type": "MC",
+          "page": 118,
+          "reason": "stem needs rewrite",
+          "assessment": "ambiguous"
+        },
+        {
+          "num": 258,
+          "type": "MC",
+          "page": 153,
+          "reason": "stem needs rewrite",
+          "assessment": "partial"
+        },
+        {
+          "num": 336,
+          "type": "MC",
+          "page": 192,
+          "reason": "stem needs rewrite",
+          "assessment": "ambiguous"
+        },
+        {
+          "num": 361,
+          "type": "HOTSPOT",
+          "page": 224,
+          "reason": "stem needs rewrite",
+          "assessment": "ambiguous"
+        },
+        {
+          "num": 362,
+          "type": "HOTSPOT",
+          "page": 225,
+          "reason": "stem needs rewrite",
+          "assessment": "ambiguous"
+        },
+        {
+          "num": 368,
+          "type": "HOTSPOT",
+          "page": 233,
+          "reason": "stem needs rewrite",
+          "assessment": "ambiguous"
+        },
+        {
+          "num": 415,
+          "type": "HOTSPOT",
+          "page": 298,
+          "reason": "stem needs rewrite",
+          "assessment": "ambiguous"
+        },
+        {
+          "num": 424,
+          "type": "HOTSPOT",
+          "page": 312,
+          "reason": "stem needs rewrite",
+          "assessment": "ambiguous"
+        },
+        {
+          "num": 425,
+          "type": "HOTSPOT",
+          "page": 313,
+          "reason": "stem needs rewrite",
+          "assessment": "needs-verification"
+        },
+        {
+          "num": 430,
+          "type": "HOTSPOT",
+          "page": 322,
+          "reason": "stem needs rewrite",
+          "assessment": "ambiguous"
+        },
+        {
+          "num": 431,
+          "type": "HOTSPOT",
+          "page": 323,
+          "reason": "stem needs rewrite",
+          "assessment": "ambiguous"
+        },
+        {
+          "num": 441,
+          "type": "HOTSPOT",
+          "page": 339,
+          "reason": "stem needs rewrite",
+          "assessment": "ambiguous"
+        },
+        {
+          "num": 443,
+          "type": "HOTSPOT",
+          "page": 343,
+          "reason": "stem needs rewrite",
+          "assessment": "ambiguous"
+        },
+        {
+          "num": 500,
+          "type": "HOTSPOT",
+          "page": 428,
+          "reason": "stem needs rewrite",
+          "assessment": "correct"
+        },
+        {
+          "num": 501,
+          "type": "DRAG DROP",
+          "page": 430,
+          "reason": "stem needs rewrite",
+          "assessment": "incorrect"
+        },
+        {
+          "num": 504,
+          "type": "DRAG DROP",
+          "page": 434,
+          "reason": "stem needs rewrite",
+          "assessment": "needs-verification"
+        },
+        {
+          "num": 505,
+          "type": "DRAG DROP",
+          "page": 435,
+          "reason": "stem needs rewrite",
+          "assessment": "needs-verification"
+        },
+        {
+          "num": 506,
+          "type": "DRAG DROP",
+          "page": 436,
+          "reason": "stem needs rewrite",
+          "assessment": "correct"
+        },
+        {
+          "num": 523,
+          "type": "DRAG DROP",
+          "page": 461,
+          "reason": "stem needs rewrite",
+          "assessment": "needs-verification"
+        },
+        {
+          "num": 528,
+          "type": "DRAG DROP",
+          "page": 467,
+          "reason": "stem needs rewrite",
+          "assessment": "incorrect"
+        },
+        {
+          "num": 537,
+          "type": "DRAG DROP",
+          "page": 479,
+          "reason": "stem needs rewrite",
+          "assessment": "ambiguous"
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "title": "Answer key unconfirmed",
+      "action": "Search Microsoft Learn for the exact claim; if confirmed remove from unconfirmedKeys, else leave held.",
+      "items": [
+        {
+          "num": 111,
+          "type": "MC",
+          "page": 74,
+          "reason": "answer key unconfirmed",
+          "assessment": "needs-verification"
+        },
+        {
+          "num": 136,
+          "type": "MC",
+          "page": 87,
+          "reason": "answer key unconfirmed",
+          "assessment": "needs-verification"
+        },
+        {
+          "num": 146,
+          "type": "MC",
+          "page": 92,
+          "reason": "answer key unconfirmed",
+          "assessment": "needs-verification"
+        },
+        {
+          "num": 159,
+          "type": "MC",
+          "page": 99,
+          "reason": "answer key unconfirmed",
+          "assessment": "needs-verification"
+        },
+        {
+          "num": 163,
+          "type": "MC",
+          "page": 101,
+          "reason": "answer key unconfirmed",
+          "assessment": "needs-verification"
+        },
+        {
+          "num": 187,
+          "type": "MC",
+          "page": 114,
+          "reason": "answer key unconfirmed",
+          "assessment": "needs-verification"
+        },
+        {
+          "num": 196,
+          "type": "MC",
+          "page": 119,
+          "reason": "answer key unconfirmed",
+          "assessment": "needs-verification"
+        },
+        {
+          "num": 205,
+          "type": "MC",
+          "page": 124,
+          "reason": "answer key unconfirmed",
+          "assessment": "needs-verification"
+        },
+        {
+          "num": 211,
+          "type": "MC",
+          "page": 127,
+          "reason": "answer key unconfirmed",
+          "assessment": "needs-verification"
+        },
+        {
+          "num": 438,
+          "type": "HOTSPOT",
+          "page": 335,
+          "reason": "answer key unconfirmed",
+          "assessment": "needs-verification"
+        },
+        {
+          "num": 444,
+          "type": "HOTSPOT",
+          "page": 344,
+          "reason": "answer key unconfirmed",
+          "assessment": "needs-verification"
+        },
+        {
+          "num": 516,
+          "type": "DRAG DROP",
+          "page": 449,
+          "reason": "answer key unconfirmed",
+          "assessment": "needs-verification"
+        },
+        {
+          "num": 533,
+          "type": "DRAG DROP",
+          "page": 473,
+          "reason": "answer key unconfirmed",
+          "assessment": "correct"
+        }
+      ]
+    },
+    {
+      "id": "E",
+      "title": "Held by review result (ambiguous / partial / incorrect / needs-verification)",
+      "action": "Read the batch report note; fix the key (answerOverrides) or the stem (stemOverrides), or accept as excluded.",
+      "items": [
+        {
+          "num": 6,
+          "type": "HOTSPOT",
+          "page": 4,
+          "reason": "review result: ambiguous",
+          "assessment": "ambiguous"
+        },
+        {
+          "num": 21,
+          "type": "DRAG DROP",
+          "page": 18,
+          "reason": "review result: ambiguous",
+          "assessment": "ambiguous"
+        },
+        {
+          "num": 23,
+          "type": "MC",
+          "page": 22,
+          "reason": "review result: partial",
+          "assessment": "partial"
+        },
+        {
+          "num": 24,
+          "type": "MC",
+          "page": 23,
+          "reason": "review result: ambiguous",
+          "assessment": "ambiguous"
+        },
+        {
+          "num": 32,
+          "type": "HOTSPOT",
+          "page": 29,
+          "reason": "review result: partial",
+          "assessment": "partial"
+        },
+        {
+          "num": 33,
+          "type": "HOTSPOT",
+          "page": 30,
+          "reason": "review result: ambiguous",
+          "assessment": "ambiguous"
+        },
+        {
+          "num": 37,
+          "type": "MC",
+          "page": 36,
+          "reason": "review result: partial",
+          "assessment": "partial"
+        },
+        {
+          "num": 161,
+          "type": "MC",
+          "page": 100,
+          "reason": "review result: partial",
+          "assessment": "partial"
+        },
+        {
+          "num": 200,
+          "type": "MC",
+          "page": 121,
+          "reason": "review result: incorrect",
+          "assessment": "incorrect"
+        },
+        {
+          "num": 221,
+          "type": "MC",
+          "page": 133,
+          "reason": "review result: incorrect",
+          "assessment": "incorrect"
+        },
+        {
+          "num": 288,
+          "type": "MC",
+          "page": 168,
+          "reason": "review result: ambiguous",
+          "assessment": "ambiguous"
+        },
+        {
+          "num": 344,
+          "type": "MC",
+          "page": 197,
+          "reason": "review result: ambiguous",
+          "assessment": "ambiguous"
+        },
+        {
+          "num": 345,
+          "type": "HOTSPOT",
+          "page": 198,
+          "reason": "review result: needs-verification",
+          "assessment": "needs-verification"
+        },
+        {
+          "num": 372,
+          "type": "HOTSPOT",
+          "page": 239,
+          "reason": "review result: partial",
+          "assessment": "partial"
+        },
+        {
+          "num": 374,
+          "type": "HOTSPOT",
+          "page": 242,
+          "reason": "review result: ambiguous",
+          "assessment": "ambiguous"
+        },
+        {
+          "num": 388,
+          "type": "HOTSPOT",
+          "page": 263,
+          "reason": "review result: partial",
+          "assessment": "partial"
+        },
+        {
+          "num": 390,
+          "type": "HOTSPOT",
+          "page": 266,
+          "reason": "review result: ambiguous",
+          "assessment": "ambiguous"
+        },
+        {
+          "num": 396,
+          "type": "HOTSPOT",
+          "page": 273,
+          "reason": "review result: incorrect",
+          "assessment": "incorrect"
+        },
+        {
+          "num": 410,
+          "type": "HOTSPOT",
+          "page": 292,
+          "reason": "review result: needs-verification",
+          "assessment": "needs-verification"
+        },
+        {
+          "num": 437,
+          "type": "HOTSPOT",
+          "page": 332,
+          "reason": "review result: ambiguous",
+          "assessment": "ambiguous"
+        },
+        {
+          "num": 459,
+          "type": "HOTSPOT",
+          "page": 370,
+          "reason": "review result: incorrect",
+          "assessment": "incorrect"
+        },
+        {
+          "num": 512,
+          "type": "DRAG DROP",
+          "page": 444,
+          "reason": "review result: incorrect",
+          "assessment": "incorrect"
+        }
+      ]
+    },
+    {
+      "id": "F",
+      "title": "Structural (duplicate, image options, date-dependent)",
+      "action": "Decide: keep excluded, or transcribe images / refresh the date.",
+      "items": [
+        {
+          "num": 17,
+          "type": "HOTSPOT",
+          "page": 14,
+          "reason": "duplicate of Q19",
+          "assessment": "incorrect"
+        },
+        {
+          "num": 18,
+          "type": "HOTSPOT",
+          "page": 15,
+          "reason": "duplicate of Q15",
+          "assessment": "correct"
+        },
+        {
+          "num": 251,
+          "type": "MC_IMAGE",
+          "page": 149,
+          "reason": "unsupported item type (MC_IMAGE)",
+          "assessment": "correct"
+        },
+        {
+          "num": 354,
+          "type": "HOTSPOT",
+          "page": 213,
+          "reason": "duplicate of Q8",
+          "assessment": "correct"
+        },
+        {
+          "num": 359,
+          "type": "HOTSPOT",
+          "page": 220,
+          "reason": "duplicate of Q365",
+          "assessment": "correct"
+        },
+        {
+          "num": 384,
+          "type": "HOTSPOT",
+          "page": 257,
+          "reason": "duplicate of Q364",
+          "assessment": "correct"
+        },
+        {
+          "num": 397,
+          "type": "HOTSPOT",
+          "page": 274,
+          "reason": "duplicate of Q375",
+          "assessment": "correct"
+        },
+        {
+          "num": 426,
+          "type": "HOTSPOT",
+          "page": 315,
+          "reason": "date-dependent",
+          "assessment": "correct"
+        },
+        {
+          "num": 428,
+          "type": "HOTSPOT",
+          "page": 319,
+          "reason": "duplicate of Q356",
+          "assessment": "correct"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+[
+  {
+    "id": "mde-allow-block-file",
+    "url": "https://learn.microsoft.com/en-us/defender/media/alloworblockfile.png",
+    "file": "mde-allow-block-file.png",
+    "alt": "Screenshot of the Endpoints settings page in the Microsoft Defender portal showing the Allow or block file setting.",
+    "caption": "Allow or block file under Settings > Endpoints > Advanced features.",
+    "sourceId": "mde-advanced-features"
+  },
+  {
+    "id": "mde-tamper-windows-security",
+    "url": "https://learn.microsoft.com/defender-endpoint/media/tamperprotectionturnedon.png",
+    "file": "mde-tamper-windows-security.png",
+    "alt": "Screenshot of the Tamper Protection toggle turned on in the Windows Security app.",
+    "caption": "Tamper protection turned on in the Windows Security app (Virus & threat protection settings).",
+    "sourceId": "mde-tamper-config"
+  },
+  {
+    "id": "mde-response-actions",
+    "url": "https://learn.microsoft.com/en-us/defender-endpoint/media/response-actions.png",
+    "file": "mde-response-actions.png",
+    "alt": "Screenshot of the response actions along the top of a device page in the Microsoft Defender portal.",
+    "caption": "Response actions across the top of a device page.",
+    "sourceId": "mde-respond-device"
+  },
+  {
+    "id": "mde-collect-package",
+    "url": "https://learn.microsoft.com/en-us/defender-endpoint/media/collect-investigation-package.png",
+    "file": "mde-collect-package.png",
+    "alt": "Screenshot of the Collect investigation package option on the device page.",
+    "caption": "Collect investigation package on the device page.",
+    "sourceId": "mde-respond-device"
+  },
+  {
+    "id": "mde-run-av-scan",
+    "url": "https://learn.microsoft.com/en-us/defender-endpoint/media/run-antivirus.png",
+    "file": "mde-run-av-scan.png",
+    "alt": "Screenshot of the notification used to select a quick or full antivirus scan and add a comment.",
+    "caption": "Run antivirus scan: choose quick or full and add a comment.",
+    "sourceId": "mde-respond-device"
+  },
+  {
+    "id": "mde-isolate-device",
+    "url": "https://learn.microsoft.com/en-us/defender-endpoint/media/isolate-device.png",
+    "file": "mde-isolate-device.png",
+    "alt": "Screenshot of an isolated device details page.",
+    "caption": "The details page of an isolated device.",
+    "sourceId": "mde-respond-device"
+  },
+  {
+    "id": "mde-action-center",
+    "url": "https://learn.microsoft.com/en-us/defender-endpoint/media/action-center-details.png",
+    "file": "mde-action-center.png",
+    "alt": "Screenshot of the Action center with action details.",
+    "caption": "The Action center lists collection, scan, restriction and isolation actions with their status.",
+    "sourceId": "mde-respond-device"
+  },
+  {
+    "id": "ta-dashboard",
+    "url": "https://learn.microsoft.com/en-us/defender-xdr/media/threat-analytics/ta_dashboard_mtp.png",
+    "file": "ta-dashboard.png",
+    "alt": "Screenshot of the threat analytics dashboard.",
+    "caption": "The threat analytics dashboard: latest, high-impact and highest exposure threats.",
+    "sourceId": "xdr-threat-analytics"
+  },
+  {
+    "id": "ta-overview",
+    "url": "https://learn.microsoft.com/en-us/defender-xdr/media/threat-analytics/ta_overview_mtp.png",
+    "file": "ta-overview.png",
+    "alt": "Screenshot of the Overview section of a threat analytics report.",
+    "caption": "The Overview section of a threat analytics report.",
+    "sourceId": "xdr-threat-analytics"
+  },
+  {
+    "id": "ta-endpoints-exposure",
+    "url": "https://learn.microsoft.com/en-us/defender-xdr/media/threat-analytics/ta_mitigations_mtp2.png",
+    "file": "ta-endpoints-exposure.png",
+    "alt": "Screenshot of the Endpoints exposure section of a threat analytics report.",
+    "caption": "The Endpoints exposure section shows exposure level and update deployment status.",
+    "sourceId": "xdr-threat-analytics"
+  },
+  {
+    "id": "hg-predefined-scenarios",
+    "url": "https://learn.microsoft.com/en-us/defender-xdr/media/advanced-hunting-graph/hunting-graph-predefined-scenarios.png",
+    "file": "hg-predefined-scenarios.png",
+    "alt": "Screenshot of the hunting graph page highlighting the Search with Predefined scenarios button.",
+    "caption": "Starting a hunting graph with Search with Predefined scenarios.",
+    "sourceId": "xdr-hunting-graph"
+  },
+  {
+    "id": "hg-rendered",
+    "url": "https://learn.microsoft.com/en-us/defender-xdr/media/advanced-hunting-graph/hunting-graph-render.png",
+    "file": "hg-rendered.png",
+    "alt": "Screenshot of a rendered graph on the hunting graph page.",
+    "caption": "A rendered hunting graph with zoom and layer controls in the lower right corner.",
+    "sourceId": "xdr-hunting-graph"
+  }
+]

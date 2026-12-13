@@ -1,0 +1,815 @@
+{
+  "id": "d1-c-windows-events",
+  "groupId": "d1.c",
+  "title": "Data connectors and Windows security event collection",
+  "bullets": [
+    "d1.c.1",
+    "d1.c.2",
+    "d1.c.3"
+  ],
+  "verifiedOn": "2026-12-10",
+  "minutes": 50,
+  "overview": [
+    {
+      "id": "l08.ov.1",
+      "type": "p",
+      "text": "Microsoft Sentinel can only detect what it ingests. **Data connectors** are how sources are brought in, and choosing one is a design decision: it fixes which table the data lands in, which agent or API carries it, what it costs, and which built-in detections will work without modification."
+    },
+    {
+      "id": "l08.ov.2",
+      "type": "p",
+      "text": "Windows security events are the most common on-premises source and a good place to learn the mechanics. This lesson covers how to choose a connector from a source's requirements, how the **Windows Security Events via AMA** connector uses the Azure Monitor Agent and **data collection rules (DCRs)** to collect a chosen set of events into the `SecurityEvent` table, and how to plan **Windows Event Forwarding (WEF)** when you cannot or do not want to put an agent on every machine."
+    }
+  ],
+  "objectives": [
+    "Select a data connector for a described source, including the correct option for Windows logs and security events.",
+    "Explain what the Azure Monitor Agent and a data collection rule each do.",
+    "Create a data collection rule for Windows Security events and choose between the All, Common, Minimal and Custom event sets.",
+    "Write and test an XPath filter for a custom event set.",
+    "Plan a Windows Event Forwarding deployment and account for the table its events are written to."
+  ],
+  "prerequisites": [
+    "Read and write permissions on the Microsoft Sentinel workspace.",
+    "The Windows Security Events solution installed from Content hub (and the Windows Forwarded Events solution for WEF).",
+    "Azure Arc installed and enabled on any Windows server that is not an Azure virtual machine, before enabling an AMA-based connector.",
+    "Outbound port 443 from machines running the agent.",
+    "For WEF: a Windows Event Collector (WEC) server with the Azure Monitor Agent installed."
+  ],
+  "topics": [
+    {
+      "id": "choose-connector",
+      "title": "Selecting a data connector",
+      "bullets": [
+        "d1.c.1"
+      ],
+      "sources": [
+        "sentinel-connectors-ref",
+        "sentinel-windows-connectors",
+        "sentinel-event-sets",
+        "sentinel-ama-migrate"
+      ],
+      "blocks": [
+        {
+          "id": "l08.t1.1",
+          "type": "p",
+          "text": "Connectors are delivered in **solutions** from the Content hub, together with the analytics rules, workbooks and parsers that use their data. Install the solution first; the connector then appears on the Data connectors page, where its page lists prerequisites and configuration steps. Each connector has its own prerequisites, which can include permissions on the workspace, subscription or policy, and requirements on the source side."
+        },
+        {
+          "id": "l08.t1.2",
+          "type": "p",
+          "text": "Start from the source's requirements and work back to the connector. The questions that decide it are: where does the source run, what format does it emit, which table do the detections you want read, and how much of the data do you need."
+        },
+        {
+          "id": "l08.t1.3",
+          "type": "table",
+          "headers": [
+            "Source or requirement",
+            "Connector",
+            "Destination table"
+          ],
+          "rows": [
+            [
+              "Windows Security log on servers that can run an agent",
+              "Windows Security Events via AMA",
+              "`SecurityEvent`"
+            ],
+            [
+              "Windows events forwarded to a collector server (WEF)",
+              "Windows Forwarded Events",
+              "`WindowsEvent`"
+            ],
+            [
+              "Windows DNS server analytical logs",
+              "Windows DNS Events via AMA",
+              "DNS event tables"
+            ],
+            [
+              "Linux hosts and network devices that emit syslog",
+              "Syslog via AMA",
+              "`Syslog`"
+            ],
+            [
+              "Security appliances that emit Common Event Format",
+              "Common Event Format (CEF) via AMA",
+              "`CommonSecurityLog`"
+            ],
+            [
+              "A source with no existing connector",
+              "A custom connector",
+              "A custom table (`_CL`)"
+            ]
+          ]
+        },
+        {
+          "id": "l08.t1.4",
+          "type": "p",
+          "text": "The Windows row pair is the one to study. Both connectors use the Azure Monitor Agent, both can carry Security log events, but they write to **different tables**. Many built-in Windows security analytics rules, including some near-real-time rules, query `SecurityEvent` and do not match data that exists only in `WindowsEvent`. If you need those rules unchanged, use Windows Security Events via AMA. If you use forwarded events, adapt the rules to `WindowsEvent` or use ASIM parsers."
+        },
+        {
+          "id": "l08.t1.5",
+          "type": "note",
+          "tone": "warning",
+          "text": "Do not collect the same source with two agents. Ingesting the same data through the legacy Log Analytics agent and the Azure Monitor Agent results in double ingestion charges and duplicate events. When migrating, set the legacy Security Events connector to stream **None** once AMA collection is working."
+        },
+        {
+          "id": "l08.t1.6",
+          "type": "p",
+          "text": "For generic Windows event logs outside Sentinel's connector, an Azure Monitor DCR with the Windows Event Logs data source sends events to the `Event` table. If you select the Security log there, security events arrive in `Event` mixed with System and Application events, not in `SecurityEvent`. For Sentinel detections, use the Sentinel connector."
+        }
+      ]
+    },
+    {
+      "id": "ama-dcr",
+      "title": "Windows Security Events via AMA and data collection rules",
+      "bullets": [
+        "d1.c.2"
+      ],
+      "sources": [
+        "sentinel-windows-connectors",
+        "sentinel-event-sets",
+        "azmon-windows-events"
+      ],
+      "blocks": [
+        {
+          "id": "l08.t2.1",
+          "type": "p",
+          "text": "Two components do the work. The **Azure Monitor Agent (AMA)** is the service installed on each machine that reads logs and sends them to Azure Monitor. A **data collection rule (DCR)** is an Azure resource that tells the agent what to collect, from which machines, and where to send it. One DCR can be associated with many machines, and one machine can have several DCRs. Changing what is collected means editing a rule, not touching the machines."
+        },
+        {
+          "id": "l08.t2.2",
+          "type": "p",
+          "text": "Azure virtual machines can receive the agent directly. Any Windows server that is **not** an Azure VM (physical, on-premises virtual, or in another cloud) must have **Azure Arc** installed and enabled first, because the agent and DCR association are managed through the Azure resource that Arc creates for the machine."
+        },
+        {
+          "id": "l08.t2.3",
+          "type": "h",
+          "text": "Event sets"
+        },
+        {
+          "id": "l08.t2.4",
+          "type": "table",
+          "headers": [
+            "Set",
+            "What is collected",
+            "Trade-off"
+          ],
+          "rows": [
+            [
+              "All events",
+              "The full, unfiltered Windows Security log and the AppLocker log channels. Not the Application, System or Setup logs",
+              "Complete, highest volume and cost"
+            ],
+            [
+              "Common",
+              "A standard audit set with a full user audit trail, including sign-in and sign-out (4624, 4634), group changes and key Kerberos operations",
+              "Reduced volume while keeping full audit trail capability"
+            ],
+            [
+              "Minimal",
+              "A small set that might indicate a successful breach, such as successful and failed logons (4624, 4625) and process creation (4688). No sign-out events",
+              "Lowest volume; not a full audit trail"
+            ],
+            [
+              "Custom",
+              "Events you define with XPath queries in the DCR",
+              "Precise; you own the filter"
+            ]
+          ]
+        },
+        {
+          "id": "l08.t2.5",
+          "type": "p",
+          "text": "Most of the volume in the Minimal set comes from sign-in events and process creation events. The Common set deliberately includes some uncommon events, because its purpose is to cut volume while still preserving a complete audit trail. Examples of events in Minimal include 1102 (audit log cleared), 4720 (user account created), 4732 (member added to a security-enabled local group) and 4740 (account locked out)."
+        },
+        {
+          "id": "l08.t2.6",
+          "type": "h",
+          "text": "Custom sets and XPath"
+        },
+        {
+          "id": "l08.t2.7",
+          "type": "p",
+          "text": "A custom filter is an XPath expression in the form `LogName!XPathQuery`. The Azure Monitor Agent supports **XPath version 1.0 only**. The Windows event log's XPath has limits: functions such as `position`, `band` and `timediff` work, but `starts-with` and `contains` are not supported."
+        },
+        {
+          "id": "l08.t2.8",
+          "type": "table",
+          "headers": [
+            "Goal",
+            "XPath"
+          ],
+          "rows": [
+            [
+              "Only System events with event ID 4648",
+              "`System!*[System[EventID=4648]]`"
+            ],
+            [
+              "Security events 4648 where the process is consent.exe",
+              "`Security!*[System[(EventID=4648)]] and *[EventData[Data[@Name='ProcessName']='C:\\Windows\\System32\\consent.exe']]`"
+            ],
+            [
+              "All success and failure Security events except 4624",
+              "`Security!*[System[(band(Keywords,13510798882111488)) and (EventID != 4624)]]`"
+            ]
+          ]
+        },
+        {
+          "id": "l08.t2.9",
+          "type": "p",
+          "text": "To exclude an event you are already collecting, **edit the existing rule**. Creating a second rule that excludes an event ID does not stop a first rule that includes it; rules add together. With Common or Minimal, you remove the unwanted ID from the query; with All, you add an exclusion to the query."
+        },
+        {
+          "id": "l08.t2.10",
+          "type": "note",
+          "tone": "exam",
+          "text": "A frequent scenario asks for the lowest ingestion that still supports a stated need. Breach indicators only: Minimal. A complete audit trail: Common. A specific handful of event IDs, or everything except one noisy ID: Custom with XPath."
+        },
+        {
+          "type": "note",
+          "tone": "info",
+          "text": "Where events land: Windows Security Events via AMA writes to **SecurityEvent**, which most built-in Windows analytics rules query; Windows Forwarded Events writes to **WindowsEvent**; a plain Azure Monitor DCR that collects the Security log sends it to the **Event** table instead. The **All** set covers the Security and AppLocker logs only, not Application or System. AMA supports XPath 1.0 only; test a query on a machine with `Get-WinEvent -LogName Security -FilterXPath \"*[System[EventID=4624]]\"` (an \"invalid query\" message means bad syntax; \"no events found\" means valid syntax with no matches). To drop an event ID in the Common or Minimal sets, remove it from the XPath list in the existing rule; a second DCR cannot exclude events another DCR collects.",
+          "id": "l08.t2.11x"
+        }
+      ]
+    },
+    {
+      "id": "wef",
+      "title": "Planning Windows Event Forwarding",
+      "bullets": [
+        "d1.c.3"
+      ],
+      "sources": [
+        "sentinel-windows-connectors",
+        "windows-wef",
+        "windows-wec",
+        "sentinel-event-sets"
+      ],
+      "blocks": [
+        {
+          "id": "l08.t3.1",
+          "type": "p",
+          "text": "Windows Event Forwarding reads operational or administrative events logged on a device and forwards the events you choose to a **Windows Event Collector (WEC)** server. Forwarding uses the WS-Management protocol, and all data in the forwarded event is stored in an event log on the collector. With Sentinel, the Azure Monitor Agent runs on the **collector only**, and the **Windows Forwarded Events** connector ingests what the collector has received. This suits environments where installing and managing an agent on every endpoint is impractical, such as large workstation fleets or restricted network segments."
+        },
+        {
+          "id": "l08.t3.2",
+          "type": "h",
+          "text": "Subscription types"
+        },
+        {
+          "id": "l08.t3.3",
+          "type": "table",
+          "headers": [
+            "Type",
+            "How it works",
+            "Use when"
+          ],
+          "rows": [
+            [
+              "Source-initiated",
+              "The subscription is defined on the collector without naming sources. Source computers are configured, by Group Policy, to forward to the collector",
+              "You do not know, or do not want to list, every source computer"
+            ],
+            [
+              "Collector-initiated",
+              "The subscription lists every event source computer when it is created",
+              "You know all the source computers in advance"
+            ]
+          ]
+        },
+        {
+          "id": "l08.t3.4",
+          "type": "h",
+          "text": "Planning points"
+        },
+        {
+          "id": "l08.t3.5",
+          "type": "list",
+          "items": [
+            "**Table**: events collected through WEF are written to `WindowsEvent`, including events forwarded from the Security log. They are not written to `SecurityEvent`.",
+            "**Detections**: built-in rules that query `SecurityEvent` will not fire on forwarded events. Adapt the queries or use ASIM parsers; Microsoft recommends installing the ASIM parsers for `WindowsEvent` for full normalization support.",
+            "**Prerequisites**: Windows Event Collection enabled and running on the WEC machine, with the Azure Monitor Agent installed there. A non-Azure collector needs Azure Arc.",
+            "**Subscriptions**: Microsoft's WEF guidance describes a Baseline subscription for all devices and a Suspect subscription that collects more events from devices you add, so extra detail can be gathered without changing baseline operations.",
+            "**Capacity**: the collector is a single point through which all forwarded events flow. Size it for the events per second you expect and consider more than one collector for scale and resilience."
+          ]
+        },
+        {
+          "id": "l08.t3.6",
+          "type": "p",
+          "text": "User and entity behavior analytics (UEBA) can use security events from either connector: it analyses events 4624, 4625, 4648, 4672 and 4688 from both `SecurityEvent` and `WindowsEvent`."
+        }
+      ]
+    }
+  ],
+  "implementation": [
+    {
+      "id": "l08.im.1",
+      "type": "h",
+      "text": "Create a DCR from the Windows Security Events via AMA connector"
+    },
+    {
+      "id": "l08.im.2",
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "In Content hub, install the **Windows Security Events** solution.",
+        "On **Data connectors**, select **Windows Security Events via AMA**, then **Open connector page**.",
+        "Under **Configuration**, select **Create data collection rule**. Give the rule a name and choose its subscription and resource group.",
+        "On the **Resources** tab, add the machines to collect from. Azure VMs and Arc-enabled servers are listed; the agent is installed on them when the rule is associated.",
+        "On the **Collect** tab, choose **All Security Events**, **Common**, **Minimal** or **Custom**. For Custom, enter XPath expressions and select **Add** for each.",
+        "Select **Next: Review + create**, wait for **Validation passed**, and select **Create**.",
+        "The rule now appears under **Configuration** on the connector page, where it can be edited or deleted."
+      ]
+    },
+    {
+      "id": "l08.im.3",
+      "type": "h",
+      "text": "Test an XPath query before using it"
+    },
+    {
+      "id": "l08.im.4",
+      "type": "code",
+      "lang": "powershell",
+      "caption": "Validate an XPath filter on a local machine (from Microsoft Learn)",
+      "code": "$XPath = '*[System[EventID=1035]]'\nGet-WinEvent -LogName 'Application' -FilterXPath $XPath"
+    },
+    {
+      "id": "l08.im.5",
+      "type": "p",
+      "text": "In a DCR the filter is written as `LogName!XPathQuery`. For the test, the part before the exclamation mark goes to `-LogName` and the part after it goes to `-FilterXPath`. If events are returned, the query is valid. 'No events were found that match the specified selection criteria' means the query may be valid but nothing matches on this machine. 'The specified query is invalid' means the syntax is wrong."
+    },
+    {
+      "id": "l08.im.6",
+      "type": "h",
+      "text": "Confirm that events are arriving"
+    },
+    {
+      "id": "l08.im.7",
+      "type": "code",
+      "lang": "kql",
+      "caption": "Events per computer and event ID in the last hour",
+      "code": "SecurityEvent\n| where TimeGenerated > ago(1h)\n| summarize Events = count() by Computer, EventID\n| sort by Events desc"
+    },
+    {
+      "id": "l08.im.8",
+      "type": "p",
+      "text": "Run this in the workspace about 20 minutes after creating the rule. Each expected computer should appear. Seeing event IDs you did not intend to collect means another rule or the legacy agent is also collecting from that machine. For forwarded events, run the same check against `WindowsEvent`. A `SecurityEvent` sample table is available in the course's KQL lab."
+    }
+  ],
+  "socExample": [
+    {
+      "id": "l08.soc.1",
+      "type": "p",
+      "text": "A manufacturer wants Sentinel detections for its 40 domain controllers and member servers, and visibility of logon activity on 3,000 plant-floor workstations that sit on an isolated network with no route to Azure."
+    },
+    {
+      "id": "l08.soc.2",
+      "type": "p",
+      "text": "For the servers the SOC engineer uses **Windows Security Events via AMA**. On-premises servers are onboarded to Azure Arc first. One DCR with the **Common** set is associated with the domain controllers, because identity investigations need the full audit trail including Kerberos operations. A second DCR with the **Minimal** set covers application servers. Built-in analytics rules that read `SecurityEvent` work as shipped."
+    },
+    {
+      "id": "l08.soc.3",
+      "type": "p",
+      "text": "For the workstations, an agent on every device is not feasible. Two WEC servers are placed where they can reach both the plant network and Azure, a **source-initiated** subscription is published by Group Policy so that new workstations enrol themselves, and it forwards only logon, logoff and process-creation events. The **Windows Forwarded Events** connector ingests from the collectors. Because that data lands in `WindowsEvent`, the engineer installs the ASIM parsers and rewrites the two brute-force rules they care about to use them, so the same rule logic covers both tables."
+    }
+  ],
+  "diagram": {
+    "title": "Two paths for Windows security events",
+    "origin": "original",
+    "caption": "Direct collection with the Azure Monitor Agent compared with Windows Event Forwarding through a collector.",
+    "steps": [
+      {
+        "label": "Path A: agent on each server",
+        "detail": "Azure VM, or Arc-enabled server, runs the Azure Monitor Agent."
+      },
+      {
+        "label": "A data collection rule selects events",
+        "detail": "All, Common, Minimal or Custom (XPath), and names the destination workspace."
+      },
+      {
+        "label": "Events arrive in `SecurityEvent`",
+        "detail": "Built-in Windows security analytics rules query this table."
+      },
+      {
+        "label": "Path B: sources forward by WEF",
+        "detail": "A source-initiated or collector-initiated subscription sends chosen events to a WEC server over WS-Management."
+      },
+      {
+        "label": "The agent runs on the collector only",
+        "detail": "The Windows Forwarded Events connector and its DCR ingest the forwarded events."
+      },
+      {
+        "label": "Events arrive in `WindowsEvent`",
+        "detail": "Rules must be adapted, or ASIM parsers used, to detect on this table."
+      }
+    ],
+    "sources": [
+      "sentinel-windows-connectors",
+      "sentinel-event-sets",
+      "windows-wec"
+    ]
+  },
+  "mistakes": [
+    {
+      "id": "l08.mk.1",
+      "problem": "An on-premises server does not appear when adding resources to the rule.",
+      "cause": "Azure Arc is not installed and enabled on it.",
+      "fix": "Onboard the server to Azure Arc, then add it to the DCR."
+    },
+    {
+      "id": "l08.mk.2",
+      "problem": "Built-in Windows security rules never fire although forwarded Security events are in the workspace.",
+      "cause": "WEF data is written to `WindowsEvent`; the rules query `SecurityEvent`.",
+      "fix": "Use Windows Security Events via AMA for those machines, or adapt the rules to `WindowsEvent` or ASIM parsers."
+    },
+    {
+      "id": "l08.mk.3",
+      "problem": "A new DCR that excludes event 4624 did not reduce volume.",
+      "cause": "Another rule still collects it; rules are additive.",
+      "fix": "Edit the existing rule's XPath instead of adding a second rule."
+    },
+    {
+      "id": "l08.mk.4",
+      "problem": "A custom XPath using `contains()` is rejected or collects nothing.",
+      "cause": "Only XPath 1.0 is supported, and the event log's XPath does not support `contains` or `starts-with`.",
+      "fix": "Rewrite with supported comparisons and test with `Get-WinEvent -FilterXPath`."
+    },
+    {
+      "id": "l08.mk.5",
+      "problem": "Ingestion cost doubled and events are duplicated after migration to AMA.",
+      "cause": "The legacy agent connector is still streaming security events.",
+      "fix": "Set the legacy Security Events connector to stream **None**."
+    },
+    {
+      "id": "l08.mk.6",
+      "problem": "Security events are in the `Event` table, not `SecurityEvent`.",
+      "cause": "They were collected with a generic Azure Monitor Windows Event Logs data source.",
+      "fix": "Collect them with the Sentinel Windows Security Events via AMA connector."
+    },
+    {
+      "id": "l08.mk.7",
+      "problem": "No data from the agent at all.",
+      "cause": "Outbound port 443 is blocked from the machine.",
+      "fix": "Allow outbound 443 from the system where the agent is installed."
+    }
+  ],
+  "examConsiderations": [
+    "Choose between Windows Security Events via AMA (`SecurityEvent`) and Windows Forwarded Events (`WindowsEvent`) from the constraints in the scenario.",
+    "Know that non-Azure machines need Azure Arc before an AMA-based connector.",
+    "Distinguish the event sets: All (Security plus AppLocker), Common (full audit trail), Minimal (breach indicators, no sign-out), Custom (XPath).",
+    "Recognise valid XPath filters and the limits: version 1.0, no `contains` or `starts-with`.",
+    "Know both WEF subscription types and when each is used.",
+    "Remember that the same source through two agents duplicates data and cost."
+  ],
+  "scenarios": [
+    {
+      "id": "l08.sc.1",
+      "title": "Reducing volume on member servers",
+      "situation": "Member servers send All Security Events. The SOC only uses these servers' data for detecting possible breaches: logon successes and failures, process creation, account and group changes and log clearing. Finance wants ingestion reduced.",
+      "question": "Which event set do you choose, and what do you give up?",
+      "answer": "Switch the rule to **Minimal**. It covers events that might indicate a successful breach, including 4624, 4625, 4688, account creation and group membership changes, and 1102. You give up a full audit trail: for example sign-out events (4634) are not collected. If auditors need the full user audit trail, use **Common** instead.",
+      "bullets": [
+        "d1.c.2"
+      ]
+    },
+    {
+      "id": "l08.sc.2",
+      "title": "Unknown and changing set of sources",
+      "situation": "You are planning WEF for laptops that are frequently added, re-imaged and retired. You cannot maintain an accurate list of them.",
+      "question": "Which subscription type fits, and how are laptops enrolled?",
+      "answer": "A **source-initiated** subscription. It is defined on the collector without naming the source computers, and laptops are configured through a Group Policy setting to forward to the collector, so new machines enrol themselves. A collector-initiated subscription would need every source specified when it is created.",
+      "bullets": [
+        "d1.c.3"
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "l08.fc.1",
+      "front": "Which table does Windows Security Events via AMA write to?",
+      "back": "`SecurityEvent`.",
+      "bullet": "d1.c.1"
+    },
+    {
+      "id": "l08.fc.2",
+      "front": "Which table does the Windows Forwarded Events connector write to?",
+      "back": "`WindowsEvent`, including events forwarded from the Security log.",
+      "bullet": "d1.c.1"
+    },
+    {
+      "id": "l08.fc.3",
+      "front": "What must a non-Azure Windows server have before an AMA-based connector is enabled?",
+      "back": "Azure Arc installed and enabled.",
+      "bullet": "d1.c.2"
+    },
+    {
+      "id": "l08.fc.4",
+      "front": "What does a data collection rule define?",
+      "back": "What to collect, from which machines, and where to send it.",
+      "bullet": "d1.c.2"
+    },
+    {
+      "id": "l08.fc.5",
+      "front": "Which event set keeps a full user audit trail at reduced volume?",
+      "back": "Common.",
+      "bullet": "d1.c.2"
+    },
+    {
+      "id": "l08.fc.6",
+      "front": "Which event logs does the 'All events' set include?",
+      "back": "The Windows Security log and the AppLocker log channels. Not Application, System or Setup.",
+      "bullet": "d1.c.2"
+    },
+    {
+      "id": "l08.fc.7",
+      "front": "Which XPath version does the Azure Monitor Agent support?",
+      "back": "XPath 1.0 only.",
+      "bullet": "d1.c.2"
+    },
+    {
+      "id": "l08.fc.8",
+      "front": "How do you test an XPath filter locally?",
+      "back": "`Get-WinEvent -LogName <log> -FilterXPath <query>`.",
+      "bullet": "d1.c.2"
+    },
+    {
+      "id": "l08.fc.9",
+      "front": "Where is the Azure Monitor Agent installed in a WEF design?",
+      "back": "On the Windows Event Collector (WEC) server.",
+      "bullet": "d1.c.3"
+    },
+    {
+      "id": "l08.fc.10",
+      "front": "Source-initiated versus collector-initiated subscription?",
+      "back": "Source-initiated: sources are not listed and enrol by Group Policy. Collector-initiated: every source is specified when the subscription is created.",
+      "bullet": "d1.c.3"
+    }
+  ],
+  "knowledgeCheck": [
+    {
+      "id": "l08.q1",
+      "kind": "single",
+      "bullet": "d1.c.1",
+      "stem": "You need the built-in Windows security analytics rules, including NRT rules, to work without modification on events from your domain controllers. The domain controllers can run an agent. Which connector do you use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Windows Forwarded Events",
+          "why": "It writes to `WindowsEvent`, which many built-in rules do not query."
+        },
+        {
+          "id": "b",
+          "text": "Windows Security Events via AMA",
+          "why": "It writes to `SecurityEvent`, the table queried by many built-in Windows security analytics rules."
+        },
+        {
+          "id": "c",
+          "text": "Syslog via AMA",
+          "why": "Syslog is for Linux hosts and devices that emit syslog."
+        },
+        {
+          "id": "d",
+          "text": "Common Event Format (CEF) via AMA",
+          "why": "CEF is for security appliances that emit CEF over syslog."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "Many built-in Windows Security Events rules, including some NRT rules, query `SecurityEvent`. Use the Windows Security Events via AMA connector if you need those rules without modification.",
+      "refs": [
+        "sentinel-windows-connectors",
+        "sentinel-event-sets"
+      ],
+      "formats": [
+        "scenario"
+      ]
+    },
+    {
+      "id": "l08.q2",
+      "kind": "single",
+      "bullet": "d1.c.2",
+      "stem": "Which XPath expression collects all success and failure Security events except successful logons (event ID 4624)?",
+      "exhibit": {
+        "lang": "text",
+        "code": "A  Security!*[System[(band(Keywords,13510798882111488)) and (EventID != 4624)]]\nB  Security!*[System[contains(EventID,'4624')]]\nC  System!*[System[EventID=4624]]\nD  Security!*[EventID NOT IN (4624)]"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "A",
+          "why": "This is the documented form: the keyword mask selects audit success and failure events, and the second condition excludes 4624."
+        },
+        {
+          "id": "b",
+          "text": "B",
+          "why": "`contains` is not supported by the Windows event log's XPath, and this would select 4624 rather than exclude it."
+        },
+        {
+          "id": "c",
+          "text": "C",
+          "why": "This reads the System log and selects only event 4624."
+        },
+        {
+          "id": "d",
+          "text": "D",
+          "why": "This is not XPath syntax."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "Microsoft Learn gives `Security!*[System[(band(Keywords,13510798882111488)) and (EventID != 4624)]]` for all success and failure Security events except 4624.",
+      "refs": [
+        "azmon-windows-events"
+      ],
+      "formats": [
+        "config"
+      ]
+    },
+    {
+      "id": "l08.q3",
+      "kind": "multi",
+      "bullet": "d1.c.3",
+      "stem": "You are planning Windows Event Forwarding into Microsoft Sentinel. Which two statements are correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The Azure Monitor Agent must be installed on the Windows Event Collector machine",
+          "why": "The connector requires WEC enabled and running with the Azure Monitor Agent installed on the WEC machine."
+        },
+        {
+          "id": "b",
+          "text": "Forwarded Security log events are written to the `WindowsEvent` table",
+          "why": "Events collected through WEF are written to `WindowsEvent`, including those forwarded from the Security log."
+        },
+        {
+          "id": "c",
+          "text": "Forwarded Security log events are written to `SecurityEvent`",
+          "why": "They are not written to `SecurityEvent`."
+        },
+        {
+          "id": "d",
+          "text": "The Azure Monitor Agent must be installed on every source computer",
+          "why": "Avoiding an agent on every source is the point of forwarding to a collector."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "explanation": "The Windows Forwarded Events connector needs the agent on the WEC machine and writes forwarded events to `WindowsEvent`.",
+      "refs": [
+        "sentinel-windows-connectors"
+      ]
+    },
+    {
+      "id": "l08.q4",
+      "kind": "single",
+      "bullet": "d1.c.2",
+      "stem": "A physical Windows Server 2022 machine in your datacenter does not appear in the list of resources when you create a data collection rule from the Windows Security Events via AMA connector. What is the cause?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The server needs the legacy Log Analytics agent first",
+          "why": "The legacy agent is not a prerequisite and using both would duplicate data."
+        },
+        {
+          "id": "b",
+          "text": "Azure Arc is not installed and enabled on the server",
+          "why": "Any system that is not an Azure virtual machine must have Azure Arc installed and enabled before the AMA-based connector is enabled."
+        },
+        {
+          "id": "c",
+          "text": "The server must be a domain controller",
+          "why": "The connector is not limited to domain controllers."
+        },
+        {
+          "id": "d",
+          "text": "The Minimal event set must be selected first",
+          "why": "The event set is chosen on the Collect tab and does not affect which resources are listed."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "Physical machines, on-premises virtual machines and machines in non-Azure clouds require Azure Arc before an Azure Monitor Agent-based connector can collect from them.",
+      "refs": [
+        "sentinel-windows-connectors"
+      ],
+      "formats": [
+        "scenario"
+      ]
+    },
+    {
+      "id": "l08.q5",
+      "kind": "match",
+      "bullet": "d1.c.2",
+      "stem": "Match each requirement to the event set that meets it with the least data.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Complete, unfiltered Security and AppLocker logs"
+        },
+        {
+          "id": "l2",
+          "text": "A full user audit trail, including sign-out events"
+        },
+        {
+          "id": "l3",
+          "text": "Only events that might indicate a successful breach"
+        },
+        {
+          "id": "l4",
+          "text": "Exactly three event IDs chosen by the SOC"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "All events"
+        },
+        {
+          "id": "r2",
+          "text": "Common"
+        },
+        {
+          "id": "r3",
+          "text": "Minimal"
+        },
+        {
+          "id": "r4",
+          "text": "Custom"
+        }
+      ],
+      "pairs": {
+        "l1": "r1",
+        "l2": "r2",
+        "l3": "r3",
+        "l4": "r4"
+      },
+      "explanation": "All collects everything from the Security and AppLocker channels; Common keeps a full audit trail; Minimal covers potential breach indicators without sign-out events; Custom uses XPath queries you define.",
+      "refs": [
+        "sentinel-event-sets"
+      ]
+    },
+    {
+      "id": "l08.q6",
+      "kind": "single",
+      "bullet": "d1.c.1",
+      "stem": "After migrating servers to the Azure Monitor Agent, you see every security event twice and ingestion has doubled. What should you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Create a second DCR that excludes all events",
+          "why": "Rules are additive; a second rule does not cancel the first, and the duplicate comes from another agent."
+        },
+        {
+          "id": "b",
+          "text": "On the legacy Security Events connector, set the events to stream to None",
+          "why": "This stops security events through the legacy agent while other data sources that rely on that agent keep working."
+        },
+        {
+          "id": "c",
+          "text": "Move `SecurityEvent` to the Data lake tier",
+          "why": "That hides the problem from analytics and breaks detections; duplicates would still be ingested."
+        },
+        {
+          "id": "d",
+          "text": "Disable Azure Arc on the servers",
+          "why": "That would stop AMA collection on non-Azure servers altogether."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "Ingesting the same source with two agents causes double charges and duplicate events. Microsoft's migration guidance sets the legacy connector's event stream to **None** once AMA collection is in place.",
+      "refs": [
+        "sentinel-ama-migrate"
+      ],
+      "formats": [
+        "scenario"
+      ]
+    }
+  ],
+  "summary": [
+    "Connectors come from Content hub solutions; choose by source location, format, destination table and volume.",
+    "Windows Security Events via AMA writes to `SecurityEvent`; Windows Forwarded Events writes to `WindowsEvent`.",
+    "The Azure Monitor Agent collects; a data collection rule defines what, from where and to where. Non-Azure machines need Azure Arc.",
+    "Event sets are All, Common, Minimal and Custom. Custom uses XPath 1.0 filters in the form `LogName!XPathQuery`.",
+    "Rules are additive: edit an existing rule to exclude an event.",
+    "WEF forwards chosen events to a WEC server over WS-Management, with source-initiated or collector-initiated subscriptions; the agent runs on the collector.",
+    "Avoid collecting one source with two agents."
+  ],
+  "references": [
+    "sentinel-connectors-ref",
+    "sentinel-windows-connectors",
+    "sentinel-event-sets",
+    "azmon-windows-events",
+    "sentinel-ama-migrate",
+    "windows-wef",
+    "windows-wec"
+  ],
+  "labs": [
+    "lab-windows-events-dcr"
+  ]
+}

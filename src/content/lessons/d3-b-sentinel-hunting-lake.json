@@ -1,0 +1,1088 @@
+{
+  "id": "d3-b-sentinel-hunting-lake",
+  "groupId": "d3.b",
+  "title": "Hunting in Microsoft Sentinel: queries, KQL jobs, summary rules and notebooks",
+  "bullets": [
+    "d3.b.1",
+    "d3.b.2",
+    "d3.b.3",
+    "d3.b.4"
+  ],
+  "verifiedOn": "2026-11-14",
+  "minutes": 60,
+  "overview": [
+    {
+      "id": "l20.ov.1",
+      "type": "p",
+      "text": "Microsoft Sentinel gives a hunter four tools beyond the advanced hunting editor. **Hunting queries** are a managed library of KQL queries, mapped to MITRE ATT&CK, that you run and monitor as a set. **KQL jobs** run queries against the low-cost data lake tier, once or on a schedule, and promote the results to the analytics tier. **Summary rules** continuously aggregate high-volume logs into compact custom tables. **Notebooks** bring Python and Spark to the data lake for analysis that KQL cannot express, and the **Microsoft Sentinel MCP server** lets an AI client query the same data in natural language."
+    },
+    {
+      "id": "l20.ov.2",
+      "type": "p",
+      "text": "What ties them together is the two storage tiers. The **analytics tier** is fast, fully featured and more expensive; detections and interactive hunting run there. The **data lake tier** is cheap and holds data for years. Most of this lesson is about moving the right slice of data from the second to the first, and about hunting in the second directly."
+    }
+  ],
+  "objectives": [
+    "Create a custom hunting query with entity and MITRE ATT&CK mappings, and run and monitor hunting queries from the Hunting page.",
+    "Use results, results delta and bookmarks to decide where to look, and act on findings.",
+    "Create, schedule and manage a KQL job in the data lake, and explain where its results go.",
+    "Create a summary rule and query the summarized table, and state its main restrictions.",
+    "Choose between a KQL job and a summary rule for a requirement.",
+    "Run a notebook against the data lake from Visual Studio Code and connect a client to the Sentinel MCP server."
+  ],
+  "prerequisites": [
+    "A Microsoft Sentinel workspace onboarded to the Defender portal, and onboarding to the Microsoft Sentinel data lake for KQL jobs, notebooks and the MCP server.",
+    "Microsoft Sentinel Contributor to create summary rules; a supported Microsoft Entra ID role to read across lake workspaces, write to the analytics tier and schedule KQL jobs.",
+    "Visual Studio Code with the Microsoft Sentinel extension for notebooks.",
+    "The KQL hunting lesson."
+  ],
+  "topics": [
+    {
+      "id": "hunting-queries",
+      "title": "Creating and monitoring hunting queries",
+      "bullets": [
+        "d3.b.1"
+      ],
+      "sources": [
+        "sentinel-hunting",
+        "sentinel-hunts-custom-queries",
+        "sentinel-hunts",
+        "sentinel-bookmarks",
+        "xdr-ah-overview"
+      ],
+      "blocks": [
+        {
+          "id": "l20.t1.1",
+          "type": "p",
+          "text": "In the Defender portal, select **Microsoft Sentinel > Threat management > Hunting**, then the **Queries** tab. It lists every hunting query installed with solutions from the **Content hub**, plus any you created or modified. Each query describes what it hunts for and which data it runs on. Queries are grouped by MITRE ATT&CK **tactic**, with techniques in the **Techniques** column, and a tactic bar at the top counts queries per tactic for the current filters."
+        },
+        {
+          "id": "l20.t1.2",
+          "type": "h",
+          "text": "Creating a custom hunting query"
+        },
+        {
+          "id": "l20.t1.3",
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "On the **Queries** tab, select **New query** from the command bar.",
+            "Fill in the name, description and the KQL query.",
+            "Create **entity mappings** by selecting entity types, identifiers and the columns that hold them.",
+            "Map **MITRE ATT&CK** tactics, techniques and sub-techniques.",
+            "Select **Create**."
+          ]
+        },
+        {
+          "id": "l20.t1.4",
+          "type": "p",
+          "text": "Entity mapping is what makes results usable later: bookmarks default to the same entity and technique mappings as the hunting query that produced them, so a mapped query yields findings you can investigate and attach to incidents. You can also clone an existing query template and customize it."
+        },
+        {
+          "id": "l20.t1.5",
+          "type": "h",
+          "text": "Monitoring: where to start looking"
+        },
+        {
+          "id": "l20.t1.6",
+          "type": "table",
+          "headers": [
+            "Action",
+            "What it tells you"
+          ],
+          "rows": [
+            [
+              "**Run all queries** or **Run selected queries**",
+              "How each query applies to your environment now; this can take seconds to many minutes"
+            ],
+            [
+              "**Results** filter",
+              "Which queries returned results, and which show N/A because a required data source is not connected (hover the info icon to see which)"
+            ],
+            [
+              "**Results delta** and **Results delta percentage**",
+              "Spikes: results of the last 24 hours compared with the previous 24 to 48 hours"
+            ],
+            [
+              "MITRE ATT&CK tactic bar and **Technique** filter",
+              "Which tactics and techniques your results fall under"
+            ],
+            [
+              "**Favorites**",
+              "Queries saved as favorites run automatically each time the Hunting page is opened"
+            ]
+          ]
+        },
+        {
+          "id": "l20.t1.7",
+          "type": "p",
+          "text": "A practical routine from Microsoft's guidance for a suspicious-behaviour hypothesis: run all queries, filter Results to exclude the empty and N/A values, then sort by **Results delta** to see what changed most recently. A query whose count jumped overnight is a better lead than one that always returns a hundred rows."
+        },
+        {
+          "id": "l20.t1.8",
+          "type": "h",
+          "text": "Acting on results"
+        },
+        {
+          "id": "l20.t1.9",
+          "type": "list",
+          "items": [
+            "**Bookmark** rows that matter. A bookmark stores the row and the query that produced it, with your tags and notes, and can be escalated to an incident. Note the limits: bookmarks are not available in advanced hunting, and new bookmarks can be created only in the Sentinel hunting experience in the Azure portal; the Defender portal shows existing ones. Alternatives there are incident tags, saved queries and linking results to an incident.",
+            "**Create a detection.** From a query's results choose **New alert rule > Create Microsoft Sentinel alert** to open the analytics rule wizard with the query.",
+            "**Organize as a hunt.** Hunts (preview) group queries, bookmarks and entities under a hypothesis. Queries added to a hunt are clones, independent of the originals. A hunt records whether the hypothesis was validated and links the analytics rules and incidents it produced."
+          ]
+        },
+        {
+          "id": "l20.t1.10",
+          "type": "note",
+          "tone": "info",
+          "text": "Do not confuse the two hunting surfaces. **Advanced hunting** is the query editor across Defender XDR and Sentinel data. **Microsoft Sentinel > Threat management > Hunting** is the managed library with run-all, deltas, bookmarks and hunts. This objective is about the second."
+        }
+      ]
+    },
+    {
+      "id": "kql-jobs",
+      "title": "Creating and managing KQL jobs in the data lake",
+      "bullets": [
+        "d3.b.2"
+      ],
+      "sources": [
+        "sentinel-kql-jobs",
+        "sentinel-kql-manage-jobs",
+        "sentinel-lake-kql-queries"
+      ],
+      "blocks": [
+        {
+          "id": "l20.t2.1",
+          "type": "p",
+          "text": "KQL jobs are one-time or scheduled KQL queries on data in the Microsoft Sentinel data lake and federated tables. A job runs against the data lake tier and writes its results to a table, normally in the analytics tier. Microsoft lists these uses: long-running one-time queries for incident investigation, aggregation of low-fidelity logs for enrichment, historical threat intelligence matching for retrospective analysis, and anomaly scans across multiple tables. Jobs are especially effective when queries join or union different datasets."
+        },
+        {
+          "id": "l20.t2.2",
+          "type": "p",
+          "text": "Promoting results to the analytics tier lets you combine current and historical data, reduce query costs by querying there, combine data from several workspaces into one, and then use the advanced hunting editor on the result. Storage in the analytics tier is billed at a higher rate, so promote only what you need: project the columns you need and filter the rows."
+        },
+        {
+          "id": "l20.t2.3",
+          "type": "h",
+          "text": "Creating a job"
+        },
+        {
+          "id": "l20.t2.4",
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Start from **Microsoft Sentinel > Data lake exploration > KQL queries** with **Create job**, or from **Data lake exploration > Jobs** with **Create job**.",
+            "Enter a **Job name**, unique in the tenant, up to 256 characters, without `#` or `-`, and a description.",
+            "Select the destination **workspace** and the destination **table**: a new table, or **Add to an existing table**, in which case the query results must match that table's schema.",
+            "Review or write the query, check the time range, and select the source workspaces. With several workspaces, same-named tables are unioned by default; `workspace(\"Name\").Table` targets one.",
+            "Choose **One time** or **Scheduled job**. For a schedule, set the repeat frequency (by minute, hourly, daily, weekly or monthly), the interval, and a start time at least 30 minutes after job creation; optionally run indefinitely.",
+            "Review and **Submit**."
+          ]
+        },
+        {
+          "id": "l20.t2.5",
+          "type": "table",
+          "headers": [
+            "Fact",
+            "Detail"
+          ],
+          "rows": [
+            [
+              "New analytics-tier table name",
+              "Suffixed with `_KQL_CL`"
+            ],
+            [
+              "New table in the System tables workspace (lake tier)",
+              "Suffixed with `_KQL`; writing to System tables is in preview"
+            ],
+            [
+              "Federated tables",
+              "Can be queried, but results cannot be written to them"
+            ],
+            [
+              "Schema mismatch on an existing table",
+              "The job fails when it runs"
+            ],
+            [
+              "Data availability",
+              "Typically up to 15 minutes before newly ingested data can be queried in the lake; allow for it in frequent schedules"
+            ],
+            [
+              "Editing a one-time job",
+              "Immediately triggers its execution"
+            ]
+          ]
+        },
+        {
+          "id": "l20.t2.6",
+          "type": "h",
+          "text": "Managing jobs"
+        },
+        {
+          "id": "l20.t2.7",
+          "type": "p",
+          "text": "The **Jobs** page lists every job in the tenant with its name, status, type (KQL, Notebook or Graph), last and next run, and **Recent health issues**. For KQL jobs you can edit, disable, enable, view history and delete; deletion is permanent. **View history** shows run times, statuses and the row count sent to the destination table. The **Destination table** link opens the table in advanced hunting. Notebook and graph jobs are view-only here; they are changed by republishing from the Visual Studio Code extension."
+        },
+        {
+          "id": "l20.t2.8",
+          "type": "p",
+          "text": "Interactive and asynchronous lake queries have tenant-wide limits: 30 queries per minute and 10 concurrent queries combined, with requests over the limit rejected, not queued. Asynchronous queries time out after one hour and can cover a time range of up to 12 years. KQL jobs have their own separate quota."
+        }
+      ]
+    },
+    {
+      "id": "summary-rules",
+      "title": "Creating and managing summary rule tables",
+      "bullets": [
+        "d3.b.3"
+      ],
+      "sources": [
+        "sentinel-summary-rules",
+        "azmon-summary-rules"
+      ],
+      "blocks": [
+        {
+          "id": "l20.t3.1",
+          "type": "p",
+          "text": "A summary rule runs a KQL query at a regular interval over a chunk of data defined by a **bin size**, and re-ingests the aggregated result into a custom table with the **Analytics** plan. The summarized table is small and fast to query, even when the source is a verbose table kept in a low-cost tier. Microsoft names three benefits: analysis and reports over large data sets and time ranges, cost savings on verbose logs, and data privacy, since details can be removed or obfuscated in the summary and access to raw tables limited."
+        },
+        {
+          "id": "l20.t3.2",
+          "type": "h",
+          "text": "Creating a rule"
+        },
+        {
+          "id": "l20.t3.3",
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "In the Defender portal select **Microsoft Sentinel > Configuration > Summary rules**, then **Create**.",
+            "Enter a name and description, and the **destination table**: an existing custom log table, or a new one named `<tableName>_CL`.",
+            "Enable the **SummaryLogs** diagnostic setting when prompted, to get visibility of historical runs and failures. It has additional cost.",
+            "On **Set summary logic**, enter the query and the frequency.",
+            "Review and save. Pre-built templates are available in the **Content hub** (filter content type by Summary rules) and then on the **Templates** tab."
+          ]
+        },
+        {
+          "id": "l20.t3.4",
+          "type": "code",
+          "lang": "kql",
+          "caption": "A summary query: hourly counts of firewall traffic by source, destination and port",
+          "code": "CommonSecurityLog\n| summarize Connections = count(), Bytes = sum(SentBytes)\n    by SourceIP, DestinationIP, DestinationPort, DeviceAction"
+        },
+        {
+          "id": "l20.t3.5",
+          "type": "p",
+          "text": "There is no time filter, deliberately. The rule already operates over the bin; if you add a time filter, only the overlap of the filter and the bin is used. Test the query first and confirm that it produces the intended schema and does not approach the query limits; if it does, use a smaller bin size or return fewer or smaller fields."
+        },
+        {
+          "id": "l20.t3.6",
+          "type": "table",
+          "headers": [
+            "Fact",
+            "Detail"
+          ],
+          "rows": [
+            [
+              "Destination",
+              "A custom log table ending `_CL`, Analytics plan; created from the query if it does not exist"
+            ],
+            [
+              "Standard columns added",
+              "`_RuleName`, `_RuleLastModifiedTime`, `_BinSize`, `_BinStartTime`"
+            ],
+            [
+              "Active rules",
+              "Up to 100 per workspace"
+            ],
+            [
+              "Bin delay",
+              "Optional wait for late-arriving data, up to 1440 minutes"
+            ],
+            [
+              "Source on Analytics plan",
+              "All KQL operators and functions except cross-resource and cross-service queries and schema-reshaping plugins such as bag unpack, narrow and pivot"
+            ],
+            [
+              "Source on Basic plan",
+              "All KQL operators on a single table; up to five Analytics tables can be joined with `lookup`"
+            ],
+            [
+              "Functions",
+              "User-defined functions are not supported"
+            ],
+            [
+              "Record size",
+              "Each result record must be less than 1 MB"
+            ],
+            [
+              "Removed fields",
+              "Columns are not removed from the destination table automatically when the query changes"
+            ]
+          ]
+        },
+        {
+          "id": "l20.t3.7",
+          "type": "h",
+          "text": "Querying the summarized table"
+        },
+        {
+          "id": "l20.t3.8",
+          "type": "code",
+          "lang": "kql",
+          "caption": "Hunting on the summary: rare destination ports over 30 days",
+          "code": "FirewallSummary_CL\n| where _BinStartTime > ago(30d)\n| summarize Total = sum(Connections), Sources = dcount(SourceIP) by DestinationPort\n| where Sources <= 2\n| sort by Total desc"
+        },
+        {
+          "id": "l20.t3.9",
+          "type": "p",
+          "text": "Thirty days of raw firewall logs might be billions of rows; the summary is a small fraction. Microsoft suggests aiming for a result volume of 0.01 percent or less of the source. Summary tables can also feed detection: a documented pattern is a summary rule that matches source addresses in verbose network logs against threat intelligence indicators, writes matches to a table, and an analytics rule that alerts on that table."
+        },
+        {
+          "id": "l20.t3.10",
+          "type": "table",
+          "headers": [
+            "Need",
+            "Use"
+          ],
+          "rows": [
+            [
+              "Continuous aggregation of a high-volume table at a fixed interval",
+              "Summary rule"
+            ],
+            [
+              "A one-time or scheduled query over years of lake data, joining several tables, with results promoted for analysis",
+              "KQL job"
+            ],
+            [
+              "Alerting on events",
+              "Analytics rule or custom detection, optionally reading a summary table"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "notebooks-mcp",
+      "title": "Hunting with notebooks and the Sentinel MCP server",
+      "bullets": [
+        "d3.b.4"
+      ],
+      "sources": [
+        "sentinel-notebooks-overview",
+        "sentinel-notebooks",
+        "sentinel-provider-class",
+        "sentinel-notebook-solutions",
+        "sentinel-mcp-vscode",
+        "sentinel-mcp-app-card"
+      ],
+      "blocks": [
+        {
+          "id": "l20.t4.1",
+          "type": "p",
+          "text": "Jupyter notebooks for the Microsoft Sentinel data lake are provided by the **Microsoft Sentinel extension for Visual Studio Code**. They use Python for Spark (PySpark) on Apache Spark compute sessions, so you can transform very large datasets, apply machine learning and build visualizations in one document that also records your reasoning. Microsoft highlights their fit for large, interconnected data and for patterns such as lateral movement or low-and-slow attacks that can evade rule-based detection."
+        },
+        {
+          "id": "l20.t4.2",
+          "type": "table",
+          "headers": [
+            "Notebook scenario",
+            "What it does"
+          ],
+          "rows": [
+            [
+              "User behaviour from failed sign-ins",
+              "Baselines normal behaviour and examines operations before and after failures"
+            ],
+            [
+              "Sensitive data paths",
+              "Identifies users and devices with access to sensitive assets and maps access paths"
+            ],
+            [
+              "Anomaly threat analysis",
+              "Finds deviations such as unusual locations, devices or times"
+            ],
+            [
+              "Risk-scoring prioritization",
+              "Applies custom risk models enriched with asset criticality and user role"
+            ],
+            [
+              "Exploratory analysis and visualization",
+              "Reconstructs attack timelines across log sources"
+            ]
+          ]
+        },
+        {
+          "id": "l20.t4.3",
+          "type": "h",
+          "text": "Running a notebook"
+        },
+        {
+          "id": "l20.t4.4",
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "In Visual Studio Code, select the Microsoft Sentinel icon and sign in, allowing the extension to sign in using Microsoft.",
+            "Browse **Lake tables**, grouped by database and category, and **Jobs** in the left pane; select a table to see its columns.",
+            "Create a new Jupyter notebook.",
+            "Read a table into a Spark DataFrame with the `MicrosoftSentinelProvider` class.",
+            "Run the cell, choose **Microsoft Sentinel** as the runtime, and pick a pool size: Small for exploration, Medium for transforms, Large for machine learning or aggregations over tens of millions of rows.",
+            "Transform and analyse with PySpark; optionally write results to a custom table with `save_as_table()`."
+          ]
+        },
+        {
+          "id": "l20.t4.5",
+          "type": "code",
+          "lang": "text",
+          "caption": "Python (PySpark): read a lake table in a notebook, from Microsoft's template",
+          "code": "from sentinel_lake.providers import MicrosoftSentinelProvider\ndata_provider = MicrosoftSentinelProvider(spark)\n\n# Read a table from the data lake\ntable_name = \"EntraGroups\"\ndf = data_provider.read_table(table_name)\n\n# Quick sanity check: show 100 rows\ndf.select(\"displayName\", \"groupTypes\", \"mail\", \"tenantId\").show(100, truncate=False)"
+        },
+        {
+          "id": "l20.t4.6",
+          "type": "p",
+          "text": "Notebooks can write to custom tables in the lake tier or the analytics tier, and can be scheduled as **notebook jobs** from the extension, optionally with parameters so the same analysis runs for different users or time ranges. Notebook jobs appear on the Jobs page as view-only. Switching accounts in the extension disconnects active PySpark sessions."
+        },
+        {
+          "id": "l20.t4.7",
+          "type": "h",
+          "text": "The Microsoft Sentinel MCP server"
+        },
+        {
+          "id": "l20.t4.8",
+          "type": "p",
+          "text": "The Microsoft Sentinel MCP server is a hosted application built on the Model Context Protocol, an open protocol governing how AI models interact with external tools and context. It connects AI models with structured security data in the Sentinel data lake and Microsoft Defender, so that analysts can query and analyse that data in natural language from a compatible client such as Visual Studio Code, Security Copilot, Copilot Studio or Microsoft Foundry. It removes the need for code-first integration or knowledge of schemas for a first pass."
+        },
+        {
+          "id": "l20.t4.9",
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "In Visual Studio Code press **Ctrl+Shift+P** and choose `MCP: Add Server`.",
+            "Choose **HTTP (HTTP or Server-Sent Events)**.",
+            "Enter the URL of the MCP server for the Sentinel tool collection you want, taken from Microsoft's list of available collections, or of your own custom collection.",
+            "Give it a friendly server ID and choose whether it is available in all workspaces or the current one.",
+            "When prompted, select **Allow** and authenticate with an account that has at least the Security Reader role.",
+            "Open chat, set it to **Agent** mode, and confirm under **Configure Tools** that the server's tools are listed."
+          ]
+        },
+        {
+          "id": "l20.t4.10",
+          "type": "note",
+          "tone": "warning",
+          "text": "An MCP client sends your prompts, and the data returned by the tools, to the AI model behind the client. Connect only clients and models your organization has approved for security data, use least-privilege accounts, and verify any generated query or conclusion before acting on it. The assistant in this course does not connect to the Sentinel MCP server."
+        }
+      ]
+    }
+  ],
+  "implementation": [
+    {
+      "id": "l20.im.1",
+      "type": "h",
+      "text": "Create and monitor a hunting query"
+    },
+    {
+      "id": "l20.im.2",
+      "type": "code",
+      "lang": "kql",
+      "caption": "A hunting query worth saving: accounts reaching several servers over the network",
+      "code": "DeviceLogonEvents\n| where ActionType == \"LogonSuccess\" and LogonType == \"Network\"\n| summarize Devices = dcount(DeviceName), DeviceList = make_set(DeviceName) by AccountName\n| where Devices >= 3"
+    },
+    {
+      "id": "l20.im.3",
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "In **Microsoft Sentinel > Threat management > Hunting > Queries**, select **New query** and paste a query for your workspace's tables.",
+        "Map the Account entity to the account column and the Host entity to the device column.",
+        "Map the tactic Lateral Movement and a suitable technique, then **Create**.",
+        "Add it to favorites so that it runs whenever the page opens.",
+        "Use **Run all queries**, filter **Results** to non-empty, and sort by **Results delta**.",
+        "If a result is significant, link it to an incident or create an analytics rule from the query."
+      ]
+    },
+    {
+      "id": "l20.im.4",
+      "type": "h",
+      "text": "Promote a slice of lake data with a KQL job"
+    },
+    {
+      "id": "l20.im.5",
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Open **Data lake exploration > KQL queries** and write a query that filters and projects only what the investigation needs.",
+        "Select **Create job**; name it without `#` or `-`.",
+        "Choose the destination workspace and a new table; expect the `_KQL_CL` suffix.",
+        "Choose **One time** for an investigation, or a schedule starting at least 30 minutes ahead.",
+        "Submit, then watch **Jobs** for status and **Recent health issues**; open **View history** to confirm the row count.",
+        "Query the destination table in advanced hunting."
+      ]
+    },
+    {
+      "id": "l20.im.6",
+      "type": "h",
+      "text": "Summarize a verbose table"
+    },
+    {
+      "id": "l20.im.7",
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Test the `summarize` query interactively without a time filter and check the schema.",
+        "Open **Microsoft Sentinel > Configuration > Summary rules > Create**.",
+        "Name the rule and a new destination table ending `_CL`; enable SummaryLogs diagnostics.",
+        "Enter the query and frequency, then save.",
+        "After the first bin completes, query the `_CL` table and check `_BinStartTime` and `_RuleName`."
+      ]
+    }
+  ],
+  "socExample": [
+    {
+      "id": "l20.soc.1",
+      "type": "p",
+      "text": "Six months after the phishing incident, threat intelligence publishes infrastructure used by the same group. The SOC wants to know whether any device contacted it at any time in the last year. Network logs older than 30 days are only in the data lake tier."
+    },
+    {
+      "id": "l20.soc.2",
+      "type": "p",
+      "text": "A hunter writes a query in **Data lake exploration** that filters a year of network connections to the published addresses and projects time, device, destination and port. Because it is long-running and the result is wanted for analysis, it becomes a one-time **KQL job** writing to a new table, which arrives in the analytics tier as `TIRetroMatch_KQL_CL`. The job history shows 212 rows. In advanced hunting the hunter joins that small table to device information and finds two servers that contacted one address four months ago."
+    },
+    {
+      "id": "l20.soc.3",
+      "type": "p",
+      "text": "To stop this being a manual exercise, the team adds a **summary rule** that aggregates firewall connections hourly by source, destination and port into `FirewallSummary_CL`, and an analytics rule that alerts when the summary matches an active indicator. A data scientist uses a **notebook** over the lake to baseline each server's outbound destinations and flag new ones. The hunter saves the lateral movement query to the Sentinel **Hunting** page with entity and MITRE mappings and marks it as a favorite, so its results delta is visible every morning."
+    }
+  ],
+  "diagram": {
+    "title": "Hunting across the two tiers",
+    "origin": "original",
+    "caption": "How data and results move between the data lake tier and the analytics tier.",
+    "steps": [
+      {
+        "label": "Data lake tier",
+        "detail": "Low-cost, long retention. Queried from Data lake exploration, notebooks and the MCP server."
+      },
+      {
+        "label": "KQL job",
+        "detail": "One-time or scheduled query over lake data; results promoted to a `_KQL_CL` table."
+      },
+      {
+        "label": "Summary rule",
+        "detail": "Interval aggregation by bin size into a `_CL` table with the Analytics plan."
+      },
+      {
+        "label": "Analytics tier",
+        "detail": "Fast and fully featured. Advanced hunting, hunting queries and analytics rules run here."
+      },
+      {
+        "label": "Hunting page",
+        "detail": "Run all queries, sort by results delta, bookmark or link results, create rules."
+      },
+      {
+        "label": "Notebook",
+        "detail": "PySpark over the lake for baselines, machine learning and visualization; can write back to either tier."
+      }
+    ],
+    "sources": [
+      "sentinel-kql-jobs",
+      "sentinel-summary-rules",
+      "sentinel-notebooks-overview"
+    ]
+  },
+  "mistakes": [
+    {
+      "id": "l20.mk.1",
+      "problem": "A hunting query shows N/A in Results.",
+      "cause": "A data source the query needs is not connected.",
+      "fix": "Hover the info icon to see the required source and connect it."
+    },
+    {
+      "id": "l20.mk.2",
+      "problem": "An analyst cannot add a bookmark in the Defender portal.",
+      "cause": "Bookmarks cannot be created in advanced hunting, and in the Defender portal existing bookmarks are view-only.",
+      "fix": "Link results to an incident, use tags or saved queries, or create bookmarks in the Sentinel hunting experience in the Azure portal while it remains available."
+    },
+    {
+      "id": "l20.mk.3",
+      "problem": "A KQL job fails on every run.",
+      "cause": "It appends to an existing table and the query's output schema does not match.",
+      "fix": "Align the projected columns and types with the destination table, or write to a new table."
+    },
+    {
+      "id": "l20.mk.4",
+      "problem": "A frequently scheduled KQL job misses recent events.",
+      "cause": "Newly ingested data can take up to 15 minutes to be available in the lake.",
+      "fix": "Offset the query's time window to allow for the latency."
+    },
+    {
+      "id": "l20.mk.5",
+      "problem": "A summary rule returns far fewer rows than expected.",
+      "cause": "A time filter in the query intersects with the bin, leaving only the overlap.",
+      "fix": "Remove the time filter; the bin size defines the range."
+    },
+    {
+      "id": "l20.mk.6",
+      "problem": "A summary rule fails or is throttled on a large table.",
+      "cause": "The query approaches query limits for the bin.",
+      "fix": "Use a smaller bin size or return fewer and smaller fields."
+    },
+    {
+      "id": "l20.mk.7",
+      "problem": "An analytics-tier bill rises after adding jobs.",
+      "cause": "Jobs promote more columns and rows than needed.",
+      "fix": "Filter and project in the job query; promote only what will be analysed."
+    }
+  ],
+  "examConsiderations": [
+    "Know the path **Microsoft Sentinel > Threat management > Hunting > Queries** and the New query fields, including entity and MITRE mappings.",
+    "Know what Results, N/A, Results delta and favorites mean.",
+    "Know bookmark limits in the Defender portal and advanced hunting.",
+    "Know that KQL jobs run on the data lake tier and promote results to the analytics tier, the `_KQL_CL` suffix, one-time versus scheduled, and the 30-minute start rule.",
+    "Know summary rules: bin size, `_CL` destination with Analytics plan, no time filter in the query, 100 active rules, operator restrictions by source plan.",
+    "Know that lake notebooks run in Visual Studio Code with the Microsoft Sentinel extension using PySpark and `MicrosoftSentinelProvider`.",
+    "Know what the Sentinel MCP server is and how a client is connected."
+  ],
+  "scenarios": [
+    {
+      "id": "l20.sc.1",
+      "title": "Two years of proxy logs",
+      "situation": "Legal asks whether a named domain was contacted by any device in the last two years. Proxy logs older than 90 days are in the data lake tier only, and the query will take a long time.",
+      "question": "Which capability do you use, and what do you watch for?",
+      "answer": "A one-time **KQL job**. It runs the query against the data lake tier and writes the matching rows to a new analytics-tier table (suffixed `_KQL_CL`) that you can then examine in advanced hunting. Filter to the domain and project only the needed columns so that little data is promoted, and check the job history for status and row count.",
+      "bullets": [
+        "d3.b.2"
+      ]
+    },
+    {
+      "id": "l20.sc.2",
+      "title": "Dashboards are too slow",
+      "situation": "A workbook that charts daily firewall connection counts by destination country over 90 days times out. The source table receives several hundred gigabytes a day and is kept on a low-cost plan.",
+      "question": "What do you build?",
+      "answer": "A **summary rule** that aggregates the firewall table at a fixed interval, for example hourly counts by destination country and action, into a custom `_CL` table with the Analytics plan. Point the workbook at the summary table. Leave the time filter out of the rule query, because the bin size defines the window, and enable SummaryLogs diagnostics to monitor runs.",
+      "bullets": [
+        "d3.b.3"
+      ]
+    },
+    {
+      "id": "l20.sc.3",
+      "title": "Which queries matter this morning?",
+      "situation": "Your workspace has more than 200 hunting queries from Content hub solutions. You have 30 minutes.",
+      "question": "How do you decide where to look?",
+      "answer": "On the Sentinel **Hunting > Queries** tab select **Run all queries**, filter **Results** to exclude empty and N/A, then sort by **Results delta** or delta percentage to find queries whose result count rose most in the last 24 hours compared with the previous period. Use the MITRE tactic bar to see which tactics those fall under, open the top few, and link significant results to an incident.",
+      "bullets": [
+        "d3.b.1"
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "l20.fc.1",
+      "front": "Where are Microsoft Sentinel hunting queries managed in the Defender portal?",
+      "back": "Microsoft Sentinel > Threat management > Hunting, Queries tab.",
+      "bullet": "d3.b.1"
+    },
+    {
+      "id": "l20.fc.2",
+      "front": "What do Results delta and Results delta percentage compare?",
+      "back": "Results of the last 24 hours against the previous 24 to 48 hours.",
+      "bullet": "d3.b.1"
+    },
+    {
+      "id": "l20.fc.3",
+      "front": "What happens to hunting queries saved as favorites?",
+      "back": "They run automatically each time the Hunting page is accessed.",
+      "bullet": "d3.b.1"
+    },
+    {
+      "id": "l20.fc.4",
+      "front": "What two mappings do you add to a custom hunting query?",
+      "back": "Entity mappings and MITRE ATT&CK tactics and techniques.",
+      "bullet": "d3.b.1"
+    },
+    {
+      "id": "l20.fc.5",
+      "front": "What does a KQL job do?",
+      "back": "Runs a KQL query against the data lake tier, once or on a schedule, and writes the results to a table, usually in the analytics tier.",
+      "bullet": "d3.b.2"
+    },
+    {
+      "id": "l20.fc.6",
+      "front": "What suffix does a new analytics-tier table created by a KQL job get?",
+      "back": "`_KQL_CL`.",
+      "bullet": "d3.b.2"
+    },
+    {
+      "id": "l20.fc.7",
+      "front": "Where are data lake jobs monitored?",
+      "back": "Microsoft Sentinel > Data lake exploration > Jobs.",
+      "bullet": "d3.b.2"
+    },
+    {
+      "id": "l20.fc.8",
+      "front": "What defines the time range of each summary rule run?",
+      "back": "The bin size.",
+      "bullet": "d3.b.3"
+    },
+    {
+      "id": "l20.fc.9",
+      "front": "Where do summary rule results go?",
+      "back": "A custom log table ending `_CL` with the Analytics plan.",
+      "bullet": "d3.b.3"
+    },
+    {
+      "id": "l20.fc.10",
+      "front": "How many active summary rules can a workspace have?",
+      "back": "Up to 100.",
+      "bullet": "d3.b.3"
+    },
+    {
+      "id": "l20.fc.11",
+      "front": "Which tool and language run notebooks on the Sentinel data lake?",
+      "back": "Visual Studio Code with the Microsoft Sentinel extension, using Python for Spark (PySpark).",
+      "bullet": "d3.b.4"
+    },
+    {
+      "id": "l20.fc.12",
+      "front": "What is the Microsoft Sentinel MCP server?",
+      "back": "A hosted Model Context Protocol server that lets AI clients query and analyse Sentinel data lake and Defender data in natural language.",
+      "bullet": "d3.b.4"
+    }
+  ],
+  "knowledgeCheck": [
+    {
+      "id": "l20.q1",
+      "kind": "single",
+      "bullet": "d3.b.1",
+      "stem": "On the Microsoft Sentinel Hunting page, a query shows N/A in the Results column after you run all queries. What does this indicate?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The query is not active in your environment because a required data source is missing",
+          "why": "N/A marks queries that are not active; hovering the info icon shows the data sources required."
+        },
+        {
+          "id": "b",
+          "text": "The query returned more results than can be displayed",
+          "why": "Large results show a count, not N/A."
+        },
+        {
+          "id": "c",
+          "text": "The query has a syntax error",
+          "why": "N/A relates to data source availability."
+        },
+        {
+          "id": "d",
+          "text": "The query is a favorite",
+          "why": "Favorites run automatically; that is unrelated to N/A."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "Select N/A in the Results filter to view queries that are not active in your environment, and hover the info icon to see which data sources are required.",
+      "refs": [
+        "sentinel-hunting"
+      ]
+    },
+    {
+      "id": "l20.q2",
+      "kind": "single",
+      "bullet": "d3.b.1",
+      "stem": "You want the hunting queries most likely to show new activity today. Which column do you sort by after running all queries?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Results delta",
+          "why": "It compares the last 24 hours with the previous period, highlighting spikes."
+        },
+        {
+          "id": "b",
+          "text": "Query name",
+          "why": "Alphabetical order says nothing about activity."
+        },
+        {
+          "id": "c",
+          "text": "Data source",
+          "why": "That groups queries by source, not by change."
+        },
+        {
+          "id": "d",
+          "text": "Created time",
+          "why": "That reflects when the query was added."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "Results delta and Results delta percentage compare the results of the last 24 hours against the previous 24 to 48 hours.",
+      "refs": [
+        "sentinel-hunting",
+        "sentinel-hunts"
+      ]
+    },
+    {
+      "id": "l20.q3",
+      "kind": "single",
+      "bullet": "d3.b.2",
+      "stem": "You create a KQL job that writes to a new table named SprayHistory in a Sentinel workspace's analytics tier. What will the table be called?",
+      "options": [
+        {
+          "id": "a",
+          "text": "`SprayHistory_KQL_CL`",
+          "why": "New analytics-tier tables created by KQL jobs are suffixed with _KQL_CL."
+        },
+        {
+          "id": "b",
+          "text": "`SprayHistory_CL`",
+          "why": "That is the suffix for summary rule and other custom log tables."
+        },
+        {
+          "id": "c",
+          "text": "`SprayHistory`",
+          "why": "A suffix is always appended to new job tables."
+        },
+        {
+          "id": "d",
+          "text": "`SprayHistory_SRCH`",
+          "why": "KQL jobs do not use this suffix for the tables they create."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "When a KQL job creates a new table in the analytics tier, the table name is suffixed with `_KQL_CL`.",
+      "refs": [
+        "sentinel-kql-jobs"
+      ]
+    },
+    {
+      "id": "l20.q4",
+      "kind": "multi",
+      "bullet": "d3.b.2",
+      "stem": "Which two statements about KQL jobs in the Microsoft Sentinel data lake are correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They can run once or on a schedule",
+          "why": "Jobs are one-time or scheduled."
+        },
+        {
+          "id": "b",
+          "text": "When appending to an existing table, the query results must match its schema",
+          "why": "A mismatch causes the job to fail when it runs."
+        },
+        {
+          "id": "c",
+          "text": "They can write results to federated tables",
+          "why": "Results cannot be written to federated tables."
+        },
+        {
+          "id": "d",
+          "text": "A scheduled job can start immediately on creation",
+          "why": "The start time must be at least 30 minutes after job creation."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "explanation": "KQL jobs are one-time or scheduled, write to a new or existing table whose schema must match, cannot write to federated tables, and scheduled jobs start at least 30 minutes after creation.",
+      "refs": [
+        "sentinel-kql-jobs"
+      ]
+    },
+    {
+      "id": "l20.q5",
+      "kind": "single",
+      "bullet": "d3.b.3",
+      "stem": "A colleague's summary rule query begins as shown and produces very little data with a 60-minute bin. What is the problem?",
+      "exhibit": {
+        "lang": "kql",
+        "code": "CommonSecurityLog\n| where TimeGenerated > ago(5m)\n| summarize count() by SourceIP, DestinationPort"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "The time filter combines with the bin, so only the overlapping period is summarized",
+          "why": "The rule already operates over the bin; an added time filter restricts it to the intersection."
+        },
+        {
+          "id": "b",
+          "text": "`summarize` is not allowed in summary rules",
+          "why": "Summary rules deliver most benefit when the query uses summarize."
+        },
+        {
+          "id": "c",
+          "text": "`CommonSecurityLog` cannot be a source",
+          "why": "Summary rules aggregate from any table."
+        },
+        {
+          "id": "d",
+          "text": "The bin size must be 5 minutes",
+          "why": "The bin size is a rule setting and need not match a filter."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "Do not use a time filter in a summary rule query. The query operates over the time range defined by the bin size; a time filter combines with it so that only the overlap is used.",
+      "refs": [
+        "azmon-summary-rules"
+      ],
+      "formats": [
+        "kql",
+        "config"
+      ]
+    },
+    {
+      "id": "l20.q6",
+      "kind": "match",
+      "bullet": "d3.b.3",
+      "stem": "Match each requirement to the capability that fits it.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Hourly aggregation of verbose firewall logs for fast reporting"
+        },
+        {
+          "id": "l2",
+          "text": "A one-time search of three years of lake data with results promoted for analysis"
+        },
+        {
+          "id": "l3",
+          "text": "Baselining behaviour with Python and machine learning over lake data"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Summary rule"
+        },
+        {
+          "id": "r2",
+          "text": "KQL job"
+        },
+        {
+          "id": "r3",
+          "text": "Notebook"
+        }
+      ],
+      "pairs": {
+        "l1": "r1",
+        "l2": "r2",
+        "l3": "r3"
+      },
+      "explanation": "Summary rules aggregate at an interval into a `_CL` table; KQL jobs run one-time or scheduled queries on the lake and promote results; notebooks provide PySpark and machine learning over the lake.",
+      "refs": [
+        "sentinel-summary-rules",
+        "sentinel-kql-jobs",
+        "sentinel-notebooks-overview"
+      ]
+    },
+    {
+      "id": "l20.q7",
+      "kind": "single",
+      "bullet": "d3.b.4",
+      "stem": "You want to analyse a year of sign-in data in the Microsoft Sentinel data lake with PySpark. What do you use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A Jupyter notebook in Visual Studio Code with the Microsoft Sentinel extension",
+          "why": "The extension provides notebooks that work with the data lake using Python for Spark."
+        },
+        {
+          "id": "b",
+          "text": "A workbook",
+          "why": "Workbooks visualize query results; they do not run PySpark."
+        },
+        {
+          "id": "c",
+          "text": "An automation rule",
+          "why": "Automation rules act on incidents and alerts."
+        },
+        {
+          "id": "d",
+          "text": "A device timeline",
+          "why": "That shows events for one endpoint."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "Notebooks for the data lake are provided by the Microsoft Sentinel Visual Studio Code extension and use PySpark, with the `MicrosoftSentinelProvider` class for reading and writing tables.",
+      "refs": [
+        "sentinel-notebooks-overview",
+        "sentinel-provider-class"
+      ]
+    },
+    {
+      "id": "l20.q8",
+      "kind": "order",
+      "bullet": "d3.b.4",
+      "stem": "Put the steps for connecting Visual Studio Code to a Microsoft Sentinel MCP tool collection in order.",
+      "items": [
+        {
+          "id": "s1",
+          "text": "Run the command MCP: Add Server"
+        },
+        {
+          "id": "s2",
+          "text": "Choose HTTP (HTTP or Server-Sent Events)"
+        },
+        {
+          "id": "s3",
+          "text": "Enter the tool collection's MCP server URL and a server ID"
+        },
+        {
+          "id": "s4",
+          "text": "Allow authentication with an account holding at least Security Reader"
+        },
+        {
+          "id": "s5",
+          "text": "Open chat in Agent mode and confirm the tools are listed"
+        }
+      ],
+      "correctOrder": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "explanation": "Add the server over HTTP with the collection URL, name it, authenticate, then verify in Agent mode under Configure Tools.",
+      "refs": [
+        "sentinel-mcp-vscode"
+      ]
+    }
+  ],
+  "summary": [
+    "The Sentinel Hunting page manages a library of queries mapped to MITRE ATT&CK; run them all and use results delta to find what changed.",
+    "Custom hunting queries carry entity and MITRE mappings; results can be linked to incidents or turned into analytics rules.",
+    "KQL jobs query the data lake tier once or on a schedule and promote results to a `_KQL_CL` table in the analytics tier.",
+    "Summary rules aggregate by bin size into `_CL` tables with the Analytics plan; no time filter in the query.",
+    "Promote and summarize only what you need, since analytics-tier storage costs more.",
+    "Notebooks in Visual Studio Code use PySpark over the lake; the Sentinel MCP server exposes the same data to approved AI clients."
+  ],
+  "references": [
+    "sentinel-hunting",
+    "sentinel-hunts-custom-queries",
+    "sentinel-hunts",
+    "sentinel-bookmarks",
+    "xdr-ah-overview",
+    "sentinel-kql-jobs",
+    "sentinel-kql-manage-jobs",
+    "sentinel-lake-kql-queries",
+    "sentinel-summary-rules",
+    "azmon-summary-rules",
+    "sentinel-notebooks-overview",
+    "sentinel-notebooks",
+    "sentinel-provider-class",
+    "sentinel-notebook-solutions",
+    "sentinel-mcp-vscode",
+    "sentinel-mcp-app-card"
+  ],
+  "labs": [
+    "lab-lake-jobs-summary-notebook"
+  ]
+}

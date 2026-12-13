@@ -1,0 +1,15 @@
+  /* SC-200 additions: tables, code blocks and lab procedures that the Python-only template had no markup for.
+     Uses only the template's existing variables. */
+  .sc-code-block { margin: 10px 0 14px; }
+  .sc-code-cap { font-size: 12px; color: var(--text-muted); margin-bottom: 4px; }
+  .sc-code { background: var(--py-bg); color: var(--py-fg); border-radius: var(--radius); padding: 12px 14px; overflow-x: auto; font-family: Consolas, 'Cascadia Mono', Menlo, monospace; font-size: 13px; line-height: 1.55; white-space: pre; }
+  .sc-table-wrap { overflow-x: auto; margin: 10px 0 14px; }
+  .sc-table { width: 100%; border-collapse: collapse; font-size: 13px; line-height: 1.5; }
+  .sc-table th, .sc-table td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+  .sc-table th { background: var(--bg); font-weight: 600; }
+  .sc-lab-details { margin-top: 10px; }
+  .sc-lab-details > summary { cursor: pointer; font-weight: 600; color: var(--primary); padding: 6px 0; }
+  .sc-lab-details .topic-text { margin-top: 10px; }
+  .sc-figure { margin: 12px 0 16px; }
+  .sc-figure img { max-width: 100%; height: auto; border: 1px solid var(--border, #d0d7de); border-radius: var(--radius); display: block; }
+  .sc-figure figcaption { font-size: 12px; color: var(--text-muted); margin-top: 4px; }

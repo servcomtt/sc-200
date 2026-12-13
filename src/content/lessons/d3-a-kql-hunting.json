@@ -1,0 +1,1219 @@
+{
+  "id": "d3-a-kql-hunting",
+  "groupId": "d3.a",
+  "title": "Hunting with KQL: choosing tables, finding threats and writing advanced hunting queries",
+  "bullets": [
+    "d3.a.1",
+    "d3.a.2",
+    "d3.a.3"
+  ],
+  "verifiedOn": "2026-11-14",
+  "minutes": 70,
+  "overview": [
+    {
+      "id": "l18.ov.1",
+      "type": "p",
+      "text": "Threat hunting is the practice of asking questions of your data before an alert tells you to. In Microsoft Defender XDR and Microsoft Sentinel the questions are written in **Kusto Query Language (KQL)**. Three skills make a hunter effective, and the exam tests each: knowing **which table** holds the evidence, knowing the **query shapes** that expose attacker behaviour, and being able to **write an advanced hunting query** that is correct, readable and efficient."
+    },
+    {
+      "id": "l18.ov.2",
+      "type": "p",
+      "text": "This lesson is the most hands-on in the course. Every query shown against the Device, Email, Signin, SecurityEvent and Syslog tables can be run in the KQL lab, which is a simulator working on a small synthetic dataset. It teaches the language and the reasoning. It is not connected to any tenant, and results there say nothing about a real environment."
+    }
+  ],
+  "objectives": [
+    "Identify the correct table for a hunting question, in the advanced hunting schema and in Microsoft Sentinel.",
+    "Explain how a KQL query is structured and read one line by line.",
+    "Use `where`, `project`, `extend`, `summarize`, `join`, `union`, `let`, `parse` and `mv-expand` to expose threat patterns.",
+    "Recognise the query shapes for password spray, suspicious process chains, lateral movement and phishing follow-through.",
+    "Write advanced hunting queries that follow Microsoft's optimization guidance.",
+    "Interpret advanced hunting errors and resource limits."
+  ],
+  "prerequisites": [
+    "Access to advanced hunting in the Microsoft Defender portal for live practice, or the KQL lab in this course for simulated practice.",
+    "The lessons on data connectors, so that you know where Sentinel tables come from.",
+    "Familiarity with the incident story used in this course's sample data: a phishing message, a password spray, PowerShell on a workstation and movement to servers."
+  ],
+  "topics": [
+    {
+      "id": "choose-table",
+      "title": "Identifying the appropriate table",
+      "bullets": [
+        "d3.a.1"
+      ],
+      "sources": [
+        "xdr-ah-schema",
+        "xdr-ah-migrate",
+        "ah-alertevidence",
+        "ah-identitylogonevents",
+        "xdr-ah-query-language"
+      ],
+      "blocks": [
+        {
+          "id": "l18.t1.1",
+          "type": "p",
+          "text": "Every query starts with a table, and a query against the wrong table returns nothing however good the logic. The advanced hunting schema groups tables by what produced the data. Table and column names are listed in the schema pane on the advanced hunting page, and each table's reference page lists its columns. For the event types a table supports (its `ActionType` values), use the built-in schema reference in the portal."
+        },
+        {
+          "id": "l18.t1.2",
+          "type": "table",
+          "headers": [
+            "Question",
+            "Table",
+            "What it holds"
+          ],
+          "rows": [
+            [
+              "What ran on a device?",
+              "`DeviceProcessEvents`",
+              "Process creation and related events"
+            ],
+            [
+              "What did a device connect to?",
+              "`DeviceNetworkEvents`",
+              "Network connection and related events"
+            ],
+            [
+              "What files were created or changed?",
+              "`DeviceFileEvents`",
+              "File creation, modification and other file system events"
+            ],
+            [
+              "What changed in the registry?",
+              "`DeviceRegistryEvents`",
+              "Creation and modification of registry entries"
+            ],
+            [
+              "Who signed in to a device?",
+              "`DeviceLogonEvents`",
+              "Sign-ins and other authentication events on devices"
+            ],
+            [
+              "Which DLLs were loaded?",
+              "`DeviceImageLoadEvents`",
+              "DLL loading events"
+            ],
+            [
+              "What did security controls record?",
+              "`DeviceEvents`",
+              "Multiple event types, including events triggered by Defender Antivirus and exploit protection"
+            ],
+            [
+              "What is this device?",
+              "`DeviceInfo`, `DeviceNetworkInfo`",
+              "Machine and OS information; adapters, IP and MAC addresses"
+            ],
+            [
+              "What email arrived?",
+              "`EmailEvents`",
+              "Microsoft 365 email events, including delivery and blocking"
+            ],
+            [
+              "What was attached or linked?",
+              "`EmailAttachmentInfo`, `EmailUrlInfo`",
+              "Files attached to emails; URLs in emails"
+            ],
+            [
+              "What happened to mail after delivery?",
+              "`EmailPostDeliveryEvents`",
+              "Security events after delivery to the mailbox"
+            ],
+            [
+              "Who authenticated to Active Directory or online services?",
+              "`IdentityLogonEvents`",
+              "Authentication events on Active Directory and Microsoft online services"
+            ],
+            [
+              "Who queried the directory?",
+              "`IdentityQueryEvents`",
+              "Queries for Active Directory objects such as users, groups, devices and domains"
+            ],
+            [
+              "What happened on a domain controller?",
+              "`IdentityDirectoryEvents`",
+              "Events involving an on-premises domain controller"
+            ],
+            [
+              "Who is this account?",
+              "`IdentityInfo`",
+              "Account information from various sources, including Microsoft Entra ID"
+            ],
+            [
+              "What happened in cloud apps?",
+              "`CloudAppEvents`",
+              "Events involving accounts and objects in Office 365 and other cloud apps and services"
+            ],
+            [
+              "Which Entra sign-ins occurred?",
+              "`AADSignInEventsBeta`",
+              "Microsoft Entra interactive and non-interactive sign-ins"
+            ],
+            [
+              "Which alerts fired, and on what?",
+              "`AlertInfo`, `AlertEvidence`",
+              "Alert metadata; the files, IP addresses, URLs, users and devices associated with alerts"
+            ]
+          ]
+        },
+        {
+          "id": "l18.t1.3",
+          "type": "p",
+          "text": "Two tables go together for alerts. `AlertInfo` carries severity, category and title; `AlertEvidence` carries the entities. Join them on `AlertId` to get alert metadata with its related evidence. `AlertEvidence` also includes alerts from onboarded Microsoft Sentinel workspaces."
+        },
+        {
+          "id": "l18.t1.4",
+          "type": "h",
+          "text": "Defender tables and Sentinel tables"
+        },
+        {
+          "id": "l18.t1.5",
+          "type": "p",
+          "text": "With Microsoft Sentinel onboarded to the Defender portal, advanced hunting can query both sets of tables. They differ in one habit you must get right: Defender XDR tables record event time in `Timestamp`, while Log Analytics tables used by Sentinel, such as `SigninLogs`, `SecurityEvent`, `Syslog`, `CommonSecurityLog`, `AuditLogs` and `OfficeActivity`, use `TimeGenerated`. A time filter on the wrong column is a syntax error, not an empty result."
+        },
+        {
+          "id": "l18.t1.6",
+          "type": "table",
+          "headers": [
+            "If you need",
+            "Defender XDR table",
+            "Sentinel table"
+          ],
+          "rows": [
+            [
+              "Entra sign-ins",
+              "`AADSignInEventsBeta`",
+              "`SigninLogs` (and the non-interactive and service principal sign-in tables)"
+            ],
+            [
+              "Windows security events",
+              "Not collected as raw events; use the `Device*` tables",
+              "`SecurityEvent` or `WindowsEvent`"
+            ],
+            [
+              "Linux and network device logs",
+              "Not applicable",
+              "`Syslog`, `CommonSecurityLog`"
+            ],
+            [
+              "Microsoft 365 activity",
+              "`CloudAppEvents`",
+              "`OfficeActivity`"
+            ]
+          ]
+        },
+        {
+          "id": "l18.t1.7",
+          "type": "h",
+          "text": "Traps in table choice"
+        },
+        {
+          "id": "l18.t1.8",
+          "type": "list",
+          "items": [
+            "`IdentityLogonEvents` covers Microsoft Entra interactive sign-ins and authentication using ActiveSync and other legacy protocols as tracked by Defender for Cloud Apps. **Non-interactive** sign-ins are not in it.",
+            "A table is populated only if its service is deployed. Without Defender for Identity, queries on the `Identity*` tables return nothing.",
+            "`DeviceLogonEvents` is a sign-in **on a device**; `IdentityLogonEvents` is an authentication against **Active Directory or an online service**. Lateral movement between servers is the first; a password spray against cloud accounts is the second.",
+            "Queries and custom detections that use tables available only in Microsoft Defender can be viewed only in Microsoft Defender.",
+            "`DeviceAlertEvents` from the old Defender for Endpoint schema was replaced by `AlertInfo` and `AlertEvidence`."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "identify-threats",
+      "title": "Identifying threats with KQL",
+      "bullets": [
+        "d3.a.2"
+      ],
+      "sources": [
+        "xdr-ah-query-language",
+        "xdr-ah-best-practices",
+        "xdr-password-spray-classification",
+        "ah-identitylogonevents",
+        "kql-dcount",
+        "kql-summarize",
+        "kql-join",
+        "kql-parse",
+        "kql-best-practices"
+      ],
+      "blocks": [
+        {
+          "id": "l18.t2.1",
+          "type": "p",
+          "text": "A KQL query typically starts with a table name followed by elements that each begin with a pipe (`|`). Data flows left to right, top to bottom: each operator receives a table and passes a table on. Reading a query is therefore reading a sequence of small steps."
+        },
+        {
+          "id": "l18.t2.2",
+          "type": "table",
+          "headers": [
+            "Operator",
+            "What it does",
+            "Hunting use"
+          ],
+          "rows": [
+            [
+              "`where`",
+              "Keeps rows matching a condition",
+              "Narrow by time, device, account, command"
+            ],
+            [
+              "`project`",
+              "Chooses and renames columns",
+              "Make results readable; reduce data before a join"
+            ],
+            [
+              "`extend`",
+              "Adds a calculated column",
+              "Flag rows, extract a field"
+            ],
+            [
+              "`summarize`",
+              "Aggregates by groups",
+              "Count failures per IP address, distinct users per source"
+            ],
+            [
+              "`join`",
+              "Combines two tables on a key",
+              "Email to click to process; sign-in to device"
+            ],
+            [
+              "`union`",
+              "Stacks tables",
+              "Search several event types together"
+            ],
+            [
+              "`let`",
+              "Names a value or a table expression",
+              "Thresholds, watchlists, reusable sub-queries"
+            ],
+            [
+              "`sort`, `top`, `take`",
+              "Order and limit results",
+              "Most active first; sample rows"
+            ],
+            [
+              "`distinct`",
+              "Unique combinations",
+              "List affected devices or accounts"
+            ],
+            [
+              "`parse`",
+              "Extracts fields from text by pattern",
+              "Pull user and IP address out of Syslog messages"
+            ],
+            [
+              "`mv-expand`",
+              "Expands a dynamic array into rows",
+              "One row per item of a list column"
+            ]
+          ]
+        },
+        {
+          "id": "l18.t2.3",
+          "type": "h",
+          "text": "Pattern 1: one source, many targets (password spray)"
+        },
+        {
+          "id": "l18.t2.4",
+          "type": "code",
+          "lang": "kql",
+          "caption": "Failed sign-ins grouped by source IP address",
+          "code": "SigninLogs\n| where TimeGenerated > ago(1d)\n| where ResultType != \"0\"\n| summarize Failures = count(), Users = dcount(UserPrincipalName) by IPAddress\n| where Users >= 5\n| sort by Failures desc"
+        },
+        {
+          "id": "l18.t2.5",
+          "type": "p",
+          "text": "`ResultType` of `\"0\"` is success, so the second line keeps failures. `summarize` produces one row per IP address with a count and a distinct count of users. A brute-force attack is many failures for one user; a spray is failures across many users from one source, which is why the filter is on `Users`. Microsoft's password spray investigation guidance uses the same idea against `IdentityLogonEvents`, counting successes and failures with `countif()`. Note that `dcount()` returns an estimate, trading accuracy for performance on very large sets; where an exact figure matters, use `count_distinct()`."
+        },
+        {
+          "id": "l18.t2.6",
+          "type": "code",
+          "lang": "kql",
+          "caption": "Success and failure counts for one account, by ISP (from Microsoft's password spray guidance)",
+          "code": "IdentityLogonEvents\n| where Timestamp > ago(7d)\n| where AccountObjectId == \"<impacted user object ID>\"\n| where Application != \"Active Directory\"\n| summarize SuccessCount = countif(ActionType == \"LogonSuccess\"), FailureCount = countif(ActionType == \"LogonFailed\") by ISP"
+        },
+        {
+          "id": "l18.t2.7",
+          "type": "h",
+          "text": "Pattern 2: a suspicious parent and child (process chains)"
+        },
+        {
+          "id": "l18.t2.8",
+          "type": "code",
+          "lang": "kql",
+          "caption": "Office applications starting script interpreters",
+          "code": "DeviceProcessEvents\n| where Timestamp > ago(7d)\n| where InitiatingProcessFileName in~ (\"winword.exe\", \"excel.exe\", \"outlook.exe\")\n| where FileName in~ (\"powershell.exe\", \"cmd.exe\", \"wscript.exe\", \"mshta.exe\")\n| project Timestamp, DeviceName, AccountName, InitiatingProcessFileName, FileName, ProcessCommandLine"
+        },
+        {
+          "id": "l18.t2.9",
+          "type": "p",
+          "text": "`InitiatingProcessFileName` is the parent and `FileName` the child. `in~` is the case-insensitive form of `in`. Word has little legitimate reason to start PowerShell, so this shape finds document-borne attacks. Add a search of the command line for download behaviour with `has_any`, as in Microsoft's first-query tutorial, which looks for strings such as `WebClient`, `DownloadFile` and `DownloadString`."
+        },
+        {
+          "id": "l18.t2.10",
+          "type": "h",
+          "text": "Pattern 3: one account, many devices (lateral movement)"
+        },
+        {
+          "id": "l18.t2.11",
+          "type": "code",
+          "lang": "kql",
+          "caption": "Accounts with network sign-ins to several devices",
+          "code": "DeviceLogonEvents\n| where Timestamp > ago(1d)\n| where ActionType == \"LogonSuccess\" and LogonType == \"Network\"\n| summarize Devices = dcount(DeviceName), DeviceList = make_set(DeviceName) by AccountName\n| where Devices >= 3"
+        },
+        {
+          "id": "l18.t2.12",
+          "type": "p",
+          "text": "`make_set()` collects the distinct device names into an array, so the result both counts and names the targets. A service account that suddenly authenticates to file, database and domain controller servers within an hour is a classic movement signal."
+        },
+        {
+          "id": "l18.t2.13",
+          "type": "h",
+          "text": "Pattern 4: follow the chain across tables (join)"
+        },
+        {
+          "id": "l18.t2.14",
+          "type": "code",
+          "lang": "kql",
+          "caption": "Recipients of a phishing sender who then had a risky sign-in",
+          "code": "let phished = EmailEvents\n    | where SenderFromAddress == \"billing@invoice-portal.example\"\n    | distinct RecipientEmailAddress;\nSigninLogs\n| where UserPrincipalName in (phished)\n| where RiskLevelDuringSignIn != \"none\"\n| project TimeGenerated, UserPrincipalName, IPAddress, Location, RiskLevelDuringSignIn"
+        },
+        {
+          "id": "l18.t2.15",
+          "type": "p",
+          "text": "`let` names a sub-query, and `in (phished)` uses its single column as a list. This is the simplest form of correlation. When you need columns from both sides, use `join`. Microsoft's guidance for security joins: analysts look for related events around the same time, so join records from a time window and apply time filters on **both** sides."
+        },
+        {
+          "id": "l18.t2.16",
+          "type": "h",
+          "text": "Pattern 5: text that needs structure (parse)"
+        },
+        {
+          "id": "l18.t2.17",
+          "type": "code",
+          "lang": "kql",
+          "caption": "SSH failures by source address from Syslog",
+          "code": "Syslog\n| where SyslogMessage has \"Failed password\"\n| parse SyslogMessage with * \"Failed password for \" User \" from \" SourceIP \" port \" *\n| summarize Attempts = count() by SourceIP, User\n| sort by Attempts desc"
+        },
+        {
+          "id": "l18.t2.18",
+          "type": "p",
+          "text": "`parse` walks the message using the literal strings as anchors and puts what lies between them into new columns. Microsoft recommends `parse` or a parsing function over regular expressions wherever the format allows."
+        }
+      ]
+    },
+    {
+      "id": "advanced-hunting-queries",
+      "title": "Creating advanced hunting queries",
+      "bullets": [
+        "d3.a.3"
+      ],
+      "sources": [
+        "xdr-ah-query-language",
+        "xdr-ah-best-practices",
+        "xdr-ah-errors",
+        "xdr-ah-api",
+        "xdr-ah-limits",
+        "xdr-custom-rules-sentinel"
+      ],
+      "blocks": [
+        {
+          "id": "l18.t3.1",
+          "type": "p",
+          "text": "Advanced hunting is the query-based hunting tool in the Microsoft Defender portal (**Investigation & response > Hunting > Advanced hunting**). You write a query in the editor, select **Run query**, and work with the results as a table or chart. Queries can be saved and shared, and a query that proves useful can become a custom detection rule."
+        },
+        {
+          "id": "l18.t3.2",
+          "type": "h",
+          "text": "Anatomy of a good query"
+        },
+        {
+          "id": "l18.t3.3",
+          "type": "code",
+          "lang": "kql",
+          "caption": "Microsoft's first-query example, assembled",
+          "code": "// Finds PowerShell execution events that could involve a download\nunion DeviceProcessEvents, DeviceNetworkEvents\n| where Timestamp > ago(7d)\n// Pivoting on PowerShell processes\n| where FileName in~ (\"powershell.exe\", \"powershell_ise.exe\")\n// Suspicious commands\n| where ProcessCommandLine has_any(\"WebClient\", \"DownloadFile\", \"DownloadData\", \"DownloadString\", \"WebRequest\", \"Shellcode\", \"http\", \"https\")\n| project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessCommandLine, FileName, ProcessCommandLine, RemoteIP, RemoteUrl, RemotePort, RemoteIPType\n| top 100 by Timestamp"
+        },
+        {
+          "id": "l18.t3.4",
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "A **comment** (`//`) states the purpose, which matters when the query is saved and shared.",
+            "The **table** (here a `union` of two, named explicitly).",
+            "A **time filter** first. Limiting the time range helps queries perform well, return manageable results and not time out. Kusto time filters are in UTC whatever time zone the portal displays.",
+            "**Filters** from most to least selective.",
+            "`project` to return the columns you need, and `top` to limit and order the results."
+          ]
+        },
+        {
+          "id": "l18.t3.5",
+          "type": "h",
+          "text": "Microsoft's optimization guidance"
+        },
+        {
+          "id": "l18.t3.6",
+          "type": "table",
+          "headers": [
+            "Guideline",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              "Size new queries",
+              "If a result may be large, assess it first with `count`; use `limit` or `take` to avoid large result sets"
+            ],
+            [
+              "Apply filters early",
+              "Time and other filters before transformation and parsing functions such as `substring()`, `replace()`, `trim()`, `toupper()` or `parse_json()`"
+            ],
+            [
+              "Has beats contains",
+              "`has` matches whole terms using the index; `contains` searches substrings within words"
+            ],
+            [
+              "Scope your search",
+              "Avoid unscoped `search` or `union`; use `search in (Table1, Table2) \"term\"`"
+            ],
+            [
+              "Look in specific columns",
+              "Do not use `*` to check all columns"
+            ],
+            [
+              "Case-sensitive for speed",
+              "`==`, `has_cs`, `contains_cs` are more specific and generally more performant than `=~` and the insensitive forms"
+            ],
+            [
+              "Parse, don't extract",
+              "Prefer `parse` or `parse_json()` to `matches regex` and `extract()`"
+            ],
+            [
+              "Filter tables not expressions",
+              "Filter on a table column, not a calculated column, where you can"
+            ],
+            [
+              "No three-character terms",
+              "Terms of three characters or fewer are not indexed"
+            ],
+            [
+              "Project selectively",
+              "Project the columns you need, especially before a `join`"
+            ]
+          ]
+        },
+        {
+          "id": "l18.t3.7",
+          "type": "h",
+          "text": "Joins"
+        },
+        {
+          "id": "l18.t3.8",
+          "type": "code",
+          "lang": "kql",
+          "caption": "An efficient join (from Microsoft's best practices)",
+          "code": "EmailAttachmentInfo\n| where Timestamp > ago(1h)\n| where Subject == \"Document Attachment\" and FileName == \"Document.pdf\"\n| join kind=inner (DeviceFileEvents | where Timestamp > ago(1h)) on SHA256"
+        },
+        {
+          "id": "l18.t3.9",
+          "type": "p",
+          "text": "Three things make this join efficient: the smaller, filtered table is on the left; `kind=inner` is stated, because the default join flavour keeps only one left-side row per key value, which hides matches; and the time filter is applied to both sides. For a key with many unique values, such as `AccountObjectId`, the `hint.shufflekey` hint distributes the load. Where the left table is small (up to 100,000 records) and the right is very large, `hint.strategy = broadcast` helps."
+        },
+        {
+          "id": "l18.t3.10",
+          "type": "h",
+          "text": "Limits and errors"
+        },
+        {
+          "id": "l18.t3.11",
+          "type": "table",
+          "headers": [
+            "Error",
+            "Cause",
+            "Resolution"
+          ],
+          "rows": [
+            [
+              "Syntax error",
+              "Unrecognised operator, column, function or table name",
+              "Check names against the schema; quote strings; use IntelliSense"
+            ],
+            [
+              "Semantic error",
+              "Valid names but a faulty structure, for example projecting a column that an earlier step removed",
+              "Check the logic step by step"
+            ],
+            [
+              "Timeout",
+              "The query ran longer than the allowed period",
+              "Optimize the query"
+            ],
+            [
+              "CPU throttling",
+              "Queries in the tenant exceeded the CPU resources allocated by tenant size",
+              "Wait for the next 15-minute or daily cycle; optimize queries"
+            ],
+            [
+              "Excessive resource consumption",
+              "The query was stopped; the offending operator may be named",
+              "Optimize use of that operator"
+            ],
+            [
+              "Query size exceeded",
+              "An unscoped `search` or `union` spans all Defender and Sentinel tables",
+              "Scope the operator to specific tables"
+            ]
+          ]
+        },
+        {
+          "id": "l18.t3.12",
+          "type": "p",
+          "text": "Each tenant has a set amount of CPU resources for advanced hunting according to its size. The service checks usage every 15 minutes and daily, warns after 10 percent of the quota is used, and blocks queries at 100 percent until the next cycle. After a query runs, its resource usage is shown as Low, Medium or High. The **Query resources report** shows the most expensive queries of the last 30 days. Through the advanced hunting API, queries explore the past 30 days, return up to 100,000 rows, and a single request times out after three minutes."
+        },
+        {
+          "id": "l18.t3.13",
+          "type": "note",
+          "tone": "exam",
+          "text": "Expect to be shown a query and asked what it returns, which line is wrong, or which change makes it more efficient. Read it one pipe at a time and track which columns exist after each step: `summarize` and `project` both remove every column you did not name."
+        }
+      ]
+    }
+  ],
+  "implementation": [
+    {
+      "id": "l18.im.1",
+      "type": "h",
+      "text": "A method for writing any hunting query"
+    },
+    {
+      "id": "l18.im.2",
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "State the hypothesis in a sentence: \"an Office document started a script interpreter\".",
+        "Name the entity and the action, then pick the table that records that action.",
+        "Start with the table and `| take 10` to see real column names and values.",
+        "Add the time filter, then the most selective filter.",
+        "Shape the result: `summarize` if you are looking for volume or rarity, `project` if you are looking for specific events.",
+        "Add a threshold with a second `where` after `summarize`.",
+        "Check cost and readability: comment the purpose, replace `contains` with `has` where a whole term is meant, project before joins."
+      ]
+    },
+    {
+      "id": "l18.im.3",
+      "type": "h",
+      "text": "Worked example: from hypothesis to query"
+    },
+    {
+      "id": "l18.im.4",
+      "type": "p",
+      "text": "Hypothesis: after the phishing message, a workstation made outbound connections from a script interpreter. The action is a network connection, so the table is `DeviceNetworkEvents`."
+    },
+    {
+      "id": "l18.im.5",
+      "type": "code",
+      "lang": "kql",
+      "caption": "Step 1: look at the table",
+      "code": "DeviceNetworkEvents\n| take 10"
+    },
+    {
+      "id": "l18.im.6",
+      "type": "code",
+      "lang": "kql",
+      "caption": "Step 2: filter to the behaviour",
+      "code": "DeviceNetworkEvents\n| where InitiatingProcessFileName =~ \"powershell.exe\"\n| where ActionType == \"ConnectionSuccess\"\n| project Timestamp, DeviceName, RemoteIP, RemotePort, RemoteUrl"
+    },
+    {
+      "id": "l18.im.7",
+      "type": "code",
+      "lang": "kql",
+      "caption": "Step 3: summarize to see the spread",
+      "code": "DeviceNetworkEvents\n| where InitiatingProcessFileName =~ \"powershell.exe\"\n| summarize Connections = count(), Ports = make_set(RemotePort) by DeviceName, RemoteIP\n| sort by Connections desc"
+    },
+    {
+      "id": "l18.im.8",
+      "type": "p",
+      "text": "Run each step in the KQL lab and compare the outputs. Then open the exercises: they move from single-operator filters at level 1 to multi-table correlation at level 3, and each validates your result against an expected answer."
+    },
+    {
+      "id": "l18.im.9",
+      "type": "note",
+      "tone": "info",
+      "text": "The KQL lab is a simulator. It supports the operators taught here over a fixed synthetic dataset with a fixed clock, so `ago()` behaves predictably. It does not connect to Microsoft Sentinel or Defender XDR and does not implement every KQL function."
+    }
+  ],
+  "socExample": [
+    {
+      "id": "l18.soc.1",
+      "type": "p",
+      "text": "A threat analytics report describes a campaign in which invoice-themed phishing leads to PowerShell and credential theft. No alert has fired, so the hunter turns the report into three hypotheses and three tables."
+    },
+    {
+      "id": "l18.soc.2",
+      "type": "p",
+      "text": "**Email.** `EmailEvents` filtered on invoice subjects from external senders, summarized by sender domain, shows one domain that delivered to eight mailboxes. **Process.** `DeviceProcessEvents` filtered on Office parents and script children finds one workstation where Word started PowerShell with an encoded command. **Movement.** `DeviceLogonEvents`, summarized by account with `dcount(DeviceName)`, shows a service account reaching three servers within the hour."
+    },
+    {
+      "id": "l18.soc.3",
+      "type": "p",
+      "text": "Each query took a minute to write because the table was the right one. The hunter saves all three as shared queries, links the results to a new incident, and converts the process-chain query into a custom detection so the next occurrence raises an alert without a hunt."
+    }
+  ],
+  "diagram": {
+    "title": "From hypothesis to hunting query",
+    "origin": "original",
+    "caption": "The reasoning sequence behind every hunting query in this lesson.",
+    "steps": [
+      {
+        "label": "Hypothesis",
+        "detail": "A specific, testable statement about attacker behaviour."
+      },
+      {
+        "label": "Entity and action",
+        "detail": "Device ran a process; account signed in; mailbox received mail."
+      },
+      {
+        "label": "Table",
+        "detail": "The table that records that action. Check `Timestamp` or `TimeGenerated`."
+      },
+      {
+        "label": "Filter early",
+        "detail": "Time first, then the most selective conditions, using `has` and exact matches."
+      },
+      {
+        "label": "Shape",
+        "detail": "`summarize` for volume and rarity, `project` for events, `join` to follow a chain."
+      },
+      {
+        "label": "Threshold and review",
+        "detail": "Filter the aggregate, sort, and read the results against the hypothesis."
+      },
+      {
+        "label": "Operationalize",
+        "detail": "Save the query, or turn it into a custom detection rule."
+      }
+    ],
+    "sources": [
+      "xdr-ah-query-language",
+      "xdr-ah-best-practices"
+    ]
+  },
+  "mistakes": [
+    {
+      "id": "l18.mk.1",
+      "problem": "A query returns a syntax error on the time filter.",
+      "cause": "`TimeGenerated` used on a Defender XDR table, or `Timestamp` on a Sentinel table.",
+      "fix": "Use `Timestamp` for Defender XDR tables and `TimeGenerated` for Log Analytics tables."
+    },
+    {
+      "id": "l18.mk.2",
+      "problem": "A `where` after `summarize` fails because a column does not exist.",
+      "cause": "`summarize` keeps only the `by` columns and the aggregates.",
+      "fix": "Filter before `summarize`, or include the column in the `by` clause."
+    },
+    {
+      "id": "l18.mk.3",
+      "problem": "A join returns fewer rows than expected.",
+      "cause": "The default join flavour keeps one left-side row per key.",
+      "fix": "State the kind, for example `kind=inner`."
+    },
+    {
+      "id": "l18.mk.4",
+      "problem": "A query times out or is throttled.",
+      "cause": "No time filter, `contains` across large tables, an unscoped `search` or `union`, or parsing before filtering.",
+      "fix": "Filter by time first, use `has`, scope tables, and filter before parsing."
+    },
+    {
+      "id": "l18.mk.5",
+      "problem": "Non-interactive sign-ins are missing from an identity hunt.",
+      "cause": "`IdentityLogonEvents` does not include them.",
+      "fix": "Use `AADSignInEventsBeta` or the Sentinel non-interactive sign-in table."
+    },
+    {
+      "id": "l18.mk.6",
+      "problem": "A spray query flags a single user who mistyped a password many times.",
+      "cause": "The threshold is on the failure count, not on distinct users.",
+      "fix": "Threshold on `dcount(UserPrincipalName)` by source."
+    },
+    {
+      "id": "l18.mk.7",
+      "problem": "`where FileName == \"PowerShell.exe\"` misses events.",
+      "cause": "`==` is case-sensitive.",
+      "fix": "Use `=~` or `in~` when case may vary; keep `==` where values are consistent, for speed."
+    }
+  ],
+  "examConsiderations": [
+    "Map a question to a table: process, network, file, registry, logon, email, identity, cloud app, alert.",
+    "Know `Timestamp` versus `TimeGenerated`.",
+    "Know `AlertInfo` joined to `AlertEvidence` on `AlertId`.",
+    "Read queries line by line; know what `summarize ... by`, `dcount`, `countif`, `make_set`, `join kind=`, `let`, `parse` and `mv-expand` produce.",
+    "Know the optimization guidance: filter early, `has` over `contains`, scope searches, project before joins, time filters on both join sides.",
+    "Recognise error types and that CPU quota is per tenant and by tenant size."
+  ],
+  "scenarios": [
+    {
+      "id": "l18.sc.1",
+      "title": "Which table?",
+      "situation": "You suspect that malware set a Run key to start itself at sign-in on several workstations onboarded to Defender for Endpoint.",
+      "question": "Which table do you query, and what would you filter on?",
+      "answer": "`DeviceRegistryEvents`, which records creation and modification of registry entries. Filter by time, then on the registry key path containing the Run key, and project the device, the value set and the initiating process. `DeviceProcessEvents` would show the malware running but not the persistence being written.",
+      "bullets": [
+        "d3.a.1"
+      ]
+    },
+    {
+      "id": "l18.sc.2",
+      "title": "Slow query",
+      "situation": "A colleague's query searches for the word mimikatz with `search \"mimikatz\"` over 30 days and is throttled.",
+      "question": "How do you improve it?",
+      "answer": "Scope it. An unscoped `search` spans every table in the schema, including Sentinel tables, and can exceed size limits. Decide where the term would appear, for example the process command line, and write `DeviceProcessEvents | where Timestamp > ago(7d) | where ProcessCommandLine has \"mimikatz\"`. That adds a time filter, names one table and one column, and uses `has`, which uses the term index.",
+      "bullets": [
+        "d3.a.3"
+      ]
+    },
+    {
+      "id": "l18.sc.3",
+      "title": "Spray or brute force?",
+      "situation": "Sign-in failures spike overnight. You need to tell quickly whether one account is being guessed or many accounts are being tried with a few passwords.",
+      "question": "What query shape answers this?",
+      "answer": "Summarize failures by source IP address with both `count()` and `dcount(UserPrincipalName)`. Many failures with one distinct user is brute force against that account; failures spread across many distinct users from one source is a spray. Then check whether any of those users had a success from the same address, which would indicate a compromised account.",
+      "bullets": [
+        "d3.a.2"
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "l18.fc.1",
+      "front": "Which table records process creation on devices?",
+      "back": "`DeviceProcessEvents`.",
+      "bullet": "d3.a.1"
+    },
+    {
+      "id": "l18.fc.2",
+      "front": "Which two tables hold alerts and their entities, and how are they joined?",
+      "back": "`AlertInfo` and `AlertEvidence`, joined on `AlertId`.",
+      "bullet": "d3.a.1"
+    },
+    {
+      "id": "l18.fc.3",
+      "front": "Which time column do Defender XDR tables use, and which do Sentinel tables use?",
+      "back": "`Timestamp` for Defender XDR; `TimeGenerated` for Sentinel (Log Analytics).",
+      "bullet": "d3.a.1"
+    },
+    {
+      "id": "l18.fc.4",
+      "front": "What does `IdentityLogonEvents` not include?",
+      "back": "Non-interactive sign-ins.",
+      "bullet": "d3.a.1"
+    },
+    {
+      "id": "l18.fc.5",
+      "front": "What does `summarize dcount(User) by IPAddress` produce?",
+      "back": "One row per IP address with the number of distinct users seen from it.",
+      "bullet": "d3.a.2"
+    },
+    {
+      "id": "l18.fc.6",
+      "front": "In `DeviceProcessEvents`, which column is the parent process?",
+      "back": "`InitiatingProcessFileName`; `FileName` is the process that was created.",
+      "bullet": "d3.a.2"
+    },
+    {
+      "id": "l18.fc.7",
+      "front": "What does `make_set()` do?",
+      "back": "Aggregates the distinct values of a column into an array.",
+      "bullet": "d3.a.2"
+    },
+    {
+      "id": "l18.fc.8",
+      "front": "What does `parse` do?",
+      "back": "Extracts parts of a string into new columns using a pattern of literal anchors.",
+      "bullet": "d3.a.2"
+    },
+    {
+      "id": "l18.fc.9",
+      "front": "Why prefer `has` to `contains`?",
+      "back": "`has` matches indexed whole terms; `contains` searches substrings within words and costs more.",
+      "bullet": "d3.a.3"
+    },
+    {
+      "id": "l18.fc.10",
+      "front": "Where should the time filter go?",
+      "back": "First, immediately after the table, and on both sides of a join.",
+      "bullet": "d3.a.3"
+    },
+    {
+      "id": "l18.fc.11",
+      "front": "What happens when a tenant reaches 100 percent of its advanced hunting CPU quota?",
+      "back": "Queries are blocked until the next 15-minute or daily cycle.",
+      "bullet": "d3.a.3"
+    },
+    {
+      "id": "l18.fc.12",
+      "front": "How do you avoid an unscoped search?",
+      "back": "`search in (Table1, Table2) \"term\"`, or filter a named column in a named table.",
+      "bullet": "d3.a.3"
+    }
+  ],
+  "knowledgeCheck": [
+    {
+      "id": "l18.q1",
+      "kind": "match",
+      "bullet": "d3.a.1",
+      "stem": "Match each hunting question to the table that answers it.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Which process started `rundll32.exe`?"
+        },
+        {
+          "id": "l2",
+          "text": "Which devices connected to a suspicious IP address?"
+        },
+        {
+          "id": "l3",
+          "text": "Which mailboxes received a message from a sender?"
+        },
+        {
+          "id": "l4",
+          "text": "Which entities are attached to an alert?"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "`DeviceProcessEvents`"
+        },
+        {
+          "id": "r2",
+          "text": "`DeviceNetworkEvents`"
+        },
+        {
+          "id": "r3",
+          "text": "`EmailEvents`"
+        },
+        {
+          "id": "r4",
+          "text": "`AlertEvidence`"
+        }
+      ],
+      "pairs": {
+        "l1": "r1",
+        "l2": "r2",
+        "l3": "r3",
+        "l4": "r4"
+      },
+      "explanation": "Process creation is in `DeviceProcessEvents`, network connections in `DeviceNetworkEvents`, email delivery in `EmailEvents`, and alert entities in `AlertEvidence`.",
+      "refs": [
+        "xdr-ah-schema"
+      ]
+    },
+    {
+      "id": "l18.q2",
+      "kind": "single",
+      "bullet": "d3.a.1",
+      "stem": "You are hunting for a password spray against Microsoft Entra accounts and need non-interactive sign-ins as well as interactive ones, in the Defender XDR schema. Which table do you use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "`AADSignInEventsBeta`",
+          "why": "It holds Microsoft Entra interactive and non-interactive sign-ins."
+        },
+        {
+          "id": "b",
+          "text": "`IdentityLogonEvents`",
+          "why": "It does not include non-interactive sign-ins."
+        },
+        {
+          "id": "c",
+          "text": "`DeviceLogonEvents`",
+          "why": "That records sign-ins on devices, not Entra authentication."
+        },
+        {
+          "id": "d",
+          "text": "`IdentityQueryEvents`",
+          "why": "That records queries for Active Directory objects."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "`AADSignInEventsBeta` covers interactive and non-interactive Microsoft Entra sign-ins; `IdentityLogonEvents` covers interactive sign-ins and legacy protocol authentication tracked by Defender for Cloud Apps.",
+      "refs": [
+        "xdr-ah-schema",
+        "ah-identitylogonevents"
+      ]
+    },
+    {
+      "id": "l18.q3",
+      "kind": "single",
+      "bullet": "d3.a.2",
+      "stem": "What does this query identify?",
+      "exhibit": {
+        "lang": "kql",
+        "code": "SigninLogs\n| where TimeGenerated > ago(1d)\n| where ResultType != \"0\"\n| summarize Failures = count(), Users = dcount(UserPrincipalName) by IPAddress\n| where Users >= 5"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "IP addresses with failed sign-ins for five or more distinct users in the last day",
+          "why": "It keeps failures, groups by IP address, counts distinct users and keeps sources with at least five."
+        },
+        {
+          "id": "b",
+          "text": "Users with five or more failed sign-ins",
+          "why": "The grouping is by IP address, not by user."
+        },
+        {
+          "id": "c",
+          "text": "IP addresses with five or more successful sign-ins",
+          "why": "Successes (`ResultType` 0) are filtered out."
+        },
+        {
+          "id": "d",
+          "text": "The five most recent failed sign-ins",
+          "why": "Nothing in the query limits or orders by time."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "Grouping failures by source and thresholding on distinct users is the password spray shape: one source, many accounts.",
+      "refs": [
+        "xdr-password-spray-classification",
+        "xdr-ah-query-language"
+      ],
+      "formats": [
+        "kql"
+      ]
+    },
+    {
+      "id": "l18.q4",
+      "kind": "single",
+      "bullet": "d3.a.2",
+      "stem": "This query fails. Why?",
+      "exhibit": {
+        "lang": "kql",
+        "code": "DeviceLogonEvents\n| summarize Devices = dcount(DeviceName) by AccountName\n| where LogonType == \"Network\""
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "`LogonType` no longer exists after `summarize`",
+          "why": "`summarize` returns only the `by` columns and the aggregates, so `LogonType` cannot be resolved."
+        },
+        {
+          "id": "b",
+          "text": "`dcount` cannot be used with `by`",
+          "why": "`dcount` with `by` is standard usage."
+        },
+        {
+          "id": "c",
+          "text": "`DeviceLogonEvents` has no `AccountName` column",
+          "why": "It does; the query groups by it."
+        },
+        {
+          "id": "d",
+          "text": "`where` cannot follow `summarize`",
+          "why": "It can, on columns that exist in the summarized result."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "This is a semantic error: valid names but a faulty structure. Move the `LogonType` filter before `summarize`.",
+      "refs": [
+        "xdr-ah-errors"
+      ],
+      "formats": [
+        "kql"
+      ]
+    },
+    {
+      "id": "l18.q5",
+      "kind": "multi",
+      "bullet": "d3.a.3",
+      "stem": "Which two changes make an advanced hunting query more efficient, according to Microsoft's guidance?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Apply the time filter immediately after the table",
+          "why": "Applying time and other filters early reduces the data set before costly operations."
+        },
+        {
+          "id": "b",
+          "text": "Replace `contains` with `has` when matching a whole term",
+          "why": "`has` avoids searching substrings within words."
+        },
+        {
+          "id": "c",
+          "text": "Replace `==` with `=~` on every comparison",
+          "why": "Case-sensitive comparisons are generally more performant, so this makes it slower."
+        },
+        {
+          "id": "d",
+          "text": "Use `search *` so no table is missed",
+          "why": "Unscoped searches span all tables and can exceed limits."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "explanation": "Apply filters early and prefer `has` to `contains`. Scope searches to tables and columns, and keep comparisons case-sensitive where possible.",
+      "refs": [
+        "xdr-ah-best-practices"
+      ]
+    },
+    {
+      "id": "l18.q6",
+      "kind": "order",
+      "bullet": "d3.a.3",
+      "stem": "Put the parts of a well-formed hunting query in order.",
+      "items": [
+        {
+          "id": "s1",
+          "text": "Table name"
+        },
+        {
+          "id": "s2",
+          "text": "Time filter"
+        },
+        {
+          "id": "s3",
+          "text": "Other filters on table columns"
+        },
+        {
+          "id": "s4",
+          "text": "Parsing or calculated columns"
+        },
+        {
+          "id": "s5",
+          "text": "`project` and `top` to shape the result"
+        }
+      ],
+      "correctOrder": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "explanation": "Start from the table, filter by time, then by other columns, parse only the reduced set, and finally shape the output.",
+      "refs": [
+        "xdr-ah-query-language",
+        "xdr-ah-best-practices"
+      ]
+    },
+    {
+      "id": "l18.q7",
+      "kind": "single",
+      "bullet": "d3.a.3",
+      "stem": "Advanced hunting returns: \"You have exceeded processing resources allocated to this tenant.\" What has happened?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Queries in the tenant used 100 percent of the allocated CPU quota, and queries are blocked until the next cycle",
+          "why": "This is the CPU throttling error; the service blocks queries until the next daily or 15-minute cycle."
+        },
+        {
+          "id": "b",
+          "text": "The query contains a syntax error",
+          "why": "Syntax errors report a recognition error."
+        },
+        {
+          "id": "c",
+          "text": "Your account lacks the role to run queries",
+          "why": "That would be a permissions error, not a resource message."
+        },
+        {
+          "id": "d",
+          "text": "The table does not exist",
+          "why": "That is a syntax error about unrecognised names."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "CPU resources are allocated by tenant size. Usage is checked every 15 minutes and daily; at 100 percent the service blocks queries until the next cycle. Optimize queries to avoid it.",
+      "refs": [
+        "xdr-ah-errors"
+      ]
+    },
+    {
+      "id": "l18.q8",
+      "kind": "single",
+      "bullet": "d3.a.2",
+      "stem": "What is the purpose of the `let` statement in this query?",
+      "exhibit": {
+        "lang": "kql",
+        "code": "let phished = EmailEvents\n    | where SenderFromAddress == \"billing@invoice-portal.example\"\n    | distinct RecipientEmailAddress;\nSigninLogs\n| where UserPrincipalName in (phished)"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "It names a sub-query whose results are used as a list of recipients to filter sign-ins",
+          "why": "`let` binds a name to a tabular expression; `in (phished)` uses its column of values."
+        },
+        {
+          "id": "b",
+          "text": "It creates a permanent table called phished",
+          "why": "`let` exists only for the duration of the query."
+        },
+        {
+          "id": "c",
+          "text": "It joins the two tables on all columns",
+          "why": "No join is performed; it is a membership filter."
+        },
+        {
+          "id": "d",
+          "text": "It deletes matching email",
+          "why": "KQL queries read data; they do not change it."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "The query finds sign-ins by users who received mail from the phishing sender, correlating email with identity through a named sub-query.",
+      "refs": [
+        "xdr-ah-query-language"
+      ],
+      "formats": [
+        "kql"
+      ]
+    }
+  ],
+  "summary": [
+    "Pick the table by the action you are looking for: process, network, file, registry, logon, email, identity, cloud app or alert.",
+    "Defender XDR tables use `Timestamp`; Sentinel tables use `TimeGenerated`.",
+    "Threats appear as shapes: one source to many accounts, an unusual parent and child, one account to many devices, a chain across tables.",
+    "`summarize` with `count()`, `dcount()` and `make_set()` finds volume and spread; `join` and `let` follow a chain; `parse` gives structure to text.",
+    "Write queries as table, time filter, selective filters, shaping; comment the purpose.",
+    "Follow the optimization guidance: filter early, `has` over `contains`, scope searches, project before joins, time filters on both sides of a join.",
+    "CPU quota is per tenant; throttled queries wait for the next cycle."
+  ],
+  "references": [
+    "xdr-ah-schema",
+    "xdr-ah-migrate",
+    "ah-alertevidence",
+    "ah-identitylogonevents",
+    "xdr-ah-query-language",
+    "xdr-ah-best-practices",
+    "xdr-password-spray-classification",
+    "xdr-ah-errors",
+    "xdr-ah-api",
+    "xdr-ah-limits",
+    "xdr-custom-rules-sentinel",
+    "kql-dcount",
+    "kql-summarize",
+    "kql-join",
+    "kql-parse",
+    "kql-best-practices"
+  ],
+  "labs": [
+    "lab-kql-foundations",
+    "lab-suspicious-signins",
+    "lab-lateral-movement",
+    "lab-kql-operators-advanced"
+  ]
+}

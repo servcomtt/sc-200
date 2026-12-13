@@ -1,0 +1,863 @@
+{
+  "id": "d1-a-sentinel-automation",
+  "groupId": "d1.a",
+  "title": "Microsoft Sentinel automation rules and playbooks",
+  "bullets": [
+    "d1.a.10",
+    "d1.a.11"
+  ],
+  "verifiedOn": "2026-12-10",
+  "minutes": 50,
+  "overview": [
+    {
+      "id": "l05.ov.1",
+      "type": "p",
+      "text": "Microsoft Sentinel's security orchestration, automation and response (SOAR) capability has two parts that work together. **Automation rules** are lightweight, centrally managed rules that react to incidents and alerts: they assign, tag, re-prioritise, close, add tasks, and decide when to call something heavier. **Playbooks** are the heavier part: workflows built on Azure Logic Apps that can talk to other systems, such as disabling a user, isolating a device, opening a ticket or posting to a Teams channel."
+    },
+    {
+      "id": "l05.ov.2",
+      "type": "p",
+      "text": "The split matters for design. Anything that only changes the incident belongs in an automation rule, which needs no Logic App and costs nothing extra. Anything that reaches outside Sentinel belongs in a playbook, called from an automation rule. Getting the trigger type, the order and the permissions right is most of what goes wrong in practice, and most of what SC-200 asks about."
+    }
+  ],
+  "objectives": [
+    "Create an automation rule with the right trigger, conditions, actions, order and expiration for a given requirement.",
+    "Choose between incident-triggered and alert-triggered automation.",
+    "Explain how rule order and separate trigger queues affect which rules run.",
+    "Create a playbook with the correct trigger and logic app type, and authenticate its connections securely.",
+    "Assign the roles and playbook permissions needed for automation rules to run playbooks, including across tenants."
+  ],
+  "prerequisites": [
+    "A Microsoft Sentinel workspace, preferably onboarded to the Microsoft Defender portal.",
+    "Microsoft Sentinel Contributor to create automation rules and attach playbooks.",
+    "Logic App Contributor (Consumption) or a Logic Apps Standard role on the playbook resource group to build playbooks.",
+    "Owner or User Access Administrator on the playbook resource group to grant Microsoft Sentinel permission to run playbooks.",
+    "Basic familiarity with Azure Logic Apps: triggers, actions and connections."
+  ],
+  "topics": [
+    {
+      "id": "automation-rules",
+      "title": "Automation rules: triggers, conditions and actions",
+      "bullets": [
+        "d1.a.10"
+      ],
+      "sources": [
+        "sentinel-automation-rules"
+      ],
+      "blocks": [
+        {
+          "id": "l05.t1.1",
+          "type": "p",
+          "text": "An automation rule has three components. A **trigger** says what kind of event causes the rule to run. **Conditions** say under exactly which circumstances it acts. **Actions** change the incident or call a playbook. Rules run only when all conditions are satisfied."
+        },
+        {
+          "id": "l05.t1.2",
+          "type": "table",
+          "headers": [
+            "Trigger",
+            "Runs when"
+          ],
+          "rows": [
+            [
+              "When incident is created",
+              "A new incident is created in the Defender portal. For workspaces not onboarded to the Defender portal: created by an analytics rule, ingested from Microsoft Defender XDR, or created manually"
+            ],
+            [
+              "When incident is updated",
+              "Status changes; owner assigned or changed; severity raised or lowered; alerts added; comments, tags or tactics added"
+            ],
+            [
+              "When alert is created",
+              "An alert is created by a Scheduled or NRT analytics rule"
+            ]
+          ]
+        },
+        {
+          "id": "l05.t1.3",
+          "type": "p",
+          "text": "**Conditions** for the incident-created trigger test the current state of incident properties with operators such as equals, contains, starts with and ends with, and their negatives. They can also test entity properties and which analytics rule produced the incident. The incident-updated trigger adds state-change operators (**changed**, **changed from**, **changed to**, **added**) and an **Updated by** property, so a rule can, for example, run on any change except one made by another automation rule. For the alert-created trigger the only condition available is the set of analytics rules the automation rule applies to."
+        },
+        {
+          "id": "l05.t1.4",
+          "type": "p",
+          "text": "The **Tag** property is a collection, so there are two ways to test it. *Any individual tag* is true when at least one tag satisfies the condition. *Collection of all tags* is true only when the collection as a whole satisfies it. The difference shows with negatives: an incident tagged `2024` and `2023` satisfies 'any individual tag does not contain 2024' (because `2023` qualifies) but fails 'collection of all tags does not contain 2024'."
+        },
+        {
+          "id": "l05.t1.5",
+          "type": "h",
+          "text": "Actions without a playbook"
+        },
+        {
+          "id": "l05.t1.6",
+          "type": "list",
+          "items": [
+            "Add a task to the incident, to give analysts a checklist.",
+            "Change status. When closing, specify the closing reason and add a comment.",
+            "Change severity.",
+            "Assign an owner.",
+            "Add a tag.",
+            "Run a playbook (covered in the next topics)."
+          ]
+        },
+        {
+          "id": "l05.t1.7",
+          "type": "p",
+          "text": "A rule can also carry an **expiration date**, after which it is disabled. This is designed for time-limited noise, such as closing incidents caused by a penetration test during the test window only."
+        },
+        {
+          "id": "l05.t1.8",
+          "type": "h",
+          "text": "Incident-based or alert-based?"
+        },
+        {
+          "id": "l05.t1.9",
+          "type": "p",
+          "text": "For most cases, build automation around **incidents**. An incident is the case file: it aggregates alerts and entities, can be modified and enriched, and always has the latest status. The main reason to use the **alert** trigger is to respond to alerts from analytics rules that do **not** create incidents. That is especially relevant once a workspace is onboarded to the Defender portal, where all incident creation happens in the Defender portal and incident creation in Sentinel analytics rules is therefore disabled."
+        },
+        {
+          "id": "l05.t1.10",
+          "type": "note",
+          "tone": "info",
+          "text": "Alert-triggered automation covers alerts created by Scheduled, NRT and Microsoft security analytics rules. In the Defender portal it is not available for alerts created by Microsoft Defender XDR; Microsoft points to the Enhanced Alert Trigger for automating across Sentinel and Defender alerts."
+        }
+      ]
+    },
+    {
+      "id": "order-execution",
+      "title": "Order and execution of automation rules",
+      "bullets": [
+        "d1.a.10"
+      ],
+      "sources": [
+        "sentinel-automation-rules"
+      ],
+      "blocks": [
+        {
+          "id": "l05.t2.1",
+          "type": "p",
+          "text": "Automation rules always run **sequentially, never in parallel**, in the order of their **order** number. Each rule starts after the previous one finishes, and a later rule evaluates the incident as the earlier rules left it. If rule 1 lowers severity from Medium to Low and rule 2 runs only on Medium or higher, rule 2 does not run."
+        },
+        {
+          "id": "l05.t2.2",
+          "type": "list",
+          "items": [
+            "Each trigger type has its **own queue**. All applicable incident-created rules run first, in order; only then do incident-updated rules run, in their own order.",
+            "If an incident-created rule changes the incident in a way that fires an update rule, the update rule waits until all applicable created rules have finished.",
+            "Nothing prevents two rules of the same trigger type having the same order number. If they do, the engine picks their relative order at random.",
+            "Rules created in the portal get the next order number automatically; rules created by API or command line need one assigned.",
+            "Within a rule, actions run in the order listed."
+          ]
+        },
+        {
+          "id": "l05.t2.3",
+          "type": "p",
+          "text": "Playbook actions do not hold a rule up indefinitely. If the playbook finishes in under a second the rule moves on immediately. If it takes under two minutes, the rule moves on within 10 seconds of completion. If it takes longer than two minutes, the rule moves to its next action two minutes after the playbook started, whether or not it has completed. A later action that depends on a slow playbook's result may therefore run before that result exists."
+        },
+        {
+          "id": "l05.t2.4",
+          "type": "note",
+          "tone": "warning",
+          "text": "After onboarding to the Defender portal, if several changes are made to the same incident within a 5 to 10 minute period, a single update is sent to Microsoft Sentinel with only the most recent change. Intermediate updates are lost, which can break workflows that rely on seeing each state change in sequence."
+        },
+        {
+          "id": "l05.t2.5",
+          "type": "p",
+          "text": "Automation rules can be created in three places. The **Automation** page (Automation rules tab) is the central place and the right one for rules that apply to Defender XDR incidents or to many analytics rules; you can drag rules to reorder them there. The analytics rule wizard's **Automated response** tab creates a rule scoped to that one analytics rule. The **Incidents** page creates a rule pre-filled from an incident, suggesting a closing action and an expiration date, which is the quick way to suppress a recurring noisy incident."
+        },
+        {
+          "id": "l05.t2.6",
+          "type": "p",
+          "text": "Rules can be exported to and imported from Azure Resource Manager (ARM) template JSON files. The exported file is workspace-independent, so it can be version-controlled and deployed to other workspaces or tenants."
+        }
+      ]
+    },
+    {
+      "id": "playbooks",
+      "title": "Playbooks: triggers and logic app types",
+      "bullets": [
+        "d1.a.11"
+      ],
+      "sources": [
+        "sentinel-playbooks",
+        "sentinel-create-playbooks",
+        "sentinel-run-playbooks"
+      ],
+      "blocks": [
+        {
+          "id": "l05.t3.1",
+          "type": "p",
+          "text": "A playbook is a collection of procedures that Sentinel can run in response to an entire incident, an individual alert, or a specific entity. It is a workflow in Azure Logic Apps that begins with a Microsoft Sentinel trigger. Because playbooks use Azure Logic Apps, additional charges can apply."
+        },
+        {
+          "id": "l05.t3.2",
+          "type": "table",
+          "headers": [
+            "Playbook trigger",
+            "Receives",
+            "How it is run"
+          ],
+          "rows": [
+            [
+              "Microsoft Sentinel incident",
+              "The incident with all its alerts and entities",
+              "From an incident-trigger automation rule, or manually on an incident"
+            ],
+            [
+              "Microsoft Sentinel alert",
+              "A single alert",
+              "From an alert-trigger automation rule, or manually on an alert"
+            ],
+            [
+              "Microsoft Sentinel entity",
+              "One entity of a chosen type, such as an account or host",
+              "Manually on an entity during investigation"
+            ]
+          ]
+        },
+        {
+          "id": "l05.t3.3",
+          "type": "p",
+          "text": "The trigger types must match: **only incident-trigger playbooks can be run from incident-trigger automation rules, and only alert-trigger playbooks from alert-trigger automation rules**. In the Defender portal the same incident trigger is presented as a *case* trigger; in Azure Logic Apps it is still called Microsoft Sentinel incident."
+        },
+        {
+          "id": "l05.t3.4",
+          "type": "h",
+          "text": "Consumption and Standard logic apps"
+        },
+        {
+          "id": "l05.t3.5",
+          "type": "p",
+          "text": "Both Azure Logic Apps types can be used and both can be run from automation rules. A **Consumption** playbook can be created from a template by choosing 'Playbook with incident trigger', 'alert trigger' or 'entity trigger'. A **Standard** playbook does not support playbook templates: you create a Standard logic app, add a workflow to it, and then add the trigger. The workflow's state type must be **Stateful**, because Microsoft Sentinel does not support stateless workflows as playbooks. On the Active playbooks tab, Standard playbooks appear with a `LogicApp/Workflow` name because one Standard logic app can hold several workflows."
+        },
+        {
+          "id": "l05.t3.6",
+          "type": "h",
+          "text": "Authenticating the playbook's connections"
+        },
+        {
+          "id": "l05.t3.7",
+          "type": "p",
+          "text": "Every connector action in a playbook runs under a connection, and the Microsoft Sentinel connector offers three authentication methods: **OAuth** (a signed-in user), a **service principal**, or a **managed identity**. Microsoft recommends a managed identity where possible, because there are no credentials to store or rotate. Whatever identity is used needs the Sentinel role its actions require; a playbook that updates incidents needs Microsoft Sentinel Responder on the workspace, for example."
+        },
+        {
+          "id": "l05.t3.8",
+          "type": "note",
+          "tone": "exam",
+          "text": "A common distractor is a playbook connection made with an analyst's own account (OAuth). It works until that analyst leaves or their permissions change. The secure, durable answer is a managed identity with the least-privileged Sentinel role."
+        }
+      ]
+    },
+    {
+      "id": "playbook-permissions",
+      "title": "Roles and permissions for running playbooks",
+      "bullets": [
+        "d1.a.11"
+      ],
+      "sources": [
+        "sentinel-playbooks",
+        "sentinel-run-playbooks",
+        "sentinel-automation-rules",
+        "sentinel-monitor-automation-health"
+      ],
+      "blocks": [
+        {
+          "id": "l05.t4.1",
+          "type": "p",
+          "text": "Three different parties need permissions: the person building the playbook, the person running or attaching it, and Microsoft Sentinel itself."
+        },
+        {
+          "id": "l05.t4.2",
+          "type": "table",
+          "headers": [
+            "Role",
+            "What it allows"
+          ],
+          "rows": [
+            [
+              "Microsoft Sentinel Contributor",
+              "Attach a playbook to an analytics rule or automation rule"
+            ],
+            [
+              "Microsoft Sentinel Responder",
+              "Access an incident in order to run a playbook manually, but not run the playbook by itself"
+            ],
+            [
+              "Microsoft Sentinel Playbook Operator",
+              "Run a playbook manually"
+            ],
+            [
+              "Microsoft Sentinel Automation Contributor",
+              "Allows automation rules to run playbooks. Not used for any other purpose, and assigned to the Sentinel service account, not to people"
+            ],
+            [
+              "Logic App Contributor (Consumption)",
+              "Edit and manage logic apps and run playbooks; cannot grant access"
+            ],
+            [
+              "Logic App Operator (Consumption)",
+              "Read, enable and disable logic apps; cannot edit"
+            ],
+            [
+              "Logic Apps Standard Operator / Developer / Contributor",
+              "Enable and resubmit workflows / create and edit / manage all aspects of a Standard logic app"
+            ],
+            [
+              "Owner",
+              "Grant access to playbooks in the resource group"
+            ]
+          ]
+        },
+        {
+          "id": "l05.t4.3",
+          "type": "p",
+          "text": "When an automation rule runs a playbook, it does not use your account. It uses a special **Microsoft Sentinel service account**. That account must be granted the **Microsoft Sentinel Automation Contributor** role on the **resource group where the playbook resides**. Once it has the role on a resource group, any automation rule can run any playbook in that group. The same service account is used when you run a playbook manually on an incident."
+        },
+        {
+          "id": "l05.t4.4",
+          "type": "p",
+          "text": "In the automation rule editor, playbooks that Sentinel has no permission to run appear greyed out. Select **Manage playbook permissions** and choose the resource groups to fix this on the spot; in the Defender portal the same setting is under **Settings > Sentinel**, the workspace, **Playbook permissions**. To grant it you need **Owner** or **User Access Administrator** on those resource groups."
+        },
+        {
+          "id": "l05.t4.5",
+          "type": "p",
+          "text": "By default a playbook can be used only within the subscription it belongs to, unless you grant Microsoft Sentinel permissions on the playbook's resource group."
+        },
+        {
+          "id": "l05.t4.6",
+          "type": "h",
+          "text": "Multitenant deployments"
+        },
+        {
+          "id": "l05.t4.7",
+          "type": "p",
+          "text": "Automation rules support cross-workspace and multitenant deployments through Azure Lighthouse. Permissions to run a playbook must be defined in the tenant **where the playbook resides**, not where the automation rule is defined. For a managed security service provider there are two cases. If a rule in the customer tenant runs a playbook in the provider tenant (often done to protect the provider's intellectual property), nothing special is needed beyond granting playbook permissions. If a rule created in the customer workspace while signed in to the provider tenant runs a playbook in the customer tenant, permissions are needed in **both** tenants, including an Azure Lighthouse delegation that gives the **Azure Security Insights** app the Microsoft Sentinel Automation Contributor role on the playbook's resource group."
+        },
+        {
+          "type": "h",
+          "text": "Troubleshooting playbooks that fail to run automatically",
+          "id": "l05.t4.8x"
+        },
+        {
+          "type": "p",
+          "text": "Sentinel runs incident-triggered playbooks and automation-rule playbooks through a service account, not your user account. If a playbook runs when an analyst triggers it manually but fails from an automation rule, check first that Sentinel has the **Microsoft Sentinel Automation Contributor** role on the playbook's resource group (granted from the **Manage permissions** panel by an Owner or User Access Administrator), then check the **SentinelHealth** table for the failure reason. Documented causes include: the playbook was not migrated to the permissions model (grant permissions and resave the rule), workflow throttling (raise `maximumWaitingRuns` in the trigger concurrency settings), and \"access forbidden\" because the managed identity lacks permissions or a Logic Apps network restriction blocks Sentinel.",
+          "id": "l05.t4.9x"
+        },
+        {
+          "type": "note",
+          "tone": "exam",
+          "text": "Role split to memorize: **Sentinel Responder** lets you open an incident but not run the playbook; **Playbook Operator** runs a playbook manually; **Sentinel Contributor** attaches a playbook to an automation or analytics rule; **Automation Contributor** is for Sentinel's service account only; **Logic App Contributor** (Consumption) or Logic Apps Standard Developer/Contributor (Standard) creates and edits playbooks. In multitenant or MSSP setups, grant Sentinel permission in the tenant where the playbook lives; running a customer-tenant playbook from the provider tenant also needs an Azure Lighthouse delegation for the Azure Security Insights app.",
+          "id": "l05.t4.10x"
+        }
+      ]
+    }
+  ],
+  "implementation": [
+    {
+      "id": "l05.im.1",
+      "type": "h",
+      "text": "Create an automation rule that triages and calls a playbook"
+    },
+    {
+      "id": "l05.im.2",
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Open **Microsoft Sentinel > Configuration > Automation** and select **Create > Automation rule**.",
+        "Name the rule and choose the trigger **When incident is created**.",
+        "Add conditions: for example **Analytic rule name** contains your rule, and **Severity** equals High.",
+        "Add actions in the order they should happen: **Assign owner**, **Add tags**, then **Run playbook**.",
+        "If the playbook is greyed out, select **Manage playbook permissions**, tick the playbook's resource group and **Apply**.",
+        "Optionally set an **expiration** date, set the **order** number, and select **Apply**."
+      ]
+    },
+    {
+      "id": "l05.im.3",
+      "type": "h",
+      "text": "Create a Consumption playbook with an incident trigger"
+    },
+    {
+      "id": "l05.im.4",
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "On the **Automation** page select **Create > Playbook with incident trigger**.",
+        "Choose the subscription, resource group and name, and create the logic app.",
+        "In the designer, the trigger **Microsoft Sentinel incident** is already present. Create its connection using **Managed identity**.",
+        "Add actions, for example the Sentinel connector's **Entities - Get Accounts** to extract accounts from the incident, then a connector action that acts on them, then **Add comment to incident** to record what was done.",
+        "Save. In the logic app's **Identity** page confirm the system-assigned managed identity is on, and assign it the roles its actions need (for instance Microsoft Sentinel Responder on the workspace).",
+        "Test by opening an incident and running the playbook manually, then check the run history on the logic app's page."
+      ]
+    },
+    {
+      "id": "l05.im.5",
+      "type": "h",
+      "text": "Find out what automation did"
+    },
+    {
+      "id": "l05.im.6",
+      "type": "p",
+      "text": "A playbook's run history, with the inputs and outputs of each step, is on its Azure Logic Apps page, reached by selecting the playbook on the **Active playbooks** tab. Changes that automation made to an incident are recorded in the incident's activity log, attributed to the automation rule or playbook."
+    }
+  ],
+  "socExample": [
+    {
+      "id": "l05.soc.1",
+      "type": "p",
+      "text": "A managed service provider's SOC gets the same kind of incident dozens of times a day: an impossible-travel sign-in for a user who is in fact on a corporate VPN. Analysts were closing each one by hand, and slower-moving real incidents were waiting behind them."
+    },
+    {
+      "id": "l05.soc.2",
+      "type": "p",
+      "text": "The automation engineer builds two rules. Rule 10, incident-created, matches the impossible-travel analytics rule where the IP entity is in the VPN egress range; it tags the incident `vpn-known`, closes it as **Benign positive** with a comment, and nothing else. Rule 20, incident-created, matches the same analytics rule with no IP condition; it assigns the identity team, adds a three-step task list, and runs an incident-trigger playbook that posts to the team's channel and asks the user's manager to confirm travel."
+    },
+    {
+      "id": "l05.soc.3",
+      "type": "p",
+      "text": "Order is what makes it work. Rule 20 includes a condition that status is not Closed. Because rule 10 runs first and later rules see the incident as earlier rules left it, VPN incidents are closed by rule 10 and skipped by rule 20. When the playbook first appeared greyed out in the rule editor, the engineer used **Manage playbook permissions** to grant Sentinel the Automation Contributor role on the playbook's resource group. The playbook's connections use a managed identity, so nothing depends on a named analyst's account."
+    }
+  ],
+  "diagram": {
+    "title": "How an incident flows through automation rules and playbooks",
+    "origin": "original",
+    "caption": "The sequence Microsoft Sentinel follows when an incident is created.",
+    "steps": [
+      {
+        "label": "Incident is created",
+        "detail": "In the Defender portal, or by an analytics rule in a workspace that is not onboarded."
+      },
+      {
+        "label": "Incident-created rules run in order",
+        "detail": "Sequentially by order number. Each rule evaluates its conditions against the incident as earlier rules left it."
+      },
+      {
+        "label": "Actions run in the listed order",
+        "detail": "Assign, tag, change severity or status, add tasks, run a playbook."
+      },
+      {
+        "label": "A playbook is called through the Sentinel service account",
+        "detail": "Requires Microsoft Sentinel Automation Contributor on the playbook's resource group. The rule waits at most two minutes."
+      },
+      {
+        "label": "The playbook acts through its own connections",
+        "detail": "Ideally a managed identity holding only the roles its actions need."
+      },
+      {
+        "label": "Incident-updated rules run afterwards",
+        "detail": "In their own queue, after all applicable created rules have finished."
+      }
+    ],
+    "sources": [
+      "sentinel-automation-rules",
+      "sentinel-run-playbooks"
+    ]
+  },
+  "mistakes": [
+    {
+      "id": "l05.mk.1",
+      "problem": "A playbook is greyed out when adding a Run playbook action.",
+      "cause": "Microsoft Sentinel has no permission on the playbook's resource group.",
+      "fix": "Select **Manage playbook permissions** and grant it; you need Owner or User Access Administrator on the resource group."
+    },
+    {
+      "id": "l05.mk.2",
+      "problem": "A playbook does not appear in the list for an incident-trigger automation rule.",
+      "cause": "It uses the alert or entity trigger. Trigger types must match.",
+      "fix": "Create or use a playbook that starts with the Microsoft Sentinel incident trigger."
+    },
+    {
+      "id": "l05.mk.3",
+      "problem": "A rule that should run on Medium incidents never runs.",
+      "cause": "An earlier rule changed the severity, and later rules see the changed incident.",
+      "fix": "Reorder the rules, or adjust conditions to account for earlier actions."
+    },
+    {
+      "id": "l05.mk.4",
+      "problem": "A Standard playbook cannot be selected as a playbook.",
+      "cause": "Its workflow was created as stateless.",
+      "fix": "Create the workflow with the **Stateful** state type."
+    },
+    {
+      "id": "l05.mk.5",
+      "problem": "A playbook started failing after an analyst left the company.",
+      "cause": "Its connections were authenticated with that analyst's account.",
+      "fix": "Re-create the connections with a managed identity and assign that identity the needed roles."
+    },
+    {
+      "id": "l05.mk.6",
+      "problem": "An action after a long playbook ran before the playbook's result was available.",
+      "cause": "Automation rules move to the next action two minutes after a playbook starts, finished or not.",
+      "fix": "Put dependent steps inside the playbook, or trigger them from an incident-updated rule."
+    },
+    {
+      "id": "l05.mk.7",
+      "problem": "After onboarding to the Defender portal, analytics-rule alerts no longer trigger incident automation as before.",
+      "cause": "Incident creation moves to the Defender portal; incident creation in Sentinel analytics rules is disabled.",
+      "fix": "Use incident-created rules on Defender-created incidents, or the alert trigger for rules that do not create incidents."
+    }
+  ],
+  "examConsiderations": [
+    "Choose automation rule versus playbook: rules for changing incident properties and adding tasks, playbooks for anything involving other systems.",
+    "Know the three triggers and that the alert trigger exists mainly for analytics rules that do not create incidents.",
+    "Understand ordering: sequential execution, separate queues per trigger type, created rules before updated rules, later rules see earlier changes.",
+    "Match playbook trigger to automation rule trigger.",
+    "Know which role does what, and in particular that Microsoft Sentinel Automation Contributor goes to the Sentinel service account on the playbook's resource group.",
+    "Expect a suppression scenario whose best answer is a time-limited automation rule with an expiration date.",
+    "Standard playbooks need stateful workflows and have no templates."
+  ],
+  "scenarios": [
+    {
+      "id": "l05.sc.1",
+      "title": "Planned penetration test",
+      "situation": "A penetration test will run from two known IP addresses for the next ten days. The SOC wants incidents caused by the test closed automatically and labelled, with no change to detection, and wants this to stop by itself when the test ends.",
+      "question": "What do you build?",
+      "answer": "An automation rule with the **When incident is created** trigger, a condition on the IP entity matching the testers' addresses, actions to add a tag such as `pentest` and change status to Closed with a classification and comment, and an **expiration date** at the end of the test. No playbook is needed, analytics rules stay untouched, and the rule disables itself after the date passes.",
+      "bullets": [
+        "d1.a.10"
+      ]
+    },
+    {
+      "id": "l05.sc.2",
+      "title": "Who needs which role?",
+      "situation": "A tier-1 analyst must be able to run an existing 'Isolate device' playbook manually from an incident. A SOC engineer must be able to attach that playbook to automation rules. Neither should be able to edit the playbook.",
+      "question": "Which roles do you assign, and what else must be in place?",
+      "answer": "Give the analyst **Microsoft Sentinel Responder** (to access the incident) and **Microsoft Sentinel Playbook Operator** (to run the playbook manually). Give the engineer **Microsoft Sentinel Contributor** (to attach playbooks to rules). Neither gets Logic App Contributor, so neither can edit it. Separately, the Microsoft Sentinel service account needs **Microsoft Sentinel Automation Contributor** on the playbook's resource group, granted by someone with Owner or User Access Administrator.",
+      "bullets": [
+        "d1.a.11"
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "l05.fc.1",
+      "front": "What are the three automation rule triggers?",
+      "back": "When incident is created, when incident is updated, when alert is created.",
+      "bullet": "d1.a.10"
+    },
+    {
+      "id": "l05.fc.2",
+      "front": "Which actions can an automation rule take without a playbook?",
+      "back": "Add a task, change status, change severity, assign an owner, add a tag.",
+      "bullet": "d1.a.10"
+    },
+    {
+      "id": "l05.fc.3",
+      "front": "Do automation rules run in parallel?",
+      "back": "No. They always run sequentially, by order number, and each trigger type has its own queue.",
+      "bullet": "d1.a.10"
+    },
+    {
+      "id": "l05.fc.4",
+      "front": "When is the alert trigger the right choice?",
+      "back": "For alerts from analytics rules that do not create incidents.",
+      "bullet": "d1.a.10"
+    },
+    {
+      "id": "l05.fc.5",
+      "front": "What does an expiration date do on an automation rule?",
+      "back": "Disables the rule after that date. Useful for time-limited suppression such as penetration tests.",
+      "bullet": "d1.a.10"
+    },
+    {
+      "id": "l05.fc.6",
+      "front": "How long does an automation rule wait for a playbook?",
+      "back": "Up to two minutes after the playbook starts, then it moves to the next action regardless.",
+      "bullet": "d1.a.10"
+    },
+    {
+      "id": "l05.fc.7",
+      "front": "What are the three playbook triggers?",
+      "back": "Microsoft Sentinel incident, alert, and entity.",
+      "bullet": "d1.a.11"
+    },
+    {
+      "id": "l05.fc.8",
+      "front": "Which role lets automation rules run playbooks, and where is it assigned?",
+      "back": "Microsoft Sentinel Automation Contributor, assigned to the Sentinel service account on the playbook's resource group.",
+      "bullet": "d1.a.11"
+    },
+    {
+      "id": "l05.fc.9",
+      "front": "Which role lets a person run a playbook manually?",
+      "back": "Microsoft Sentinel Playbook Operator.",
+      "bullet": "d1.a.11"
+    },
+    {
+      "id": "l05.fc.10",
+      "front": "What state type must a Standard logic app workflow have to be a playbook?",
+      "back": "Stateful.",
+      "bullet": "d1.a.11"
+    },
+    {
+      "id": "l05.fc.11",
+      "front": "Which authentication method does Microsoft recommend for playbook connections?",
+      "back": "Managed identity.",
+      "bullet": "d1.a.11"
+    }
+  ],
+  "knowledgeCheck": [
+    {
+      "id": "l05.q1",
+      "kind": "single",
+      "bullet": "d1.a.10",
+      "stem": "You need every new High-severity incident from one analytics rule to be assigned to the identity team and tagged `identity`. No external system is involved. What is the simplest solution?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A playbook with the incident trigger, attached to the analytics rule",
+          "why": "A playbook would work but adds a Logic App, cost and permissions for something an automation rule does directly."
+        },
+        {
+          "id": "b",
+          "text": "An automation rule with the incident-created trigger, conditions on analytics rule name and severity, and Assign owner and Add tag actions",
+          "why": "Assigning an owner and adding a tag are built-in automation rule actions that need no playbook."
+        },
+        {
+          "id": "c",
+          "text": "An alert tuning rule in Microsoft Defender XDR",
+          "why": "Alert tuning hides, resolves or converts alerts; it does not assign or tag incidents."
+        },
+        {
+          "id": "d",
+          "text": "A workbook",
+          "why": "Workbooks visualise data; they do not act on incidents."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "Automation rules can assign owners and add tags without a playbook, scoped by conditions such as analytics rule name and severity.",
+      "refs": [
+        "sentinel-automation-rules"
+      ],
+      "formats": [
+        "scenario"
+      ]
+    },
+    {
+      "id": "l05.q2",
+      "kind": "single",
+      "bullet": "d1.a.10",
+      "stem": "Two incident-created automation rules exist. Rule A (order 1) changes severity from Medium to Low when the host entity is in a test range. Rule B (order 2) runs a notification playbook when severity is Medium or higher. A Medium incident on a test host is created. What happens?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Both rules run, because conditions are evaluated against the incident as it was created",
+          "why": "Later rules evaluate the incident according to its state after earlier rules have acted."
+        },
+        {
+          "id": "b",
+          "text": "Rule A runs and lowers the severity; Rule B does not run because the incident is now Low",
+          "why": "Rules run sequentially and each sees the changes made by the rules before it."
+        },
+        {
+          "id": "c",
+          "text": "Rule B runs first because it calls a playbook",
+          "why": "Order is set by the order number, not by action type."
+        },
+        {
+          "id": "d",
+          "text": "The two rules run in parallel and the result is unpredictable",
+          "why": "Rules always run sequentially, never in parallel."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "Later automation rules evaluate the conditions of the incident according to its state after being acted on by previous automation rules.",
+      "refs": [
+        "sentinel-automation-rules"
+      ],
+      "formats": [
+        "config"
+      ]
+    },
+    {
+      "id": "l05.q3",
+      "kind": "single",
+      "bullet": "d1.a.11",
+      "stem": "While adding a **Run playbook** action to an automation rule, the playbook you need is listed but unavailable (greyed out). What should you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Assign yourself Microsoft Sentinel Playbook Operator",
+          "why": "That role lets a person run playbooks manually; it does not let automation rules run them."
+        },
+        {
+          "id": "b",
+          "text": "Select Manage playbook permissions and grant Microsoft Sentinel permission on the playbook's resource group",
+          "why": "The Sentinel service account needs Microsoft Sentinel Automation Contributor on the resource group containing the playbook."
+        },
+        {
+          "id": "c",
+          "text": "Convert the playbook to a stateless workflow",
+          "why": "Stateless workflows are not supported as playbooks."
+        },
+        {
+          "id": "d",
+          "text": "Change the automation rule to the alert trigger",
+          "why": "Changing the trigger would only make incident-trigger playbooks ineligible; it does not grant permission."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "Playbooks to which Microsoft Sentinel does not have permissions display as unavailable. Grant permissions on the playbook's resource group with **Manage playbook permissions**; this requires Owner or User Access Administrator.",
+      "refs": [
+        "sentinel-automation-rules",
+        "sentinel-run-playbooks"
+      ],
+      "formats": [
+        "scenario"
+      ]
+    },
+    {
+      "id": "l05.q4",
+      "kind": "match",
+      "bullet": "d1.a.11",
+      "stem": "Match each task to the role that allows it.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Attach a playbook to an automation rule"
+        },
+        {
+          "id": "l2",
+          "text": "Run a playbook manually"
+        },
+        {
+          "id": "l3",
+          "text": "Let automation rules run playbooks in a resource group"
+        },
+        {
+          "id": "l4",
+          "text": "Edit a Consumption playbook"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Microsoft Sentinel Contributor"
+        },
+        {
+          "id": "r2",
+          "text": "Microsoft Sentinel Playbook Operator"
+        },
+        {
+          "id": "r3",
+          "text": "Microsoft Sentinel Automation Contributor"
+        },
+        {
+          "id": "r4",
+          "text": "Logic App Contributor"
+        }
+      ],
+      "pairs": {
+        "l1": "r1",
+        "l2": "r2",
+        "l3": "r3",
+        "l4": "r4"
+      },
+      "explanation": "Sentinel Contributor attaches playbooks to rules; Playbook Operator runs them manually; Automation Contributor is the role the Sentinel service account uses; Logic App Contributor edits and manages Consumption logic apps.",
+      "refs": [
+        "sentinel-playbooks"
+      ]
+    },
+    {
+      "id": "l05.q5",
+      "kind": "multi",
+      "bullet": "d1.a.11",
+      "stem": "You are building a playbook as a **Standard** logic app. Which two statements are true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "You must create the logic app, then a workflow, then add the Sentinel trigger",
+          "why": "Standard playbooks have no templates; the logic app, workflow and trigger are created in that order."
+        },
+        {
+          "id": "b",
+          "text": "The workflow must be stateful",
+          "why": "Microsoft Sentinel does not support stateless workflows as playbooks."
+        },
+        {
+          "id": "c",
+          "text": "Standard playbooks cannot be run from automation rules",
+          "why": "Playbooks using either Standard or Consumption logic apps can be run from automation rules."
+        },
+        {
+          "id": "d",
+          "text": "You start from the 'Playbook with incident trigger' template",
+          "why": "Templates apply to Consumption playbooks; Standard starts from a blank playbook."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "explanation": "Standard workflows do not support playbook templates, so you create the logic app, add a stateful workflow, and choose the trigger. Both logic app types can be called from automation rules.",
+      "refs": [
+        "sentinel-create-playbooks",
+        "sentinel-automation-rules"
+      ]
+    },
+    {
+      "id": "l05.q6",
+      "kind": "single",
+      "bullet": "d1.a.10",
+      "stem": "Your workspace is onboarded to the Defender portal. A scheduled analytics rule is configured not to create incidents, but you want a playbook to enrich and forward each of its alerts to an external ticketing system. Which automation rule trigger do you use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "When incident is created",
+          "why": "The analytics rule does not create incidents, so this trigger would never fire for it."
+        },
+        {
+          "id": "b",
+          "text": "When incident is updated",
+          "why": "There is no incident to update."
+        },
+        {
+          "id": "c",
+          "text": "When alert is created",
+          "why": "The main reason to use alert-triggered automation is to respond to alerts from analytics rules that do not create incidents."
+        },
+        {
+          "id": "d",
+          "text": "No trigger is needed; attach the playbook to the workbook",
+          "why": "Workbooks do not run playbooks."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": "Alert-triggered automation is intended for alerts generated by analytics rules that do not create incidents, and it is available for Scheduled and NRT analytics rules. The playbook must use the alert trigger.",
+      "refs": [
+        "sentinel-automation-rules"
+      ],
+      "formats": [
+        "scenario"
+      ]
+    }
+  ],
+  "summary": [
+    "Automation rules have a trigger, conditions and actions, and handle assignment, tagging, severity, status, tasks and calling playbooks.",
+    "Prefer incident-triggered automation; use the alert trigger for analytics rules that do not create incidents.",
+    "Rules run sequentially by order number, with separate queues per trigger type; created rules run before updated rules, and later rules see earlier changes.",
+    "Expiration dates make suppression rules time-limited.",
+    "Playbooks are Azure Logic Apps workflows with an incident, alert or entity trigger, and the trigger must match the automation rule's trigger.",
+    "Standard playbooks need stateful workflows and have no templates; managed identity is the recommended connection authentication.",
+    "For rules to run playbooks, the Sentinel service account needs Microsoft Sentinel Automation Contributor on the playbook's resource group, in the tenant where the playbook lives."
+  ],
+  "references": [
+    "sentinel-automation-rules",
+    "sentinel-playbooks",
+    "sentinel-create-playbooks",
+    "sentinel-run-playbooks"
+  ],
+  "labs": [
+    "lab-automation-rule-playbook"
+  ],
+  "laterChanges": [
+    "Microsoft Learn states that after March 31, 2027, Microsoft Sentinel will no longer be supported in the Azure portal and will be available only in the Microsoft Defender portal. Procedures in this lesson name both where they differ.",
+    "The Defender portal adds Simple Flows (preview) with Case created and Case updated triggers and extra built-in actions, and generated playbooks that are code-based workflows, not Logic Apps. The study guide objectives refer to automation rules and playbooks."
+  ]
+}

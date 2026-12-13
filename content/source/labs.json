@@ -1,0 +1,589 @@
+[
+  {
+    "id": "lab-windows-events-dcr",
+    "title": "Collect Windows security events with a data collection rule",
+    "bullets": ["d1.c.1", "d1.c.2"],
+    "mode": "live",
+    "minutes": 45,
+    "objective": "Connect a Windows server to Microsoft Sentinel with the Windows Security Events via AMA connector, filter collection with an event set or XPath, and prove that events arrive.",
+    "scenario": "Your SOC needs sign-in and process-creation events from a new Windows server, but ingestion cost is under review. You will collect a deliberate subset of security events and verify exactly which event IDs reach the workspace.",
+    "prerequisites": [
+      "A Microsoft Sentinel workspace you can write to, in a subscription used for testing.",
+      "A Windows Server virtual machine in Azure, or a server with Azure Arc installed and enabled.",
+      "Outbound port 443 from the server."
+    ],
+    "licensing": [
+      "An Azure subscription. Microsoft Sentinel and Log Analytics ingestion are billed by volume; a small test machine with a filtered event set keeps this low.",
+      "Read and write permissions on the workspace; Microsoft Sentinel Contributor on the resource group to install the Content hub solution."
+    ],
+    "setup": [
+      { "id": "lab01.su.1", "type": "p", "text": "This is a live lab. It is carried out in your own test tenant; this application does not perform or verify any step. Use a non-production subscription." },
+      { "id": "lab01.su.2", "type": "list", "items": ["Confirm the server appears as an Azure VM or an Arc-enabled server.", "Note the workspace name, subscription and resource group."] }
+    ],
+    "steps": [
+      { "id": "lab01.s1", "title": "Install the solution and open the connector", "blocks": [
+        { "id": "lab01.s1.1", "type": "list", "ordered": true, "items": ["In **Content hub**, install the **Windows Security Events** solution.", "On **Data connectors**, select **Windows Security Events via AMA**, then **Open connector page**."] }
+      ], "expected": "The connector page opens with a Configuration area offering Create data collection rule." },
+      { "id": "lab01.s2", "title": "Create the data collection rule", "blocks": [
+        { "id": "lab01.s2.1", "type": "list", "ordered": true, "items": ["Select **Create data collection rule**; name it and choose the subscription and resource group.", "On **Resources**, add the test server.", "On **Collect**, choose **Common**, or choose **Custom** and add an XPath expression.", "Select **Next: Review + create**, wait for **Validation passed**, then **Create**."] }
+      ], "expected": "The rule is listed under Configuration on the connector page and the Azure Monitor Agent is installed on the server." },
+      { "id": "lab01.s3", "title": "Test an XPath filter locally", "blocks": [
+        { "id": "lab01.s3.1", "type": "code", "lang": "powershell", "caption": "Run on the server to validate a filter before using it in a rule", "code": "$XPath = '*[System[EventID=4624]]'\nGet-WinEvent -LogName 'Security' -FilterXPath $XPath -MaxEvents 5" },
+        { "id": "lab01.s3.2", "type": "p", "text": "In a rule the same filter is written `Security!*[System[EventID=4624]]`: the log name, an exclamation mark, then the XPath query." }
+      ], "expected": "Up to five sign-in events are returned, which shows the XPath syntax is valid." },
+      { "id": "lab01.s4", "title": "Confirm ingestion", "blocks": [
+        { "id": "lab01.s4.1", "type": "code", "lang": "kql", "caption": "Run in the workspace about 20 minutes after creating the rule", "code": "SecurityEvent\n| where TimeGenerated > ago(1h)\n| summarize Events = count() by Computer, EventID\n| sort by Events desc" }
+      ], "expected": "The test server appears with only the event IDs your event set or XPath filter allows." }
+    ],
+    "validation": [
+      "The data collection rule is listed on the connector page.",
+      "`SecurityEvent` contains rows for the test server within the last hour.",
+      "No event IDs appear that your filter should have excluded."
+    ],
+    "troubleshooting": [
+      { "id": "lab01.tr.1", "problem": "The server is not offered on the Resources tab.", "cause": "It is not an Azure VM and Azure Arc is not installed and enabled.", "fix": "Onboard the server to Azure Arc, then reopen the rule." },
+      { "id": "lab01.tr.2", "problem": "Unexpected event IDs arrive.", "cause": "Another data collection rule or a legacy agent also collects from the machine.", "fix": "Review all rules associated with the machine and remove the overlap." },
+      { "id": "lab01.tr.3", "problem": "No events after 30 minutes.", "cause": "Outbound port 443 is blocked or the agent is not installed.", "fix": "Check the VM extension status and network rules." }
+    ],
+    "cleanup": [
+      "Delete the data collection rule from the connector page.",
+      "Stop or delete the test virtual machine to stop compute charges.",
+      "Ingested data remains billable for its retention period; in a dedicated test workspace, delete the workspace when finished."
+    ],
+    "refs": ["sentinel-windows-connectors", "sentinel-event-sets", "azmon-windows-events"],
+    "kqlExercises": ["kql-ex-16"]
+  },
+  {
+    "id": "lab-syslog-cef-forwarder",
+    "title": "Ingest Syslog and CEF through a Linux log forwarder",
+    "bullets": ["d1.c.4"],
+    "mode": "live",
+    "minutes": 60,
+    "objective": "Configure a Linux log forwarder with the Azure Monitor Agent, send it test messages, and query the Syslog and CommonSecurityLog tables.",
+    "scenario": "A firewall and several Linux servers must report to Microsoft Sentinel. They cannot run an agent themselves, so you will build a forwarder that receives their messages on port 514 and relays them to the workspace.",
+    "prerequisites": [
+      "A Microsoft Sentinel workspace with read and write permissions.",
+      "A Linux virtual machine to act as forwarder, with Python available.",
+      "The Syslog and Common Event Format solutions from Content hub."
+    ],
+    "licensing": [
+      "An Azure subscription; ingestion and the forwarder VM are billed.",
+      "Microsoft Sentinel Contributor on the resource group to install solutions."
+    ],
+    "setup": [
+      { "id": "lab02.su.1", "type": "p", "text": "This is a live lab performed in your own test environment. This application does not run or verify the commands. Review any script before running it as root." }
+    ],
+    "steps": [
+      { "id": "lab02.s1", "title": "Create the data collection rule", "blocks": [
+        { "id": "lab02.s1.1", "type": "list", "ordered": true, "items": ["Open the **Syslog via AMA** (or **Common Event Format (CEF) via AMA**) connector page.", "Create a data collection rule, add the forwarder VM as a resource, and choose the facilities and minimum log levels to collect."] }
+      ], "expected": "The rule is created and the agent is installed on the forwarder." },
+      { "id": "lab02.s2", "title": "Run the forwarder installation script", "blocks": [
+        { "id": "lab02.s2.1", "type": "code", "lang": "bash", "caption": "From the connector page; configures the syslog daemon to listen on port 514", "code": "sudo wget -O Forwarder_AMA_installer.py https://raw.githubusercontent.com/Azure/Azure-Sentinel/master/DataConnectors/Syslog/Forwarder_AMA_installer.py&&sudo python3 Forwarder_AMA_installer.py" },
+        { "id": "lab02.s2.2", "type": "code", "lang": "bash", "caption": "Check both services", "code": "sudo systemctl status azuremonitoragent.service\nsudo systemctl status rsyslog.service" }
+      ], "expected": "Both services report active (running)." },
+      { "id": "lab02.s3", "title": "Send a test message", "blocks": [
+        { "id": "lab02.s3.1", "type": "code", "lang": "bash", "caption": "Writes a message to the local syslog daemon using the standard logger utility", "code": "logger -p auth.warning \"SC200 lab test: Failed password for labuser from 198.51.100.7 port 50000 ssh2\"" }
+      ], "expected": "The command returns without error; the message is handed to the syslog daemon." },
+      { "id": "lab02.s4", "title": "Query the workspace", "blocks": [
+        { "id": "lab02.s4.1", "type": "code", "lang": "kql", "caption": "Allow up to 20 minutes for first arrival", "code": "Syslog\n| where TimeGenerated > ago(1h)\n| where SyslogMessage has \"SC200 lab test\"\n| project TimeGenerated, Computer, Facility, SeverityLevel, SyslogMessage" }
+      ], "expected": "One row for the test message, with the forwarder as Computer and the facility you used." }
+    ],
+    "validation": [
+      "The agent and the syslog daemon are both running on the forwarder.",
+      "The test message is returned by the query.",
+      "For CEF sources, `CommonSecurityLog` shows rows with `DeviceVendor` and `DeviceProduct` populated."
+    ],
+    "troubleshooting": [
+      { "id": "lab02.tr.1", "problem": "Nothing arrives from remote devices.", "cause": "Port 514 is blocked by a host firewall or by the VM's inbound rules.", "fix": "Allow port 514 for the protocol your devices use, on the host and in the network security group." },
+      { "id": "lab02.tr.2", "problem": "The test message is missing.", "cause": "Its facility or level is not selected in the data collection rule.", "fix": "Add the facility and lower the minimum level in the rule." },
+      { "id": "lab02.tr.3", "problem": "The same events appear in both Syslog and CommonSecurityLog.", "cause": "The same facility is collected by both a Syslog and a CEF rule.", "fix": "Use separate facilities for CEF and plain syslog sources." }
+    ],
+    "cleanup": [
+      "Delete the data collection rule.",
+      "Delete the forwarder VM, or stop it to end compute charges.",
+      "Remove inbound port rules you added."
+    ],
+    "refs": ["sentinel-cef-syslog-ama", "sentinel-syslog-tutorial", "sentinel-cef-troubleshoot"],
+    "kqlExercises": ["kql-ex-11"]
+  },
+  {
+    "id": "lab-scheduled-analytics-rule",
+    "title": "Create a scheduled analytics rule for password spray",
+    "bullets": ["d1.d.3"],
+    "mode": "live",
+    "minutes": 40,
+    "objective": "Turn a tested KQL query into a Microsoft Sentinel scheduled analytics rule with entity mapping, MITRE mapping, scheduling and alert grouping.",
+    "scenario": "Failed sign-ins from single addresses against many accounts keep appearing in hunting results. You will make the detection permanent so that each offending address raises an alert and repeated alerts are grouped into one incident.",
+    "prerequisites": [
+      "A Microsoft Sentinel workspace with the Microsoft Entra ID connector sending `SigninLogs`.",
+      "Microsoft Sentinel Contributor on the workspace's resource group.",
+      "The simulation exercise 'Detect a password spray' completed in the KQL lab."
+    ],
+    "licensing": [
+      "An Azure subscription with Microsoft Sentinel enabled.",
+      "Microsoft Entra ID sign-in logs exported to the workspace."
+    ],
+    "setup": [
+      { "id": "lab03.su.1", "type": "p", "text": "This is a live lab in your own test workspace. Practise the query first in this course's KQL lab (simulated data), then build the rule in the portal. The application does not create or verify the rule." }
+    ],
+    "steps": [
+      { "id": "lab03.s1", "title": "Test the query", "blocks": [
+        { "id": "lab03.s1.1", "type": "code", "lang": "kql", "caption": "No time filter: the rule's lookback supplies it", "code": "SigninLogs\n| where ResultType != \"0\"\n| summarize Targets = dcount(UserPrincipalName), Users = make_set(UserPrincipalName) by IPAddress\n| where Targets >= 5" }
+      ], "expected": "The query runs without error. It may return no rows in a quiet test tenant; that is acceptable." },
+      { "id": "lab03.s2", "title": "Create the rule", "blocks": [
+        { "id": "lab03.s2.1", "type": "list", "ordered": true, "items": ["On **Analytics**, select **Create > Scheduled query rule**.", "**General**: name the rule, severity Medium, tactic Credential Access with the brute force technique.", "**Set rule logic**: paste the query; map the **IP** entity (Address) to `IPAddress`; add `Targets` as a custom detail.", "**Query scheduling**: run every 1 hour over the last 1 hour. **Alert threshold**: greater than 0.", "**Event grouping**: trigger an alert for each event."] }
+      ], "expected": "The wizard accepts the query and shows the results simulation." },
+      { "id": "lab03.s3", "title": "Simulate and set incident behaviour", "blocks": [
+        { "id": "lab03.s3.1", "type": "list", "ordered": true, "items": ["Select **Test with current data** and review the simulated alert volume.", "**Incident settings**: keep incident creation enabled; enable alert grouping when **all the entities match**.", "**Review + create**."] }
+      ], "expected": "The rule appears on the Active rules tab as Enabled." }
+    ],
+    "validation": [
+      "The rule is listed as enabled with the tactic and technique you chose.",
+      "The MITRE ATT&CK page shows the technique as covered by an active rule.",
+      "If the rule fires, the alert has the IP entity and the Targets custom detail."
+    ],
+    "troubleshooting": [
+      { "id": "lab03.tr.1", "problem": "The wizard reports that the table cannot be found.", "cause": "The Microsoft Entra ID connector is not sending sign-in logs.", "fix": "Enable the sign-in logs in the connector and wait for data." },
+      { "id": "lab03.tr.2", "problem": "One incident contains alerts for unrelated addresses.", "cause": "Alert grouping matches on something other than all entities, or event grouping is set to a single alert.", "fix": "Group when all entities match, and trigger an alert for each event." }
+    ],
+    "cleanup": [
+      "Disable or delete the rule if you do not want it to run.",
+      "Close any test incidents with a classification."
+    ],
+    "refs": ["sentinel-create-analytics", "sentinel-scheduled-rules", "sentinel-mitre"],
+    "kqlExercises": ["kql-ex-08"]
+  },
+  {
+    "id": "lab-automation-rule-playbook",
+    "title": "Automate triage with an automation rule and a playbook",
+    "bullets": ["d1.a.10", "d1.a.11"],
+    "mode": "live",
+    "minutes": 50,
+    "objective": "Create a playbook with an incident trigger and an automation rule that assigns, tags and runs it when a matching incident is created.",
+    "scenario": "High-severity incidents from your password spray rule should be assigned to the identity team, tagged, and have a comment recorded automatically, so that the first minutes of triage are not manual.",
+    "prerequisites": [
+      "A Microsoft Sentinel workspace, preferably onboarded to the Defender portal.",
+      "Microsoft Sentinel Contributor; Logic App Contributor on the playbook resource group.",
+      "Owner or User Access Administrator on the playbook resource group to grant Microsoft Sentinel permission to run playbooks."
+    ],
+    "licensing": [
+      "An Azure subscription. Consumption logic apps are billed per execution.",
+      "Microsoft Sentinel enabled on the workspace."
+    ],
+    "setup": [
+      { "id": "lab04.su.1", "type": "p", "text": "This is a live lab in your own test environment. The application does not create Azure resources. Keep the playbook's actions harmless (a comment) while learning." }
+    ],
+    "steps": [
+      { "id": "lab04.s1", "title": "Create the playbook", "blocks": [
+        { "id": "lab04.s1.1", "type": "list", "ordered": true, "items": ["On **Automation**, select **Create > Playbook with incident trigger**.", "Choose subscription, resource group and name; create the logic app.", "In the designer, connect the **Microsoft Sentinel incident** trigger using **Managed identity**.", "Add **Add comment to incident** with a short message, and save."] }
+      ], "expected": "The logic app saves without designer errors." },
+      { "id": "lab04.s2", "title": "Give the playbook's identity a role", "blocks": [
+        { "id": "lab04.s2.1", "type": "p", "text": "On the logic app's **Identity** page confirm the system-assigned managed identity is on, and assign it **Microsoft Sentinel Responder** on the workspace so it can update incidents." }
+      ], "expected": "The role assignment is listed for the logic app's managed identity." },
+      { "id": "lab04.s3", "title": "Create the automation rule", "blocks": [
+        { "id": "lab04.s3.1", "type": "list", "ordered": true, "items": ["Open **Microsoft Sentinel > Configuration > Automation** and select **Create > Automation rule**.", "Trigger: **When incident is created**.", "Conditions: **Analytic rule name** contains your rule; **Severity** equals High.", "Actions in order: **Assign owner**, **Add tags**, **Run playbook**.", "If the playbook is greyed out, select **Manage playbook permissions**, tick its resource group and **Apply**.", "Set the order number and **Apply**."] }
+      ], "expected": "The rule appears in the Automation rules list as enabled." },
+      { "id": "lab04.s4", "title": "Test", "blocks": [
+        { "id": "lab04.s4.1", "type": "p", "text": "Open an existing test incident and run the playbook manually, then check the run history on the logic app's page and the incident's activity log." }
+      ], "expected": "The run history shows Succeeded and the incident has the new comment." }
+    ],
+    "validation": [
+      "The playbook run history shows a successful run.",
+      "The incident activity log attributes the changes to the playbook or automation rule.",
+      "A newly created matching incident is assigned and tagged without manual action."
+    ],
+    "troubleshooting": [
+      { "id": "lab04.tr.1", "problem": "The playbook cannot be selected in the automation rule.", "cause": "Microsoft Sentinel has not been granted permission on the playbook's resource group.", "fix": "Use Manage playbook permissions; this needs Owner or User Access Administrator on that resource group." },
+      { "id": "lab04.tr.2", "problem": "The playbook run fails at Add comment.", "cause": "The managed identity lacks a Sentinel role on the workspace.", "fix": "Assign Microsoft Sentinel Responder to the identity." },
+      { "id": "lab04.tr.3", "problem": "The rule never triggers.", "cause": "Its conditions do not match, or a rule earlier in the order changed the incident.", "fix": "Check condition values and the order number." }
+    ],
+    "cleanup": [
+      "Disable or delete the automation rule.",
+      "Delete the logic app and its API connections.",
+      "Remove the role assignment from the workspace."
+    ],
+    "refs": ["sentinel-automation-rules", "sentinel-playbooks", "sentinel-create-playbooks", "sentinel-run-playbooks"]
+  },
+  {
+    "id": "lab-mitre-coverage",
+    "title": "Assess and improve MITRE ATT&CK coverage",
+    "bullets": ["d1.d.4"],
+    "mode": "live",
+    "minutes": 30,
+    "objective": "Use the Microsoft Sentinel MITRE ATT&CK page to find techniques without active detections and close a gap from a rule template.",
+    "scenario": "Management asks which attacker techniques your Sentinel workspace can and cannot detect. You will read the coverage matrix, simulate what available templates would add, and enable one rule to close a real gap.",
+    "prerequisites": [
+      "A Microsoft Sentinel workspace with at least one data connector and one active analytics rule.",
+      "Microsoft Sentinel Contributor to create rules.",
+      "A Content hub solution containing rule templates for your connected data."
+    ],
+    "licensing": ["An Azure subscription with Microsoft Sentinel enabled.", "No additional licence is needed for the MITRE ATT&CK page."],
+    "setup": [
+      { "id": "lab05.su.1", "type": "p", "text": "This is a live lab in your own workspace. The application does not read your coverage. Record your findings in the Notes page of this app if you wish." }
+    ],
+    "steps": [
+      { "id": "lab05.s1", "title": "Read current coverage", "blocks": [
+        { "id": "lab05.s1.1", "type": "list", "ordered": true, "items": ["Open **Threat management > MITRE ATT&CK**.", "Note three techniques with no active detections in tactics that matter to you."] }
+      ], "expected": "A matrix showing the number of active detections per technique." },
+      { "id": "lab05.s2", "title": "Simulate available coverage", "blocks": [
+        { "id": "lab05.s2.1", "type": "p", "text": "Turn on items under **Simulated rules** and see which of your three techniques become covered." }
+      ], "expected": "Some uncovered techniques change to show simulated coverage." },
+      { "id": "lab05.s3", "title": "Close one gap", "blocks": [
+        { "id": "lab05.s3.1", "type": "list", "ordered": true, "items": ["Select a technique that simulation covers and follow the link in its details pane to the rule templates.", "Check that the template's required data source is connected.", "Create the rule from the template."] }
+      ], "expected": "With simulation turned off, the technique now shows at least one active detection." }
+    ],
+    "validation": [
+      "You can name three techniques and state whether each is covered by an active or only a simulated rule.",
+      "The chosen technique shows an active detection after the rule is created."
+    ],
+    "troubleshooting": [
+      { "id": "lab05.tr.1", "problem": "A new rule does not change the matrix.", "cause": "The rule has no tactic or technique mapped, or is disabled.", "fix": "Edit the rule's MITRE mapping and enable it." },
+      { "id": "lab05.tr.2", "problem": "Simulation offers nothing for a technique.", "cause": "No installed solution has a template for it.", "fix": "Install a relevant solution from Content hub, or write a custom rule and map it." }
+    ],
+    "cleanup": ["Disable the rule if it was created only for the exercise.", "Turn off simulated rules so the matrix shows real coverage."],
+    "refs": ["sentinel-mitre", "sentinel-create-analytics"]
+  },
+  {
+    "id": "lab-xdr-incident-case",
+    "title": "Investigate a Defender XDR incident and run it as a case",
+    "bullets": ["d2.a.7", "d2.a.10"],
+    "mode": "live",
+    "minutes": 45,
+    "objective": "Work an incident from the queue through the attack story to classification, and track the work with case tasks.",
+    "scenario": "An incident combining an email alert, an identity alert and an endpoint alert has appeared in the queue. You are the assigned analyst and must establish scope, coordinate three response tasks and close the incident with a defensible classification.",
+    "prerequisites": [
+      "Access to the Microsoft Defender portal with an existing incident, for example one generated in an evaluation environment.",
+      "Permissions to view security data and to manage incidents and cases.",
+      "The incident lessons in Domain 2."
+    ],
+    "licensing": ["Microsoft Defender XDR through one or more Defender products.", "Case management features as available in your Defender portal."],
+    "setup": [
+      { "id": "lab06.su.1", "type": "p", "text": "This is a live lab. Use an incident in a test or evaluation tenant. Do not practise response actions on production assets. The application does not connect to your tenant." }
+    ],
+    "steps": [
+      { "id": "lab06.s1", "title": "Triage", "blocks": [
+        { "id": "lab06.s1.1", "type": "list", "ordered": true, "items": ["Open the incident from **Incidents & alerts > Incidents**.", "Assign it to yourself and set status to In progress.", "Read the attack story: which alerts, which assets, in what order."] }
+      ], "expected": "You can state the first alert, the entities involved and the service that detected each alert." },
+      { "id": "lab06.s2", "title": "Scope with hunting", "blocks": [
+        { "id": "lab06.s2.1", "type": "p", "text": "From an entity in the attack story use **Go hunt** to open advanced hunting with a pre-filled query, and link significant results to the incident." },
+        { "id": "lab06.s2.2", "type": "code", "lang": "kql", "caption": "The lateral movement shape, also runnable in this course's simulator", "code": "DeviceLogonEvents\n| where ActionType == \"LogonSuccess\"\n| where LogonType in (\"Network\", \"RemoteInteractive\")\n| summarize Devices = dcount(DeviceName), Targets = make_set(DeviceName) by AccountName, RemoteDeviceName\n| where Devices >= 2" }
+      ], "expected": "A list of any additional devices or accounts related to the incident, or confirmation that there are none." },
+      { "id": "lab06.s3", "title": "Track work as case tasks", "blocks": [
+        { "id": "lab06.s3.1", "type": "list", "ordered": true, "items": ["Open **Cases**, select the incident's case and choose **Manage case**; set assignee, severity and status.", "On **Tasks**, add tasks such as 'Reset and revoke sessions for affected account', 'Isolate source workstation', 'Confirm data accessed', each with priority, assignee and due date.", "Close each task with closing notes as it completes."] }
+      ], "expected": "Three tasks exist, each with an owner and an outcome." },
+      { "id": "lab06.s4", "title": "Classify and close", "blocks": [
+        { "id": "lab06.s4.1", "type": "p", "text": "Set the incident's classification and determination, add a closing comment summarising scope and actions, and resolve it." }
+      ], "expected": "The incident is Resolved with a classification, and all tasks are Closed." }
+    ],
+    "validation": ["The incident has an owner, classification and closing comment.", "Every task is closed with notes.", "Any hunting results you relied on are linked to the incident."],
+    "troubleshooting": [
+      { "id": "lab06.tr.1", "problem": "Go hunt or the case options are unavailable.", "cause": "Your role lacks the required permission, or the feature is not available in the tenant.", "fix": "Check unified RBAC permissions for security data and incident management." },
+      { "id": "lab06.tr.2", "problem": "Related alerts are in separate incidents.", "cause": "Correlation did not join them.", "fix": "Review the alerts' shared entities and timing; merge incidents manually where appropriate." }
+    ],
+    "cleanup": ["No resources are created. Leave test incidents resolved and classified.", "Release any test device you isolated."],
+    "refs": ["xdr-incidents-overview", "xdr-incident-cases", "xdr-case-tasks", "xdr-correlation"],
+    "kqlExercises": ["kql-ex-15"]
+  },
+  {
+    "id": "lab-compromised-identity",
+    "title": "Investigate and remediate a risky user",
+    "bullets": ["d2.a.5"],
+    "mode": "live",
+    "minutes": 35,
+    "objective": "Investigate a risky user in Microsoft Entra ID Protection, scope the activity by source address, contain the account and record the outcome.",
+    "scenario": "ID Protection reports a user at high risk after sign-ins from an unfamiliar address. You must decide whether the account is compromised, find out which other accounts the same source tried, and remediate.",
+    "prerequisites": [
+      "A test tenant with Microsoft Entra ID P2 and a test user.",
+      "At least the Security Operator role.",
+      "Sign-in logs available, ideally exported to a workspace."
+    ],
+    "licensing": ["Microsoft Entra ID P2 for risk-based policies and full ID Protection reporting.", "An Azure subscription if you export sign-in logs to Log Analytics."],
+    "setup": [
+      { "id": "lab07.su.1", "type": "p", "text": "This is a live lab in a test tenant with a test account. Never reset or block a real user's account for practice. The application does not connect to Microsoft Entra ID; the scoping query can be practised here on simulated data." }
+    ],
+    "steps": [
+      { "id": "lab07.s1", "title": "Review the risk", "blocks": [
+        { "id": "lab07.s1.1", "type": "list", "ordered": true, "items": ["In the Microsoft Entra admin center go to **Protection > Identity Protection > Risky users** and select the user.", "Review risk detections and risky sign-ins: application, device, location, IP address, user agent."] }
+      ], "expected": "You can state which detections raised the risk and from which address." },
+      { "id": "lab07.s2", "title": "Scope by source address", "blocks": [
+        { "id": "lab07.s2.1", "type": "code", "lang": "kql", "caption": "Replace the address with the one from the detection", "code": "SigninLogs\n| where IPAddress == \"203.0.113.45\"\n| project TimeGenerated, UserPrincipalName, AppDisplayName, ResultType, ResultDescription, RiskLevelDuringSignIn, Location\n| sort by TimeGenerated asc" }
+      ], "expected": "Every account the address attempted, with successes (ResultType 0) distinguishable from failures." },
+      { "id": "lab07.s3", "title": "Contain and decide", "blocks": [
+        { "id": "lab07.s3.1", "type": "list", "ordered": true, "items": ["Reset the password and revoke sessions; block the user if the attacker may control authentication methods.", "Select **Confirm compromised**, or **Dismiss user risk** if investigation shows the account was not at risk.", "Review Conditional Access sign-in risk and user risk policies."] }
+      ], "expected": "The user's risk state reflects your decision and sessions are revoked." }
+    ],
+    "validation": ["The risky user entry shows the action you took.", "You have a list of all accounts tried from the source address.", "A risk-based Conditional Access policy exists or a gap is recorded."],
+    "troubleshooting": [
+      { "id": "lab07.tr.1", "problem": "Risk reports are limited or empty.", "cause": "The tenant lacks Microsoft Entra ID P2, or there are no detections for the test user.", "fix": "Use a P2 test tenant; practise the query in the simulator." },
+      { "id": "lab07.tr.2", "problem": "You cannot dismiss or confirm risk.", "cause": "Your role is below Security Operator.", "fix": "Use an account with the required role." }
+    ],
+    "cleanup": ["Unblock and re-enable the test user.", "Remove any test Conditional Access policy or leave it in report-only mode."],
+    "refs": ["entra-investigate-risk", "entra-remediate", "entra-risk-policies"],
+    "kqlExercises": ["kql-ex-01", "kql-ex-08"]
+  },
+  {
+    "id": "lab-device-investigation",
+    "title": "Investigate a device and respond with Defender for Endpoint",
+    "bullets": ["d2.b.1", "d2.b.2"],
+    "mode": "live",
+    "minutes": 50,
+    "objective": "Build a breach timeline from the device timeline, preserve evidence with an investigation package, and use a live response session safely.",
+    "scenario": "An alert reports a script interpreter started by an Office application on a workstation. You will reconstruct what happened, contain the device, collect evidence before changing anything, and remediate a file.",
+    "prerequisites": [
+      "A test device onboarded to Microsoft Defender for Endpoint.",
+      "Live response enabled in **Settings > Endpoints > Advanced features**.",
+      "A role with live response and response action permissions for the device's group."
+    ],
+    "licensing": ["Microsoft Defender for Endpoint Plan 2 for live response and investigation packages.", "Plan 1 allows only run antivirus scan, isolate device, stop and quarantine a file, and file indicators."],
+    "setup": [
+      { "id": "lab08.su.1", "type": "p", "text": "This is a live lab on a test device you own. Isolation disconnects the device from the network. Do not use a production machine. The application does not connect to Defender for Endpoint." },
+      { "id": "lab08.su.2", "type": "p", "text": "Create a harmless text file on the device, for example `C:\\Temp\\sc200-lab.txt`, to act as the file you will retrieve and remediate." }
+    ],
+    "steps": [
+      { "id": "lab08.s1", "title": "Build the timeline", "blocks": [
+        { "id": "lab08.s1.1", "type": "list", "ordered": true, "items": ["Open the device page and select **Timeline**; set a date range around your test activity.", "In **Filters**, show techniques as well as events.", "Select an event and open its process tree.", "Flag the relevant events, then enable the **Flagged events** filter.", "Export the range (up to seven days)."] }
+      ], "expected": "A filtered list of flagged events and an exported file." },
+      { "id": "lab08.s2", "title": "Contain and preserve", "blocks": [
+        { "id": "lab08.s2.1", "type": "list", "ordered": true, "items": ["Select **Isolate device** and record a reason.", "Select **Collect investigation package**; download it from the Action center when complete."] }
+      ], "expected": "The Action center shows both actions completed, and the package downloads." },
+      { "id": "lab08.s3", "title": "Live response", "blocks": [
+        { "id": "lab08.s3.1", "type": "code", "lang": "text", "caption": "Live response commands, typed in the session console", "code": "getfile \"C:\\Temp\\sc200-lab.txt\" &\nremediate file \"C:\\Temp\\sc200-lab.txt\"" },
+        { "id": "lab08.s3.2", "type": "p", "text": "`getfile` with `&` downloads in the background. `remediate` on a file deletes it; `undo` restores a remediated entity. Check the command reference in the session with `help` for the exact syntax on your platform." }
+      ], "expected": "The file is downloaded to your browser, then no longer exists on the device." },
+      { "id": "lab08.s4", "title": "Release", "blocks": [
+        { "id": "lab08.s4.1", "type": "p", "text": "Close the session and select **Release from isolation** on the device page." }
+      ], "expected": "The device regains network access and the action is recorded in the Action center." }
+    ],
+    "validation": ["An exported timeline of flagged events exists.", "The Action center lists isolate, collect package and release as completed.", "The audit log contains the corresponding operations."],
+    "troubleshooting": [
+      { "id": "lab08.tr.1", "problem": "Initiate live response session is unavailable.", "cause": "Live response is off, the device is a server without the server switch enabled, or your role lacks the permission.", "fix": "Enable the advanced features and check the role for the device group." },
+      { "id": "lab08.tr.2", "problem": "The device cannot be released from the portal.", "cause": "It became unresponsive while isolated.", "fix": "Use the device-specific force release script, valid for three days." },
+      { "id": "lab08.tr.3", "problem": "The timeline is missing recent events.", "cause": "Events have not yet been reported, or the date range is wrong.", "fix": "Widen the range and wait a few minutes." }
+    ],
+    "cleanup": ["Release the device from isolation.", "Delete the downloaded investigation package and test file from your workstation.", "Remove any indicators or tags created for the lab."],
+    "refs": ["mde-investigate-devices", "mde-respond-device", "mde-live-response"],
+    "kqlExercises": ["kql-ex-10"]
+  },
+  {
+    "id": "lab-kql-foundations",
+    "title": "KQL foundations in the simulator",
+    "bullets": ["d3.a.2"],
+    "mode": "simulation",
+    "minutes": 40,
+    "objective": "Use where, project, sort, take, distinct, extend, summarize and bin to answer simple security questions.",
+    "scenario": "You have joined the SOC and need to become fluent in reading sign-in data before taking part in hunts. Using the course's synthetic SigninLogs table, you will answer a series of questions, each needing one more operator than the last.",
+    "prerequisites": ["The KQL hunting lesson, at least the section on identifying threats.", "No tenant, subscription or licence is needed."],
+    "licensing": ["None. This lab runs entirely in the browser on synthetic data.", "No Microsoft service is contacted and no query is executed against Microsoft Sentinel or Defender XDR."],
+    "setup": [
+      { "id": "lab09.su.1", "type": "note", "tone": "warning", "text": "Simulation. Queries run in this application's KQL simulator against a small fixed dataset with a fixed clock (2026-11-10 12:00 UTC). The simulator supports a subset of KQL. Results demonstrate the language only." },
+      { "id": "lab09.su.2", "type": "p", "text": "Open **KQL lab** from the navigation and choose the Exercises list." }
+    ],
+    "steps": [
+      { "id": "lab09.s1", "title": "Filter and shape", "blocks": [
+        { "id": "lab09.s1.1", "type": "p", "text": "Complete exercises 1 to 3: filter failed sign-ins, choose the columns you need, and limit by time with `ago()`." }
+      ], "expected": "Each exercise reports that your result matches the expected result." },
+      { "id": "lab09.s2", "title": "Order, limit and list", "blocks": [
+        { "id": "lab09.s2.1", "type": "p", "text": "Complete exercises 4 to 6: newest first with `sort` and `take`, distinct values, and a computed column with `extend` and `iff()`." }
+      ], "expected": "Three more exercises validated." },
+      { "id": "lab09.s3", "title": "Aggregate", "blocks": [
+        { "id": "lab09.s3.1", "type": "p", "text": "Complete exercises 7 and 9: count failures per user with `summarize`, and activity per hour with `bin()`." },
+        { "id": "lab09.s3.2", "type": "code", "lang": "kql", "caption": "The shape you are aiming for in exercise 7", "code": "SigninLogs\n| where ResultType != \"0\"\n| summarize Failures = count() by UserPrincipalName\n| sort by Failures desc" }
+      ], "expected": "Both exercises validated; you can explain why the filter comes before `summarize`." }
+    ],
+    "validation": ["Exercises 1 to 7 and 9 show as completed on the KQL lab page.", "You can read each of your queries aloud as a sequence of steps."],
+    "troubleshooting": [
+      { "id": "lab09.tr.1", "problem": "The simulator reports an unsupported operator or function.", "cause": "The simulator implements a subset of KQL.", "fix": "Use the operators listed on the KQL lab page; the full language is available in a real workspace." },
+      { "id": "lab09.tr.2", "problem": "Your result looks right but does not validate.", "cause": "Column names or the set of columns differ from the expected result.", "fix": "Compare your columns with the prompt; use `project` to return exactly what is asked." }
+    ],
+    "cleanup": ["Nothing to clean up. Progress is stored in this browser only.", "Use Progress > Backup to export your state if you want to keep it."],
+    "refs": ["xdr-ah-query-language", "xdr-ah-best-practices"],
+    "kqlExercises": ["kql-ex-01", "kql-ex-02", "kql-ex-03", "kql-ex-04", "kql-ex-05", "kql-ex-06", "kql-ex-07", "kql-ex-09"]
+  },
+  {
+    "id": "lab-suspicious-signins",
+    "title": "Hunt for suspicious sign-ins (simulation)",
+    "bullets": ["d3.a.2", "d3.a.3"],
+    "mode": "simulation",
+    "minutes": 35,
+    "objective": "Detect a password spray, read a dynamic column, and find a success that followed failures from the same address.",
+    "scenario": "Overnight, the synthetic tenant in this course received a burst of failed sign-ins. You will establish whether it was a spray, which address it came from, what client it used, and whether any account was actually compromised.",
+    "prerequisites": ["The KQL foundations lab.", "No tenant, subscription or licence is needed."],
+    "licensing": ["None. This lab runs entirely in the browser on synthetic data.", "No query is executed against a Microsoft service."],
+    "setup": [
+      { "id": "lab10.su.1", "type": "note", "tone": "warning", "text": "Simulation. The data is invented for teaching, including the address 203.0.113.45, which is from a range reserved for documentation. Nothing here reflects a real environment." }
+    ],
+    "steps": [
+      { "id": "lab10.s1", "title": "Find the spray", "blocks": [
+        { "id": "lab10.s1.1", "type": "p", "text": "Complete exercise 8, 'Detect a password spray': group failures by `IPAddress` and count distinct users with `dcount()`." }
+      ], "expected": "One address stands out with failures against several distinct users." },
+      { "id": "lab10.s2", "title": "Read the client details", "blocks": [
+        { "id": "lab10.s2.1", "type": "p", "text": "Complete exercise 12, 'Read a dynamic column': extract a property from `DeviceDetail` with `tostring()` and summarize by it." }
+      ], "expected": "A breakdown of sign-ins by a device property." },
+      { "id": "lab10.s3", "title": "Was anyone compromised?", "blocks": [
+        { "id": "lab10.s3.1", "type": "p", "text": "Complete exercise 14, 'Success after failures from the same address': use `let` for the noisy addresses and `join` to successes." }
+      ], "expected": "The account that signed in successfully from the spraying address is identified." },
+      { "id": "lab10.s4", "title": "Write it up", "blocks": [
+        { "id": "lab10.s4.1", "type": "p", "text": "In the Notes page, record the address, the number of targeted users and the compromised account, and name the response actions you would take from the identity lesson." }
+      ], "expected": "A short finding that another analyst could act on." }
+    ],
+    "validation": ["Exercises 8, 12 and 14 are completed.", "You can explain why the threshold is on distinct users and not on failures."],
+    "troubleshooting": [
+      { "id": "lab10.tr.1", "problem": "The join returns nothing.", "cause": "The join key names differ between the two sides, or the filter for success is wrong.", "fix": "Join on `IPAddress` and filter successes with `ResultType == \"0\"`." },
+      { "id": "lab10.tr.2", "problem": "`dcount` gives the same value as `count`.", "cause": "You grouped by user as well as address.", "fix": "Group by `IPAddress` only." }
+    ],
+    "cleanup": ["Nothing to clean up.", "Progress is stored in this browser only."],
+    "refs": ["xdr-password-spray-classification", "xdr-ah-query-language"],
+    "kqlExercises": ["kql-ex-08", "kql-ex-12", "kql-ex-14"]
+  },
+  {
+    "id": "lab-lateral-movement",
+    "title": "Trace an intrusion from document to lateral movement (simulation)",
+    "bullets": ["d3.a.1", "d3.a.3"],
+    "mode": "simulation",
+    "minutes": 45,
+    "objective": "Choose the right tables to follow an attack from a malicious document through process execution and network connections to sign-ins on other devices.",
+    "scenario": "A user opened an invoice attachment on workstation wks-014 in the synthetic dataset. You will follow the chain: the process the document started, what that process connected to, which devices the attacker then reached, and which devices were not touched.",
+    "prerequisites": ["The suspicious sign-ins lab.", "No tenant, subscription or licence is needed."],
+    "licensing": ["None. This lab runs entirely in the browser on synthetic data.", "No query is executed against a Microsoft service."],
+    "setup": [
+      { "id": "lab11.su.1", "type": "note", "tone": "warning", "text": "Simulation. Device names, accounts and commands are invented. The command lines resemble real techniques so that you learn to recognise them, but nothing is executed." }
+    ],
+    "steps": [
+      { "id": "lab11.s1", "title": "Process chain", "blocks": [
+        { "id": "lab11.s1.1", "type": "p", "text": "Complete exercise 10, 'Office application spawning a shell', on `DeviceProcessEvents`. Then run the query below and read the chain top to bottom." },
+        { "id": "lab11.s1.2", "type": "code", "lang": "kql", "caption": "Parent and child processes on the workstation", "code": "DeviceProcessEvents\n| where DeviceName == \"wks-014\"\n| project Timestamp, InitiatingProcessFileName, FileName, ProcessCommandLine\n| sort by Timestamp asc" }
+      ], "expected": "Word starting PowerShell with an encoded command, followed by discovery commands and a credential dump pattern." },
+      { "id": "lab11.s2", "title": "Process and network together", "blocks": [
+        { "id": "lab11.s2.1", "type": "p", "text": "Complete exercise 16, 'Combine two tables with union', to see process and network events in one time-ordered list." }
+      ], "expected": "A single timeline interleaving process creation and network connections." },
+      { "id": "lab11.s3", "title": "Movement", "blocks": [
+        { "id": "lab11.s3.1", "type": "p", "text": "Complete exercise 15, 'Lateral movement from one workstation', on `DeviceLogonEvents` using `dcount()` and `make_set()`." }
+      ], "expected": "A service account reaching several servers from the workstation." },
+      { "id": "lab11.s4", "title": "What was not touched", "blocks": [
+        { "id": "lab11.s4.1", "type": "p", "text": "Complete exercise 18, 'Devices that never reached the suspicious host', using a `leftanti` join." }
+      ], "expected": "The list of devices with no connection to the suspicious host, which bounds the scope." }
+    ],
+    "validation": ["Exercises 10, 15, 16 and 18 are completed.", "You can name the table used at each stage and say why."],
+    "troubleshooting": [
+      { "id": "lab11.tr.1", "problem": "A time filter fails on a Device table.", "cause": "`TimeGenerated` was used; Defender tables use `Timestamp`.", "fix": "Use `Timestamp` on Device and Email tables." },
+      { "id": "lab11.tr.2", "problem": "`union` output has empty columns.", "cause": "The tables have different columns; unmatched ones are empty for rows from the other table.", "fix": "`project` a common set of columns after the union." }
+    ],
+    "cleanup": ["Nothing to clean up.", "Progress is stored in this browser only."],
+    "refs": ["xdr-ah-schema", "xdr-ah-query-language", "xdr-ah-best-practices"],
+    "kqlExercises": ["kql-ex-10", "kql-ex-15", "kql-ex-16", "kql-ex-18"]
+  },
+  {
+    "id": "lab-kql-operators-advanced",
+    "title": "Advanced operators: let, parse, mv-expand and join (simulation)",
+    "bullets": ["d3.a.2", "d3.a.3"],
+    "mode": "simulation",
+    "minutes": 30,
+    "objective": "Use let for reusable values, parse to structure text, and mv-expand to turn arrays into rows.",
+    "scenario": "Linux servers in the synthetic dataset log SSH failures as free text, and a summary you built earlier holds lists inside single cells. You will give structure to both so they can be counted and joined.",
+    "prerequisites": ["The KQL foundations lab.", "No tenant, subscription or licence is needed."],
+    "licensing": ["None. This lab runs entirely in the browser on synthetic data.", "No query is executed against a Microsoft service."],
+    "setup": [
+      { "id": "lab12.su.1", "type": "note", "tone": "warning", "text": "Simulation. The simulator implements the operators in this lab but not every KQL function. Results demonstrate the language only." }
+    ],
+    "steps": [
+      { "id": "lab12.s1", "title": "Structure text with parse", "blocks": [
+        { "id": "lab12.s1.1", "type": "p", "text": "Complete exercise 11, 'Extract fields from syslog with parse'." },
+        { "id": "lab12.s1.2", "type": "code", "lang": "kql", "caption": "The pattern", "code": "Syslog\n| where SyslogMessage has \"Failed password\"\n| parse SyslogMessage with * \"Failed password for \" User \" from \" SourceIP \" port \" *\n| summarize Attempts = count() by SourceIP, User" }
+      ], "expected": "Attempts counted per source address and user." },
+      { "id": "lab12.s2", "title": "Reuse a value with let", "blocks": [
+        { "id": "lab12.s2.1", "type": "p", "text": "Complete exercise 13, 'Reuse a value with let'." }
+      ], "expected": "The query uses a named value in place of a repeated literal." },
+      { "id": "lab12.s3", "title": "Expand arrays", "blocks": [
+        { "id": "lab12.s3.1", "type": "p", "text": "Complete exercise 17, 'Expand an array with mv-expand': build a set with `make_set()` and expand it back into rows." }
+      ], "expected": "One row per array element." }
+    ],
+    "validation": ["Exercises 11, 13 and 17 are completed.", "You can explain when `parse` is preferable to a regular expression."],
+    "troubleshooting": [
+      { "id": "lab12.tr.1", "problem": "`parse` produces empty columns.", "cause": "A literal anchor does not match the message text exactly, including spaces.", "fix": "Copy the anchors from a sample message." },
+      { "id": "lab12.tr.2", "problem": "`mv-expand` returns the same number of rows.", "cause": "The column is a string, not a dynamic array.", "fix": "Create the array with `make_set()` or convert it before expanding." }
+    ],
+    "cleanup": ["Nothing to clean up.", "Progress is stored in this browser only."],
+    "refs": ["xdr-ah-query-language", "xdr-ah-best-practices"],
+    "kqlExercises": ["kql-ex-11", "kql-ex-13", "kql-ex-17"]
+  },
+  {
+    "id": "lab-m365-audit-search",
+    "title": "Scope Microsoft 365 activity with audit search and content search",
+    "bullets": ["d2.c.1", "d2.c.2"],
+    "mode": "live",
+    "minutes": 40,
+    "objective": "Search the audit log for a user's activity and use an eDiscovery search to locate every copy of a message.",
+    "scenario": "A test account was used to send an internal message that you now treat as phishing. You will find what the account did during the window and identify every mailbox holding the message.",
+    "prerequisites": [
+      "A Microsoft 365 test tenant with two test mailboxes.",
+      "The Audit Logs or View-Only Audit Logs role, and membership of the eDiscovery Manager role group.",
+      "A test message with a distinctive subject sent between the mailboxes at least an hour earlier."
+    ],
+    "licensing": ["Microsoft 365 E3 or E5 for eDiscovery users.", "Audit (Standard) is sufficient for the search; Audit (Premium) events and one-year retention need E5 or the add-on."],
+    "setup": [
+      { "id": "lab13.su.1", "type": "p", "text": "This is a live lab in a test tenant using test mailboxes only. Content search can expose other people's mail; never search real users' content for practice. The application does not connect to Microsoft Purview." }
+    ],
+    "steps": [
+      { "id": "lab13.s1", "title": "Audit search", "blocks": [
+        { "id": "lab13.s1.1", "type": "list", "ordered": true, "items": ["In the Microsoft Purview portal open **Audit**.", "Set the date and time range in UTC to cover the test message.", "Enter the sending test account under **Users** and run the search.", "Export the results to CSV and open the `AuditData` column for one record."] }
+      ], "expected": "Records for the account's activity, including sending the message, with details in AuditData." },
+      { "id": "lab13.s2", "title": "Content search", "blocks": [
+        { "id": "lab13.s2.1", "type": "list", "ordered": true, "items": ["Open **eDiscovery**, then the Content Search case or a new case.", "Create a search with the two test mailboxes as data sources.", "Add a KeyQL condition and select **Run query**."] },
+        { "id": "lab13.s2.2", "type": "code", "lang": "text", "caption": "KeyQL: replace the subject with your test subject", "code": "subject:\"SC200 lab message 4471\" AND kind:email" }
+      ], "expected": "Statistics show hits in the sender's and the recipient's mailboxes." },
+      { "id": "lab13.s3", "title": "Validate", "blocks": [
+        { "id": "lab13.s3.1", "type": "p", "text": "Open the sample of results and confirm the items are the test message. Change `AND` to a space, rerun, and observe the larger result, since a space means OR." }
+      ], "expected": "The sample shows only the test message with AND, and unrelated mail when the operator is removed." }
+    ],
+    "validation": ["An exported CSV of audit records exists for the test account.", "The search statistics list both test mailboxes.", "You can explain the difference between the audit result and the content search result."],
+    "troubleshooting": [
+      { "id": "lab13.tr.1", "problem": "Audit search returns nothing.", "cause": "The activity is too recent to be available, the time range is not in UTC, or audit ingestion is disabled.", "fix": "Wait, correct the range, and check `UnifiedAuditLogIngestionEnabled`." },
+      { "id": "lab13.tr.2", "problem": "The content search finds nothing.", "cause": "A space follows the colon, the subject is not quoted, or the item is not yet indexed.", "fix": "Use `subject:\"...\"` with no space after the colon, and retry later." }
+    ],
+    "cleanup": ["Delete the search and any export.", "Delete the exported CSV if it contains tenant data.", "Remove yourself from role groups granted only for the lab."],
+    "refs": ["purview-audit-search", "edisc-search-query", "edisc-search-mailboxes"]
+  },
+  {
+    "id": "lab-lake-jobs-summary-notebook",
+    "title": "Data lake hunting: KQL job, summary rule and notebook",
+    "bullets": ["d3.b.2", "d3.b.3", "d3.b.4"],
+    "mode": "live",
+    "minutes": 60,
+    "objective": "Promote a slice of data lake data with a KQL job, aggregate a table with a summary rule, and read a lake table from a notebook.",
+    "scenario": "Your team wants to search a year of sign-in history cheaply, keep an hourly summary for dashboards, and give a data scientist a starting notebook. You will build one small example of each and confirm where the results land.",
+    "prerequisites": [
+      "A Microsoft Sentinel workspace onboarded to the Defender portal and to the Microsoft Sentinel data lake.",
+      "A supported Microsoft Entra ID role for data lake jobs; Microsoft Sentinel Contributor for summary rules.",
+      "Visual Studio Code with the Microsoft Sentinel extension."
+    ],
+    "licensing": ["An Azure subscription with Microsoft Sentinel and the data lake enabled. Data lake queries, jobs and notebook compute are billed, and promoted data is billed at analytics-tier rates.", "The SummaryLogs diagnostic setting has additional cost."],
+    "setup": [
+      { "id": "lab14.su.1", "type": "p", "text": "This is a live lab in a test tenant. It creates billable jobs and tables; keep queries narrow. The application does not connect to the data lake and does not include the Sentinel MCP server." }
+    ],
+    "steps": [
+      { "id": "lab14.s1", "title": "One-time KQL job", "blocks": [
+        { "id": "lab14.s1.1", "type": "list", "ordered": true, "items": ["Open **Microsoft Sentinel > Data lake exploration > KQL queries** and write a narrow query.", "Select **Create job**; name it without `#` or `-`; choose the destination workspace and a new table.", "Choose **One time** and **Submit**."] },
+        { "id": "lab14.s1.2", "type": "code", "lang": "kql", "caption": "Filter and project so that little data is promoted", "code": "SigninLogs\n| where ResultType != \"0\"\n| project TimeGenerated, UserPrincipalName, IPAddress, ResultType" }
+      ], "expected": "The job appears on the Jobs page; its history shows a completed run and a row count; the new table name ends `_KQL_CL`." },
+      { "id": "lab14.s2", "title": "Summary rule", "blocks": [
+        { "id": "lab14.s2.1", "type": "list", "ordered": true, "items": ["Open **Microsoft Sentinel > Configuration > Summary rules > Create**.", "Name the rule and a new destination table ending `_CL`; enable SummaryLogs diagnostics.", "Enter the summary query with no time filter and choose the frequency."] },
+        { "id": "lab14.s2.2", "type": "code", "lang": "kql", "caption": "Summary logic", "code": "SigninLogs\n| summarize SignIns = count(), Failures = countif(ResultType != \"0\") by UserPrincipalName, IPAddress" }
+      ], "expected": "After the first bin completes, the `_CL` table has rows with `_BinStartTime` and `_RuleName`." },
+      { "id": "lab14.s3", "title": "Notebook", "blocks": [
+        { "id": "lab14.s3.1", "type": "list", "ordered": true, "items": ["In Visual Studio Code, sign in to the Microsoft Sentinel extension and browse **Lake tables**.", "Create a Jupyter notebook and paste the cell below with a table name from your list.", "Run the cell, choose **Microsoft Sentinel** as the runtime and the **Small** pool."] },
+        { "id": "lab14.s3.2", "type": "code", "lang": "text", "caption": "Python (PySpark)", "code": "from sentinel_lake.providers import MicrosoftSentinelProvider\ndata_provider = MicrosoftSentinelProvider(spark)\n\ndf = data_provider.read_table(\"EntraGroups\")\ndf.show(20, truncate=False)" }
+      ], "expected": "The cell prints up to 20 rows from the table." },
+      { "id": "lab14.s4", "title": "Optional: connect the MCP server", "blocks": [
+        { "id": "lab14.s4.1", "type": "p", "text": "If your organization has approved it, add a Microsoft Sentinel MCP tool collection in Visual Studio Code with `MCP: Add Server`, HTTP, the collection URL from Microsoft's documentation, and an account with at least Security Reader. Confirm the tools under **Configure Tools** in Agent mode." }
+      ], "expected": "The server's tools are listed. Skip this step if not authorized." }
+    ],
+    "validation": ["The KQL job's history shows a successful run and the destination table is queryable in advanced hunting.", "The summary table contains rows with the standard summary columns.", "The notebook cell returned data."],
+    "troubleshooting": [
+      { "id": "lab14.tr.1", "problem": "The KQL job fails.", "cause": "It writes to an existing table with a different schema, or the job name contains `#` or `-`.", "fix": "Write to a new table and rename the job." },
+      { "id": "lab14.tr.2", "problem": "The summary table is almost empty.", "cause": "A time filter in the query intersects with the bin.", "fix": "Remove the time filter." },
+      { "id": "lab14.tr.3", "problem": "The notebook cannot start a session.", "cause": "You are not signed in to the extension, lack data lake permissions, or switched accounts.", "fix": "Sign in again and check your role." }
+    ],
+    "cleanup": ["Delete the KQL job (permanent) and the `_KQL_CL` table if not needed.", "Delete the summary rule and its `_CL` table; turn off SummaryLogs diagnostics if enabled only for the lab.", "Close the notebook session and remove the MCP server entry if added."],
+    "refs": ["sentinel-kql-jobs", "sentinel-kql-manage-jobs", "sentinel-summary-rules", "sentinel-notebooks", "sentinel-mcp-vscode"]
+  }
+]

@@ -1,0 +1,328 @@
+[
+  {
+    "id": "kql-ex-01",
+    "title": "Filter failed sign-ins",
+    "level": 1,
+    "operators": [
+      "where"
+    ],
+    "bullet": "d3.a.2",
+    "prompt": "Return every row of `SigninLogs` where the sign-in failed. In this table `ResultType` is a string, and `\"0\"` means success.",
+    "starter": "SigninLogs\n| where ",
+    "solution": "SigninLogs\n| where ResultType != \"0\"",
+    "explanation": "`where` keeps only the rows for which the predicate is true. `ResultType` is a string column, so the success code is compared as the string `\"0\"`.",
+    "refs": [
+      "kql-where"
+    ]
+  },
+  {
+    "id": "kql-ex-02",
+    "title": "Choose the columns you need",
+    "level": 1,
+    "operators": [
+      "where",
+      "project"
+    ],
+    "bullet": "d3.a.2",
+    "prompt": "List failed sign-ins showing only `TimeGenerated`, `UserPrincipalName`, `IPAddress` and `ResultDescription`.",
+    "starter": "SigninLogs\n| where ResultType != \"0\"\n| project ",
+    "solution": "SigninLogs\n| where ResultType != \"0\"\n| project TimeGenerated, UserPrincipalName, IPAddress, ResultDescription",
+    "explanation": "`project` selects, and can rename or compute, the columns to keep. Filtering before projecting keeps the query efficient because fewer rows are carried forward.",
+    "refs": [
+      "kql-project"
+    ]
+  },
+  {
+    "id": "kql-ex-03",
+    "title": "Limit by time with ago()",
+    "level": 1,
+    "operators": [
+      "where"
+    ],
+    "bullet": "d3.a.2",
+    "prompt": "Return process events from `DeviceProcessEvents` that happened in the last 6 hours. The simulator's clock is fixed at 2026-11-10 12:00 UTC.",
+    "starter": "DeviceProcessEvents\n| where Timestamp > ",
+    "solution": "DeviceProcessEvents\n| where Timestamp > ago(6h)",
+    "explanation": "`ago(6h)` subtracts a timespan from the current UTC time. Microsoft's Kusto best practices say to apply `where` immediately after the table and to put predicates on datetime columns first, because the index on those columns can eliminate whole blocks of data.",
+    "refs": [
+      "kql-ago",
+      "kql-best-practices"
+    ]
+  },
+  {
+    "id": "kql-ex-04",
+    "title": "Newest first, top five",
+    "level": 1,
+    "operators": [
+      "sort",
+      "take"
+    ],
+    "bullet": "d3.a.2",
+    "prompt": "Show the five most recent rows of `DeviceNetworkEvents`, newest first.",
+    "starter": "DeviceNetworkEvents\n| sort by ",
+    "solution": "DeviceNetworkEvents\n| sort by Timestamp desc\n| take 5",
+    "explanation": "`sort by` orders rows (descending is the default). `take` returns the requested number of rows; on its own it gives no guarantee about which rows, so sort first when order matters.",
+    "ordered": true,
+    "refs": [
+      "kql-sort",
+      "kql-take"
+    ]
+  },
+  {
+    "id": "kql-ex-05",
+    "title": "Distinct values",
+    "level": 1,
+    "operators": [
+      "distinct"
+    ],
+    "bullet": "d3.a.2",
+    "prompt": "List each distinct `DeviceName` that appears in `DeviceProcessEvents`.",
+    "starter": "DeviceProcessEvents\n| ",
+    "solution": "DeviceProcessEvents\n| distinct DeviceName",
+    "explanation": "`distinct` returns the unique combinations of the listed columns.",
+    "refs": [
+      "kql-distinct"
+    ]
+  },
+  {
+    "id": "kql-ex-06",
+    "title": "Add a computed column",
+    "level": 1,
+    "operators": [
+      "extend",
+      "iff"
+    ],
+    "bullet": "d3.a.2",
+    "prompt": "From `SigninLogs`, add a column named `Outcome` that is `\"Success\"` when `ResultType` is `\"0\"` and `\"Failure\"` otherwise. Return `UserPrincipalName`, `ResultType` and `Outcome`.",
+    "starter": "SigninLogs\n| extend Outcome = ",
+    "solution": "SigninLogs\n| extend Outcome = iff(ResultType == \"0\", \"Success\", \"Failure\")\n| project UserPrincipalName, ResultType, Outcome",
+    "explanation": "`extend` appends a calculated column and keeps the existing ones. `iff(condition, then, else)` returns one of two values per row.",
+    "refs": [
+      "kql-extend",
+      "kql-iff"
+    ]
+  },
+  {
+    "id": "kql-ex-07",
+    "title": "Count failures per user",
+    "level": 2,
+    "operators": [
+      "where",
+      "summarize",
+      "count"
+    ],
+    "bullet": "d3.a.2",
+    "prompt": "Count failed sign-ins per `UserPrincipalName`. Name the count column `Failures`.",
+    "starter": "SigninLogs\n| where ResultType != \"0\"\n| summarize ",
+    "solution": "SigninLogs\n| where ResultType != \"0\"\n| summarize Failures = count() by UserPrincipalName",
+    "explanation": "`summarize` produces one row per distinct value of the `by` columns and evaluates each aggregation over that group.",
+    "refs": [
+      "kql-summarize",
+      "kql-count-agg"
+    ]
+  },
+  {
+    "id": "kql-ex-08",
+    "title": "Detect a password spray",
+    "level": 2,
+    "operators": [
+      "where",
+      "summarize",
+      "dcount"
+    ],
+    "bullet": "d3.a.2",
+    "prompt": "A password spray is one source trying a few passwords against many accounts. For failed sign-ins, return each `IPAddress` with `Targets` (the number of distinct users it failed against), keeping only addresses with 3 or more targets.",
+    "starter": "SigninLogs\n| where ResultType != \"0\"\n| summarize Targets = ",
+    "solution": "SigninLogs\n| where ResultType != \"0\"\n| summarize Targets = dcount(UserPrincipalName) by IPAddress\n| where Targets >= 3",
+    "explanation": "`dcount()` returns an estimate of the number of distinct values in each group; it trades accuracy for performance on very large sets and is exact for small ones like this. A `where` after `summarize` filters on the aggregated result, which is how thresholds are applied in detection queries.",
+    "refs": [
+      "kql-summarize",
+      "kql-dcount"
+    ]
+  },
+  {
+    "id": "kql-ex-09",
+    "title": "Activity per hour with bin()",
+    "level": 2,
+    "operators": [
+      "summarize",
+      "bin"
+    ],
+    "bullet": "d3.a.2",
+    "prompt": "Count `SigninLogs` events in 1-hour buckets. Return `TimeGenerated` (the start of each hour) and `Events`.",
+    "starter": "SigninLogs\n| summarize Events = count() by ",
+    "solution": "SigninLogs\n| summarize Events = count() by bin(TimeGenerated, 1h)",
+    "explanation": "`bin()` rounds a value down to a multiple of the bin size, so every event in the same hour lands in the same group. This is the basis of time charts and of time-windowed detections.",
+    "refs": [
+      "kql-bin",
+      "kql-summarize"
+    ]
+  },
+  {
+    "id": "kql-ex-10",
+    "title": "Office application spawning a shell",
+    "level": 2,
+    "operators": [
+      "where",
+      "in~",
+      "project"
+    ],
+    "bullet": "d3.a.3",
+    "prompt": "Find processes in `DeviceProcessEvents` whose parent (`InitiatingProcessFileName`) is an Office application (`winword.exe`, `excel.exe` or `powerpnt.exe`, any letter case) and whose `FileName` is `powershell.exe` or `cmd.exe` (any case). Return `Timestamp`, `DeviceName`, `AccountName` and `ProcessCommandLine`.",
+    "starter": "DeviceProcessEvents\n| where InitiatingProcessFileName in~ (",
+    "solution": "DeviceProcessEvents\n| where InitiatingProcessFileName in~ (\"winword.exe\", \"excel.exe\", \"powerpnt.exe\")\n| where FileName in~ (\"powershell.exe\", \"cmd.exe\")\n| project Timestamp, DeviceName, AccountName, ProcessCommandLine",
+    "explanation": "`in~` is the case-insensitive form of `in`. File names in endpoint telemetry vary in case, so the case-insensitive form avoids missed matches here. Where values are consistently cased, Microsoft recommends the case-sensitive `in` because it performs better.",
+    "refs": [
+      "kql-in",
+      "ah-deviceprocessevents"
+    ]
+  },
+  {
+    "id": "kql-ex-11",
+    "title": "Extract fields from syslog with parse",
+    "level": 2,
+    "operators": [
+      "where",
+      "parse",
+      "summarize"
+    ],
+    "bullet": "d3.a.2",
+    "prompt": "From `Syslog` rows whose `SyslogMessage` contains `Failed password`, extract the source address that follows `from ` into a column named `SourceIP`, then count failures per `SourceIP` in a column named `Failures`.",
+    "starter": "Syslog\n| where SyslogMessage has \"Failed password\"\n| parse SyslogMessage with * \"from \" SourceIP \" port\" *\n| ",
+    "solution": "Syslog\n| where SyslogMessage has \"Failed password\"\n| parse SyslogMessage with * \"from \" SourceIP \" port\" *\n| summarize Failures = count() by SourceIP",
+    "explanation": "`parse` evaluates a string expression and extracts values into new columns according to a pattern of literal strings and column names. `*` skips any text.",
+    "refs": [
+      "kql-parse"
+    ]
+  },
+  {
+    "id": "kql-ex-12",
+    "title": "Read a dynamic column",
+    "level": 2,
+    "operators": [
+      "extend",
+      "tostring",
+      "summarize"
+    ],
+    "bullet": "d3.a.2",
+    "prompt": "`DeviceDetail` in `SigninLogs` is a dynamic (JSON) column. Count sign-ins per operating system. Return `OS` and `SignIns`.",
+    "starter": "SigninLogs\n| extend OS = tostring(DeviceDetail.",
+    "solution": "SigninLogs\n| extend OS = tostring(DeviceDetail.operatingSystem)\n| summarize SignIns = count() by OS",
+    "explanation": "Properties of a dynamic value are read with dot notation. Wrapping the property in `tostring()` gives it a concrete type so it can be used as a grouping key.",
+    "refs": [
+      "kql-dynamic",
+      "kql-tostring"
+    ]
+  },
+  {
+    "id": "kql-ex-13",
+    "title": "Reuse a value with let",
+    "level": 2,
+    "operators": [
+      "let",
+      "where"
+    ],
+    "bullet": "d3.a.3",
+    "prompt": "Declare a variable `suspectIp` holding `\"203.0.113.45\"` and use it to return the `UserPrincipalName` and `ResultType` of every sign-in from that address.",
+    "starter": "let suspectIp = \"203.0.113.45\";\nSigninLogs\n| ",
+    "solution": "let suspectIp = \"203.0.113.45\";\nSigninLogs\n| where IPAddress == suspectIp\n| project UserPrincipalName, ResultType",
+    "explanation": "A `let` statement binds a name to a scalar value or a tabular expression. It keeps indicators and thresholds in one place and makes a query easier to read and adapt.",
+    "refs": [
+      "kql-let"
+    ]
+  },
+  {
+    "id": "kql-ex-14",
+    "title": "Success after failures from the same address",
+    "level": 3,
+    "operators": [
+      "let",
+      "summarize",
+      "join"
+    ],
+    "bullet": "d3.a.3",
+    "prompt": "Find users who had a **successful** sign-in from an address that also produced failed sign-ins against 3 or more distinct users. Return `UserPrincipalName`, `IPAddress` and `TimeGenerated` of the successful sign-in.",
+    "starter": "let sprayers = SigninLogs\n    | where ResultType != \"0\"\n    | summarize Targets = dcount(UserPrincipalName) by IPAddress\n    | where Targets >= 3;\nSigninLogs\n| where ResultType == \"0\"\n| join kind=inner (sprayers) on IPAddress\n| ",
+    "solution": "let sprayers = SigninLogs\n    | where ResultType != \"0\"\n    | summarize Targets = dcount(UserPrincipalName) by IPAddress\n    | where Targets >= 3;\nSigninLogs\n| where ResultType == \"0\"\n| join kind=inner (sprayers) on IPAddress\n| project UserPrincipalName, IPAddress, TimeGenerated",
+    "explanation": "A tabular `let` holds the set of spraying addresses. `join kind=inner` keeps successful sign-ins whose `IPAddress` appears in that set. This is the classic 'spray followed by success' hunt.",
+    "refs": [
+      "kql-join",
+      "kql-let"
+    ]
+  },
+  {
+    "id": "kql-ex-15",
+    "title": "Lateral movement from one workstation",
+    "level": 3,
+    "operators": [
+      "where",
+      "summarize",
+      "make_set",
+      "dcount"
+    ],
+    "bullet": "d3.a.3",
+    "prompt": "Using `DeviceLogonEvents`, find accounts that successfully logged on over the network (`LogonType` of `Network` or `RemoteInteractive`) to 2 or more distinct devices from the same `RemoteDeviceName`. Return `AccountName`, `RemoteDeviceName`, `Devices` (distinct count) and `Targets` (the set of device names).",
+    "starter": "DeviceLogonEvents\n| where ActionType == \"LogonSuccess\"\n| where LogonType in (\"Network\", \"RemoteInteractive\")\n| summarize ",
+    "solution": "DeviceLogonEvents\n| where ActionType == \"LogonSuccess\"\n| where LogonType in (\"Network\", \"RemoteInteractive\")\n| summarize Devices = dcount(DeviceName), Targets = make_set(DeviceName) by AccountName, RemoteDeviceName\n| where Devices >= 2",
+    "explanation": "`make_set()` returns the distinct values in a group as an array, which shows the analyst exactly which machines were reached. Grouping by both the account and the originating device isolates one hop pattern.",
+    "refs": [
+      "kql-make-set",
+      "ah-devicelogonevents"
+    ]
+  },
+  {
+    "id": "kql-ex-16",
+    "title": "Combine two tables with union",
+    "level": 3,
+    "operators": [
+      "union",
+      "project",
+      "sort"
+    ],
+    "bullet": "d3.a.1",
+    "prompt": "Build a single timeline for device `wks-014` from `DeviceProcessEvents` and `DeviceNetworkEvents`. Return `Timestamp`, `DeviceName` and a column `Detail` that holds `ProcessCommandLine` for process rows and `RemoteIP` for network rows, sorted oldest first.",
+    "starter": "union\n    (DeviceProcessEvents | where DeviceName == \"wks-014\" | project Timestamp, DeviceName, Detail = ProcessCommandLine),\n    (DeviceNetworkEvents | where DeviceName == \"wks-014\" | project Timestamp, DeviceName, Detail = ",
+    "solution": "union\n    (DeviceProcessEvents | where DeviceName == \"wks-014\" | project Timestamp, DeviceName, Detail = ProcessCommandLine),\n    (DeviceNetworkEvents | where DeviceName == \"wks-014\" | project Timestamp, DeviceName, Detail = RemoteIP)\n| sort by Timestamp asc",
+    "explanation": "`union` returns the rows of all its input tables. Projecting each input to the same column names first produces a clean combined timeline.",
+    "ordered": true,
+    "refs": [
+      "kql-union"
+    ]
+  },
+  {
+    "id": "kql-ex-17",
+    "title": "Expand an array with mv-expand",
+    "level": 3,
+    "operators": [
+      "summarize",
+      "make_set",
+      "mv-expand"
+    ],
+    "bullet": "d3.a.2",
+    "prompt": "For failed sign-ins, build the set of targeted users per `IPAddress` in a column `Users`, then expand that set so each user is on its own row. Return `IPAddress` and `Users`.",
+    "starter": "SigninLogs\n| where ResultType != \"0\"\n| summarize Users = make_set(UserPrincipalName) by IPAddress\n| ",
+    "solution": "SigninLogs\n| where ResultType != \"0\"\n| summarize Users = make_set(UserPrincipalName) by IPAddress\n| mv-expand Users",
+    "explanation": "`mv-expand` turns each element of a dynamic array into its own row, repeating the other columns. It is how you get from an aggregated array back to one entity per row, for example to join each user to another table.",
+    "refs": [
+      "kql-mv-expand"
+    ]
+  },
+  {
+    "id": "kql-ex-18",
+    "title": "Devices that never reached the suspicious host",
+    "level": 3,
+    "operators": [
+      "join",
+      "leftanti",
+      "distinct"
+    ],
+    "bullet": "d3.a.3",
+    "prompt": "List each distinct `DeviceName` in `DeviceProcessEvents` that has **no** connection to `198.51.100.23` in `DeviceNetworkEvents`.",
+    "starter": "DeviceProcessEvents\n| distinct DeviceName\n| join kind=leftanti (\n    DeviceNetworkEvents\n    | where RemoteIP == \"198.51.100.23\"\n  ) on DeviceName",
+    "solution": "DeviceProcessEvents\n| distinct DeviceName\n| join kind=leftanti (\n    DeviceNetworkEvents\n    | where RemoteIP == \"198.51.100.23\"\n  ) on DeviceName",
+    "explanation": "`kind=leftanti` returns the rows from the left side that have no match on the right. Anti-joins answer 'which of these did not do that', which is useful for scoping an incident. Run the starter as given, then change the address and see how the result changes.",
+    "refs": [
+      "kql-join"
+    ]
+  }
+]

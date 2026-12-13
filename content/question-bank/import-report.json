@@ -1,0 +1,190 @@
+{
+  "generatedFrom": "content/source (exam-bank.json + lesson knowledge checks)",
+  "totalSourceQuestions": 164,
+  "published": 134,
+  "single": 112,
+  "multi": 22,
+  "excluded": [
+    {
+      "id": "xb.d1.08",
+      "kind": "order",
+      "origin": "exam-bank",
+      "reason": "unsupported by the template practice engine (single/multi only)"
+    },
+    {
+      "id": "xb.d1.10",
+      "kind": "match",
+      "origin": "exam-bank",
+      "reason": "unsupported by the template practice engine (single/multi only)"
+    },
+    {
+      "id": "xb.d2.02",
+      "kind": "order",
+      "origin": "exam-bank",
+      "reason": "unsupported by the template practice engine (single/multi only)"
+    },
+    {
+      "id": "xb.d2.12",
+      "kind": "match",
+      "origin": "exam-bank",
+      "reason": "unsupported by the template practice engine (single/multi only)"
+    },
+    {
+      "id": "xb.d3.09",
+      "kind": "match",
+      "origin": "exam-bank",
+      "reason": "unsupported by the template practice engine (single/multi only)"
+    },
+    {
+      "id": "l01.q5",
+      "kind": "match",
+      "origin": "lesson:d1-a-notifications-tuning",
+      "reason": "unsupported by the template practice engine (single/multi only)"
+    },
+    {
+      "id": "l02.q6",
+      "kind": "match",
+      "origin": "lesson:d1-a-mde-settings",
+      "reason": "unsupported by the template practice engine (single/multi only)"
+    },
+    {
+      "id": "l03.q4",
+      "kind": "order",
+      "origin": "lesson:d1-a-security-policies-asr",
+      "reason": "unsupported by the template practice engine (single/multi only)"
+    },
+    {
+      "id": "l04.q5",
+      "kind": "order",
+      "origin": "lesson:d1-a-air-disruption-device-groups",
+      "reason": "unsupported by the template practice engine (single/multi only)"
+    },
+    {
+      "id": "l05.q4",
+      "kind": "match",
+      "origin": "lesson:d1-a-sentinel-automation",
+      "reason": "unsupported by the template practice engine (single/multi only)"
+    },
+    {
+      "id": "l06.q5",
+      "kind": "match",
+      "origin": "lesson:d1-b-roles-retention",
+      "reason": "unsupported by the template practice engine (single/multi only)"
+    },
+    {
+      "id": "l07.q3",
+      "kind": "match",
+      "origin": "lesson:d1-b-workbooks-soc-optimization",
+      "reason": "unsupported by the template practice engine (single/multi only)"
+    },
+    {
+      "id": "l08.q5",
+      "kind": "match",
+      "origin": "lesson:d1-c-windows-events",
+      "reason": "unsupported by the template practice engine (single/multi only)"
+    },
+    {
+      "id": "l09.q2",
+      "kind": "order",
+      "origin": "lesson:d1-c-syslog-activity-ti-custom",
+      "reason": "unsupported by the template practice engine (single/multi only)"
+    },
+    {
+      "id": "l09.q4",
+      "kind": "match",
+      "origin": "lesson:d1-c-syslog-activity-ti-custom",
+      "reason": "unsupported by the template practice engine (single/multi only)"
+    },
+    {
+      "id": "l10.q6",
+      "kind": "order",
+      "origin": "lesson:d1-d-custom-detections",
+      "reason": "unsupported by the template practice engine (single/multi only)"
+    },
+    {
+      "id": "l11.q6",
+      "kind": "match",
+      "origin": "lesson:d1-d-analytics-mitre-anomalies",
+      "reason": "unsupported by the template practice engine (single/multi only)"
+    },
+    {
+      "id": "l12.q6",
+      "kind": "match",
+      "origin": "lesson:d2-a-office365-purview",
+      "reason": "unsupported by the template practice engine (single/multi only)"
+    },
+    {
+      "id": "l13.q6",
+      "kind": "match",
+      "origin": "lesson:d2-a-cloud-cloudapps",
+      "reason": "unsupported by the template practice engine (single/multi only)"
+    },
+    {
+      "id": "l14.q3",
+      "kind": "order",
+      "origin": "lesson:d2-a-identity",
+      "reason": "unsupported by the template practice engine (single/multi only)"
+    },
+    {
+      "id": "l15.q2",
+      "kind": "match",
+      "origin": "lesson:d2-a-incidents-copilot-cases",
+      "reason": "unsupported by the template practice engine (single/multi only)"
+    },
+    {
+      "id": "l16.q3",
+      "kind": "match",
+      "origin": "lesson:d2-b-endpoint-response",
+      "reason": "unsupported by the template practice engine (single/multi only)"
+    },
+    {
+      "id": "l16.q6",
+      "kind": "order",
+      "origin": "lesson:d2-b-endpoint-response",
+      "reason": "unsupported by the template practice engine (single/multi only)"
+    },
+    {
+      "id": "l17.q7",
+      "kind": "match",
+      "origin": "lesson:d2-c-audit-search-graph",
+      "reason": "unsupported by the template practice engine (single/multi only)"
+    },
+    {
+      "id": "l18.q1",
+      "kind": "match",
+      "origin": "lesson:d3-a-kql-hunting",
+      "reason": "unsupported by the template practice engine (single/multi only)"
+    },
+    {
+      "id": "l18.q6",
+      "kind": "order",
+      "origin": "lesson:d3-a-kql-hunting",
+      "reason": "unsupported by the template practice engine (single/multi only)"
+    },
+    {
+      "id": "l19.q1",
+      "kind": "match",
+      "origin": "lesson:d3-a-threat-analytics-graphs",
+      "reason": "unsupported by the template practice engine (single/multi only)"
+    },
+    {
+      "id": "l19.q5",
+      "kind": "order",
+      "origin": "lesson:d3-a-threat-analytics-graphs",
+      "reason": "unsupported by the template practice engine (single/multi only)"
+    },
+    {
+      "id": "l20.q6",
+      "kind": "match",
+      "origin": "lesson:d3-b-sentinel-hunting-lake",
+      "reason": "unsupported by the template practice engine (single/multi only)"
+    },
+    {
+      "id": "l20.q8",
+      "kind": "order",
+      "origin": "lesson:d3-b-sentinel-hunting-lake",
+      "reason": "unsupported by the template practice engine (single/multi only)"
+    }
+  ],
+  "note": "Questions were authored for the previous SC-200 app, not supplied by the course owner. Excluded items are kept in content/source and listed here."
+}

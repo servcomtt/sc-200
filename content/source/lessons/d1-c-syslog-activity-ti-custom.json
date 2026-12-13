@@ -1,0 +1,828 @@
+{
+  "id": "d1-c-syslog-activity-ti-custom",
+  "groupId": "d1.c",
+  "title": "Syslog and CEF, Azure activity logs, threat indicators and custom tables",
+  "bullets": [
+    "d1.c.4",
+    "d1.c.5",
+    "d1.c.6",
+    "d1.c.7"
+  ],
+  "verifiedOn": "2026-12-10",
+  "minutes": 55,
+  "overview": [
+    {
+      "id": "l09.ov.1",
+      "type": "p",
+      "text": "Beyond Windows hosts, four ingestion patterns cover most of what a Microsoft Sentinel workspace needs. Linux machines and network appliances speak **Syslog**, often in **Common Event Format (CEF)**. Azure itself records control-plane actions in the **Azure activity log** and resource-level events in **diagnostic settings**. **Threat intelligence** arrives as indicators that detections match against your logs. And anything that fits none of the existing schemas goes into a **custom log table** you define."
+    },
+    {
+      "id": "l09.ov.2",
+      "type": "p",
+      "text": "Each pattern has a different moving part to get right: a syslog daemon and port for the first, an Azure Policy assignment and remediation task for the second, a choice of connector or API for the third, and a table schema plus data collection rule for the fourth."
+    }
+  ],
+  "objectives": [
+    "Plan Syslog via AMA and CEF via AMA collection, including a log forwarder, and identify the destination tables.",
+    "Configure and verify a Linux log forwarder.",
+    "Connect Azure activity logs using Azure Policy and diagnostic settings, including existing resources.",
+    "Choose the appropriate method for ingesting threat indicators and identify the tables that hold them.",
+    "Create a DCR-based custom table and explain the roles of the data collection endpoint, the rule and the transformation."
+  ],
+  "prerequisites": [
+    "Read and write permissions on the Microsoft Sentinel workspace; Microsoft Sentinel Contributor at the resource group to install Content hub solutions.",
+    "A Linux machine to act as log forwarder for appliance logs, with Python available for the installation script.",
+    "The Owner role on the policy assignment scope to assign Azure Policy for diagnostic settings.",
+    "For TAXII feeds: the server's API root URI and collection ID.",
+    "For custom tables: permission to create tables and data collection rules in the workspace's resource group."
+  ],
+  "topics": [
+    {
+      "id": "syslog-cef",
+      "title": "Syslog via AMA and CEF via AMA",
+      "bullets": [
+        "d1.c.4"
+      ],
+      "sources": [
+        "sentinel-cef-syslog-overview",
+        "sentinel-cef-syslog-ama",
+        "sentinel-syslog-tutorial",
+        "sentinel-cef-troubleshoot"
+      ],
+      "blocks": [
+        {
+          "id": "l09.t1.1",
+          "type": "p",
+          "text": "Both connectors use the Azure Monitor Agent on a Linux machine and a data collection rule. The difference is the message format and therefore the destination: plain Syslog messages go to the `Syslog` table, and messages in Common Event Format go to the `CommonSecurityLog` table, where CEF's key-value fields are parsed into columns such as `DeviceVendor` and `DeviceProduct`."
+        },
+        {
+          "id": "l09.t1.2",
+          "type": "h",
+          "text": "Two architectures"
+        },
+        {
+          "id": "l09.t1.3",
+          "type": "p",
+          "text": "**Single machine**: the agent is installed on each Linux VM whose own syslog you want. The local syslog daemon collects messages and passes them to the agent."
+        },
+        {
+          "id": "l09.t1.4",
+          "type": "p",
+          "text": "**Log forwarder**: appliances and devices cannot run the agent, so you set up a dedicated Linux VM, on-premises, in Azure or in another cloud. The log sources are configured to send their messages over TCP or UDP port 514 (or another port you choose) to the **syslog daemon on the forwarder**, not to their own local daemon. On the forwarder, the daemon (`rsyslog` or `syslog-ng`) receives the messages and hands them to the Azure Monitor Agent, which parses them and sends them to the workspace."
+        },
+        {
+          "id": "l09.t1.5",
+          "type": "list",
+          "items": [
+            "The daemon listens on **port 514**, TCP or UDP. If you use a different port, the daemon's configuration and the sending application must match.",
+            "The daemon passes logs to the agent on **TCP port 28330** for AMA version 1.28.11 and above; earlier versions use a Unix domain socket.",
+            "The DCR chooses which **facilities** and minimum log levels to collect.",
+            "Outbound port 443 from the forwarder to Azure is required, as for any AMA-based connector."
+          ]
+        },
+        {
+          "id": "l09.t1.6",
+          "type": "p",
+          "text": "The usual order of work is: install the vendor's solution from Content hub, configure the **Syslog via AMA** or **Common Event Format (CEF) via AMA** connector (creating the DCR and selecting the forwarder), run the installation script on the forwarder, and finally configure the device to send to the forwarder. A device should be sent to one connector's facility set, not both, or the same messages can be ingested twice into two tables."
+        },
+        {
+          "id": "l09.t1.7",
+          "type": "note",
+          "tone": "warning",
+          "text": "Microsoft recommends configuring `rsyslog` or `syslog-ng` on the forwarder **not to store logs the agent does not need**. A full disk stops the installed agent from functioning, and with it all collection through that forwarder."
+        }
+      ]
+    },
+    {
+      "id": "azure-activity",
+      "title": "Azure activity logs with Azure Policy and diagnostic settings",
+      "bullets": [
+        "d1.c.5"
+      ],
+      "sources": [
+        "sentinel-diagnostic-connectors",
+        "sentinel-connectors-ref",
+        "azmon-activity-troubleshoot"
+      ],
+      "blocks": [
+        {
+          "id": "l09.t2.1",
+          "type": "p",
+          "text": "The Azure activity log is a subscription-level log of events in Azure: Azure Resource Manager operations, service health events, write operations on resources, and the status of activities. It tells you who created, changed or deleted what. In Sentinel it lands in the `AzureActivity` table through the **Azure Activity** connector, which uses the diagnostic settings pipeline."
+        },
+        {
+          "id": "l09.t2.2",
+          "type": "p",
+          "text": "A **diagnostic setting** is the Azure Monitor configuration on a resource, or on a subscription for the activity log, that says which log categories to export and to which destination, here a Log Analytics workspace. Setting these by hand does not scale and does not cover resources created tomorrow. So this type of connector uses **Azure Policy** to apply one diagnostic settings configuration to a whole scope."
+        },
+        {
+          "id": "l09.t2.3",
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "On the connector page, in **Configuration**, select **Launch Azure Policy Assignment wizard**. A policy assignment opens with the name pre-filled.",
+            "On **Basics**, set the **Scope** to a subscription (and optionally a resource group).",
+            "On **Parameters**, clear **Only show parameters that require input**, choose the Sentinel workspace in **Log Analytics workspace**, and leave marked True the log categories you want.",
+            "On **Remediation**, tick **Create a remediation task**.",
+            "On **Review + create**, select **Create**."
+          ]
+        },
+        {
+          "id": "l09.t2.4",
+          "type": "p",
+          "text": "The remediation step is the one people miss. A policy assignment applies to resources **added in the future**. To apply it to **existing** resources as well, you must create a remediation task. Assigning the policy requires the **Owner** role on the assignment scope."
+        },
+        {
+          "id": "l09.t2.5",
+          "type": "p",
+          "text": "The same mechanism is used for resource logs from services such as Azure Key Vault, Azure Firewall or Azure SQL Database, most of which land in `AzureDiagnostics`. A single subscription can also be connected directly: in the subscription's **Activity log**, select **Export Activity Logs**, add a diagnostic setting, select the categories, and send to the Log Analytics workspace."
+        },
+        {
+          "id": "l09.t2.6",
+          "type": "note",
+          "tone": "info",
+          "text": "For this kind of connector, the status shows **connected** only if data was ingested at some point in the past 14 days. After 14 days with no data it shows as disconnected, and returns to connected when data arrives. If subscriptions are still connected through the legacy method, disconnect them (**Disconnect All**) before setting up the diagnostic settings-based connector."
+        }
+      ]
+    },
+    {
+      "id": "threat-indicators",
+      "title": "Ingesting threat indicators",
+      "bullets": [
+        "d1.c.6"
+      ],
+      "sources": [
+        "sentinel-ti-overview",
+        "sentinel-ti-taxii",
+        "sentinel-ti-stix",
+        "sentinel-ti-integration"
+      ],
+      "blocks": [
+        {
+          "id": "l09.t3.1",
+          "type": "p",
+          "text": "Threat indicators are observables associated with known threats: IP addresses, domains, URLs, file hashes. Once in the workspace they are matched against your logs by analytics rules, shown in hunting and workbooks, and used to enrich incidents. Most threat intelligence is imported through data connectors or an API, all available from the **Threat Intelligence** solution in Content hub."
+        },
+        {
+          "id": "l09.t3.2",
+          "type": "table",
+          "headers": [
+            "Method",
+            "Use when",
+            "Notes"
+          ],
+          "rows": [
+            [
+              "Microsoft Defender Threat Intelligence connector",
+              "You want Microsoft's threat intelligence",
+              "One-click setup. Standard version gives public IOCs and open-source intelligence; premium adds Microsoft IOCs and Microsoft-enriched OSINT"
+            ],
+            [
+              "Threat Intelligence - TAXII connector",
+              "Your source offers an industry-standard STIX/TAXII feed",
+              "Built-in TAXII client for TAXII 2.0 and 2.1 servers; needs the API root URI and collection ID"
+            ],
+            [
+              "Threat Intelligence upload API",
+              "A threat intelligence platform or custom solution pushes curated intelligence",
+              "Needs no data connector; STIX-based fields; the Microsoft Entra application needs Microsoft Sentinel Contributor, scoped at workspace level"
+            ],
+            [
+              "Threat Intelligence Platform connector",
+              "Legacy integrations only",
+              "Uses the Microsoft Graph tiIndicators API, indicators only, and is being deprecated"
+            ]
+          ]
+        },
+        {
+          "id": "l09.t3.3",
+          "type": "p",
+          "text": "You can use these in any combination. Indicators can also be created or uploaded manually in the threat intelligence management interface, and playbooks can pull intelligence from other sources to enrich incidents. In a multi-workspace tenant, connecting indicators only to a central workspace can be more cost-effective than importing the same set everywhere."
+        },
+        {
+          "id": "l09.t3.4",
+          "type": "h",
+          "text": "Where indicators are stored"
+        },
+        {
+          "id": "l09.t3.5",
+          "type": "p",
+          "text": "Sentinel stores threat intelligence in two STIX-aligned tables: `ThreatIntelIndicators` for indicators and `ThreatIntelObjects` for other STIX objects. `ThreatIntelIndicators` is the basis for threat intelligence queries by analytics, hunting and workbooks. The older `ThreatIntelligenceIndicator` table is legacy: Microsoft Learn states that ingestion into it stopped after July 31, 2025, and that custom queries, rules, workbooks and automation should use the new tables. Sentinel re-ingests all threat intelligence every seven to ten days to keep queries efficient; republished rows have `LastUpdateMethod` equal to `LogARepublisher`."
+        },
+        {
+          "id": "l09.t3.6",
+          "type": "p",
+          "text": "**Ingestion rules** on the connectors let you filter or adjust incoming intelligence, reducing noise from low-confidence feeds before it reaches the tables."
+        }
+      ]
+    },
+    {
+      "id": "custom-tables",
+      "title": "Creating custom log tables",
+      "bullets": [
+        "d1.c.7"
+      ],
+      "sources": [
+        "azmon-custom-table",
+        "azmon-logs-ingestion",
+        "azmon-logs-ingestion-tutorial",
+        "sentinel-lake-connectors"
+      ],
+      "blocks": [
+        {
+          "id": "l09.t4.1",
+          "type": "p",
+          "text": "When a source has no built-in table, you create a **custom table** in the Log Analytics workspace. Custom table names must end in `_CL`; the Azure portal adds the suffix for you, while the CLI and API expect you to include it. Supported column types are string, int, long, real, boolean, dateTime and dynamic (a `guid` type is accepted but stored and queried as string). Every table needs a `TimeGenerated` column; if your sample data has none, the portal creates a transformation that adds it."
+        },
+        {
+          "id": "l09.t4.2",
+          "type": "h",
+          "text": "The components"
+        },
+        {
+          "id": "l09.t4.3",
+          "type": "table",
+          "headers": [
+            "Component",
+            "Role"
+          ],
+          "rows": [
+            [
+              "Custom table",
+              "The destination. It must exist, with its schema, before data is sent"
+            ],
+            [
+              "Data collection rule (DCR)",
+              "Declares the incoming stream's shape, an optional transformation, and the destination table"
+            ],
+            [
+              "Transformation",
+              "A KQL query that runs against each incoming record; its output must match the table schema"
+            ],
+            [
+              "Data collection endpoint (DCE)",
+              "The ingestion URI that applications send to. Required by the portal wizard; must be in the same region as the workspace or the DCR"
+            ],
+            [
+              "App registration",
+              "For the Logs Ingestion API: authenticates the caller and must be granted permission on the DCR"
+            ]
+          ]
+        },
+        {
+          "id": "l09.t4.4",
+          "type": "p",
+          "text": "In the portal, open the workspace's **Tables** page and select **Create > New custom log (DCR based)**. Name the table, choose the plan (**Analytics**, **Basic**, or **Auxiliary / Lake**), select or create a DCR, select a DCE, then upload a JSON sample file. The sample defines the schema. Use the **Transformation editor** to reshape the data, select **Run** to preview, **Apply**, then **Create**. When you create the table this way, the DCR is created for you."
+        },
+        {
+          "id": "l09.t4.5",
+          "type": "p",
+          "text": "Data then reaches the table by one of two routes: the **Logs Ingestion API**, where an application posts JSON to the DCE or DCR endpoint, or the **Azure Monitor Agent**, for example the Custom Logs via AMA connector that reads text or JSON files on a machine."
+        },
+        {
+          "id": "l09.t4.6",
+          "type": "note",
+          "tone": "info",
+          "text": "Custom tables created with the Logs Ingestion API or AMA and a DCR are mirrored to the Microsoft Sentinel data lake. Custom tables created with the legacy Log Analytics agent (MMA) are not."
+        },
+        {
+          "id": "l09.t4.7",
+          "type": "note",
+          "tone": "exam",
+          "text": "Know the dependency order for the Logs Ingestion API: the table must exist before data is sent; the DCR defines stream and destination; the caller needs permission on the DCR; region must be consistent across DCR, workspace and DCE."
+        }
+      ]
+    }
+  ],
+  "implementation": [
+    {
+      "id": "l09.im.1",
+      "type": "h",
+      "text": "Configure a Linux log forwarder"
+    },
+    {
+      "id": "l09.im.2",
+      "type": "p",
+      "text": "After creating the DCR from the Syslog via AMA or CEF via AMA connector page (which installs the agent on the forwarder), sign in to the forwarder and run the installation script from the connector page:"
+    },
+    {
+      "id": "l09.im.3",
+      "type": "code",
+      "lang": "bash",
+      "caption": "Configure the syslog daemon on the forwarder (from Microsoft Learn)",
+      "code": "sudo wget -O Forwarder_AMA_installer.py https://raw.githubusercontent.com/Azure/Azure-Sentinel/master/DataConnectors/Syslog/Forwarder_AMA_installer.py&&sudo python3 Forwarder_AMA_installer.py"
+    },
+    {
+      "id": "l09.im.4",
+      "type": "p",
+      "text": "`wget -O` downloads the installer to the named file, and `python3` runs it with root rights (`sudo`). The script configures the `rsyslog` or `syslog-ng` daemon to use the required protocol, restarts it, and opens port 514 for both UDP and TCP. To change the port or protocol afterwards, edit `/etc/rsyslog.conf` or `/etc/syslog-ng/syslog-ng.conf`. Review any script before running it as root, and download it only from the address shown on your connector page."
+    },
+    {
+      "id": "l09.im.5",
+      "type": "code",
+      "lang": "bash",
+      "caption": "Check the agent and daemon on the forwarder (from Microsoft Learn)",
+      "code": "sudo systemctl status azuremonitoragent.service\nsudo systemctl status rsyslog.service"
+    },
+    {
+      "id": "l09.im.6",
+      "type": "p",
+      "text": "Both services should report active (running). If a host firewall is running on the forwarder, add rules allowing port 514 for the protocol your devices use, and on an Azure VM add an inbound port rule for 514."
+    },
+    {
+      "id": "l09.im.7",
+      "type": "h",
+      "text": "Verify ingestion"
+    },
+    {
+      "id": "l09.im.8",
+      "type": "code",
+      "lang": "kql",
+      "caption": "Confirm CEF data from a specific product (from Microsoft Learn)",
+      "code": "CommonSecurityLog\n| where TimeGenerated > ago(1d)\n| where DeviceVendor == \"Cisco\"\n| where DeviceProduct == \"ASA\""
+    },
+    {
+      "id": "l09.im.9",
+      "type": "p",
+      "text": "`CommonSecurityLog` holds CEF messages with the CEF header parsed into `DeviceVendor` and `DeviceProduct`. Logs can take up to 20 minutes to appear. For plain syslog, query the `Syslog` table by `Computer`; the course's KQL lab includes a small `Syslog` sample table to practise on."
+    },
+    {
+      "id": "l09.im.10",
+      "type": "code",
+      "lang": "kql",
+      "caption": "Confirm Azure activity ingestion for a subscription (from Microsoft Learn)",
+      "code": "AzureActivity\n| where SubscriptionId contains \"<YourSubscriptionId>\""
+    },
+    {
+      "id": "l09.im.11",
+      "type": "h",
+      "text": "Create a custom table with the Azure CLI"
+    },
+    {
+      "id": "l09.im.12",
+      "type": "code",
+      "lang": "azurecli",
+      "caption": "Create an Analytics-plan custom table (from Microsoft Learn)",
+      "code": "az monitor log-analytics workspace table create \\\n  --resource-group \"<ResourceGroupName>\" \\\n  --workspace-name \"<WorkspaceName>\" \\\n  --name \"<TableName>_CL\" \\\n  --plan Analytics \\\n  --columns TimeGenerated=datetime RawData=string"
+    },
+    {
+      "id": "l09.im.13",
+      "type": "p",
+      "text": "`--name` must include the `_CL` suffix when using the CLI. `--plan` sets the table plan. `--columns` lists each column as name=type; `TimeGenerated=datetime` is required. A DCR that routes a stream to this table is then created separately with `az monitor data-collection rule create`."
+    }
+  ],
+  "socExample": [
+    {
+      "id": "l09.soc.1",
+      "type": "p",
+      "text": "A regional bank is onboarding three new sources in one sprint: perimeter firewalls, its Azure subscriptions, and an in-house payments application that writes JSON audit records."
+    },
+    {
+      "id": "l09.soc.2",
+      "type": "p",
+      "text": "The firewalls can emit CEF, so the engineer builds two Linux log forwarders behind a load balancer, installs the firewall vendor's solution, configures **CEF via AMA** with a DCR for the facility the firewalls use, and runs the installer script on each forwarder. The daemon is configured not to keep local copies, after a pilot forwarder filled its disk overnight and stopped forwarding. The firewall logs appear in `CommonSecurityLog` and the vendor's analytics rules work unchanged."
+    },
+    {
+      "id": "l09.soc.3",
+      "type": "p",
+      "text": "For Azure, the engineer uses the **Azure Activity** connector's policy wizard at the management group scope and ticks **Create a remediation task**, because the forty existing subscriptions would otherwise be skipped. For the payments application, they create a DCR-based custom table `PaymentsAudit_CL` from a sample file, with a transformation that drops card numbers before storage and maps the application's timestamp to `TimeGenerated`. Finally, the bank's intelligence-sharing group publishes a TAXII 2.1 feed, which is connected with the **Threat Intelligence - TAXII** connector so that a matching rule can flag firewall connections to listed addresses."
+    }
+  ],
+  "diagram": {
+    "title": "Log forwarder data flow for Syslog and CEF",
+    "origin": "original",
+    "caption": "The path of a message from an appliance to a Microsoft Sentinel table.",
+    "steps": [
+      {
+        "label": "Appliance or device",
+        "detail": "Configured to send Syslog or CEF messages to the forwarder over TCP or UDP port 514."
+      },
+      {
+        "label": "Syslog daemon on the Linux forwarder",
+        "detail": "`rsyslog` or `syslog-ng` listens on port 514."
+      },
+      {
+        "label": "Azure Monitor Agent on the forwarder",
+        "detail": "Receives from the daemon on TCP port 28330 (AMA 1.28.11 and above) and parses the messages."
+      },
+      {
+        "label": "Data collection rule",
+        "detail": "Selects facilities and log levels, and names the destination workspace."
+      },
+      {
+        "label": "Microsoft Sentinel workspace",
+        "detail": "CEF messages land in `CommonSecurityLog`; plain Syslog messages land in `Syslog`."
+      }
+    ],
+    "sources": [
+      "sentinel-cef-syslog-overview",
+      "sentinel-cef-troubleshoot"
+    ]
+  },
+  "mistakes": [
+    {
+      "id": "l09.mk.1",
+      "problem": "No messages arrive from appliances.",
+      "cause": "Port 514 is blocked by a host firewall or network security group, or the device sends to a different port than the daemon listens on.",
+      "fix": "Open 514 for the right protocol and make the daemon and device port settings match."
+    },
+    {
+      "id": "l09.mk.2",
+      "problem": "The forwarder stopped sending after running for some time.",
+      "cause": "The syslog daemon stored logs locally until the disk filled, which stops the agent.",
+      "fix": "Configure the daemon not to store logs the agent does not need, and free disk space."
+    },
+    {
+      "id": "l09.mk.3",
+      "problem": "The same firewall events appear in both `Syslog` and `CommonSecurityLog`.",
+      "cause": "Both connectors collect the same facility from the same forwarder.",
+      "fix": "Use separate facilities per format, or collect that source with one connector only."
+    },
+    {
+      "id": "l09.mk.4",
+      "problem": "Activity logs arrive only from newly created subscriptions.",
+      "cause": "The policy was assigned without a remediation task, so existing resources were not changed.",
+      "fix": "Create a remediation task for the assignment."
+    },
+    {
+      "id": "l09.mk.5",
+      "problem": "The Azure Activity connector shows as disconnected although it was configured.",
+      "cause": "No data has been ingested in the past 14 days, or the diagnostic setting points to a different workspace.",
+      "fix": "Check the subscription's diagnostic setting and the selected workspace; the status returns when data arrives."
+    },
+    {
+      "id": "l09.mk.6",
+      "problem": "A custom threat intelligence rule returns nothing after working previously.",
+      "cause": "It queries the legacy `ThreatIntelligenceIndicator` table.",
+      "fix": "Update the query to `ThreatIntelIndicators`."
+    },
+    {
+      "id": "l09.mk.7",
+      "problem": "The Logs Ingestion API rejects data for a new custom table.",
+      "cause": "The table does not exist yet, the stream does not match the DCR, or the application has no permission on the DCR.",
+      "fix": "Create the table first, align the payload with the stream declaration, and grant the app access to the DCR."
+    }
+  ],
+  "examConsiderations": [
+    "Syslog goes to `Syslog`; CEF goes to `CommonSecurityLog`. Both use AMA and a DCR.",
+    "Know the forwarder flow: device to daemon on 514, daemon to agent on 28330, agent to workspace.",
+    "Azure activity log uses a diagnostic settings-based connector managed by Azure Policy; remember the remediation task for existing resources and the Owner requirement.",
+    "Match a threat intelligence source to its method: Microsoft feed, TAXII server, upload API, or the deprecated TIP connector.",
+    "Indicators are in `ThreatIntelIndicators`; other STIX objects in `ThreatIntelObjects`.",
+    "Custom tables end in `_CL`, need `TimeGenerated`, and are fed through a DCR, optionally with a KQL transformation."
+  ],
+  "scenarios": [
+    {
+      "id": "l09.sc.1",
+      "title": "A firewall that only speaks syslog",
+      "situation": "A branch firewall can send plain syslog but not CEF, and cannot run any agent. You have a Linux VM available in the same network.",
+      "question": "How do you get its logs into Sentinel, and which table will they be in?",
+      "answer": "Use the Linux VM as a **log forwarder** with the **Syslog via AMA** connector. Create the DCR selecting the facilities the firewall uses, run the installation script on the VM so the daemon listens on port 514, allow 514 inbound, and point the firewall at the VM. The messages land in the `Syslog` table; you will parse fields at query time or with a parser, since plain syslog is not parsed into CEF columns.",
+      "bullets": [
+        "d1.c.4"
+      ]
+    },
+    {
+      "id": "l09.sc.2",
+      "title": "A threat intelligence platform that pushes",
+      "situation": "Your organization runs a commercial threat intelligence platform that curates feeds and can push to a REST API. You want its indicators and other STIX objects in Sentinel, using least privilege and without relying on a connector that is being retired.",
+      "question": "Which ingestion method do you choose and what permission does it need?",
+      "answer": "Use the **Threat Intelligence upload API**. It needs no data connector, uses STIX-based fields, and supports STIX objects. Register a Microsoft Entra application and assign it **Microsoft Sentinel Contributor** scoped to the workspace. Avoid the Threat Intelligence Platform connector, which is limited to indicators and is being deprecated.",
+      "bullets": [
+        "d1.c.6"
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "l09.fc.1",
+      "front": "Which table receives CEF messages?",
+      "back": "`CommonSecurityLog`.",
+      "bullet": "d1.c.4"
+    },
+    {
+      "id": "l09.fc.2",
+      "front": "Which port does the forwarder's syslog daemon listen on by default?",
+      "back": "514, TCP or UDP.",
+      "bullet": "d1.c.4"
+    },
+    {
+      "id": "l09.fc.3",
+      "front": "On which port does AMA 1.28.11 or later receive logs from the syslog daemon?",
+      "back": "TCP port 28330.",
+      "bullet": "d1.c.4"
+    },
+    {
+      "id": "l09.fc.4",
+      "front": "Why configure the syslog daemon not to store unneeded logs?",
+      "back": "A full disk stops the Azure Monitor Agent from functioning.",
+      "bullet": "d1.c.4"
+    },
+    {
+      "id": "l09.fc.5",
+      "front": "Which table holds the Azure activity log?",
+      "back": "`AzureActivity`.",
+      "bullet": "d1.c.5"
+    },
+    {
+      "id": "l09.fc.6",
+      "front": "What makes an Azure Policy assignment apply to existing resources?",
+      "back": "A remediation task.",
+      "bullet": "d1.c.5"
+    },
+    {
+      "id": "l09.fc.7",
+      "front": "Which role is needed to assign the diagnostic settings policy?",
+      "back": "Owner on the policy assignment scope.",
+      "bullet": "d1.c.5"
+    },
+    {
+      "id": "l09.fc.8",
+      "front": "Which connector imports STIX indicators from a TAXII 2.x server?",
+      "back": "Threat Intelligence - TAXII. It needs the API root URI and collection ID.",
+      "bullet": "d1.c.6"
+    },
+    {
+      "id": "l09.fc.9",
+      "front": "Which tables store threat intelligence now?",
+      "back": "`ThreatIntelIndicators` and `ThreatIntelObjects`.",
+      "bullet": "d1.c.6"
+    },
+    {
+      "id": "l09.fc.10",
+      "front": "What suffix must a custom table have, and which column is mandatory?",
+      "back": "`_CL`, and `TimeGenerated`.",
+      "bullet": "d1.c.7"
+    },
+    {
+      "id": "l09.fc.11",
+      "front": "What is a DCR transformation?",
+      "back": "A KQL query that runs against each incoming record before it is stored in the destination table.",
+      "bullet": "d1.c.7"
+    }
+  ],
+  "knowledgeCheck": [
+    {
+      "id": "l09.q1",
+      "kind": "single",
+      "bullet": "d1.c.4",
+      "stem": "A security appliance sends events in Common Event Format to a Linux log forwarder that runs the Azure Monitor Agent with the CEF via AMA connector. Which table do you query?",
+      "options": [
+        {
+          "id": "a",
+          "text": "`Syslog`",
+          "why": "Plain Syslog messages go here; CEF messages do not."
+        },
+        {
+          "id": "b",
+          "text": "`CommonSecurityLog`",
+          "why": "CEF logs sent to the workspace end up in the CommonSecurityLog table."
+        },
+        {
+          "id": "c",
+          "text": "`SecurityEvent`",
+          "why": "This holds Windows Security events."
+        },
+        {
+          "id": "d",
+          "text": "`AzureActivity`",
+          "why": "This holds the Azure subscription activity log."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "CEF logs end up in `CommonSecurityLog`, and Syslog messages in `Syslog`.",
+      "refs": [
+        "sentinel-cef-syslog-overview"
+      ]
+    },
+    {
+      "id": "l09.q2",
+      "kind": "order",
+      "bullet": "d1.c.4",
+      "stem": "Put the path of a CEF message in order, from source to destination.",
+      "items": [
+        {
+          "id": "s1",
+          "text": "The appliance sends the message to the forwarder on port 514"
+        },
+        {
+          "id": "s2",
+          "text": "The syslog daemon on the forwarder receives it"
+        },
+        {
+          "id": "s3",
+          "text": "The daemon passes it to the Azure Monitor Agent on TCP port 28330"
+        },
+        {
+          "id": "s4",
+          "text": "The agent applies the data collection rule and sends it to the workspace"
+        },
+        {
+          "id": "s5",
+          "text": "The record is stored in `CommonSecurityLog`"
+        }
+      ],
+      "correctOrder": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "explanation": "Log sources send to the syslog daemon on the forwarder; the daemon forwards to the agent (TCP 28330 for AMA 1.28.11 and above); the agent processes logs according to the DCR and sends them to the workspace.",
+      "refs": [
+        "sentinel-cef-syslog-overview",
+        "sentinel-cef-troubleshoot"
+      ]
+    },
+    {
+      "id": "l09.q3",
+      "kind": "single",
+      "bullet": "d1.c.5",
+      "stem": "You assign the Azure Activity connector's policy to a management group that contains 30 existing subscriptions. A week later, `AzureActivity` contains events only from one subscription created after the assignment. What did you omit?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Installing the Azure Monitor Agent on a forwarder",
+          "why": "The activity log is exported by diagnostic settings, not by an agent."
+        },
+        {
+          "id": "b",
+          "text": "Creating a remediation task",
+          "why": "The policy applies to resources added in the future; a remediation task applies it to existing resources."
+        },
+        {
+          "id": "c",
+          "text": "Granting Microsoft Sentinel Automation Contributor",
+          "why": "That role relates to playbooks."
+        },
+        {
+          "id": "d",
+          "text": "Creating a custom table",
+          "why": "`AzureActivity` is a built-in table."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "To apply the policy to existing resources as well, select the Remediation tab and mark **Create a remediation task**.",
+      "refs": [
+        "sentinel-diagnostic-connectors"
+      ],
+      "formats": [
+        "scenario"
+      ]
+    },
+    {
+      "id": "l09.q4",
+      "kind": "match",
+      "bullet": "d1.c.6",
+      "stem": "Match each threat intelligence source to the ingestion method.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Microsoft's own threat intelligence"
+        },
+        {
+          "id": "l2",
+          "text": "A sector sharing group's STIX feed on a TAXII 2.1 server"
+        },
+        {
+          "id": "l3",
+          "text": "A custom tool that pushes curated STIX objects over REST"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Microsoft Defender Threat Intelligence connector"
+        },
+        {
+          "id": "r2",
+          "text": "Threat Intelligence - TAXII connector"
+        },
+        {
+          "id": "r3",
+          "text": "Threat Intelligence upload API"
+        }
+      ],
+      "pairs": {
+        "l1": "r1",
+        "l2": "r2",
+        "l3": "r3"
+      },
+      "explanation": "The Defender Threat Intelligence connector brings Microsoft's intelligence; the TAXII connector is a built-in client for TAXII 2.x servers; the upload API lets platforms and custom solutions import STIX objects without a connector.",
+      "refs": [
+        "sentinel-ti-overview"
+      ]
+    },
+    {
+      "id": "l09.q5",
+      "kind": "multi",
+      "bullet": "d1.c.7",
+      "stem": "You will send JSON records from an application to a new custom table through the Logs Ingestion API. Which two statements are correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The table must exist in the workspace before data is sent",
+          "why": "The table must exist before you can send data to it."
+        },
+        {
+          "id": "b",
+          "text": "A data collection rule defines the incoming stream and routes it to the table",
+          "why": "The DCR declares the stream, any transformation, and the destination."
+        },
+        {
+          "id": "c",
+          "text": "The table name can be anything, with no required suffix",
+          "why": "Custom tables must use the `_CL` suffix."
+        },
+        {
+          "id": "d",
+          "text": "A transformation is written in XPath",
+          "why": "A transformation is a KQL query run against each incoming record."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "explanation": "For the Logs Ingestion API you need an app registration with permission on the DCR, an existing table, and a DCR that maps the incoming stream to the table, optionally with a KQL transformation.",
+      "refs": [
+        "azmon-logs-ingestion",
+        "azmon-custom-table"
+      ]
+    },
+    {
+      "id": "l09.q6",
+      "kind": "single",
+      "bullet": "d1.c.6",
+      "stem": "An analytics rule you wrote two years ago matches firewall logs against the `ThreatIntelligenceIndicator` table and no longer produces matches. What is the most likely reason?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Threat intelligence can no longer be used in analytics rules",
+          "why": "It can; analytics query the threat intelligence tables."
+        },
+        {
+          "id": "b",
+          "text": "Sentinel stopped ingesting into the legacy table; indicators are now in `ThreatIntelIndicators`",
+          "why": "Microsoft Learn states ingestion into the legacy table stopped after July 31, 2025, and queries should use the new tables."
+        },
+        {
+          "id": "c",
+          "text": "TAXII connectors only support TAXII 1.0",
+          "why": "The connector supports TAXII 2.0 and 2.1."
+        },
+        {
+          "id": "d",
+          "text": "Indicators are stored only in the XDR default tier",
+          "why": "They are stored in Sentinel threat intelligence tables."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "Update custom queries, rules, workbooks and automation to use `ThreatIntelIndicators` and `ThreatIntelObjects`.",
+      "refs": [
+        "sentinel-ti-overview",
+        "sentinel-ti-stix"
+      ],
+      "formats": [
+        "scenario"
+      ]
+    }
+  ],
+  "summary": [
+    "Syslog via AMA writes to `Syslog`; CEF via AMA writes to `CommonSecurityLog`. Appliances send to a Linux log forwarder on port 514.",
+    "The installer script configures `rsyslog` or `syslog-ng`; keep the forwarder's disk from filling.",
+    "The Azure activity log is connected through diagnostic settings managed by Azure Policy; add a remediation task for existing resources.",
+    "Threat indicators come from the Defender Threat Intelligence connector, the TAXII connector, or the upload API, and are stored in `ThreatIntelIndicators` and `ThreatIntelObjects`.",
+    "Custom tables end in `_CL`, need `TimeGenerated`, and are populated through a data collection rule, optionally with a KQL transformation, via the Logs Ingestion API or the Azure Monitor Agent."
+  ],
+  "references": [
+    "sentinel-connectors-ref",
+    "sentinel-lake-connectors",
+    "sentinel-cef-syslog-overview",
+    "sentinel-cef-syslog-ama",
+    "sentinel-syslog-tutorial",
+    "sentinel-cef-troubleshoot",
+    "sentinel-diagnostic-connectors",
+    "azmon-activity-troubleshoot",
+    "sentinel-ti-overview",
+    "sentinel-ti-taxii",
+    "sentinel-ti-stix",
+    "sentinel-ti-integration",
+    "azmon-custom-table",
+    "azmon-logs-ingestion",
+    "azmon-logs-ingestion-tutorial"
+  ],
+  "labs": [
+    "lab-syslog-cef-forwarder"
+  ],
+  "laterChanges": [
+    "Microsoft Learn records that ingestion into the legacy `ThreatIntelligenceIndicator` table ended after July 31, 2025 in favour of `ThreatIntelIndicators` and `ThreatIntelObjects`. Older study material and rules may still reference the legacy table."
+  ]
+}

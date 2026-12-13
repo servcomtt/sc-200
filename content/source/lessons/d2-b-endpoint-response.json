@@ -1,0 +1,1096 @@
+{
+  "id": "d2-b-endpoint-response",
+  "groupId": "d2.b",
+  "title": "Investigating and responding on devices with Defender for Endpoint",
+  "bullets": [
+    "d2.b.1",
+    "d2.b.2",
+    "d2.b.3",
+    "d2.b.4"
+  ],
+  "verifiedOn": "2026-11-30",
+  "minutes": 60,
+  "overview": [
+    {
+      "id": "l16.ov.1",
+      "type": "p",
+      "text": "When an alert names a device, the analyst has to answer three questions quickly: what happened on it, how far it spread, and what to do about it now. Microsoft Defender for Endpoint provides a tool for each. The **device timeline** reconstructs events in order. **Response actions**, including **live response** and the **investigation package**, contain the device and gather forensic evidence. **Evidence and entity pages** let you follow a file, process, IP address or user to every other place it appears."
+    },
+    {
+      "id": "l16.ov.2",
+      "type": "p",
+      "text": "The fourth objective in this group concerns incidents where **automatic attack disruption** has already acted. There the first containment step was taken for you, and the work is to verify, complete and safely reverse it. All four are covered here because in practice they are one continuous activity on a device page."
+    }
+  ],
+  "objectives": [
+    "Use the device timeline to reconstruct activity: filter, search, read process trees and techniques, flag events and export.",
+    "Choose and apply the correct device response action for a situation.",
+    "Run a live response session, using basic and advanced commands, and state its limits and prerequisites.",
+    "Collect an investigation package and explain what it is for.",
+    "Investigate evidence and entities across an incident and remediate files.",
+    "Investigate and remediate an incident in which automatic attack disruption acted."
+  ],
+  "prerequisites": [
+    "Microsoft Defender for Endpoint Plan 2 for the full set of response actions; Plan 1 includes only run antivirus scan, isolate device, stop and quarantine a file, and add an indicator to block or allow a file.",
+    "Live response enabled under **Settings > Endpoints > Advanced features**, with the servers and unsigned scripts switches as needed.",
+    "A role granting basic or advanced live response, and response action permissions, for the device group the device belongs to.",
+    "Devices onboarded and reporting, on supported operating system versions for each action."
+  ],
+  "topics": [
+    {
+      "id": "device-timeline",
+      "title": "Investigating the device timeline",
+      "bullets": [
+        "d2.b.1"
+      ],
+      "sources": [
+        "mde-investigate-devices",
+        "xdr-device-entity",
+        "xdr-copilot-script"
+      ],
+      "blocks": [
+        {
+          "id": "l16.t1.1",
+          "type": "p",
+          "text": "The device timeline is a chronological view of events and associated alerts observed on a device. Reach it from the device page, which you can open from the device inventory (**Assets > Devices**), from an alert, or from an incident, and select the **Timeline** tab. Microsoft's device investigation sequence puts it third: access the device, review the Overview tab (active alerts, logged-on users, security assessment), then analyse the timeline."
+        },
+        {
+          "id": "l16.t1.2",
+          "type": "table",
+          "headers": [
+            "Capability",
+            "Use"
+          ],
+          "rows": [
+            [
+              "Time range picker",
+              "Past day, week, 30 days (the default) or a custom range. Highlight a section of the timeline bar to jump to a moment"
+            ],
+            [
+              "Search and filters",
+              "Search for specific events; filter by event group or data type. Active filters are shown at the top"
+            ],
+            [
+              "Process tree",
+              "Select an event to open a side panel showing parent and child process relationships"
+            ],
+            [
+              "MITRE ATT&CK techniques",
+              "Shown as bold text with a blue icon, as a separate data type from events; select one to see tactic, description and related techniques"
+            ],
+            [
+              "Event flagging",
+              "Flag events to highlight them, mark them for a deep dive, or build a clean breach timeline; then filter to **Flagged events**"
+            ],
+            [
+              "Hunt for related events",
+              "Opens advanced hunting with a query that returns the selected event and others around the same time on the same device"
+            ],
+            [
+              "Export",
+              "Export timeline events for the current date or a specified range of up to seven days"
+            ],
+            [
+              "User page integration",
+              "Select a user name in an event to open that user's investigation page"
+            ]
+          ]
+        },
+        {
+          "id": "l16.t1.3",
+          "type": "p",
+          "text": "**Techniques** deserve attention. They are Defender's interpretation of events as MITRE ATT&CK techniques or sub-techniques, and they turn a wall of raw events into a narrative an analyst can scan: script execution, credential dumping, remote service use. Using **Hunt for related events** from a technique's side pane returns all the events related to the technique, though not the technique entry itself. To see only events or only techniques, set the data type in **Filters**."
+        },
+        {
+          "id": "l16.t1.4",
+          "type": "p",
+          "text": "The **Additional information** column carries context that changes how you read an event, for example: active threat detected (the detection occurred while the threat was running), remediation successful or unsuccessful, warning bypassed by user (a SmartScreen warning was overridden), suspicious script detected, and the alert category if the event led to an alert."
+        },
+        {
+          "id": "l16.t1.5",
+          "type": "h",
+          "text": "Limits to know"
+        },
+        {
+          "id": "l16.t1.6",
+          "type": "list",
+          "items": [
+            "By default, device timeline data is retained for **90 days**. Events sent to a connected Microsoft Sentinel or Log Analytics workspace may be available longer, according to that workspace's retention.",
+            "Defender for Endpoint is **not an auditing solution** that records every operation. The sensor throttles high rates of repeated identical events.",
+            "If the EDR client runs low on resources it enters **Critical** mode and does not process new events until it recovers; a timeline event records the switch. A gap after such an event is not evidence of inactivity.",
+            "Firewall events (5025, 5031, 5157) appear only if the Audit Filtering Platform connection audit policy is enabled.",
+            "If Sentinel is onboarded to the Defender portal, a **unified timeline** (preview) also shows device activities from Sentinel on the main Timeline tab; this can be switched off in Timeline settings."
+          ]
+        },
+        {
+          "id": "l16.t1.7",
+          "type": "p",
+          "text": "With Security Copilot, selecting an event that contains a script or command line in the timeline and choosing **Analyze** gives a plain-language explanation, which is often the fastest way through an obfuscated command."
+        }
+      ]
+    },
+    {
+      "id": "response-actions",
+      "title": "Device response actions, live response and investigation packages",
+      "bullets": [
+        "d2.b.2"
+      ],
+      "sources": [
+        "mde-respond-device",
+        "mde-live-response",
+        "xdr-device-entity",
+        "mde-restrict-actions",
+        "purview-audit-activities"
+      ],
+      "blocks": [
+        {
+          "id": "l16.t2.1",
+          "type": "p",
+          "text": "Response actions run along the top of the device page. After you take one, its progress and result are in the **Action center**."
+        },
+        {
+          "id": "l16.t2.1i",
+          "type": "image",
+          "ref": "mde-response-actions"
+        },
+        {
+          "id": "l16.t2.2",
+          "type": "table",
+          "headers": [
+            "Action",
+            "What it does",
+            "Use when"
+          ],
+          "rows": [
+            [
+              "Isolate device",
+              "Disconnects the device from the organization's network while keeping it connected to Microsoft Defender. You can allow Outlook, Teams and Skype for Business to keep running for communication",
+              "The device is, or may be, a source of spread"
+            ],
+            [
+              "Contain device",
+              "Blocks communication between onboarded devices and an unmanaged or non-onboarded device",
+              "The suspect device cannot be isolated because it is not onboarded"
+            ],
+            [
+              "Restrict app execution",
+              "Prevents applications not signed by Microsoft from running",
+              "You need the device usable but want to stop unknown code"
+            ],
+            [
+              "Run antivirus scan",
+              "Updates Defender Antivirus definitions and runs a quick or full scan immediately",
+              "You want a current scan as part of triage"
+            ],
+            [
+              "Collect investigation package",
+              "Gathers forensic information about the device into a package you can download",
+              "You need a snapshot of state for analysis or record"
+            ],
+            [
+              "Initiate live response session",
+              "Opens a remote shell on the device",
+              "You need to look, collect or remediate by hand"
+            ],
+            [
+              "Initiate automated investigation",
+              "Starts an automated investigation on the device",
+              "You want the system to examine and remediate"
+            ]
+          ]
+        },
+        {
+          "id": "l16.t2.3",
+          "type": "p",
+          "text": "High-impact actions can be restricted on high-value assets to avoid business disruption. Devices onboarded in that restricted mode keep detection, alerting and timelines, but, for example, do not support live response script execution even where live response is enabled. If an action is unavailable on a Tier-0 system, that may be by design."
+        },
+        {
+          "id": "l16.t2.4",
+          "type": "h",
+          "text": "Investigation package"
+        },
+        {
+          "id": "l16.t2.5",
+          "type": "p",
+          "text": "The investigation package collects information about the device that helps you understand the attacker's tools and techniques and the device's current state. Select **Collect investigation package**, give a reason, and when collection completes download the package from the Action center. It is a point-in-time record, so collect it early, before remediation changes what it would show. Collecting it is logged in the Microsoft 365 audit log as `CollectInvestigationPackage`."
+        },
+        {
+          "id": "l16.t2.5i",
+          "type": "image",
+          "ref": "mde-collect-package"
+        },
+        {
+          "id": "l16.t2.5a",
+          "type": "p",
+          "text": "The package differs by platform. On **Windows** it contains folders such as autoruns, installed programs, network connections, prefetch files, processes, scheduled tasks, the security event log, services, SMB sessions, users and groups, and a `CollectionSummaryReport.xls` that records which data points were collected and any errors. On **macOS and Linux** the contents are different: applications, shell history, kernel modules and system security information (such as System Integrity Protection status) appear only for macOS, while **Linux** adds Defender for Endpoint Client Analyzer diagnostics (installation, configuration, service health, logs and connectivity). Both include disk volumes, open files, network connections, processes, and users and groups with sudoers."
+        },
+        {
+          "id": "l16.t2.5b",
+          "type": "note",
+          "tone": "info",
+          "text": "Collection can fail if the target device has a low battery level or is on a metered connection. The package downloads from the **Action center** once it is ready."
+        },
+        {
+          "id": "l16.t2.6",
+          "type": "h",
+          "text": "Live response"
+        },
+        {
+          "id": "l16.t2.7",
+          "type": "p",
+          "text": "Live response gives instantaneous access to a device through a remote shell connection. With it an analyst can run basic and advanced commands, download files such as malware samples and the output of scripts (including in the background), upload a PowerShell script or executable to the **library** and run it on a device, and take or undo remediation actions."
+        },
+        {
+          "id": "l16.t2.8",
+          "type": "p",
+          "text": "Commands are split by permission. **Basic** live response covers read-only investigation: starting a session, downloading files, and viewing information about the device. **Advanced** live response adds the commands that change things or move files."
+        },
+        {
+          "id": "l16.t2.9",
+          "type": "table",
+          "headers": [
+            "Advanced command",
+            "Effect"
+          ],
+          "rows": [
+            [
+              "`analyze`",
+              "Analyses an entity with incrimination engines to reach a verdict (Windows)"
+            ],
+            [
+              "`run`",
+              "Runs a PowerShell script from the library on the device"
+            ],
+            [
+              "`library`",
+              "Lists the files uploaded to the live response library"
+            ],
+            [
+              "`putfile`",
+              "Puts a file from the library on the device, in a working folder deleted on restart by default"
+            ],
+            [
+              "`remediate`",
+              "Remediates an entity: deletes a file, stops a process or service and deletes its image file, deletes a registry entry, removes a scheduled task, or deletes a startup folder item"
+            ],
+            [
+              "`undo`",
+              "Restores an entity that was remediated (Windows)"
+            ],
+            [
+              "`collect`, `isolate`, `release`, `scan`",
+              "Collect a forensics package, isolate or release the device, or run a quick scan, on macOS and Linux as listed in the command reference"
+            ]
+          ]
+        },
+        {
+          "id": "l16.t2.10",
+          "type": "p",
+          "text": "`getfile` retrieves a file from the device for analysis. Appending `&`, as in `getfile \"C:\\windows\\some_file.exe\" &`, downloads in the background so you can keep working; `fg <command_id>` brings it back. Limits apply: `getfile` 3 GB, `fileinfo` 30 GB, a library file 250 MB, and `putfile` 300 MB on Windows or 10 MB on other platforms."
+        },
+        {
+          "id": "l16.t2.11",
+          "type": "p",
+          "text": "Scripts must be uploaded to the library before they can be run; live response runs PowerShell and Bash scripts. Unsigned scripts run only if the unsigned script advanced feature is on. Sessions are audited: the Microsoft 365 audit log records operations such as `RunLiveResponseSession` and `LiveResponseGetFile`."
+        },
+        {
+          "id": "l16.t2.12",
+          "type": "note",
+          "tone": "warning",
+          "text": "Live response is powerful and changes evidence. Collect the investigation package and any files you need before running `remediate`, record what you ran in the case, and prefer isolating first if the device may be spreading the attack."
+        },
+        {
+          "id": "l16.t2.13",
+          "type": "h",
+          "text": "Antivirus scan and isolation details"
+        },
+        {
+          "id": "l16.t2.13i",
+          "type": "image",
+          "ref": "mde-run-av-scan"
+        },
+        {
+          "id": "l16.t2.14",
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "**Run antivirus scan** works while Microsoft Defender Antivirus is in passive mode, and is supported on macOS and Linux for client version 101.98.84 and above. A scan started this way honors `ScanAvgCPULoadFactor`; if it is not configured the default limit is 50% maximum CPU load.",
+            "**Restrict app execution** applies a code integrity policy so only Microsoft-signed files run. It needs Microsoft Defender Antivirus and Windows 10 (1709 or later), Windows 11 or Windows Server 2019 or later, and you reverse it with **Remove app restrictions**.",
+            "**Isolate device** keeps the device connected to the Defender service. Full isolation applies to Windows 11, Windows 10 (1703 or later) and Windows Server 2012 R2 and later; **selective isolation** (to keep chosen processes and destinations reachable) is available on those Windows versions and macOS. Isolation is supported when Defender runs in passive mode, and on macOS from client version 101.98.84; on Linux it needs `iptables`, `ip6tables` and the required kernel netfilter options.",
+            "If the device is offline when you submit isolation, Defender retries for up to **three days**. Isolation is automatically lifted after **seven days**. An isolated Hyper-V server blocks network traffic to its child virtual machines, and a device behind a full-tunnel VPN may not reach the cloud service, so use split tunneling.",
+            "If an isolated device becomes unresponsive, a **force-release script** can be downloaded from the device page by users with Admin or Manage security settings permission. It works only on Windows, applies to that device only, and expires in three days."
+          ]
+        },
+        {
+          "id": "l16.t2.14i",
+          "type": "image",
+          "ref": "mde-isolate-device"
+        },
+        {
+          "id": "l16.t2.15",
+          "type": "h",
+          "text": "Containing devices, IP addresses and users"
+        },
+        {
+          "id": "l16.t2.16",
+          "type": "p",
+          "text": "Isolation protects one onboarded device. **Containment** protects the rest of the network from something you cannot isolate. All three actions are enforced by other onboarded devices, which block traffic to or from the contained entity."
+        },
+        {
+          "id": "l16.t2.17",
+          "type": "table",
+          "headers": [
+            "Action",
+            "What it blocks",
+            "How it is started",
+            "Key facts"
+          ],
+          "rows": [
+            [
+              "Contain device",
+              "All onboarded devices block incoming and outgoing communication with the contained device",
+              "Manually from Device inventory or the device page",
+              "Aimed at unmanaged, possibly compromised devices. Supported on onboarded Windows 10 and Windows Server 2019 or later. Microsoft recommends containing no more than 100 devices at once. It can take up to 5 minutes to apply. Release with **Release from containment**."
+            ],
+            [
+              "Contain IP address",
+              "Traffic with devices that use the contained IP address",
+              "Automatically by automatic attack disruption for undiscovered or non-onboarded devices (preview)",
+              "Visible in the Action center History; undo from the **Contain IP** action in the Action center."
+            ],
+            [
+              "Contain user",
+              "Attack-related incoming traffic for the identity (network logons, RPC, SMB, RDP); ends remote sessions",
+              "Currently only automatically by automatic attack disruption",
+              "Enforced at the endpoint; it does **not** disable the account in the identity provider. Automatically removed after five days. Undoing it requires membership in the Global Administrator role. On a domain controller it triggers a GPO update and sync."
+            ]
+          ]
+        },
+        {
+          "id": "l16.t2.17i",
+          "type": "image",
+          "ref": "mde-action-center"
+        },
+        {
+          "id": "l16.t2.18",
+          "type": "note",
+          "tone": "exam",
+          "text": "Keep three verbs apart: **isolate** disconnects one onboarded device, **contain device** blocks an unmanaged device from the rest of the network, and **contain user** blocks an identity on devices without disabling the account."
+        }
+      ]
+    },
+    {
+      "id": "evidence-entities",
+      "title": "Evidence and entity investigation",
+      "bullets": [
+        "d2.b.3"
+      ],
+      "sources": [
+        "xdr-device-entity",
+        "mde-respond-file",
+        "mde-indicators",
+        "xdr-incidents-overview",
+        "mde-manage-air"
+      ],
+      "blocks": [
+        {
+          "id": "l16.t3.1",
+          "type": "p",
+          "text": "An **entity** is a thing involved in an incident: a device, user, mailbox, file, process, IP address or URL. **Evidence** is the collection of entities and artifacts that support the attack story, with the verdict and remediation status of each. Incidents present collections of evidence supporting the story: the attacker's accounts and device information, malicious files and processes, and relevant threat intelligence. The incident's evidence and response view is where you see what was found and whether each item was remediated."
+        },
+        {
+          "id": "l16.t3.2",
+          "type": "p",
+          "text": "Each entity has a page that gathers everything known about it across the tenant, and investigating an entity means pivoting from the one device where you found it to everywhere else it appears."
+        },
+        {
+          "id": "l16.t3.3",
+          "type": "table",
+          "headers": [
+            "Entity page",
+            "What it tells you",
+            "Typical actions"
+          ],
+          "rows": [
+            [
+              "Device",
+              "Active alerts, logged-on users, timeline, security policies and effective settings, vulnerabilities",
+              "Isolate, restrict app execution, scan, collect package, live response, **Go hunt**"
+            ],
+            [
+              "File",
+              "Detections, prevalence in the organization and worldwide, the devices it was observed on, signer",
+              "Stop and quarantine, add an indicator to block or allow, download or collect the file, submit for analysis"
+            ],
+            [
+              "User or identity",
+              "Related alerts, sign-in activity, attack paths, insider risk severity",
+              "Disable, revoke sessions, force password change, mark compromised"
+            ],
+            [
+              "IP address or URL",
+              "Devices that communicated with it, related alerts, threat intelligence",
+              "Add an indicator to block"
+            ]
+          ]
+        },
+        {
+          "id": "l16.t3.4",
+          "type": "h",
+          "text": "Files"
+        },
+        {
+          "id": "l16.t3.5",
+          "type": "p",
+          "text": "Prevalence is the first thing to read on a file page. A file seen on one device in your organization and rarely worldwide deserves suspicion; a file on thousands of devices is probably software you deployed. **Stop and quarantine file** stops running processes, quarantines the file and removes persistence on devices where it was observed. To prevent it running anywhere, **add an indicator** for its hash to block it; this needs the **Allow or block file** advanced feature, Defender Antivirus active with cloud-delivered protection, supports portable executable files such as `.exe` and `.dll`, and can take a couple of minutes to take effect. Files blocked automatically by an indicator do not appear in the file's Action center, but their alerts remain in the alerts queue. To stop blocking, remove the indicator."
+        },
+        {
+          "id": "l16.t3.6",
+          "type": "p",
+          "text": "Quarantined files are backed up (the Download quarantined files feature is on by default), so a sample can be retrieved from the file page for analysis. Automated investigation gives each piece of evidence a verdict of Malicious, Suspicious or No threats found, and those verdicts and the resulting actions appear with the evidence."
+        },
+        {
+          "id": "l16.t3.7",
+          "type": "h",
+          "text": "A pivoting routine"
+        },
+        {
+          "id": "l16.t3.8",
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "From the alert, open the **file** page: on how many devices has it been seen?",
+            "Open the **process** in the device timeline: what started it, and what did it start?",
+            "Take the **remote IP address or URL** it contacted: which other devices contacted it?",
+            "Take the **user** who ran it: where else is that account active?",
+            "Use **Go hunt** on any entity to continue in advanced hunting with a pre-filled query."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "disruption-incidents",
+      "title": "Incidents identified by automatic attack disruption",
+      "bullets": [
+        "d2.b.4"
+      ],
+      "sources": [
+        "xdr-attack-disruption",
+        "xdr-configure-disruption",
+        "xdr-disruption-exclusions",
+        "mde-respond-device",
+        "mdb-remediation-actions"
+      ],
+      "blocks": [
+        {
+          "id": "l16.t4.1",
+          "type": "p",
+          "text": "When Defender XDR recognises a high-confidence, in-progress attack at incident level, automatic attack disruption contains the compromised assets to stop lateral movement while the SOC investigates. Its actions are: **contain a device**, **contain a user account** on devices, **disable a user account**, and, in preview for onboarded end-user workstations, **isolate a device**. Containment of a user is carried out by onboarded devices, which block the contained account's lateral movement activity; disabling an on-premises account is carried out through Defender for Identity."
+        },
+        {
+          "id": "l16.t4.2",
+          "type": "p",
+          "text": "You recognise such an incident by its attack disruption tag, and by the automatic actions listed for it. The Action center shows each disruption action and its status. Security operations teams keep full control: every automatic action can be undone."
+        },
+        {
+          "id": "l16.t4.3",
+          "type": "h",
+          "text": "What to do when disruption has acted"
+        },
+        {
+          "id": "l16.t4.4",
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "**Confirm what was contained.** In the Action center, list the disruption actions for the incident: which devices, which users, and whether each completed.",
+            "**Look for Skipped actions.** An asset excluded from automated response is not contained and shows the action as Skipped. Treat it as still exposed and contain it manually if warranted.",
+            "**Investigate as normal.** Disruption contains; it does not explain or clean. Read the attack story, the device timelines of the contained and source devices, and the identities involved.",
+            "**Complete the remediation.** Reset credentials and revoke sessions for contained users, remove persistence and malicious files, and check for other compromised accounts and devices that disruption did not reach.",
+            "**Release deliberately.** When an asset is clean, undo the action: release the device from isolation or containment, re-enable the account. Automatic device isolation is undone after a defined time window, so if a device is no longer isolated, check the action history before assuming someone released it.",
+            "**Review exclusions and automation levels** afterwards if something important was skipped."
+          ]
+        },
+        {
+          "id": "l16.t4.5",
+          "type": "p",
+          "text": "Two operational details matter. Attack disruption can act on a device regardless of the Defender Antivirus operating state. And if an isolated device becomes unresponsive, there is a downloadable **force release from isolation** script on the device page; it is valid for that device only and expires in three days."
+        },
+        {
+          "id": "l16.t4.6",
+          "type": "note",
+          "tone": "exam",
+          "text": "A common trap is to treat a disrupted incident as resolved. Containment is the start of response. The expected answer includes verifying scope, remediating the root cause and then releasing contained assets."
+        },
+        {
+          "id": "l16.t4.7",
+          "type": "note",
+          "tone": "info",
+          "text": "During a breach and attack simulation exercise, Microsoft suggests temporarily excluding the Isolate device action for the test devices so the simulation is not interrupted. Remove the exclusion afterwards."
+        }
+      ]
+    }
+  ],
+  "implementation": [
+    {
+      "id": "l16.im.1",
+      "type": "h",
+      "text": "Build a breach timeline for a device"
+    },
+    {
+      "id": "l16.im.2",
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Open the device page and select **Timeline**. Set the date range to bracket the first alert.",
+        "In **Filters**, show techniques as well as events. Read the techniques in order.",
+        "Select the first suspicious event and open its process tree. Note the parent process.",
+        "Flag each event that belongs to the attack.",
+        "Enable the **Flagged events** filter to see the clean sequence.",
+        "Export the range (up to seven days) and attach it to the case.",
+        "From a key event select **Hunt for related events** to continue in advanced hunting."
+      ]
+    },
+    {
+      "id": "l16.im.3",
+      "type": "h",
+      "text": "The same sequence in advanced hunting"
+    },
+    {
+      "id": "l16.im.4",
+      "type": "code",
+      "lang": "kql",
+      "caption": "Process activity on one device in time order",
+      "code": "DeviceProcessEvents\n| where DeviceName == \"wks-014\"\n| project Timestamp, AccountName, InitiatingProcessFileName, FileName, ProcessCommandLine\n| sort by Timestamp asc"
+    },
+    {
+      "id": "l16.im.5",
+      "type": "p",
+      "text": "`InitiatingProcessFileName` is the parent and `FileName` the child, so each row is one link in a process tree. Reading down, in the course's sample data, shows Word opening a document, Word starting PowerShell with an encoded command, PowerShell running `whoami` and `net group`, and then `rundll32` with `comsvcs.dll` and `MiniDump`, which is a credential-dumping pattern against LSASS. Run it in the KQL lab."
+    },
+    {
+      "id": "l16.im.6",
+      "type": "h",
+      "text": "Contain, collect, then remediate with live response"
+    },
+    {
+      "id": "l16.im.7",
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "On the device page select **Isolate device**, allowing Outlook and Teams if you need to reach the user. Record the reason.",
+        "Select **Collect investigation package**. When complete, download it from the Action center.",
+        "Select **Initiate live response session**.",
+        "Retrieve the suspicious file: `getfile \"C:\\Temp\\l.dmp\" &` downloads in the background.",
+        "If needed, run a collection script you previously uploaded: `library` to list, then `run <script>`.",
+        "Remediate the malicious file or process with `remediate`, and use `undo` if you remediated the wrong entity.",
+        "Close the session, record commands in the case, and release the device from isolation once it is clean."
+      ]
+    }
+  ],
+  "socExample": [
+    {
+      "id": "l16.soc.1",
+      "type": "p",
+      "text": "An incident tagged with attack disruption appears at 21:35. Defender has contained the user account `svc-backup` and contained a workstation, `wks-014`. The analyst opens the Action center: two actions completed, and one, isolation of `srv-file01`, is **Skipped** because the file servers' device group is excluded from automated response."
+    },
+    {
+      "id": "l16.soc.2",
+      "type": "p",
+      "text": "On `wks-014`, the timeline with techniques shown tells the story in five lines: an Office document, a script interpreter with an encoded command, discovery commands, a credential dump, then outbound connections on port 445 to servers. The analyst flags those events, exports the range, and collects the investigation package before touching anything. In live response they retrieve the dump file in the background for the forensics team, then use `remediate` on the downloaded second-stage script."
+    },
+    {
+      "id": "l16.soc.3",
+      "type": "p",
+      "text": "The file page for the script shows it on exactly two devices in the organization: the workstation and `srv-file01`. That, and the Skipped action, sends the analyst to the file server, where the timeline shows shadow copies being deleted. They isolate the server manually, add a block indicator for the script's hash, and have the service account's secret reset and its sessions revoked. Only when both devices are clean does the analyst undo the containment actions, and the post-incident review narrows the exclusion that left the file server unprotected."
+    }
+  ],
+  "diagram": {
+    "title": "Device investigation and response sequence",
+    "origin": "original",
+    "caption": "A safe order of work on a compromised device.",
+    "steps": [
+      {
+        "label": "Open the device page",
+        "detail": "From the alert or incident. Review active alerts and logged-on users."
+      },
+      {
+        "label": "Check automatic actions",
+        "detail": "In the Action center, see what attack disruption or automated investigation already did, including any Skipped actions."
+      },
+      {
+        "label": "Contain",
+        "detail": "Isolate or contain the device, or restrict app execution, if it may still spread the attack."
+      },
+      {
+        "label": "Preserve",
+        "detail": "Collect the investigation package; retrieve key files with live response `getfile`."
+      },
+      {
+        "label": "Investigate",
+        "detail": "Timeline with techniques and process trees; pivot through file, IP address and user entity pages."
+      },
+      {
+        "label": "Remediate and release",
+        "detail": "Stop and quarantine or `remediate`; block indicators; fix identities; then undo containment."
+      }
+    ],
+    "sources": [
+      "mde-investigate-devices",
+      "mde-respond-device",
+      "mde-live-response"
+    ]
+  },
+  "mistakes": [
+    {
+      "id": "l16.mk.1",
+      "problem": "The investigation package shows a clean device.",
+      "cause": "It was collected after remediation and a restart.",
+      "fix": "Collect the package before remediating."
+    },
+    {
+      "id": "l16.mk.2",
+      "problem": "Live response cannot be started on a server.",
+      "cause": "Live response for servers is not enabled, or the analyst's role lacks live response for that device group.",
+      "fix": "Enable the advanced feature and assign the role."
+    },
+    {
+      "id": "l16.mk.3",
+      "problem": "A script will not run in live response.",
+      "cause": "It was not uploaded to the library, or it is unsigned and unsigned script execution is off.",
+      "fix": "Upload it to the library; sign it or enable the unsigned scripts feature."
+    },
+    {
+      "id": "l16.mk.4",
+      "problem": "The timeline has a gap during the attack window.",
+      "cause": "The EDR client entered Critical mode under resource pressure, or the range is outside retention.",
+      "fix": "Look for the Critical mode event; use other sources such as Sentinel tables for the gap."
+    },
+    {
+      "id": "l16.mk.5",
+      "problem": "A disrupted incident was closed, and the attack resumed from another server.",
+      "cause": "An excluded asset's action was Skipped and nobody contained it; root cause was not remediated.",
+      "fix": "Always review Skipped actions and complete remediation before closing."
+    },
+    {
+      "id": "l16.mk.6",
+      "problem": "A block indicator for a file has no effect.",
+      "cause": "Allow or block file is off, Defender Antivirus is passive, or the file type is not a portable executable.",
+      "fix": "Check the feature's requirements; use stop and quarantine on affected devices."
+    },
+    {
+      "id": "l16.mk.7",
+      "problem": "An isolated device became unreachable and cannot be released from the portal.",
+      "cause": "The device is unresponsive while isolated.",
+      "fix": "Use the device-specific force release from isolation script within three days of downloading it."
+    }
+  ],
+  "examConsiderations": [
+    "Know the timeline features: techniques as a data type, process tree, flagging, Hunt for related events, export up to seven days, 30-day default view, 90-day default retention.",
+    "Match situations to actions: isolate (onboarded device), contain (unmanaged device), restrict app execution, collect investigation package, live response.",
+    "Know Plan 1's limited response actions.",
+    "Distinguish basic from advanced live response and recall key commands and limits (`getfile` 3 GB, library 250 MB).",
+    "For files: prevalence, stop and quarantine, block indicators and their prerequisites.",
+    "For attack disruption incidents: verify, look for Skipped, remediate root cause, then undo containment."
+  ],
+  "scenarios": [
+    {
+      "id": "l16.sc.1",
+      "title": "A suspicious device you do not manage",
+      "situation": "A contractor's laptop, not onboarded to Defender for Endpoint, is scanning your network and attempting connections to servers. You cannot install anything on it and cannot find it physically tonight.",
+      "question": "Which response action applies?",
+      "answer": "**Contain device**. Isolation needs the device to be onboarded. Containing an unmanaged device makes your onboarded devices block communication with it, which stops it reaching them. Follow up by locating the device and, with the network team, blocking it at the network layer.",
+      "bullets": [
+        "d2.b.2"
+      ]
+    },
+    {
+      "id": "l16.sc.2",
+      "title": "How widespread is this file?",
+      "situation": "An alert reports an unsigned executable running from a temp folder on one workstation. You need to know whether other devices have it and stop it everywhere.",
+      "question": "Where do you look and what do you do?",
+      "answer": "Open the **file page**. Its prevalence and observed-devices information shows where else it has been seen in the organization. Use **Stop and quarantine file** to stop and quarantine it on devices where it was observed, and **add an indicator** to block its hash so it cannot run elsewhere, provided the Allow or block file feature is on and Defender Antivirus with cloud-delivered protection is active. Then pivot to the IP addresses it contacted and the user who ran it.",
+      "bullets": [
+        "d2.b.3"
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "l16.fc.1",
+      "front": "What is the default period shown in the device timeline, and the default data retention?",
+      "back": "30 days shown by default; 90 days retained by default.",
+      "bullet": "d2.b.1"
+    },
+    {
+      "id": "l16.fc.2",
+      "front": "How are MITRE ATT&CK techniques shown in the timeline?",
+      "back": "As a separate data type, in bold with a blue icon; select one for tactic, description and related techniques.",
+      "bullet": "d2.b.1"
+    },
+    {
+      "id": "l16.fc.3",
+      "front": "How much of the timeline can be exported at once?",
+      "back": "Up to seven days.",
+      "bullet": "d2.b.1"
+    },
+    {
+      "id": "l16.fc.4",
+      "front": "What is event flagging for?",
+      "back": "Highlighting important events, marking events for a deep dive, and building a clean breach timeline you can filter and export.",
+      "bullet": "d2.b.1"
+    },
+    {
+      "id": "l16.fc.5",
+      "front": "What does Isolate device do?",
+      "back": "Disconnects the device from the network while keeping it connected to Microsoft Defender; Outlook and Teams can optionally be allowed.",
+      "bullet": "d2.b.2"
+    },
+    {
+      "id": "l16.fc.6",
+      "front": "Which response actions does Defender for Endpoint Plan 1 include?",
+      "back": "Run antivirus scan, isolate device, stop and quarantine a file, add an indicator to block or allow a file.",
+      "bullet": "d2.b.2"
+    },
+    {
+      "id": "l16.fc.7",
+      "front": "What does the live response `remediate` command do to a process?",
+      "back": "Stops it and deletes its image file.",
+      "bullet": "d2.b.2"
+    },
+    {
+      "id": "l16.fc.8",
+      "front": "What is the `getfile` size limit, and how do you run it in the background?",
+      "back": "3 GB. Append `&` to the command; `fg <command_id>` brings it to the foreground.",
+      "bullet": "d2.b.2"
+    },
+    {
+      "id": "l16.fc.9",
+      "front": "What must be done before a script can be run in live response?",
+      "back": "Upload it to the live response library.",
+      "bullet": "d2.b.2"
+    },
+    {
+      "id": "l16.fc.10",
+      "front": "What does file prevalence tell you?",
+      "back": "How widely the file has been seen in your organization and worldwide, which helps judge whether it is suspicious and how far it has spread.",
+      "bullet": "d2.b.3"
+    },
+    {
+      "id": "l16.fc.11",
+      "front": "Which actions can automatic attack disruption take?",
+      "back": "Contain a device, contain a user account, disable a user account, and (preview) isolate a device.",
+      "bullet": "d2.b.4"
+    },
+    {
+      "id": "l16.fc.12",
+      "front": "What does a Skipped disruption action mean?",
+      "back": "The asset was excluded from automated response, so it was not contained and may still be exposed.",
+      "bullet": "d2.b.4"
+    }
+  ],
+  "knowledgeCheck": [
+    {
+      "id": "l16.q1",
+      "kind": "single",
+      "bullet": "d2.b.1",
+      "stem": "While reviewing a device timeline you want to mark the six events that make up the attack and then view and export only those. Which feature do you use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Event flagging, then the Flagged events filter",
+          "why": "Flags mark events for follow-up; enabling the Flagged events filter shows only them, and they can be exported."
+        },
+        {
+          "id": "b",
+          "text": "Alert tuning",
+          "why": "Alert tuning changes alert visibility, not timeline views."
+        },
+        {
+          "id": "c",
+          "text": "Device tags",
+          "why": "Tags label devices, not events."
+        },
+        {
+          "id": "d",
+          "text": "Automation folder exclusions",
+          "why": "Those affect automated investigation."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "Event flags help you filter and organise specific events; after flagging, enable **Flagged events** in Filters to display only those, then sort, filter and export them.",
+      "refs": [
+        "mde-investigate-devices"
+      ]
+    },
+    {
+      "id": "l16.q2",
+      "kind": "single",
+      "bullet": "d2.b.2",
+      "stem": "You need a forensic snapshot of a compromised laptop's state to hand to an external incident response firm, without opening an interactive session. Which action do you use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Collect investigation package",
+          "why": "It gathers information about the device into a package you can download when collection completes."
+        },
+        {
+          "id": "b",
+          "text": "Run antivirus scan",
+          "why": "A scan looks for malware; it does not produce a forensic package."
+        },
+        {
+          "id": "c",
+          "text": "Restrict app execution",
+          "why": "This limits what can run on the device."
+        },
+        {
+          "id": "d",
+          "text": "Policy sync",
+          "why": "This requests a policy check-in."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "**Collect investigation package** gathers information about the device; once complete it can be downloaded from the Action center.",
+      "refs": [
+        "xdr-device-entity",
+        "mde-respond-device"
+      ],
+      "formats": [
+        "scenario"
+      ]
+    },
+    {
+      "id": "l16.q3",
+      "kind": "match",
+      "bullet": "d2.b.2",
+      "stem": "Match each live response command to what it does.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "`getfile`"
+        },
+        {
+          "id": "l2",
+          "text": "`putfile`"
+        },
+        {
+          "id": "l3",
+          "text": "`run`"
+        },
+        {
+          "id": "l4",
+          "text": "`remediate`"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Downloads a file from the device"
+        },
+        {
+          "id": "r2",
+          "text": "Copies a file from the library to the device"
+        },
+        {
+          "id": "r3",
+          "text": "Runs a PowerShell script from the library"
+        },
+        {
+          "id": "r4",
+          "text": "Deletes a file or stops a process, depending on entity type"
+        }
+      ],
+      "pairs": {
+        "l1": "r1",
+        "l2": "r2",
+        "l3": "r3",
+        "l4": "r4"
+      },
+      "explanation": "`getfile` saves a file from the device; `putfile` puts a library file on the device; `run` runs a library script; `remediate` remediates an entity according to its type.",
+      "refs": [
+        "mde-live-response"
+      ]
+    },
+    {
+      "id": "l16.q4",
+      "kind": "multi",
+      "bullet": "d2.b.2",
+      "stem": "Your organization has Defender for Endpoint Plan 1 only. Which two response actions are available?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Isolate device",
+          "why": "Included in Plan 1."
+        },
+        {
+          "id": "b",
+          "text": "Run antivirus scan",
+          "why": "Included in Plan 1."
+        },
+        {
+          "id": "c",
+          "text": "Initiate live response session",
+          "why": "Requires Plan 2."
+        },
+        {
+          "id": "d",
+          "text": "Collect investigation package",
+          "why": "Requires Plan 2."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "explanation": "Plan 1 includes only run antivirus scan, isolate device, stop and quarantine a file, and add an indicator to block or allow a file. Plan 2 is needed for all response actions.",
+      "refs": [
+        "mde-respond-device"
+      ]
+    },
+    {
+      "id": "l16.q5",
+      "kind": "single",
+      "bullet": "d2.b.3",
+      "stem": "You confirm that a portable executable is malicious and want to prevent it running on any device, including ones where it has not yet appeared. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Add an indicator for the file hash with a block action",
+          "why": "A block indicator prevents the file being read, written or executed on devices in the organization."
+        },
+        {
+          "id": "b",
+          "text": "Flag the event in the timeline",
+          "why": "Flags organise events; they do not block files."
+        },
+        {
+          "id": "c",
+          "text": "Collect an investigation package",
+          "why": "That gathers evidence from one device."
+        },
+        {
+          "id": "d",
+          "text": "Create a device group",
+          "why": "Device groups scope access and automation."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "With the Allow or block file feature on, you can add an indicator for the file's hash to block it across the organization; stop and quarantine deals with devices where it already ran.",
+      "refs": [
+        "mde-respond-file",
+        "mde-indicators"
+      ],
+      "formats": [
+        "scenario"
+      ]
+    },
+    {
+      "id": "l16.q6",
+      "kind": "order",
+      "bullet": "d2.b.4",
+      "stem": "An incident is tagged as automatic attack disruption. Put your response in a sensible order.",
+      "items": [
+        {
+          "id": "s1",
+          "text": "Review the disruption actions in the Action center, including any Skipped"
+        },
+        {
+          "id": "s2",
+          "text": "Investigate the attack story and device timelines"
+        },
+        {
+          "id": "s3",
+          "text": "Remediate: reset credentials, remove malicious files and persistence"
+        },
+        {
+          "id": "s4",
+          "text": "Undo containment for assets confirmed clean"
+        }
+      ],
+      "correctOrder": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "explanation": "Disruption contains the attack; the SOC then verifies what was contained, investigates, remediates the cause, and finally releases contained assets. All automatic actions can be undone.",
+      "refs": [
+        "xdr-attack-disruption",
+        "xdr-disruption-exclusions"
+      ]
+    },
+    {
+      "id": "l16.q7",
+      "kind": "single",
+      "bullet": "d2.b.4",
+      "stem": "In a disrupted incident, the Action center shows the Isolate device action for a server with status **Skipped**. What does this tell you?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The server was isolated and then released",
+          "why": "That would appear as completed actions, not Skipped."
+        },
+        {
+          "id": "b",
+          "text": "The server is excluded from that automated action and was not isolated",
+          "why": "When an excluded device is identified as compromised, the action is not performed and appears as Skipped."
+        },
+        {
+          "id": "c",
+          "text": "The server is clean",
+          "why": "Skipped says nothing about the device's state; it was identified as compromised."
+        },
+        {
+          "id": "d",
+          "text": "The server is not onboarded to Defender for Endpoint",
+          "why": "Skipped is the result of an exclusion."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "For excluded devices, the action isn't performed; it appears with a Skipped status in the Action center and the device continues to operate normally. Handle it manually.",
+      "refs": [
+        "mde-respond-device",
+        "xdr-disruption-exclusions"
+      ],
+      "formats": [
+        "scenario"
+      ]
+    }
+  ],
+  "summary": [
+    "The device timeline shows events and MITRE ATT&CK techniques in order, with process trees, flags, hunting pivots and export.",
+    "Response actions contain (isolate, contain, restrict app execution), examine (scan, automated investigation), and preserve (investigation package).",
+    "Live response is a remote shell: basic commands to look and collect, advanced commands to run scripts, move files and remediate; scripts come from the library.",
+    "Preserve evidence before remediating.",
+    "Entity pages for devices, files, users and addresses let you pivot across the tenant; file prevalence, stop and quarantine, and block indicators handle malicious files.",
+    "In attack disruption incidents, verify what was contained, find Skipped actions, remediate the cause, then undo containment."
+  ],
+  "references": [
+    "mde-investigate-devices",
+    "xdr-device-entity",
+    "xdr-copilot-script",
+    "mde-respond-device",
+    "mde-live-response",
+    "mde-restrict-actions",
+    "purview-audit-activities",
+    "mde-respond-file",
+    "mde-indicators",
+    "xdr-incidents-overview",
+    "mde-manage-air",
+    "xdr-attack-disruption",
+    "xdr-configure-disruption",
+    "xdr-disruption-exclusions",
+    "mdb-remediation-actions"
+  ],
+  "labs": [
+    "lab-device-investigation"
+  ]
+}

@@ -1,0 +1,531 @@
+{
+  "_comment": "Human decisions layered on top of register.json. Edit this file, not the generated staging output.",
+  "answerOverrides": {
+    "29": {
+      "ans": "D",
+      "basis": "Review batch 2: supplied A not supported; D recommended"
+    },
+    "78": {
+      "ans": "A",
+      "basis": "Review batch 4: B -> A (Prevent future attacks)"
+    },
+    "116": {
+      "ans": "A",
+      "basis": "Review batch 5: D -> A"
+    },
+    "129": {
+      "ans": "D",
+      "basis": "Review batch 5: B -> D (YAML)"
+    },
+    "151": {
+      "ans": "B",
+      "basis": "Review batch 6: D -> B"
+    },
+    "185": {
+      "ans": "E",
+      "basis": "Review batch 7: D -> E"
+    },
+    "210": {
+      "ans": "A",
+      "basis": "Review batch 7: D -> A (Responder)"
+    },
+    "216": {
+      "ans": "A",
+      "basis": "Review batch 8: C -> A (frequency)"
+    },
+    "319": {
+      "ans": "ACD",
+      "basis": "Corrected 2026-11-29: the earlier ABE used Q335's option letters. By option text, Q319 = tag the device group (A), tag the machines (C), new rank-1 device group (D), the same three actions as Q335's key ABE."
+    }
+  },
+  "stemRewrite": [
+    54,
+    62,
+    80,
+    92,
+    112,
+    123,
+    134,
+    140,
+    144,
+    145,
+    152,
+    168,
+    178,
+    189,
+    195,
+    217,
+    218,
+    241,
+    245,
+    258,
+    263,
+    317,
+    336,
+    351,
+    361,
+    362,
+    368,
+    376,
+    415,
+    419,
+    424,
+    425,
+    430,
+    431,
+    441,
+    443,
+    487,
+    490,
+    494,
+    496,
+    500,
+    501,
+    504,
+    505,
+    506,
+    523,
+    528,
+    537
+  ],
+  "unconfirmedKeys": [
+    111,
+    136,
+    146,
+    159,
+    163,
+    187,
+    196,
+    205,
+    211,
+    438,
+    444,
+    504,
+    505,
+    516,
+    523,
+    533
+  ],
+  "legacyTooling": [
+    504,
+    505,
+    506,
+    513,
+    521,
+    523,
+    526,
+    534
+  ],
+  "dateDependent": [
+    426,
+    500
+  ],
+  "duplicateConflicts": [
+    [
+      438,
+      444
+    ],
+    [
+      501,
+      510
+    ],
+    [
+      512,
+      527
+    ]
+  ],
+  "assessmentOverrides": {
+    "142": {
+      "assessment": "needs-verification",
+      "basis": "FINAL_Summary lists Q142 among unconfirmed keys; Batch 5 table says Correct. Held until re-checked. Explains the 447/446 and 24/25 ledger gap."
+    }
+  },
+  "ledger": {
+    "correct": 446,
+    "partial": 8,
+    "ambiguous": 42,
+    "incorrect": 17,
+    "needs-verification": 25
+  },
+  "topicOverrides": {
+    "3": "d2",
+    "38": "d2",
+    "63": "d2",
+    "88": "d2",
+    "141": "d2",
+    "375": "d2",
+    "519": "d2"
+  },
+  "publishApproved": true,
+  "duplicateOf": {
+    "359": 365,
+    "18": 15,
+    "354": 8,
+    "384": 364,
+    "397": 375,
+    "428": 356,
+    "17": 19
+  },
+  "allowMissingExplanations": true,
+  "acceptLowConfidenceTopics": true,
+  "publishNotes": "Approved by the owner on 2026-11-29 (\"Build and Publish\"). Explanations are not yet written; the player shows a placeholder. Topics are heuristic.",
+  "contextMissing": [],
+  "stemOverrides": {
+    "123": {
+      "stem": "You have an Azure subscription that has the enhanced security features in Microsoft Defender for Cloud enabled and contains a user named User1.\n\nYou need to ensure that User1 can download alert data from Defender for Cloud as a one-time CSV file. The solution must use the principle of least privilege.\n\nWhich role should you assign to User1?"
+    },
+    "134": {
+      "stem": "You have an Azure subscription that uses Microsoft Sentinel and contains 100 Linux virtual machines. The virtual machines forward their log data in Common Event Format (CEF).\n\nYou need to monitor the virtual machines by using Microsoft Sentinel. The solution must meet the following requirements:\n\n1. Minimize administrative effort.\n2. Minimize the parsing required to read log data.\n\nWhat should you configure?"
+    },
+    "144": {
+      "stem": "You have an Azure subscription that uses Microsoft Defender for Servers Plan 2 and contains a server named Server1.\nAgentless scanning is enabled.\n\nYou need to prevent Server1 from being scanned. The solution must minimize administrative effort.\n\nWhat should you do?"
+    },
+    "145": {
+      "stem": "You have a Microsoft 365 E5 subscription that uses Microsoft Defender for Endpoint.\n\nYou need to run a query that identifies devices that triggered a malware alert and returns evidence related to the alert. The query results must contain the DeviceId so that you can use them to initiate device isolation for the affected devices.\n\nWhat should you use in the Microsoft 365 Defender portal?"
+    },
+    "178": {
+      "stem": "You have an Azure subscription that contains a resource group named RG1. RG1 contains a Microsoft Sentinel workspace in which the Microsoft Sentinel workbook templates are already installed. The subscription is linked to a Microsoft Entra tenant that contains a user named User1.\n\nYou need to ensure that User1 can save and customize workbooks from the installed templates. The solution must follow the principle of least privilege.\n\nWhich role should you assign to User1 for RG1?"
+    },
+    "263": {
+      "stem": "You have a Microsoft 365 subscription that uses Microsoft Defender for Endpoint Plan 2 and contains a Windows 11 device named Device1.\n\nA suspicious PowerShell activity alert is generated on Device1.\n\nYou need to collect forensic data from Device1. The solution must meet the following requirements:\nInclude details of all the running processes and active network connections on Device1. Minimize administrative effort.\n\nWhat should you do first in the Microsoft Defender portal?"
+    },
+    "189": {
+      "stem": "You have a Microsoft 365 E5 subscription that contains a user named User1. The subscription uses Microsoft Copilot for Security. Copilot for Security uses the Sentinel plugin.\n\nUser1 is assigned the Copilot Contributor role and cannot change the provisioned capacity.\nDuring an investigation, User1 submits a prompt and receives a notification that Copilot for Security cannot respond because the security compute unit (SCU) usage has exceeded the provisioned capacity limit.\nYou need to ensure that User1 can use Copilot for Security to generate a successful response.\n\nWhat should User1 do?"
+    },
+    "218": {
+      "stem": "You have a Microsoft 365 E5 subscription that contains 100 Windows 10 devices. You onboard the devices to Microsoft Defender 365. The live response setting in the Advanced features is already turned on.\n\nYou need to ensure that you can initiate remote shell connections to the onboarded devices from the Microsoft 365 Defender portal.\n\nWhat should you do first?"
+    },
+    "80": {
+      "stem": "You are investigating an incident in Azure Sentinel that contains more than 127 alerts.\n\nYou need to hand the entire incident, with all of its alerts, over to another Azure Sentinel administrator for further investigation.\n\nWhat should you do?"
+    },
+    "140": {
+      "stem": "You have a Microsoft Sentinel workspace.\n\nYou enable User and Entity Behavior Analytics (UEBA) by using Audit Logs and Signin Logs.\nThe following items are detected in the Azure AD tenant:\n\n1. App name: App1\n2. IP address: 192.168.1.2\n3. Computer name: Device1\n4. Used client app: Microsoft Edge\n5. Email address: user1@company.com\n6. Sign-in URL: https://www.company.com\n\nWhich of these can be investigated by using Microsoft Sentinel entity pages?",
+      "opts": [
+        [
+          "A",
+          "IP address and email address only"
+        ],
+        [
+          "B",
+          "email address, computer name, and IP address only"
+        ],
+        [
+          "C",
+          "IP address only"
+        ],
+        [
+          "D",
+          "used client app and app name only"
+        ]
+      ],
+      "ans": "B"
+    },
+    "217": {
+      "stem": "You have a Microsoft 365 E5 subscription that contains 500 Windows 11 devices in a Microsoft Defender for Endpoint device group named Group1. The Remediation level of Group1 is set to No automated response.\n\nYou need to ensure that automatic attack disruption can act on the devices in Group1. Microsoft recommends a specific setting for this.\n\nWhat should you do?",
+      "opts": [
+        [
+          "A",
+          "Set the Remediation level of Group1 to Full - remediate threats automatically."
+        ],
+        [
+          "B",
+          "Set Live Response to On in the Advanced features."
+        ],
+        [
+          "C",
+          "Change Discovery mode to Standard discovery."
+        ],
+        [
+          "D",
+          "Set Tamper Protection to On."
+        ]
+      ],
+      "ans": "A"
+    },
+    "241": {
+      "stem": "You have a Microsoft 365 subscription that contains a Windows device named Device1 and two users named User1 and User2. Device1 is onboarded to Microsoft Defender for Endpoint.\n\nAutomatic attack disruption is triggered on Device1, and User1 is contained during the disruption.\n\nYou need to ensure that User2 can undo the containment of User1 by using the Defender for Endpoint Contain user action.\n\nWhich Microsoft Entra role should you assign to User2?",
+      "ans": "D"
+    },
+    "245": {
+      "stem": "You have a Microsoft 365 subscription. The subscription contains 500 Windows 11 devices and 500 Linux devices that are onboarded to Microsoft Defender for Endpoint.\n\nYou need to recommend a response action for Microsoft Defender XDR incidents associated with a compromised Linux endpoint. The solution must block the compromised device from the network while keeping it connected to the Defender for Endpoint service so that you can continue the investigation.\n\nWhich response action should you include in the recommendation?",
+      "ans": "C"
+    },
+    "317": {
+      "stem": "Your company uses Microsoft Defender for Endpoint.\n\nThe company has Microsoft Word documents that contain macros. The documents are used frequently by the accounting team, and alerts about them are false positives.\n\nYou need to hide these false positive alerts in the alert queue, while maintaining the existing security posture for other files.\n\nWhat should you do?",
+      "opts": [
+        [
+          "A",
+          "Create an alert tuning rule that uses the Hide alert action and conditions that match the macro documents."
+        ],
+        [
+          "B",
+          "Create an alert tuning rule that uses the Hide alert action and has no conditions."
+        ],
+        [
+          "C",
+          "Create an automation rule that closes all Defender for Endpoint incidents."
+        ],
+        [
+          "D",
+          "Turn off Automatically resolve alerts in the advanced features."
+        ]
+      ],
+      "ans": "A"
+    },
+    "487": {
+      "stem": "You have a Microsoft 365 subscription that uses Microsoft Defender XDR. You plan to investigate suspicious activity in the subscription by using Microsoft Graph activity logs. You need to search for requests to delete resources from the subscription and identify the user accounts that were deleted. How should you complete the KQL query?\n\nMicrosoftGraphActivityLogs\n| where RequestMethod == \"DELETE\"\n| where RequestUri [A] regex @\"/users/[0-9a-fA-F-]{36}$\"\n| where ResponseStatusCode == \"204\"\n| extend DeletedUserId = tostring(split(RequestUri, \"/\")[-1])\n| join kind=leftouter ( IdentityInfo | summarize arg_max(TimeGenerated, *) by AccountObjectId ) on $left.DeletedUserId == $right.AccountObjectId\n| project TimeGenerated, [B], RequestMethod, UserAgent, AppId, AccountDisplayName, AccountUPN",
+      "note": "Join is on the deleted user's ID, so the stem now asks for deleted accounts (register batch 15)."
+    },
+    "490": {
+      "stem": "You have a Microsoft Sentinel workspace that ingests endpoint process events into a Log Analytics workspace. You need to create a hunting query that identifies suspicious, rarely seen processes on Windows devices. The solution must meet the following requirements:\n- Return the 20 least common process names observed during the last 24 hours.\n- Exclude a list of approved administrative tools.\nHow should you complete the KQL query?\n\nDeviceProcessEvents\n| where Timestamp [A]\n| where FileName !in (\"psexec.exe\",\"wmic.exe\",\"powershell.exe\")\n| summarize DeviceCount = dcount(DeviceId) by FileName\n| top 20 by DeviceCount [B]",
+      "note": "DeviceCount was undefined; summarize added (register batch 15)."
+    },
+    "494": {
+      "stem": "You have a Microsoft Sentinel workspace named Workspace1 that is connected to the Microsoft Defender portal. You perform the following actions:\n- Configure the Log Analytics workspace diagnostic setting to collect query audit data into a table named LAQueryLogs in Workspace1.\n- Enable the User and Entity Behavior Analytics (UEBA) behavior layers and confirm that behavior records are being generated and stored in the SentinelBehaviorInfo and SentinelBehaviorEntities tables in Workspace1.\nYou need to create an advanced hunting query that meets the following requirements:\n- Returns UEBA behaviors that were generated by Microsoft Sentinel during the last 24 hours\n- Includes the user principal name (UPN) associated with each behavior\n- Returns the behavior row, even when there is no UPN associated\nHow should you complete the KQL query?\n\n[A]\n| where TimeGenerated >= ago(1d)\n| where ServiceSource == \"Microsoft Sentinel\"\n| join kind = [B] BehaviorEntities on BehaviorId\n| project TimeGenerated, Title, Description, AccountUpn",
+      "note": "Removed post-join EntityType filter that dropped rows with no UPN (register batch 16)."
+    },
+    "496": {
+      "stem": "You have a Microsoft Sentinel workspace that is connected to the Microsoft Defender portal. You have an advanced hunting query based on BehaviorInfo that returns the User and Entity Behavior Analytics (UEBA) behavior records, but the associated user principal name (UPN) is missing because the behavior records include multiple types of entities. You need to correlate each behavior to the behavior record returned by the query. What should you configure?",
+      "note": "No defect; Learn joins BehaviorInfo to BehaviorEntities on BehaviorId (register batch 16)."
+    },
+    "351": {
+      "stem": "You are informed of an increase in malicious email being received by users. You need to create an advanced hunting query in Microsoft 365 Defender to identify whether the accounts of the email recipients were compromised. The query must return the most recent 20 sign-ins performed by the recipients within an hour of receiving the known malicious email. How should you complete the query?\n\nlet MaliciousEmails = [A]\n| where ThreatTypes has \"Malware\"\n| project TimeEmail = Timestamp, Subject, SenderFromAddress, AccountName = tostring(split(RecipientEmailAddress, \"@\")[0]);\nMaliciousEmails\n| join ( [B]\n| project LogonTime = Timestamp, AccountName, DeviceName\n) on AccountName\n| where (LogonTime - TimeEmail) between (0min .. 60min)\n| [C] 20 by LogonTime desc",
+      "note": "MalwareFilterVerdict replaced by ThreatTypes (Feb 2021). (register)"
+    },
+    "376": {
+      "stem": "You have a Microsoft 365 E5 subscription. You need to create a hunting query that will return every email that contains an attachment named Document.pdf. The query must meet the following requirements:\n1. Only show emails sent during the last hour.\n2. Optimize query performance.\nHow should you complete the query?\n\nEmailAttachmentInfo\n[A]\n| where FileName == \"Document.pdf\"\n[B]",
+      "note": "Removed Subject filter (not a column of EmailAttachmentInfo). (register)"
+    },
+    "419": {
+      "stem": "You have a Microsoft Sentinel workspace that contains a custom workbook. You need to query for a summary of security events. The solution must meet the following requirements:\n1. Identify the number of security events ingested during the past week.\n2. Display the count of events by day in a chart.\nHow should you complete the query?\n\nSecurityEvent\n| summarize count() by [A]([B], 1d)\n| render timechart",
+      "note": "Bin changed from 7d to 1d to match the by-day requirement. (register)"
+    },
+    "142": {
+      "stem": "You have a Microsoft Sentinel workspace. You investigate an incident that has the following entities: 1. A user account named User1 2. An IP address of 192.168.10.200 3. An Azure virtual machine named VM1 4. An on-premises server named Server1 You need to label an entity as an indicator of compromise (IoC) directly by using the incidents page. Which entity can you label?",
+      "note": "Key confirmed against Learn (Add entities to threat intelligence in Microsoft Sentinel); stem text unchanged apart from whitespace."
+    },
+    "175": {
+      "stem": "You have a Microsoft Sentinel workspace named SW1. In SW1, you investigate an incident that is associated with the following entities: 1. Host 2. IP address 3. User account 4. Malware name Which entity can be labeled as an indicator of compromise (IoC) directly from the incident's page?",
+      "note": "Key confirmed against Learn (Add entities to threat intelligence in Microsoft Sentinel); stem text unchanged apart from whitespace."
+    },
+    "154": {
+      "stem": "You have a Microsoft 365 E5 subscription that uses Microsoft Defender XDR and contains a user named User1. You need to ensure that User1 can manage Microsoft Defender XDR custom detection rules and Endpoint security policies. The solution must follow the principle of least privilege. Which role should you assign to User1?",
+      "note": "Key confirmed against Learn (Create custom detection rules in Microsoft Defender XDR: required permissions); stem unchanged apart from whitespace."
+    },
+    "141": {
+      "stem": "You have a Microsoft Sentinel workspace that uses the Microsoft 365 Defender data connector. From Microsoft Sentinel, you investigate a Microsoft 365 incident. You need to update the incident to include an alert generated by Microsoft Defender for Cloud Apps. What should you use?",
+      "note": "Key consistent with Learn (Relate alerts to incidents in Microsoft Sentinel): Defender alerts are managed with Defender incidents in the Defender portal. Stem unchanged apart from whitespace."
+    },
+    "193": {
+      "stem": "You have a Microsoft Sentinel workspace. You are investigating an incident that involves the following entities: 1. A host named Host1 2. A user account named User1 3. An IP address of 175.45.176.99 You need to update the threat intelligence list to include the entities. Which entities can you add on the Incident page?",
+      "note": "Key confirmed against Learn (Microsoft Sentinel incident investigation: Add to TI is supported for IP, URL, domain, file hash; not user or host). Stem unchanged apart from whitespace."
+    },
+    "25": {
+      "stem": "You have the resources shown in the following table.\n\nName | Type | Description | Location\nServer1 | Server | File server that runs Windows Server | On-premises\nServer2 | Virtual machine | Application server that runs Linux | Amazon Web Services (AWS)\nServer3 | Virtual machine | Domain controller that runs Windows Server | Azure\nServer4 | Server | Domain controller that runs Windows Server | On-premises\n\nYou have an Azure subscription that uses Microsoft Defender for Cloud.\n\nYou need to enable Microsoft Defender for Servers on each resource and get full Defender for Servers functionality.\n\nWhich resources will require the installation of the Azure Arc agent?",
+      "note": "Exhibit table transcribed from PDF image; option A restored from stem; added 'full functionality' because Learn allows direct MDE onboarding for on-premises machines with reduced Plan 2 features. Key C per Learn: AWS and on-premises machines use Azure Arc.",
+      "opts": [
+        [
+          "A",
+          "Server3 only"
+        ],
+        [
+          "B",
+          "Server1 and Server4 only"
+        ],
+        [
+          "C",
+          "Server1, Server2, and Server4 only"
+        ],
+        [
+          "D",
+          "Server1, Server2, Server3, and Server4"
+        ]
+      ]
+    },
+    "121": {
+      "stem": "You have a Microsoft Sentinel workspace.\n\nYou have a query named Query1 as shown in the following exhibit.\n\n1  OfficeActivity\n2  | where TimeGenerated > ago(7h)\n3  | where Operation !contains \"delete\"\n4  | project TimeGenerated, UserId, Operation, OfficeWorkload, RecordType, _ResourceId\n5  | sort by TimeGenerated desc nulls last\n\nYou plan to create a custom parser named Parser1. You need to use Query1 in Parser1.\n\nWhat should you do first?",
+      "note": "Exhibit code transcribed from PDF image (line 3 operator read as 'contains' with a negation mark; options list the 'contains' operator). Key A per Learn: parsers should not filter by time."
+    },
+    "158": {
+      "stem": "You have a Microsoft 365 subscription that uses Microsoft Defender XDR.\n\nYou are investigating an attacker that is known to use the Microsoft Graph API as an attack vector. The attacker performs the tactics shown in the following table.\n\nName | Tactic\nTactic1 | Conditional Access policy reconnaissance\nTactic2 | Mailbox reconnaissance\nTactic3 | Invites guest users to the tenant\n\nYou need to search for malicious activities in your organization.\n\nWhich tactics can you analyze by using the MicrosoftGraphActivityLogs table?",
+      "note": "Exhibit table transcribed. Key E: all three tactics are performed as Microsoft Graph API requests, which the table records (Learn)."
+    },
+    "182": {
+      "stem": "You have a Microsoft 365 subscription that uses Microsoft Defender for Endpoint and contains the devices shown in the following table.\n\nName | Operating system\nDevice1 | Windows\nDevice2 | Windows\nDevice3 | Linux\nDevice4 | macOS\n\nYou initiate a live response session on each device.\n\nYou need to collect a Defender for Endpoint investigation package from each device.\n\nOn which devices can you collect the package by running advanced live response commands from the command-line interface (CLI)?",
+      "note": "Exhibit table transcribed. Key C: live response 'collect' is supported on macOS and Linux only (Learn).",
+      "opts": [
+        [
+          "A",
+          "Device1 and Device2 only"
+        ],
+        [
+          "B",
+          "Device1, Device2, and Device3 only"
+        ],
+        [
+          "C",
+          "Device3 and Device4 only"
+        ],
+        [
+          "D",
+          "Device1, Device2, Device3, and Device4"
+        ]
+      ]
+    },
+    "201": {
+      "stem": "You have a Microsoft 365 subscription.\n\nYou have the following KQL query.\n\nDeviceEvents\n| where ActionType == \"AntivirusDetection\"\n\nYou need to ensure that you can create a Microsoft Defender XDR custom detection rule by using the query.\n\nWhat should you add to the query?",
+      "note": "Query transcribed from PDF image. Key A matches the Learn custom-detection sample (arg_max returns Timestamp and ReportId by DeviceId)."
+    },
+    "202": {
+      "stem": "You have a Microsoft 365 E5 subscription that contains the users shown in the following table.\n\nName | Role\nUser1 | Global Administrator\nUser2 | Global Secure Access Administrator\nUser3 | Privileged Role Administrator\n\nYou configure Microsoft Entra Internet Access.\n\nWhich users can manage Microsoft Entra Internet Access?",
+      "note": "Exhibit table transcribed. Key D: Global Administrator and Global Secure Access Administrator manage Global Secure Access (Learn role table)."
+    },
+    "203": {
+      "stem": "You have a Microsoft 365 E5 subscription and a Microsoft Sentinel workspace.\n\nYou need to create a KQL query that will combine data from the following sources:\n\n1. Microsoft Graph\n2. Risky users detected by using Microsoft Entra ID Protection\n\nThe solution must minimize the volume of data returned.\n\nHow should the query start?",
+      "note": "Options transcribed from PDF image. Key B matches the Learn sample join of MicrosoftGraphActivityLogs to AADRiskyUsers on UserId = Id.",
+      "opts": [
+        [
+          "A",
+          "MicrosoftGraphActivityLogs\n| lookup kind=leftouter AADRiskyUsers on $left.UserId == $right.Id"
+        ],
+        [
+          "B",
+          "MicrosoftGraphActivityLogs\n| join AADRiskyUsers on $left.UserId == $right.Id"
+        ],
+        [
+          "C",
+          "MicrosoftGraphActivityLogs\n| join AADUserRiskEvents on $left.UserId == $right.Id"
+        ],
+        [
+          "D",
+          "find in (MicrosoftGraphActivityLogs, AADUserRiskEvents) where ..."
+        ]
+      ]
+    },
+    "204": {
+      "stem": "You have a Microsoft 365 subscription that uses Microsoft Defender XDR.\n\nYou have a query that contains the following statements.\n\nunion DeviceEvents, DeviceProcessEvents\n| where ingestion_time() > ago(1d)\n...\n\nYou need to configure a custom detection rule that will use the query. The solution must minimize how long it takes to be notified about events that match the query.\n\nWhich frequency should you select for the rule?",
+      "note": "Query transcribed. Key A: Continuous (NRT) needs a single table and no union, so every hour is the shortest option (Learn)."
+    },
+    "206": {
+      "stem": "You have a Microsoft 365 E5 subscription.\n\nYou have the following KQL query.\n\nDeviceProcessEvents\n| where ProcessCommandLine has \"attrib +h +s +r \" and ProcessCommandLine contains \".class\"\n| project ReportId, ActionType, DeviceName, InitiatingProcessAccountName\n\nYou need to use the query to create a Microsoft Defender XDR custom detection rule that can isolate an onboarded device.\n\nHow should you modify the query?",
+      "note": "Query transcribed. Key D: device actions use the DeviceId column; Timestamp and ReportId are recommended (Learn)."
+    },
+    "230": {
+      "stem": "You have a Microsoft 365 subscription that uses Microsoft Security Copilot.\n\nYou have the files shown in the following table.\n\nName | Size\nFile1.docx | 4 MB\nFile2.pdf | 2 MB\nFile3.txt | 128 KB\n\nEach file contains a copy of your company's compliance policy.\n\nYou need to ensure that Security Copilot responses are informed by the compliance policy.\n\nWhich files can be uploaded to Security Copilot?",
+      "note": "Table transcribed. Key D: each uploaded file may not exceed 3 MB (Learn).",
+      "opts": [
+        [
+          "A",
+          "File1.docx only"
+        ],
+        [
+          "B",
+          "File3.txt only"
+        ],
+        [
+          "C",
+          "File1.docx and File3.txt only"
+        ],
+        [
+          "D",
+          "File2.pdf and File3.txt only"
+        ],
+        [
+          "E",
+          "File1.docx, File2.pdf, and File3.txt"
+        ]
+      ]
+    },
+    "234": {
+      "stem": "You have a Microsoft 365 E5 subscription that contains the devices shown in the following table.\n\nName | Operating system | Microsoft Intune | Microsoft Defender for Endpoint\nDevice1 | Windows 11 | Enrolled | Onboarded\nDevice2 | Windows Server 2019 | Not enrolled | Onboarded\nDevice3 | Ubuntu Server | Not enrolled | Onboarded\nDevice4 | Windows Server 2025 | Not enrolled | Not onboarded\n\nYou are evaluating the use of custom indicators of compromise (IoCs) in Defender for Endpoint.\n\nOn which devices can you use custom IoCs?",
+      "note": "Table transcribed; 'IoT' in the source corrected to IoCs. Key D: indicators apply to onboarded devices on supported OSes (Learn).",
+      "opts": [
+        [
+          "A",
+          "Device1 only"
+        ],
+        [
+          "B",
+          "Device2 and Device4 only"
+        ],
+        [
+          "C",
+          "Device1 and Device3 only"
+        ],
+        [
+          "D",
+          "Device1, Device2, and Device3 only"
+        ],
+        [
+          "E",
+          "Device1, Device2, Device3, and Device4"
+        ]
+      ]
+    },
+    "246": {
+      "stem": "You have a Microsoft Sentinel workspace that contains the following tables.\n\nName | Table plan | Log data state\nTable1 | Basic | Interactive retention\nTable2 | Basic | Archive period\nTable3 | Analytics | Interactive retention\nTable4 | Analytics | Archive period\n\nYou need to investigate the log data by using a search.\n\nWhich tables can you search?",
+      "note": "Table transcribed. Key E: search jobs cover Analytics and Basic tables, including long-term retention (Learn)."
+    },
+    "316": {
+      "stem": "Your company uses line-of-business apps that contain Microsoft Office VBA macros.\n\nYou plan to enable protection against downloading and running additional payloads from the Office VBA macros as additional child processes.\n\nYou need to identify which Office VBA macros might be affected.\n\nWhich two commands can you run to achieve the goal? Each correct answer presents a complete solution.\n\nNOTE: Each correct selection is worth one point.",
+      "note": "Options transcribed from PDF image. Key BC: both commands set the Office child-process rule (D4F940AB-...) to AuditMode; Add- appends, Set- overwrites (Learn).",
+      "opts": [
+        [
+          "A",
+          "Add-MpPreference -AttackSurfaceReductionRules_Ids D4F940AB-401B-4EFC-AADC-AD5F3C50688A -AttackSurfaceReductionRules_Actions Enabled"
+        ],
+        [
+          "B",
+          "Set-MpPreference -AttackSurfaceReductionRules_Ids D4F940AB-401B-4EFC-AADC-AD5F3C50688A -AttackSurfaceReductionRules_Actions AuditMode"
+        ],
+        [
+          "C",
+          "Add-MpPreference -AttackSurfaceReductionRules_Ids D4F940AB-401B-4EFC-AADC-AD5F3C50688A -AttackSurfaceReductionRules_Actions AuditMode"
+        ],
+        [
+          "D",
+          "Set-MpPreference -AttackSurfaceReductionRules_Ids D4F940AB-401B-4EFC-AADC-AD5F3C50688A -AttackSurfaceReductionRules_Actions Enabled"
+        ]
+      ]
+    },
+    "68": {
+      "stem": "You have an Azure Sentinel deployment in the East US Azure region.\n\nYou create a Log Analytics workspace named LogsWest in the West US Azure region.\n\nYou need to ensure that you can use scheduled analytics rules in the existing Azure Sentinel deployment to\ngenerate alerts based on queries to LogsWest.\n\nWhat should you do first?",
+      "note": "Key C confirmed: Learn 'Extend Microsoft Sentinel across workspaces and tenants' requires Sentinel deployed on every workspace referenced by a cross-workspace scheduled analytics rule. Stem unchanged."
+    },
+    "224": {
+      "stem": "You have a Microsoft 365 subscription that uses Microsoft Security Copilot.\n\nYou plan to configure a custom GPT plugin for Copilot.\nWhich GPT model should you use?",
+      "note": "Key A confirmed: Learn 'GPT plugins in Microsoft Security Copilot' lists gpt-4o as the only available model name. Stem unchanged."
+    }
+  },
+  "caseStudyUnlocked": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    19,
+    22,
+    27,
+    28,
+    30,
+    34,
+    35,
+    36,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45
+  ]
+}

@@ -1,0 +1,850 @@
+{
+  "id": "d2-a-office365-purview",
+  "groupId": "d2.a",
+  "title": "Responding to email threats and Microsoft Purview alerts",
+  "bullets": [
+    "d2.a.1",
+    "d2.a.2"
+  ],
+  "verifiedOn": "2026-11-14",
+  "minutes": 50,
+  "overview": [
+    {
+      "id": "l12.ov.1",
+      "type": "p",
+      "text": "Email is still the most common way an attack begins, and data leaving the organization is often how it ends. This lesson covers the response side of both. With **Microsoft Defender for Office 365** you find every copy of a malicious message, judge what it did, and remove it from mailboxes. With **Microsoft Purview** signals in the Defender portal, you investigate data loss prevention (DLP) and insider risk alerts alongside the security alerts for the same user, and take action on the user, the file or the device."
+    },
+    {
+      "id": "l12.ov.2",
+      "type": "p",
+      "text": "Both objectives sit in the incident response domain because the same incident frequently contains both: a phished account that then forwards customer data to an outside address will raise Defender for Office 365, identity and DLP alerts together. The analyst's job is to read them as one story and remediate every part of it."
+    }
+  ],
+  "objectives": [
+    "Investigate a suspicious message with Threat Explorer and the email entity page.",
+    "Choose and apply the correct email remediation action, and track it in the Action center.",
+    "Explain zero-hour auto purge and how automatic attack disruption protects compromised mailboxes.",
+    "Investigate Microsoft Purview DLP and Insider Risk Management alerts in the Defender portal.",
+    "Use advanced hunting tables and remediation actions that apply to data security incidents."
+  ],
+  "prerequisites": [
+    "Microsoft Defender for Office 365 Plan 2 for Threat Explorer, remediation and automated investigation.",
+    "A role that permits email remediation; with Defender unified RBAC, hard delete additionally needs Email & collaboration content (read).",
+    "Microsoft Purview DLP policies, and Insider Risk Management with data sharing to other security solutions turned on, for the Purview topics.",
+    "For DLP hunting: access to the `CloudAppEvents` table through the Microsoft 365 connector in Defender for Cloud Apps."
+  ],
+  "topics": [
+    {
+      "id": "email-investigation",
+      "title": "Investigating email with Threat Explorer",
+      "bullets": [
+        "d2.a.1"
+      ],
+      "sources": [
+        "mdo-threat-hunting",
+        "mdo-explorer-about",
+        "mdo-secops-incidents"
+      ],
+      "blocks": [
+        {
+          "id": "l12.t1.1",
+          "type": "p",
+          "text": "**Threat Explorer** is the hunting and response tool for email in Defender for Office 365 Plan 2 (Plan 1 has the more limited Real-time detections). It shows message data for the last 30 days through several views: **All email**, **Malware**, **Phish**, **Campaigns**, and **URL clicks**. Each view has a chart, filters, and a details table of messages."
+        },
+        {
+          "id": "l12.t1.2",
+          "type": "p",
+          "text": "Explorer consolidates what happened to a message before and after delivery into one record. That matters because a message's state changes: it might be delivered, then removed by zero-hour auto purge, then released from quarantine. Three properties tell that story."
+        },
+        {
+          "id": "l12.t1.3",
+          "type": "table",
+          "headers": [
+            "Property",
+            "Values and meaning"
+          ],
+          "rows": [
+            [
+              "Delivery action",
+              "**Delivered** (Inbox or another accessible folder), **Delivered to junk** (Junk Email or Deleted Items), **Blocked** (quarantined, failed or dropped), **Replaced** (attachment replaced by Dynamic Delivery)"
+            ],
+            [
+              "Additional action",
+              "What happened afterwards: **ZAP**, **Automated remediation**, **Manual remediation**, **Dynamic Delivery**, **Quarantine release**, **Reprocessed** (retroactively identified as good), or **None**"
+            ],
+            [
+              "Detection technology",
+              "Which protection identified the threat, for example **URL detonation**, **File detonation**, **Impersonation user**, **Spoof DMARC**, **Campaign**, **Mailbox intelligence impersonation**"
+            ],
+            [
+              "Directionality",
+              "**Inbound**, **Intra-org** or **Outbound**"
+            ]
+          ]
+        },
+        {
+          "id": "l12.t1.4",
+          "type": "p",
+          "text": "To investigate one message, select its **Subject** in the table and then **Open email entity**. The **email entity page** brings together everything known about the message and its contents: headers and authentication results, delivery timeline, URLs and attachments with their verdicts, and similar messages. It is where you decide whether the message is a threat."
+        },
+        {
+          "id": "l12.t1.5",
+          "type": "p",
+          "text": "A message can have zero, one or several threats, and the verdict is not always tied to an entity. A message may be classified as phishing by content analysis even though none of its URLs carries a phishing verdict. Do not conclude that a message is safe just because its links look clean."
+        },
+        {
+          "id": "l12.t1.6",
+          "type": "p",
+          "text": "The typical investigation sequence is: start from the alert or user report, find the message in Explorer, pivot on sender, subject or URL to find every recipient, check **Delivery action** and latest delivery location to see who still has it, use the **URL clicks** view to see who clicked, and then remediate."
+        }
+      ]
+    },
+    {
+      "id": "email-remediation",
+      "title": "Remediating email and attack disruption",
+      "bullets": [
+        "d2.a.1"
+      ],
+      "sources": [
+        "mdo-remediate",
+        "mdo-manual-remediation",
+        "mdo-threat-hunting",
+        "xdr-attack-disruption",
+        "xdr-investigate-alerts"
+      ],
+      "blocks": [
+        {
+          "id": "l12.t2.1",
+          "type": "p",
+          "text": "Malicious email can be cleaned up in two ways. The system does it through **zero-hour auto purge (ZAP)**, which acts on messages already delivered when they are later found to be malicious, and through automated investigation. Security teams do it through **Take action** in Threat Explorer, in the email entity page, or from advanced hunting results."
+        },
+        {
+          "id": "l12.t2.2",
+          "type": "table",
+          "headers": [
+            "Action",
+            "Effect",
+            "Recoverable by"
+          ],
+          "rows": [
+            [
+              "Move to junk folder",
+              "Moves messages to the user's Junk Email folder",
+              "User"
+            ],
+            [
+              "Move to deleted items",
+              "Moves messages to Deleted Items",
+              "User"
+            ],
+            [
+              "Soft delete",
+              "Removes the message to the Recoverable Items\\Deletions folder. **Delete sender's copy** also tries to remove it from the Sent Items of an internal sender",
+              "User and admins"
+            ],
+            [
+              "Hard delete",
+              "Purges the message, and the calendar entry for meeting invites",
+              "Admins only, with single-item recovery"
+            ],
+            [
+              "Move to inbox",
+              "Returns a message wrongly removed",
+              "Not applicable"
+            ]
+          ]
+        },
+        {
+          "id": "l12.t2.3",
+          "type": "p",
+          "text": "Selection has limits worth knowing. You can choose up to **100** messages by hand, or select an entire query, which can hold up to **200,000** messages; a query selection can have individual messages excluded. For performance, Microsoft recommends remediating in batches of **50,000 or fewer**, narrowed by latest delivery location so that only messages still in a remediable folder are targeted."
+        },
+        {
+          "id": "l12.t2.4",
+          "type": "p",
+          "text": "Not every copy can be acted on. Messages in the Inbox, Junk, Deleted Items, Recoverable Items\\Deletions and Quarantine are **actionable**. Messages that are already hard-deleted, are on-premises or external, failed or were dropped, or are in an unknown location are **not actionable**. The Action center shows this split in its action logs as successful, failed and already in destination."
+        },
+        {
+          "id": "l12.t2.5",
+          "type": "h",
+          "text": "Take action options beyond delete"
+        },
+        {
+          "id": "l12.t2.6",
+          "type": "list",
+          "items": [
+            "**Submit to Microsoft for review**, and when you confirm a threat, add the sender, domain, URLs or attachments as block entries in the **Tenant Allow/Block List**, with an expiry or never expiring.",
+            "**Initiate automated investigation** (Threat Explorer only): investigate the email, the recipient, or an internal sender.",
+            "**Propose remediation**: creates a soft delete as a **pending action** that an administrator must approve in the Action center. This is called two-step approval, and suits analysts who may investigate but not delete."
+          ]
+        },
+        {
+          "id": "l12.t2.7",
+          "type": "h",
+          "text": "Tracking"
+        },
+        {
+          "id": "l12.t2.8",
+          "type": "p",
+          "text": "Each remediation gets an approval ID and appears on the unified **Action center > History** tab, which holds actions for the past 30 days, listed by the name you gave the remediation. Two records are also created: an alert named 'Administrative action submitted by an Administrator', and an **admin action investigation** showing the entity, action, status, count and approver. No further analysis is run on it, because the analyst already made the decision."
+        },
+        {
+          "id": "l12.t2.9",
+          "type": "h",
+          "text": "Automatic attack disruption for mailboxes"
+        },
+        {
+          "id": "l12.t2.10",
+          "type": "p",
+          "text": "When Defender XDR correlates email signals with identity and other signals into a high-confidence in-progress attack, such as a compromised mailbox being used for fraud, **automatic attack disruption** contains the compromised account so the attacker cannot keep using it. For the email analyst this changes the first step of response: the incident is tagged as disrupted, the containment action is listed in the Action center, and your work starts from verifying scope rather than racing to disable the account. Excluded accounts show the action as Skipped and must be handled manually."
+        },
+        {
+          "id": "l12.t2.11",
+          "type": "note",
+          "tone": "info",
+          "text": "A built-in alert tuning rule auto-resolves the alert 'Email reported by user as malware or phish' unless investigation finds a threat. If your organization uses the Security Copilot Phishing Triage Agent, that rule and any custom rule resolving the alert must be disabled, because the agent does not triage alerts resolved by alert tuning."
+        }
+      ]
+    },
+    {
+      "id": "purview-dlp",
+      "title": "Investigating Microsoft Purview DLP alerts",
+      "bullets": [
+        "d2.a.2"
+      ],
+      "sources": [
+        "xdr-dlp-alerts",
+        "purview-dlp-investigate"
+      ],
+      "blocks": [
+        {
+          "id": "l12.t3.1",
+          "type": "p",
+          "text": "Microsoft Purview Data Loss Prevention policies detect sensitive information being shared, copied or sent in ways the organization does not allow. Their alerts can be investigated in the Purview DLP alerts dashboard or in the Defender portal. The Defender portal offers more for a SOC: DLP alerts are grouped into incidents, correlated with other DLP alerts and with alerts from other solutions such as Defender for Endpoint and Defender for Office 365, and can be hunted and remediated in place."
+        },
+        {
+          "id": "l12.t3.2",
+          "type": "p",
+          "text": "Correlation is the reason to work there. If a user downloads a sensitive file from a SharePoint site, uploads it to personal storage and shares it externally, Defender groups those alerts into one incident instead of three unrelated events."
+        },
+        {
+          "id": "l12.t3.3",
+          "type": "note",
+          "tone": "warning",
+          "text": "A built-in alert tuning rule that took effect in early October 2026 sets DLP signals as **behaviors** in Defender XDR. They then generate no alerts or incidents there, though they remain in `BehaviorInfo` and `BehaviorEntities` for hunting. To see DLP signals as alerts and incidents in the Defender portal, disable that rule under **Settings > Microsoft Defender XDR > Alert tuning**."
+        },
+        {
+          "id": "l12.t3.4",
+          "type": "p",
+          "text": "With the rule disabled, find DLP incidents in **Incidents** by adding the **Service/detection sources** filter and choosing **Microsoft Data Loss Prevention**. You can also filter by entities (user or device), and by policy or policy rule. Open the incident, then an alert. The **Alert story** shows the policy and the sensitive information types detected; selecting an event under **Related Events** shows the user activity. With the right permission, the **Sensitive info types** tab shows the matched content and the **Source** tab shows the file content."
+        },
+        {
+          "id": "l12.t3.5",
+          "type": "p",
+          "text": "From an event's details pane, **Go Hunt** offers built-in queries suited to where the event occurred. For a SharePoint event these include **File shared with**, **File activities**, **Site activity** and **User DLP violations for last 30 days**. The underlying data is in the `CloudAppEvents` table, which contains audit logs across SharePoint, OneDrive, Exchange and devices, and advanced hunting lets you explore up to 30 days of it."
+        },
+        {
+          "id": "l12.t3.6",
+          "type": "table",
+          "headers": [
+            "Alert concerns",
+            "In-place remediation actions"
+          ],
+          "rows": [
+            [
+              "An email message",
+              "Download email, delete email, move to another mailbox folder"
+            ],
+            [
+              "A file in SharePoint or OneDrive",
+              "Apply retention label, unshare, delete, apply sensitivity label"
+            ],
+            [
+              "A user",
+              "Reset password, disable account, view user activity"
+            ],
+            [
+              "A device",
+              "Isolate device, collect investigation package, run antivirus scan, quarantine file"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "purview-irm",
+      "title": "Investigating Insider Risk Management alerts",
+      "bullets": [
+        "d2.a.2"
+      ],
+      "sources": [
+        "xdr-irm-alerts",
+        "purview-irm-share",
+        "purview-dlp-investigate"
+      ],
+      "blocks": [
+        {
+          "id": "l12.t4.1",
+          "type": "p",
+          "text": "Microsoft Purview Insider Risk Management identifies potentially risky behavior by employees or contractors, such as data leaks and intellectual property theft. Its alerts become available in the Defender portal when an administrator turns on **Share user risk details with other security solutions** in the Insider Risk Management **Data sharing** settings. Without that setting, the insider risk severity column in DLP alerts reads 'User data isn't available'."
+        },
+        {
+          "id": "l12.t4.2",
+          "type": "p",
+          "text": "Once shared, a SOC analyst can view insider risk alerts in the alert queue and grouped into incidents, correlated with alerts from other solutions such as DLP, Defender for Identity and Microsoft Entra ID, and filter queues by service source. On the user entity page, an **Insider risk severity** field (High, Medium or Low) appears for users with an active insider risk alert, with an activity summary and timeline. If insider risk data is shared, the **User activity summary** shows the user's exfiltration activities for up to the past 120 days."
+        },
+        {
+          "id": "l12.t4.3",
+          "type": "p",
+          "text": "Changes to an insider risk alert made in either portal are reflected in the other within 30 minutes: status, severity, the activity that generated the alert, trigger information and classification. Alerts created from custom detections, or by linking query results to incidents, do not appear in the Purview portal."
+        },
+        {
+          "id": "l12.t4.4",
+          "type": "table",
+          "headers": [
+            "Advanced hunting table",
+            "Contains"
+          ],
+          "rows": [
+            [
+              "`AlertInfo`",
+              "Insider risk alerts, alongside alerts from other solutions"
+            ],
+            [
+              "`AlertEvidence`",
+              "Entities associated with those alerts"
+            ],
+            [
+              "`DataSecurityBehaviors`",
+              "Insights into potentially suspicious user behavior that violates default or customer-defined Purview policies"
+            ],
+            [
+              "`DataSecurityEvents`",
+              "Enriched events about user activities that violate default or customer-defined Purview policies"
+            ]
+          ]
+        },
+        {
+          "id": "l12.t4.5",
+          "type": "p",
+          "text": "Some insider risk data is not yet part of the integration: exfiltration through email events, risky AI usage events, third-party cloud app events, events that occurred before the alert was generated, and administrator-defined exclusions. When an investigation depends on those, continue in the Purview portal."
+        },
+        {
+          "id": "l12.t4.6",
+          "type": "note",
+          "tone": "warning",
+          "text": "Insider risk investigations concern people, not just accounts. Access to this data is deliberately restricted, findings can have employment and legal consequences, and many alerts have innocent explanations. Follow your organization's process for involving human resources and legal, and record only what the evidence shows."
+        }
+      ]
+    }
+  ],
+  "implementation": [
+    {
+      "id": "l12.im.1",
+      "type": "h",
+      "text": "Remove a phishing message from all mailboxes"
+    },
+    {
+      "id": "l12.im.2",
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "In the Defender portal open **Email & collaboration > Explorer** and select the **Phish** or **All email** view.",
+        "Filter by sender address or subject and set the time range. Confirm the recipients and each message's delivery action.",
+        "Add a filter on latest delivery location so only messages still in a remediable folder are listed.",
+        "Select the messages by tick box (up to 100), or use select all for the whole query.",
+        "Select **Take action**. Choose **Soft delete**, and tick **Delete sender's copy** if the sender is internal.",
+        "If you have confirmed the threat, submit it to Microsoft and add the sender and URL as block entries with an expiry date.",
+        "Name the remediation, set severity and description, and **Submit**.",
+        "Open **Action center > History**, find the remediation by name, and check the action logs for failed items."
+      ]
+    },
+    {
+      "id": "l12.im.3",
+      "type": "h",
+      "text": "Find who received and who clicked"
+    },
+    {
+      "id": "l12.im.4",
+      "type": "code",
+      "lang": "kql",
+      "caption": "Recipients of a campaign and what happened to each message",
+      "code": "EmailEvents\n| where SenderFromAddress == \"billing@invoice-portal.example\"\n| project Timestamp, RecipientEmailAddress, Subject, DeliveryAction, ThreatTypes, NetworkMessageId\n| sort by Timestamp asc"
+    },
+    {
+      "id": "l12.im.5",
+      "type": "p",
+      "text": "`EmailEvents` has one row per message per recipient. `DeliveryAction` separates the mailboxes that received the message from those where it was blocked or junked, and `NetworkMessageId` identifies the message for joining to `EmailUrlInfo` or `UrlClickEvents`. This query runs as written against the sample `EmailEvents` table in the course's KQL lab: two of the four recipients had the message delivered, which is your priority list."
+    },
+    {
+      "id": "l12.im.6",
+      "type": "h",
+      "text": "Investigate a DLP incident"
+    },
+    {
+      "id": "l12.im.7",
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Confirm the built-in DLP alert tuning rule is disabled if you expect DLP alerts in the queue.",
+        "In **Incidents**, add the **Service/detection sources** filter and select **Microsoft Data Loss Prevention**.",
+        "Open the incident and an alert. Read the **Alert story** and the sensitive information types matched.",
+        "Select an event, then **Go Hunt**, and run **User DLP violations for last 30 days**.",
+        "Check the user's entity page for insider risk severity and other alerts.",
+        "Remediate in place: for example **Unshare** the file and apply a sensitivity label, then classify and close the alert."
+      ]
+    }
+  ],
+  "socExample": [
+    {
+      "id": "l12.soc.1",
+      "type": "p",
+      "text": "At 21:05 four staff at a housing association receive 'Overdue invoice - action required' from an external sender. One mailbox blocks it, one junks it, and two deliver it. At 21:12 one recipient opens the attached document."
+    },
+    {
+      "id": "l12.soc.2",
+      "type": "p",
+      "text": "The analyst on call starts from the user-reported alert. In Threat Explorer's All email view they filter on the sender and see all four messages with their delivery actions. The email entity page for a delivered copy shows a URL that detonated as malicious a few minutes after delivery, which explains why some copies were stopped and some were not. They select the query, exclude nothing, and choose **Soft delete**, name the remediation with the incident number, and add the sender domain and URL to the Tenant Allow/Block List for 30 days. The Action center shows two successful actions and two 'already in destination'."
+    },
+    {
+      "id": "l12.soc.3",
+      "type": "p",
+      "text": "The next morning the same incident has grown. The user who opened the attachment has a DLP alert: a spreadsheet of tenant records was emailed to an external address at 09:45. Because the alerts are correlated, the analyst sees it as one attack. The user's entity page shows no insider risk history, supporting compromise over intent. The analyst resets the password and revokes sessions through the identity team, runs **Go Hunt > File activities** to confirm nothing else left, and records the data disclosure for the privacy officer."
+    }
+  ],
+  "diagram": {
+    "title": "Email threat response flow",
+    "origin": "original",
+    "caption": "From a suspicious message to tracked remediation.",
+    "steps": [
+      {
+        "label": "Signal",
+        "detail": "An alert, a user report, or a hunt identifies a suspicious message."
+      },
+      {
+        "label": "Scope in Threat Explorer",
+        "detail": "Pivot on sender, subject or URL to find all recipients; read delivery action and additional action."
+      },
+      {
+        "label": "Decide on the email entity page",
+        "detail": "Headers, authentication, URLs, attachments and timeline determine whether it is a threat."
+      },
+      {
+        "label": "Take action",
+        "detail": "Soft or hard delete, block entries in the Tenant Allow/Block List, or propose remediation for approval."
+      },
+      {
+        "label": "Track",
+        "detail": "Action center History shows the remediation, its action logs, and the admin action investigation."
+      },
+      {
+        "label": "Follow the user",
+        "detail": "Check URL clicks, sign-ins and data security alerts for recipients who interacted with the message."
+      }
+    ],
+    "sources": [
+      "mdo-threat-hunting",
+      "mdo-remediate",
+      "mdo-manual-remediation"
+    ]
+  },
+  "mistakes": [
+    {
+      "id": "l12.mk.1",
+      "problem": "Remediation counts do not add up to the number of messages submitted.",
+      "cause": "System delays, time-outs, or messages past the Explorer retention period.",
+      "fix": "Wait a few hours for updates, then retry remediation for the remaining items."
+    },
+    {
+      "id": "l12.mk.2",
+      "problem": "Some messages are reported as not actionable.",
+      "cause": "They are hard-deleted, on-premises or external, failed or dropped, or in an unknown location.",
+      "fix": "No mailbox action is possible; record them and focus on the actionable copies."
+    },
+    {
+      "id": "l12.mk.3",
+      "problem": "An analyst cannot hard delete.",
+      "cause": "With Defender unified RBAC, hard delete also needs the Email & collaboration content (read) permission.",
+      "fix": "Grant the permission, or use soft delete, or propose remediation for approval."
+    },
+    {
+      "id": "l12.mk.4",
+      "problem": "A large remediation runs slowly or fails.",
+      "cause": "Too many messages in one action.",
+      "fix": "Work in batches of 50,000 or fewer, filtered by latest delivery location."
+    },
+    {
+      "id": "l12.mk.5",
+      "problem": "No DLP incidents appear in the Defender portal.",
+      "cause": "The built-in alert tuning rule sets DLP signals as behaviors.",
+      "fix": "Disable the rule under Alert tuning, or hunt in `BehaviorInfo`."
+    },
+    {
+      "id": "l12.mk.6",
+      "problem": "Insider risk severity shows 'User data isn't available'.",
+      "cause": "Data sharing with other security solutions is not turned on in Insider Risk Management settings.",
+      "fix": "Have an Insider Risk Management administrator enable the Data sharing setting."
+    },
+    {
+      "id": "l12.mk.7",
+      "problem": "A message was judged safe because its URL had no verdict.",
+      "cause": "Verdicts are not always tied to entities; content analysis can classify the message itself.",
+      "fix": "Use the message's threat and detection technology, not only URL verdicts."
+    }
+  ],
+  "examConsiderations": [
+    "Know the email actions and who can recover from each: soft delete (user and admin), hard delete (admin only).",
+    "Know the selection limits: 100 by hand, 200,000 by query, batches of 50,000 recommended.",
+    "Recognise that Take action remediations are tracked in the unified Action center History tab.",
+    "Understand two-step approval through Propose remediation.",
+    "For DLP in the Defender portal: filter by service source, use Go Hunt, hunt in `CloudAppEvents`, remediate in place.",
+    "For insider risk: the data sharing prerequisite, the four hunting tables, and the 30-minute two-way sync."
+  ],
+  "scenarios": [
+    {
+      "id": "l12.sc.1",
+      "title": "Delete, but with oversight",
+      "situation": "Tier-1 analysts investigate phishing reports. Policy says they may identify messages for removal, but a senior analyst must approve any deletion from mailboxes.",
+      "question": "Which Take action option supports this, and where is approval given?",
+      "answer": "Tier-1 analysts use **Propose remediation > Create new**, which creates a soft delete as a pending action. A senior analyst reviews and approves it on the **Action center** Pending tab. This is two-step approval. After approval the action appears on the History tab with its logs.",
+      "bullets": [
+        "d2.a.1"
+      ]
+    },
+    {
+      "id": "l12.sc.2",
+      "title": "Is this user a risk or a victim?",
+      "situation": "A DLP alert shows a finance employee uploaded 400 customer records to a personal cloud storage site. You must decide how to prioritise it.",
+      "question": "What do you check in the Defender portal, and what must be configured for it to be available?",
+      "answer": "Check the incident for correlated alerts (for example identity or endpoint alerts suggesting compromise), then the **user entity page** for **Insider risk severity** and the activity summary of exfiltration over up to 120 days. That requires Insider Risk Management to share user risk details with other security solutions. Use **Go Hunt** queries or `DataSecurityEvents` to see related activity. A pattern of prior exfiltration points to an insider matter for the proper process; a clean history with a risky sign-in points to account compromise.",
+      "bullets": [
+        "d2.a.2"
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "l12.fc.1",
+      "front": "How far back does Threat Explorer data go?",
+      "back": "30 days.",
+      "bullet": "d2.a.1"
+    },
+    {
+      "id": "l12.fc.2",
+      "front": "What does the email entity page provide?",
+      "back": "Everything about one message and its contents (headers, timeline, URLs, attachments, verdicts) to decide whether it is a threat.",
+      "bullet": "d2.a.1"
+    },
+    {
+      "id": "l12.fc.3",
+      "front": "What is ZAP?",
+      "back": "Zero-hour auto purge: the system removes already-delivered messages later found to be malicious.",
+      "bullet": "d2.a.1"
+    },
+    {
+      "id": "l12.fc.4",
+      "front": "Soft delete versus hard delete?",
+      "back": "Soft delete moves the message to Recoverable Items\\Deletions, recoverable by user and admins. Hard delete purges it; only admins can recover with single-item recovery.",
+      "bullet": "d2.a.1"
+    },
+    {
+      "id": "l12.fc.5",
+      "front": "How many messages can be selected by hand, and by query, in Explorer?",
+      "back": "100 by hand; up to 200,000 by query.",
+      "bullet": "d2.a.1"
+    },
+    {
+      "id": "l12.fc.6",
+      "front": "Where are email remediation actions tracked?",
+      "back": "The unified Action center, History tab, for the past 30 days.",
+      "bullet": "d2.a.1"
+    },
+    {
+      "id": "l12.fc.7",
+      "front": "How do you list DLP incidents in the Defender portal?",
+      "back": "Filter Incidents by Service/detection sources: Microsoft Data Loss Prevention.",
+      "bullet": "d2.a.2"
+    },
+    {
+      "id": "l12.fc.8",
+      "front": "Which hunting table holds Purview DLP audit data?",
+      "back": "`CloudAppEvents`.",
+      "bullet": "d2.a.2"
+    },
+    {
+      "id": "l12.fc.9",
+      "front": "Which tables hold insider risk behaviors and events?",
+      "back": "`DataSecurityBehaviors` and `DataSecurityEvents` (alerts are in `AlertInfo` and `AlertEvidence`).",
+      "bullet": "d2.a.2"
+    },
+    {
+      "id": "l12.fc.10",
+      "front": "What setting makes insider risk alerts available in Defender XDR?",
+      "back": "Share user risk details with other security solutions, under Insider Risk Management Data sharing.",
+      "bullet": "d2.a.2"
+    }
+  ],
+  "knowledgeCheck": [
+    {
+      "id": "l12.q1",
+      "kind": "single",
+      "bullet": "d2.a.1",
+      "stem": "You must remove a confirmed phishing message from 30 mailboxes so that users cannot recover it themselves, while administrators still can if it proves to be a mistake. Which action do you choose?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Move to junk folder",
+          "why": "Users can open the Junk Email folder and retrieve the message."
+        },
+        {
+          "id": "b",
+          "text": "Soft delete",
+          "why": "Soft-deleted messages go to Recoverable Items\\Deletions and are recoverable by the user as well as admins."
+        },
+        {
+          "id": "c",
+          "text": "Hard delete",
+          "why": "Hard delete purges the message; admins can recover hard-deleted items using single-item recovery, but users cannot."
+        },
+        {
+          "id": "d",
+          "text": "Move to deleted items",
+          "why": "Users can retrieve messages from Deleted Items."
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "explanation": "Soft delete is recoverable by the user and admins. Hard delete purges the message, and admins can recover it using single-item recovery.",
+      "refs": [
+        "mdo-remediate"
+      ],
+      "formats": [
+        "scenario"
+      ]
+    },
+    {
+      "id": "l12.q2",
+      "kind": "single",
+      "bullet": "d2.a.1",
+      "stem": "After you submit a remediation from Threat Explorer, where do you confirm how many messages were successfully removed and how many failed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Action center, History tab, in the remediation's action logs",
+          "why": "History lists the remediation by the name you gave it, and its action logs show successful, failed and already in destination."
+        },
+        {
+          "id": "b",
+          "text": "Settings > Endpoints > Automation uploads",
+          "why": "That page configures file content analysis for endpoints."
+        },
+        {
+          "id": "c",
+          "text": "The Microsoft Sentinel Automation page",
+          "why": "That page manages automation rules and playbooks."
+        },
+        {
+          "id": "d",
+          "text": "The Tenant Allow/Block List",
+          "why": "That list holds allow and block entries, not remediation results."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "History and action logs for email actions are available in a centralized view under the unified Action center > History tab.",
+      "refs": [
+        "mdo-manual-remediation",
+        "mdo-remediate"
+      ]
+    },
+    {
+      "id": "l12.q3",
+      "kind": "multi",
+      "bullet": "d2.a.1",
+      "stem": "A remediation reports some messages as not actionable. Which two locations explain that?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The message was already hard-deleted",
+          "why": "Hard-deleted items cannot be acted on or moved."
+        },
+        {
+          "id": "b",
+          "text": "The message was delivered to an on-premises or external mailbox",
+          "why": "On-premises and external locations are not actionable."
+        },
+        {
+          "id": "c",
+          "text": "The message is in the Junk Email folder",
+          "why": "Junk is an actionable location."
+        },
+        {
+          "id": "d",
+          "text": "The message is in the Inbox",
+          "why": "Inbox is an actionable location."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "explanation": "Actionable locations are Inbox, Junk, Deleted Items, Recoverable Items\\Deletions and Quarantine. Hard-deleted, on-premises or external, failed or dropped, and unknown are not actionable.",
+      "refs": [
+        "mdo-remediate"
+      ]
+    },
+    {
+      "id": "l12.q4",
+      "kind": "single",
+      "bullet": "d2.a.2",
+      "stem": "Your SOC expects Microsoft Purview DLP alerts to appear as incidents in the Defender portal, but the queue shows none even though DLP policies are matching. What should you check first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Whether the built-in alert tuning rule that sets DLP signals as behaviors is enabled",
+          "why": "That rule converts DLP signals to behaviors, so no alerts or incidents are created until it is disabled."
+        },
+        {
+          "id": "b",
+          "text": "Whether Defender for Endpoint EDR in block mode is on",
+          "why": "This is unrelated to DLP alert visibility."
+        },
+        {
+          "id": "c",
+          "text": "Whether the `SecurityEvent` table is in the Analytics tier",
+          "why": "DLP data is not in `SecurityEvent`."
+        },
+        {
+          "id": "d",
+          "text": "Whether Threat Explorer retention has expired",
+          "why": "Explorer retention applies to email data."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "Since early October 2026 a built-in alert tuning rule sets DLP signals as behaviors. Disable it under **Settings > Microsoft Defender XDR > Alert tuning** to see DLP alerts and incidents.",
+      "refs": [
+        "xdr-dlp-alerts"
+      ],
+      "formats": [
+        "scenario"
+      ]
+    },
+    {
+      "id": "l12.q5",
+      "kind": "single",
+      "bullet": "d2.a.2",
+      "stem": "You want to query enriched events about user activities that violated Microsoft Purview policies, as part of an insider risk investigation in advanced hunting. Which table do you use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "`DataSecurityEvents`",
+          "why": "This table contains enriched events about user activities that violate default or customer-defined Purview policies."
+        },
+        {
+          "id": "b",
+          "text": "`DeviceEvents`",
+          "why": "This holds miscellaneous endpoint events from Defender for Endpoint."
+        },
+        {
+          "id": "c",
+          "text": "`EmailEvents`",
+          "why": "This holds email processing events."
+        },
+        {
+          "id": "d",
+          "text": "`AzureActivity`",
+          "why": "This holds Azure subscription activity."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "Insider risk data in advanced hunting is in `AlertInfo`, `AlertEvidence`, `DataSecurityBehaviors` and `DataSecurityEvents`; the last holds the enriched policy-violating events.",
+      "refs": [
+        "xdr-irm-alerts"
+      ],
+      "formats": [
+        "kql"
+      ]
+    },
+    {
+      "id": "l12.q6",
+      "kind": "match",
+      "bullet": "d2.a.2",
+      "stem": "Match the subject of a DLP alert to a remediation action available in place in the Defender portal.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "A file in OneDrive shared externally"
+        },
+        {
+          "id": "l2",
+          "text": "An email containing sensitive data"
+        },
+        {
+          "id": "l3",
+          "text": "The user's account"
+        },
+        {
+          "id": "l4",
+          "text": "The user's laptop"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Unshare"
+        },
+        {
+          "id": "r2",
+          "text": "Download email"
+        },
+        {
+          "id": "r3",
+          "text": "Disable account"
+        },
+        {
+          "id": "r4",
+          "text": "Isolate device"
+        }
+      ],
+      "pairs": {
+        "l1": "r1",
+        "l2": "r2",
+        "l3": "r3",
+        "l4": "r4"
+      },
+      "explanation": "The Defender portal offers in-place actions on files (unshare, labels, delete), email (download, delete, move), users (reset password, disable) and devices (isolate, collect package, scan).",
+      "refs": [
+        "xdr-dlp-alerts",
+        "purview-dlp-investigate"
+      ]
+    }
+  ],
+  "summary": [
+    "Threat Explorer scopes an email threat across recipients; the email entity page decides whether a message is a threat.",
+    "Delivery action, additional action and detection technology explain what happened to each copy.",
+    "Take action offers move, soft delete and hard delete, block entries, automated investigation and two-step approval; everything is tracked in Action center History.",
+    "ZAP and automatic attack disruption act without the analyst; verify their scope and handle exclusions manually.",
+    "Purview DLP alerts in the Defender portal are correlated into incidents, hunted through `CloudAppEvents`, and remediated in place, once the built-in tuning rule is disabled.",
+    "Insider risk alerts need data sharing turned on, sync both ways within 30 minutes, and are hunted in `DataSecurityEvents` and `DataSecurityBehaviors`."
+  ],
+  "references": [
+    "mdo-threat-hunting",
+    "mdo-explorer-about",
+    "mdo-secops-incidents",
+    "mdo-remediate",
+    "mdo-manual-remediation",
+    "xdr-attack-disruption",
+    "xdr-investigate-alerts",
+    "xdr-dlp-alerts",
+    "purview-dlp-investigate",
+    "xdr-irm-alerts",
+    "purview-irm-share"
+  ],
+  "labs": []
+}

@@ -1,0 +1,919 @@
+{
+  "id": "d1-d-analytics-mitre-anomalies",
+  "groupId": "d1.d",
+  "title": "Microsoft Sentinel analytics rules, MITRE ATT&CK coverage and anomalies",
+  "bullets": [
+    "d1.d.3",
+    "d1.d.4",
+    "d1.d.5"
+  ],
+  "verifiedOn": "2026-12-10",
+  "minutes": 55,
+  "overview": [
+    {
+      "id": "l11.ov.1",
+      "type": "p",
+      "text": "Analytics rules are how Microsoft Sentinel SIEM turns stored logs into alerts and incidents. Several rule types exist because threats differ: a **scheduled** rule runs a KQL query on a timer, a **near-real-time (NRT)** rule runs every minute, a **threat intelligence** rule matches your logs against Microsoft's indicators, and **machine learning** rules find behavior that no fixed query would describe. Knowing which type fits, and how each setting in the rule wizard changes the alerts and incidents that come out, is the core of detection engineering in Sentinel."
+    },
+    {
+      "id": "l11.ov.2",
+      "type": "p",
+      "text": "Two related capabilities complete the picture. The **MITRE ATT&CK** page shows which attacker tactics and techniques your active rules cover and where the gaps are. **Anomalies** are machine-learning rules that record unusual behavior in a table for you to use as context, instead of raising alerts directly."
+    }
+  ],
+  "objectives": [
+    "Choose the appropriate analytics rule type for a detection requirement.",
+    "Configure a scheduled rule's query scheduling, alert threshold, event grouping, suppression, entity mapping, incident creation and alert grouping.",
+    "Explain how rule behavior changes when Microsoft Sentinel is onboarded to the Defender portal.",
+    "Use the MITRE ATT&CK page to analyze current and simulated coverage and to find gaps.",
+    "Tune an anomaly rule using Flighting and Production modes, and query the Anomalies table."
+  ],
+  "prerequisites": [
+    "Microsoft Sentinel Contributor on the workspace's resource group to create and edit analytics rules.",
+    "Data connectors ingesting the tables the rules query.",
+    "Solutions installed from Content hub for the rule templates you want.",
+    "Working knowledge of KQL, including `summarize` and time filters.",
+    "Familiarity with MITRE ATT&CK tactics and techniques."
+  ],
+  "topics": [
+    {
+      "id": "rule-types",
+      "title": "Analytics rule types",
+      "bullets": [
+        "d1.d.3"
+      ],
+      "sources": [
+        "sentinel-threat-detection",
+        "sentinel-fusion",
+        "sentinel-nrt-rules"
+      ],
+      "blocks": [
+        {
+          "id": "l11.t1.1",
+          "type": "p",
+          "text": "Rules and templates are on the **Analytics** page under **Configuration**: one tab for **active rules**, one for **templates**, and one for **Anomalies**. Templates arrive with solutions from the Content hub; nearly every product solution includes them."
+        },
+        {
+          "id": "l11.t1.2",
+          "type": "table",
+          "headers": [
+            "Rule type",
+            "How it detects",
+            "Customizable?"
+          ],
+          "rows": [
+            [
+              "Scheduled",
+              "A Kusto query runs at a regular interval over a defined lookback period; an alert is produced if the number of results passes the threshold",
+              "Fully: query, schedule, threshold, grouping, entities"
+            ],
+            [
+              "Near-real-time (NRT)",
+              "A limited subset of scheduled rules, designed to run once every minute",
+              "Configured like scheduled rules, with some limitations"
+            ],
+            [
+              "Threat intelligence (Microsoft Threat Intelligence Analytics)",
+              "Automatically matches CEF logs, Syslog data or Windows DNS events with domain, IP and URL indicators from Microsoft Threat Intelligence",
+              "No. One rule; enable or disable"
+            ],
+            [
+              "Machine learning (ML) behavior analytics",
+              "Microsoft's proprietary algorithms detect specific anomalous SSH and RDP login behaviors based on IP, geolocation and user history",
+              "No. Enable or disable (preview)"
+            ],
+            [
+              "Anomaly",
+              "Machine learning establishes a baseline per behavior and records deviations in the `Anomalies` table",
+              "Parameters and thresholds can be tuned on a duplicate"
+            ],
+            [
+              "Advanced multistage attack detection (Fusion)",
+              "A correlation engine combines many low-fidelity alerts and events across products into high-fidelity incidents",
+              "Logic is hidden; source signals can be configured"
+            ],
+            [
+              "Microsoft security",
+              "Creates Sentinel incidents in real time from alerts generated in other Microsoft security solutions",
+              "Filters on which alerts create incidents"
+            ]
+          ]
+        },
+        {
+          "id": "l11.t1.3",
+          "type": "p",
+          "text": "Scheduled rules are by far the most common. The queries in templates were written by security and data science experts at Microsoft or the solution vendor, and can perform statistical operations that reveal baselines and outliers. You can use a template as it is, customize it, or write a rule from scratch."
+        },
+        {
+          "id": "l11.t1.4",
+          "type": "p",
+          "text": "The threat intelligence rule deserves attention because it works differently from a rule you write yourself. It is **matching analytics**: Microsoft matches its own indicators against your CEF, Syslog and DNS data, and only the indicators that match are brought into your environment. You do not have to import and store Microsoft's full indicator set to benefit from it."
+        },
+        {
+          "id": "l11.t1.5",
+          "type": "note",
+          "tone": "warning",
+          "text": "Two rule types are **not available** when you have enabled Microsoft Defender XDR incident integration or onboarded Sentinel to the Defender portal: **Microsoft security** rules (existing ones are automatically disabled) and **Fusion**. In both cases Microsoft Defender XDR creates the incidents instead."
+        },
+        {
+          "id": "l11.t1.6",
+          "type": "note",
+          "tone": "info",
+          "text": "Microsoft Learn now states that custom detections are the best way to create new rules across Microsoft Sentinel SIEM and Defender XDR. Scheduled and NRT analytics rules remain in the study guide and in wide use, and existing rules continue to run."
+        }
+      ]
+    },
+    {
+      "id": "scheduled-rules",
+      "title": "Configuring a scheduled analytics rule",
+      "bullets": [
+        "d1.d.3"
+      ],
+      "sources": [
+        "sentinel-scheduled-rules",
+        "sentinel-create-analytics",
+        "sentinel-analytics-isv",
+        "sentinel-troubleshoot-analytics",
+        "sentinel-service-limits"
+      ],
+      "blocks": [
+        {
+          "id": "l11.t2.1",
+          "type": "p",
+          "text": "The analytics rule wizard has four working tabs: **General**, **Set rule logic**, **Incident settings** and **Automated response**. Each setting changes what an analyst later sees, so it is worth understanding them one at a time."
+        },
+        {
+          "id": "l11.t2.2",
+          "type": "h",
+          "text": "General"
+        },
+        {
+          "id": "l11.t2.3",
+          "type": "p",
+          "text": "Name, description, **Severity**, **MITRE ATT&CK** tactics and techniques, and **Status**. Severity should match the impact if the rule is a true positive: Informational (no impact, but may indicate future steps), Low (minimal immediate impact), Medium (some impact, limited in scope), High (wide-ranging access or actual impact). The tactics and techniques you select are applied to every alert the rule generates and to incidents created from them. A rule is **Enabled** by default and runs as soon as it is created; choose **Disabled** to create it without running."
+        },
+        {
+          "id": "l11.t2.4",
+          "type": "h",
+          "text": "Set rule logic"
+        },
+        {
+          "id": "l11.t2.5",
+          "type": "list",
+          "items": [
+            "**Rule query**: the KQL that analyzes the raw data. It is validated as you type. Microsoft recommends using an ASIM parser as the query source instead of a native table, so the rule supports any current or future source of that kind.",
+            "**Entity mapping**: maps columns in the query result to entities such as Account, Host, IP, URL, File, Process, DNS, FileHash and Mailbox. Up to 10 entity mappings per rule, each with up to three identifiers. Entities are what investigation, alert grouping and Fusion work on.",
+            "**Custom details** and **alert details**: surface selected values from the event on the alert, and make the alert name or description dynamic.",
+            "**Query scheduling**: how often the query runs, and how far back it looks.",
+            "**Alert threshold**: the number of query results needed to trigger an alert. It applies separately to each run, not cumulatively. It can be a minimum, a maximum or an exact number; enter 0 for no threshold.",
+            "**Event grouping**: how results become alerts (see below).",
+            "**Suppression**: after an alert, stop running the query for a period of up to 24 hours.",
+            "**Results simulation**: **Test with current data** simulates the last 50 runs on existing data and graphs the results."
+          ]
+        },
+        {
+          "id": "l11.t2.6",
+          "type": "p",
+          "text": "Make the lookback at least as long as the interval. A rule that runs every hour but looks back 30 minutes leaves half of each hour unexamined. A lookback longer than the interval gives overlap, which protects against ingestion delay but can alert twice on the same events."
+        },
+        {
+          "id": "l11.t2.7",
+          "type": "h",
+          "text": "Event grouping"
+        },
+        {
+          "id": "l11.t2.8",
+          "type": "p",
+          "text": "**Group all events into a single alert** is the default: one alert per run summarizing every result. **Trigger an alert for each event** produces a separate alert per result row, which is useful when you want events displayed individually or grouped by a value, such as user or host, that you define in the query. A rule can generate up to **150 alerts** per run. If per-event grouping returns more than 150 results, the first 149 each get their own alert and the 150th alert summarizes the whole set."
+        },
+        {
+          "id": "l11.t2.9",
+          "type": "h",
+          "text": "Incident settings"
+        },
+        {
+          "id": "l11.t2.10",
+          "type": "p",
+          "text": "**Incident creation** is enabled by default, giving one incident per alert. Disable it for rules that only gather information for later analysis. **Alert grouping** is disabled by default; enabling it combines alerts into one incident. Up to 150 alerts can be grouped into one incident, and the default time frame is 5 hours, adjustable from 5 minutes to 7 days."
+        },
+        {
+          "id": "l11.t2.11",
+          "type": "table",
+          "headers": [
+            "Alert grouping option",
+            "Behavior"
+          ],
+          "rows": [
+            [
+              "Group alerts into a single incident if all the entities match",
+              "Alerts are grouped if they share identical values for each mapped entity. Recommended"
+            ],
+            [
+              "Group all alerts triggered by this rule into a single incident",
+              "All alerts from the rule are grouped, even with no values in common"
+            ],
+            [
+              "Group alerts into a single incident if the selected entities and details match",
+              "Alerts are grouped if they share identical values for the entities, alert details and custom details you select"
+            ]
+          ]
+        },
+        {
+          "id": "l11.t2.12",
+          "type": "h",
+          "text": "Effect of the Defender portal"
+        },
+        {
+          "id": "l11.t2.13",
+          "type": "p",
+          "text": "If Sentinel is onboarded to the Defender portal, Microsoft Defender creates the incidents. You must still leave incident creation **Enabled** on a rule if you want Defender XDR to create incidents for its alerts, because Defender takes its instruction from this setting. The option to reopen closed incidents is not available when onboarded."
+        },
+        {
+          "id": "l11.t2.14",
+          "type": "p",
+          "text": "The **Automated response** tab lists automation rules whose conditions apply to this analytics rule and lets you create one scoped to it, as covered in the automation lesson."
+        },
+        {
+          "type": "h",
+          "text": "Scheduling limits, suppression and failed rules",
+          "id": "l11.t2.15x"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "**Run query every** and **Lookup data from the last** each accept 5 minutes to 14 days. The interval must be shorter than or equal to the lookback; the wizard blocks an interval longer than the lookback because it would leave coverage gaps.",
+            "Scheduled rules run on a five-minute delay from their scheduled time to absorb ingestion latency. If a data source is delayed more than the lookback allows, the event can be missed and no alert fires.",
+            "**Stop running query after alert is generated** pauses the rule for a set time (up to 24 hours) after it fires; it is how you suppress repeated alerts from one rule. Event grouping can produce up to 150 alerts per rule run.",
+            "The **Results simulation** graph shows what the query would have produced over its last 50 runs, so you can tune thresholds before enabling.",
+            "NRT rules run once per minute with a fixed one-minute lookback; schedule and alert threshold are not configurable, and per-event alerting is limited to 30 alerts.",
+            "Limits: 512 enabled scheduled rules (1,024 total) and 50 enabled NRT rules (100 total), counted separately; 10 entity mappings per rule."
+          ],
+          "id": "l11.t2.16x"
+        },
+        {
+          "type": "note",
+          "tone": "exam",
+          "text": "A rule that stops running: Sentinel never auto-disables a rule for a transient failure (timeout, connectivity). After repeated permanent failures it disables the rule and prefixes the name with **AUTO DISABLED**, with the reason in the description. Permanent causes: the target workspace or table was deleted, Sentinel was removed from the workspace, a function the query uses was changed or removed, data-source permissions changed, or the query uses excessive resources. Rules that query other subscriptions or tenants run with the creator's credentials, so they stop when that user loses access. Fix the cause, then re-enable the rule; use SentinelHealth to find disabled rules.",
+          "id": "l11.t2.17x"
+        }
+      ]
+    },
+    {
+      "id": "mitre",
+      "title": "Analyzing coverage with the MITRE ATT&CK matrix",
+      "bullets": [
+        "d1.d.4"
+      ],
+      "sources": [
+        "sentinel-mitre",
+        "sentinel-soc-opt"
+      ],
+      "blocks": [
+        {
+          "id": "l11.t3.1",
+          "type": "p",
+          "text": "MITRE ATT&CK is a publicly accessible knowledge base of tactics and techniques used by attackers, built from real-world observations. A **tactic** is an attacker's goal at a stage, such as Initial Access or Lateral Movement. A **technique** is a way of achieving it. Because you tag analytics rules with tactics and techniques, Sentinel can show your detections laid out on the framework."
+        },
+        {
+          "id": "l11.t3.2",
+          "type": "p",
+          "text": "Open it under **Microsoft Sentinel > Threat management > MITRE ATT&CK**. The matrix shows, for each technique, how many detections are active in your workspace. By default both active **scheduled** and **NRT** rules are counted. Microsoft Learn states that Sentinel is currently aligned to MITRE ATT&CK version 18, and that the page is in preview."
+        },
+        {
+          "id": "l11.t3.3",
+          "type": "list",
+          "items": [
+            "Use the **legend** to read how many detections are active per technique.",
+            "Use the **search bar** to find a technique by name or ID.",
+            "**Select a technique** to open its details pane, with links to the active rules, and to hunting queries associated with it, and to the full technique description in the ATT&CK knowledge base.",
+            "In the Defender portal, the details pane also shows **recommended coverage**: the ratio of active detections and security services to all recommended ones for that technique.",
+            "In the Defender portal, toggle **View MITRE by threat scenario** to filter the matrix to one threat scenario."
+          ]
+        },
+        {
+          "id": "l11.t3.4",
+          "type": "h",
+          "text": "Simulated coverage"
+        },
+        {
+          "id": "l11.t3.5",
+          "type": "p",
+          "text": "*Simulated* coverage means detections that are available but not currently configured in your workspace. Selecting items in the **Simulated rules** menu shows what your coverage would be if you configured the available detections. The difference between current and simulated coverage is your quickest list of rules worth enabling: techniques that are empty now but would be covered by a template you already have access to."
+        },
+        {
+          "id": "l11.t3.6",
+          "type": "p",
+          "text": "Coverage improves only when the mapping exists. Scheduled rules with MITRE techniques applied that run regularly improve the matrix; a rule with no technique selected protects you but does not appear. When incidents are created from alerts by rules with techniques configured, those techniques are added to the incidents too. Hunting queries and bookmarks can also carry tactic and technique mappings."
+        },
+        {
+          "id": "l11.t3.7",
+          "type": "note",
+          "tone": "warning",
+          "text": "A covered technique is not a guarantee of detection. The matrix counts rules; it does not test whether a rule would fire on a particular attack, or whether the data source it needs is still arriving. Treat an empty cell as a gap to assess, and a filled cell as a claim to verify."
+        }
+      ]
+    },
+    {
+      "id": "anomalies",
+      "title": "Configuring anomalies",
+      "bullets": [
+        "d1.d.5"
+      ],
+      "sources": [
+        "sentinel-threat-detection",
+        "sentinel-anomaly-rules"
+      ],
+      "blocks": [
+        {
+          "id": "l11.t4.1",
+          "type": "p",
+          "text": "Anomaly rules use machine learning to observe a specific type of behavior over a period of time and establish a baseline. Each rule has its own parameters and thresholds suited to the behavior it analyzes. After the observation period the baseline is set, and behavior that exceeds its boundaries is flagged as anomalous. The built-in anomaly templates were developed using thousands of data sources and millions of events, and anomaly rules are **enabled by default**."
+        },
+        {
+          "id": "l11.t4.2",
+          "type": "p",
+          "text": "An anomaly is not, by itself, evidence of something malicious or even suspicious. For that reason anomaly rules **do not generate alerts**. They record what they find in the `Anomalies` table. You query that table to add context to detections, investigations and hunts, for example joining a list of users with unusual sign-in volume to an analytics rule so that it only alerts when another condition is also true."
+        },
+        {
+          "id": "l11.t4.3",
+          "type": "h",
+          "text": "Tuning with Flighting and Production"
+        },
+        {
+          "id": "l11.t4.4",
+          "type": "p",
+          "text": "The configuration of an out-of-the-box anomaly rule cannot be changed. To tune one, you **duplicate** it and change the duplicate's thresholds and parameters. The duplicate runs in **Flighting** mode while the original continues in **Production** mode. You compare the results of the two, and when the tuned version behaves as you want, you switch the duplicate to Production."
+        },
+        {
+          "id": "l11.t4.5",
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "On the **Analytics** page open the **Anomalies** tab and select the rule.",
+            "Duplicate it. The copy is created in **Flighting** mode.",
+            "Edit the copy's parameters and thresholds in its configuration.",
+            "Let both run, then compare their output in the `Anomalies` table.",
+            "When satisfied, switch the copy to **Production**."
+          ]
+        },
+        {
+          "id": "l11.t4.6",
+          "type": "p",
+          "text": "This side-by-side approach is the important idea. You never lose the vendor baseline while experimenting, and you make the tuning decision from evidence in your own data."
+        },
+        {
+          "id": "l11.t4.7",
+          "type": "p",
+          "text": "Anomalies also feed other features. Fusion for emerging threats uses out-of-the-box anomaly detections as one of its signal sources, alongside alerts from Microsoft services and from scheduled analytics rules that have tactics and entity mapping."
+        }
+      ]
+    }
+  ],
+  "implementation": [
+    {
+      "id": "l11.im.1",
+      "type": "h",
+      "text": "Create a scheduled rule for a password spray"
+    },
+    {
+      "id": "l11.im.2",
+      "type": "code",
+      "lang": "kql",
+      "caption": "One source address failing against many accounts",
+      "code": "SigninLogs\n| where ResultType != \"0\"\n| summarize Targets = dcount(UserPrincipalName), Users = make_set(UserPrincipalName) by IPAddress\n| where Targets >= 5"
+    },
+    {
+      "id": "l11.im.3",
+      "type": "p",
+      "text": "The query keeps failed sign-ins, then for each source address counts distinct targeted users with `dcount` and collects their names with `make_set`. The final `where` keeps addresses that failed against five or more users. No time filter is written because the rule's lookback supplies it. You can run it in the course's KQL lab, lowering the threshold to 3 to match the sample data."
+    },
+    {
+      "id": "l11.im.4",
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Test the query in **Logs** (or advanced hunting) first.",
+        "On **Analytics**, select **Create > Scheduled query rule**.",
+        "**General**: name the rule, set severity Medium, and choose the tactic Credential Access with the technique for brute force.",
+        "**Set rule logic**: paste the query. Map **IP** (Address) to `IPAddress`. Add `Targets` as a custom detail.",
+        "**Query scheduling**: run every 1 hour, look up data from the last 1 hour.",
+        "**Alert threshold**: greater than 0. **Event grouping**: trigger an alert for each event, so each source address gets its own alert.",
+        "Select **Test with current data** and check that the simulated volume is reasonable.",
+        "**Incident settings**: keep incident creation enabled. Enable alert grouping with **all the entities match**, so repeated alerts for the same address join one incident.",
+        "**Automated response**: add an automation rule if required, then **Review + create**."
+      ]
+    },
+    {
+      "id": "l11.im.5",
+      "type": "h",
+      "text": "Find coverage gaps"
+    },
+    {
+      "id": "l11.im.6",
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Open **Threat management > MITRE ATT&CK**.",
+        "Note techniques with no active detections in tactics that matter to you.",
+        "Turn on items in **Simulated rules** and see which of those techniques become covered.",
+        "Select such a technique and follow the links in the details pane to the available rule templates.",
+        "Create rules from the templates, making sure the required data source is connected."
+      ]
+    },
+    {
+      "id": "l11.im.7",
+      "type": "h",
+      "text": "Use anomalies as context"
+    },
+    {
+      "id": "l11.im.8",
+      "type": "code",
+      "lang": "kql",
+      "caption": "Recent anomalies by rule and score",
+      "code": "Anomalies\n| where TimeGenerated > ago(7d)\n| project TimeGenerated, RuleName, UserPrincipalName, Score, Description\n| sort by Score desc"
+    },
+    {
+      "id": "l11.im.9",
+      "type": "p",
+      "text": "`Anomalies` holds one row per detected anomaly, with the rule that produced it and a score. Sorting by score shows the strongest deviations first. This query is for a real workspace; the course simulator has no `Anomalies` table."
+    }
+  ],
+  "socExample": [
+    {
+      "id": "l11.soc.1",
+      "type": "p",
+      "text": "A SOC lead at a university inherits a Sentinel workspace with 60 enabled rules and a queue analysts describe as unreadable. One scheduled rule, for failed sign-ins, produces a separate incident every hour for every source address, most of them students mistyping passwords."
+    },
+    {
+      "id": "l11.soc.2",
+      "type": "p",
+      "text": "The lead reworks the rule instead of disabling it. The query is changed to count distinct targeted users per address, and the threshold raised so a single user's typos no longer qualify. Event grouping stays per event, so each offending address has its own alert, but alert grouping is enabled on matching IP entity with a 24-hour window, so one address produces one incident per day instead of twenty-four. **Test with current data** shows the simulated volume drops from hundreds of alerts to a handful."
+    },
+    {
+      "id": "l11.soc.3",
+      "type": "p",
+      "text": "Next the lead opens the MITRE ATT&CK page. Credential Access and Initial Access are well covered; Exfiltration and Lateral Movement are nearly empty. Turning on simulated rules shows that templates from solutions already installed would fill most of the Lateral Movement gap, so those are enabled first. Finally, to cut noise further, the sign-in rule is joined to the `Anomalies` table so that it raises High severity only when the targeted user also has an anomalous sign-in pattern that week."
+    }
+  ],
+  "diagram": {
+    "title": "From query results to incidents in a scheduled rule",
+    "origin": "original",
+    "caption": "The settings applied, in order, each time a scheduled analytics rule runs.",
+    "steps": [
+      {
+        "label": "The query runs on schedule",
+        "detail": "Over the lookback period defined in query scheduling."
+      },
+      {
+        "label": "Alert threshold is checked",
+        "detail": "For this run only. If the number of results does not pass the threshold, nothing is produced."
+      },
+      {
+        "label": "Event grouping creates alerts",
+        "detail": "One alert for all results, or one alert per result, up to 150 alerts per run."
+      },
+      {
+        "label": "Entities and details are attached",
+        "detail": "From entity mapping, custom details and alert details."
+      },
+      {
+        "label": "Incident settings are applied",
+        "detail": "Create incidents or not; group alerts into incidents by entities, by rule, or by selected details."
+      },
+      {
+        "label": "Suppression and automation",
+        "detail": "Optionally pause the query for up to 24 hours; automation rules then act on the incident."
+      }
+    ],
+    "sources": [
+      "sentinel-scheduled-rules",
+      "sentinel-create-analytics"
+    ]
+  },
+  "mistakes": [
+    {
+      "id": "l11.mk.1",
+      "problem": "A rule misses events at the end of each interval.",
+      "cause": "The lookback is shorter than the run interval.",
+      "fix": "Set the lookback to at least the interval."
+    },
+    {
+      "id": "l11.mk.2",
+      "problem": "A rule produces one incident per alert and floods the queue.",
+      "cause": "Alert grouping is disabled, which is the default.",
+      "fix": "Enable alert grouping, preferably on matching entities, with a suitable time frame."
+    },
+    {
+      "id": "l11.mk.3",
+      "problem": "Alerts have no entities, so grouping and investigation are poor.",
+      "cause": "No entity mapping was configured, or the query does not return the columns to map.",
+      "fix": "Return the identifying columns and map them to entities in the rule."
+    },
+    {
+      "id": "l11.mk.4",
+      "problem": "After onboarding to the Defender portal, Microsoft security rules stopped creating incidents.",
+      "cause": "Those rules are automatically disabled; Defender XDR creates the incidents.",
+      "fix": "No action needed. Manage those incidents in the Defender portal."
+    },
+    {
+      "id": "l11.mk.5",
+      "problem": "A rule's alerts create no incidents in the Defender portal.",
+      "cause": "Incident creation was disabled on the rule; Defender XDR takes its instruction from that setting.",
+      "fix": "Set incident creation back to Enabled."
+    },
+    {
+      "id": "l11.mk.6",
+      "problem": "The MITRE matrix shows no coverage although rules are running.",
+      "cause": "The rules have no tactics and techniques selected.",
+      "fix": "Edit the rules and select the applicable MITRE ATT&CK tactics and techniques."
+    },
+    {
+      "id": "l11.mk.7",
+      "problem": "Someone waits for alerts from an anomaly rule.",
+      "cause": "Anomaly rules do not generate alerts; they write to the `Anomalies` table.",
+      "fix": "Query `Anomalies`, or use it inside a scheduled rule."
+    },
+    {
+      "id": "l11.mk.8",
+      "problem": "A built-in anomaly rule's thresholds cannot be edited.",
+      "cause": "Out-of-the-box anomaly rules are not editable.",
+      "fix": "Duplicate the rule, tune the copy in Flighting mode, then switch it to Production."
+    }
+  ],
+  "examConsiderations": [
+    "Pick the rule type from the requirement: customizable query on a timer (scheduled), fastest query-based detection (NRT), Microsoft indicators matched to CEF, Syslog and DNS (threat intelligence), anomalous SSH and RDP logins (ML behavior analytics).",
+    "Know the difference between event grouping (results into alerts) and alert grouping (alerts into incidents), and the 150 limits on each.",
+    "Remember the alert threshold applies per run, and suppression lasts up to 24 hours.",
+    "Know what changes after onboarding to the Defender portal: Microsoft security and Fusion rules are unavailable, and reopening closed incidents is not offered.",
+    "On the MITRE page, active scheduled and NRT rules are shown by default; simulated coverage shows available but unconfigured detections.",
+    "Anomaly rules write to `Anomalies`, do not alert, and are tuned through a duplicate in Flighting mode."
+  ],
+  "scenarios": [
+    {
+      "id": "l11.sc.1",
+      "title": "One alert or many?",
+      "situation": "A rule detects accounts added to privileged groups. The query returns one row per addition. The SOC wants each addition investigated separately, but if the same account is added to several groups within a few hours, that should be one incident.",
+      "question": "How do you set event grouping and alert grouping?",
+      "answer": "Set **event grouping** to **Trigger an alert for each event**, so every addition is its own alert. Map the added account as an Account entity. In **Incident settings**, enable **alert grouping** with **Group alerts into a single incident if all the entities match** (or the selected-entities option on the Account entity) and a time frame of a few hours. Alerts for the same account then share an incident, and different accounts get separate incidents.",
+      "bullets": [
+        "d1.d.3"
+      ]
+    },
+    {
+      "id": "l11.sc.2",
+      "title": "Reducing false anomalies safely",
+      "situation": "A built-in anomaly rule flags a batch-processing account every night because its volume is far above the default threshold. You want to raise the threshold without losing the default behavior until you are sure.",
+      "question": "What is the supported way to do this?",
+      "answer": "Duplicate the anomaly rule. The duplicate runs in **Flighting** mode alongside the original in **Production**. Raise the threshold in the duplicate, compare both rules' output in the `Anomalies` table over several days, and when the duplicate stops flagging the batch account while still catching what you care about, switch it to **Production**.",
+      "bullets": [
+        "d1.d.5"
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "l11.fc.1",
+      "front": "What is the most common analytics rule type?",
+      "back": "Scheduled: a Kusto query run at regular intervals over a lookback period.",
+      "bullet": "d1.d.3"
+    },
+    {
+      "id": "l11.fc.2",
+      "front": "How often do NRT rules run?",
+      "back": "Once every minute.",
+      "bullet": "d1.d.3"
+    },
+    {
+      "id": "l11.fc.3",
+      "front": "What does the Microsoft Threat Intelligence Analytics rule match?",
+      "back": "CEF logs, Syslog data and Windows DNS events against domain, IP and URL indicators from Microsoft Threat Intelligence.",
+      "bullet": "d1.d.3"
+    },
+    {
+      "id": "l11.fc.4",
+      "front": "What do ML behavior analytics rules detect?",
+      "back": "Specific anomalous SSH and RDP login behaviors, based on IP, geolocation and user history.",
+      "bullet": "d1.d.3"
+    },
+    {
+      "id": "l11.fc.5",
+      "front": "Event grouping versus alert grouping?",
+      "back": "Event grouping turns query results into alerts. Alert grouping combines alerts into incidents.",
+      "bullet": "d1.d.3"
+    },
+    {
+      "id": "l11.fc.6",
+      "front": "What is the default alert grouping time frame, and its range?",
+      "back": "5 hours by default; from 5 minutes to 7 days.",
+      "bullet": "d1.d.3"
+    },
+    {
+      "id": "l11.fc.7",
+      "front": "How long can suppression stop a rule's query?",
+      "back": "Up to 24 hours.",
+      "bullet": "d1.d.3"
+    },
+    {
+      "id": "l11.fc.8",
+      "front": "Which rule types are unavailable after onboarding to the Defender portal?",
+      "back": "Microsoft security rules and Fusion; Defender XDR creates the incidents.",
+      "bullet": "d1.d.3"
+    },
+    {
+      "id": "l11.fc.9",
+      "front": "What does 'simulated' coverage mean on the MITRE ATT&CK page?",
+      "back": "Detections that are available but not currently configured in the workspace.",
+      "bullet": "d1.d.4"
+    },
+    {
+      "id": "l11.fc.10",
+      "front": "Which rules does the MITRE matrix show by default?",
+      "back": "Active scheduled and NRT rules.",
+      "bullet": "d1.d.4"
+    },
+    {
+      "id": "l11.fc.11",
+      "front": "Where do anomaly rules record their results?",
+      "back": "The `Anomalies` table. They do not generate alerts.",
+      "bullet": "d1.d.5"
+    },
+    {
+      "id": "l11.fc.12",
+      "front": "How do you tune a built-in anomaly rule?",
+      "back": "Duplicate it, tune the duplicate in Flighting mode, compare with the original in Production, then switch.",
+      "bullet": "d1.d.5"
+    }
+  ],
+  "knowledgeCheck": [
+    {
+      "id": "l11.q1",
+      "kind": "single",
+      "bullet": "d1.d.3",
+      "stem": "You want Microsoft Sentinel to alert when your firewall's CEF logs show a connection to an IP address that Microsoft has identified as malicious, without importing and maintaining an indicator feed yourself. Which rule do you enable?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A scheduled rule joining `CommonSecurityLog` to a watchlist",
+          "why": "This requires you to maintain the list of malicious addresses yourself."
+        },
+        {
+          "id": "b",
+          "text": "The Microsoft Threat Intelligence Analytics rule",
+          "why": "It automatically matches CEF logs, Syslog data or Windows DNS events with indicators from Microsoft Threat Intelligence."
+        },
+        {
+          "id": "c",
+          "text": "An ML behavior analytics rule",
+          "why": "These detect anomalous SSH and RDP login behavior."
+        },
+        {
+          "id": "d",
+          "text": "An anomaly rule",
+          "why": "Anomaly rules record behavioral deviations and do not generate alerts."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "The Microsoft Threat Intelligence Analytics rule is not customizable, but when enabled it matches CEF, Syslog and Windows DNS data against Microsoft's domain, IP and URL indicators.",
+      "refs": [
+        "sentinel-threat-detection"
+      ],
+      "formats": [
+        "scenario"
+      ]
+    },
+    {
+      "id": "l11.q2",
+      "kind": "single",
+      "bullet": "d1.d.3",
+      "stem": "A scheduled rule is configured as shown. Its query returns 400 rows in one run. How many alerts are generated?",
+      "exhibit": {
+        "lang": "text",
+        "code": "Run query every:      1 hour\nLookup data from:     last 1 hour\nAlert threshold:      Is greater than 0\nEvent grouping:       Trigger an alert for each event"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "1",
+          "why": "That would be the result with 'Group all events into a single alert'."
+        },
+        {
+          "id": "b",
+          "text": "150: 149 individual alerts and one that summarizes the entire set",
+          "why": "With per-event grouping and more than 150 results, the first 149 events each get an alert and the 150th alert summarizes all returned events."
+        },
+        {
+          "id": "c",
+          "text": "400",
+          "why": "A rule can generate at most 150 alerts per run."
+        },
+        {
+          "id": "d",
+          "text": "0, because the limit was exceeded",
+          "why": "Exceeding the limit does not suppress alerts; it changes what the 150th alert contains."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "Analytics rules can generate up to 150 alerts. With **Trigger an alert for each event** and more than 150 events, 149 unique alerts are created and the 150th summarizes the entire result set.",
+      "refs": [
+        "sentinel-scheduled-rules"
+      ],
+      "formats": [
+        "config"
+      ]
+    },
+    {
+      "id": "l11.q3",
+      "kind": "multi",
+      "bullet": "d1.d.3",
+      "stem": "Your organization onboards Microsoft Sentinel to the Microsoft Defender portal. Which two statements are true afterwards?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Microsoft security incident creation rules are automatically disabled",
+          "why": "Microsoft security rules are not available once onboarded; previously defined ones are disabled."
+        },
+        {
+          "id": "b",
+          "text": "A scheduled rule must keep incident creation Enabled for Defender XDR to create incidents from its alerts",
+          "why": "Defender XDR takes the instruction defined in the rule's incident settings."
+        },
+        {
+          "id": "c",
+          "text": "Scheduled rules stop running",
+          "why": "Scheduled rules continue to run and generate alerts."
+        },
+        {
+          "id": "d",
+          "text": "Closed incidents can be reopened by new alerts through the rule's setting",
+          "why": "The option to reopen closed incidents is not available when onboarded."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "explanation": "After onboarding, Defender creates incidents. Microsoft security and Fusion rule types are unavailable, the reopen option is not offered, and each rule's incident creation setting still controls whether its alerts become incidents.",
+      "refs": [
+        "sentinel-threat-detection",
+        "sentinel-scheduled-rules"
+      ]
+    },
+    {
+      "id": "l11.q4",
+      "kind": "single",
+      "bullet": "d1.d.4",
+      "stem": "On the MITRE ATT&CK page you want to know how much your coverage would improve if you enabled the analytics rule templates that are available but not yet configured. What do you use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The Simulated rules menu",
+          "why": "Simulated coverage shows detections that are available but not currently configured in the workspace."
+        },
+        {
+          "id": "b",
+          "text": "The Anomalies tab on the Analytics page",
+          "why": "That tab manages anomaly rules."
+        },
+        {
+          "id": "c",
+          "text": "Results simulation in the analytics rule wizard",
+          "why": "That simulates one rule's output on current data, not framework coverage."
+        },
+        {
+          "id": "d",
+          "text": "The Usage table",
+          "why": "That shows ingestion volume."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "Selecting items in the **Simulated rules** menu shows your organization's possible security status if you configured all available detections.",
+      "refs": [
+        "sentinel-mitre"
+      ]
+    },
+    {
+      "id": "l11.q5",
+      "kind": "single",
+      "bullet": "d1.d.5",
+      "stem": "An analyst enables a built-in anomaly rule and reports a week later that it 'does not work' because no alerts or incidents appeared. What is the explanation?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Anomaly rules must be scheduled manually",
+          "why": "They are enabled by default and run on their own."
+        },
+        {
+          "id": "b",
+          "text": "Anomaly rules record results in the `Anomalies` table and do not generate alerts",
+          "why": "Anomalies do not necessarily indicate malicious behavior, so the rules write to a table for use as context."
+        },
+        {
+          "id": "c",
+          "text": "Anomaly rules require Flighting mode to produce output",
+          "why": "Flighting is for testing a duplicate; Production rules also produce anomalies."
+        },
+        {
+          "id": "d",
+          "text": "Anomaly rules only work in the Data lake tier",
+          "why": "There is no such requirement."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "Anomaly rules don't generate their own alerts. They record detected anomalies in the `Anomalies` table, which you query to improve detections, investigations and hunting.",
+      "refs": [
+        "sentinel-threat-detection",
+        "sentinel-anomaly-rules"
+      ],
+      "formats": [
+        "scenario"
+      ]
+    },
+    {
+      "id": "l11.q6",
+      "kind": "match",
+      "bullet": "d1.d.3",
+      "stem": "Match each requirement to the scheduled rule setting that meets it.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Alert only when a run returns more than 20 results"
+        },
+        {
+          "id": "l2",
+          "text": "Pause the rule for six hours after it alerts"
+        },
+        {
+          "id": "l3",
+          "text": "Create one alert per result row"
+        },
+        {
+          "id": "l4",
+          "text": "Put alerts for the same host into one incident"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Alert threshold"
+        },
+        {
+          "id": "r2",
+          "text": "Suppression"
+        },
+        {
+          "id": "r3",
+          "text": "Event grouping"
+        },
+        {
+          "id": "r4",
+          "text": "Alert grouping"
+        }
+      ],
+      "pairs": {
+        "l1": "r1",
+        "l2": "r2",
+        "l3": "r3",
+        "l4": "r4"
+      },
+      "explanation": "The threshold sets how many results trigger an alert per run; suppression stops the query for up to 24 hours after an alert; event grouping decides single or per-event alerts; alert grouping combines alerts into incidents.",
+      "refs": [
+        "sentinel-scheduled-rules"
+      ]
+    }
+  ],
+  "summary": [
+    "Sentinel offers scheduled, NRT, anomaly and Microsoft security rules, plus single-instance threat intelligence, Fusion and ML behavior analytics rules.",
+    "A scheduled rule's wizard sets severity and MITRE mapping, the query, entity mapping, schedule and lookback, threshold, event grouping and suppression, then incident creation and alert grouping.",
+    "Event grouping makes alerts from results; alert grouping makes incidents from alerts. Each has a limit of 150.",
+    "Onboarding to the Defender portal makes Defender the incident creator and removes Microsoft security and Fusion rule types.",
+    "The MITRE ATT&CK page shows coverage from active scheduled and NRT rules, and simulated coverage from available detections.",
+    "Anomaly rules are on by default, write to `Anomalies` without alerting, and are tuned through a duplicate in Flighting mode."
+  ],
+  "references": [
+    "sentinel-threat-detection",
+    "sentinel-scheduled-rules",
+    "sentinel-create-analytics",
+    "sentinel-analytics-isv",
+    "sentinel-nrt-rules",
+    "sentinel-fusion",
+    "sentinel-mitre",
+    "sentinel-soc-opt",
+    "sentinel-anomaly-rules"
+  ],
+  "labs": [
+    "lab-scheduled-analytics-rule",
+    "lab-mitre-coverage"
+  ],
+  "laterChanges": [
+    "Microsoft Learn now recommends custom detections as the way to create new rules across Microsoft Sentinel SIEM and Defender XDR. The study guide objective still names scheduled, NRT, threat intelligence and machine learning analytics rules."
+  ]
+}

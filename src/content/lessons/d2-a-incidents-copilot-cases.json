@@ -1,0 +1,882 @@
+{
+  "id": "d2-a-incidents-copilot-cases",
+  "groupId": "d2.a",
+  "title": "Sentinel incidents, Security Copilot, complex attacks and case management",
+  "bullets": [
+    "d2.a.7",
+    "d2.a.8",
+    "d2.a.9",
+    "d2.a.10"
+  ],
+  "verifiedOn": "2026-11-14",
+  "minutes": 55,
+  "overview": [
+    {
+      "id": "l15.ov.1",
+      "type": "p",
+      "text": "Earlier lessons took one product at a time. Real incidents do not. An intrusion that starts with a phishing email, steals a session, moves to a server and ends at a domain controller produces alerts from four products and from Microsoft Sentinel analytics rules. The incident is the unit that holds them together, and this lesson is about working at that level."
+    },
+    {
+      "id": "l15.ov.2",
+      "type": "p",
+      "text": "It covers four connected objectives: investigating and remediating incidents that include Microsoft Sentinel alerts in the Defender portal, using the embedded Microsoft Security Copilot and agents to speed up investigation, reading a multi-stage, multi-domain attack with lateral movement as one story, and managing the work itself with case management, so that ownership, tasks, evidence and decisions are recorded."
+    }
+  ],
+  "objectives": [
+    "Investigate an incident containing Microsoft Sentinel alerts in the Defender portal and explain how those alerts are correlated.",
+    "Use embedded Security Copilot capabilities: incident summary, guided response, script analysis and incident reports.",
+    "Reconstruct a multi-stage, multi-domain attack from the attack story and identify lateral movement.",
+    "Manage incident cases and generic cases: ownership, status, severity, tasks, custom fields and activity history.",
+    "State the permissions and limits that apply to Copilot output and to case management."
+  ],
+  "prerequisites": [
+    "A Microsoft Sentinel workspace onboarded to the Microsoft Defender portal as the primary workspace.",
+    "Provisioned access to Microsoft Security Copilot for the embedded experiences.",
+    "Defender unified RBAC permissions: Security data basics (read) to view, and manage permissions to update incidents, cases and tasks.",
+    "Familiarity with the product-specific investigations in the previous lessons of this domain."
+  ],
+  "topics": [
+    {
+      "id": "sentinel-incidents",
+      "title": "Incidents that include Microsoft Sentinel alerts",
+      "bullets": [
+        "d2.a.7"
+      ],
+      "sources": [
+        "xdr-incidents-overview",
+        "xdr-correlation",
+        "xdr-correlation-settings",
+        "sentinel-scheduled-rules",
+        "sentinel-automation-rules"
+      ],
+      "blocks": [
+        {
+          "id": "l15.t1.1",
+          "type": "p",
+          "text": "When Microsoft Sentinel is onboarded to the Defender portal, the portal becomes the place where incidents are created and worked. Alerts raised by Sentinel analytics rules arrive as alerts with the service source Microsoft Sentinel (alert IDs prefixed `sn`) and are placed into incidents by Defender, alongside alerts from Defender products."
+        },
+        {
+          "id": "l15.t1.2",
+          "type": "p",
+          "text": "Three settings from earlier lessons decide how a Sentinel alert behaves here, and an analyst who does not know them will misread the queue:"
+        },
+        {
+          "id": "l15.t1.3",
+          "type": "list",
+          "items": [
+            "**Primary workspace**: only alerts from the primary Sentinel workspace are correlated with Defender alerts. Alerts from secondary workspaces are kept in their own incidents and are not correlated with Defender data or with other workspaces.",
+            "**Correlation participation**: analytics rules are excluded from Defender correlation at tenant level by default when you first onboard. Excluded rules' alerts group into incidents only according to the rule's own alert grouping settings, as they did in Sentinel. Rules can be included with the tenant default or the `#INC_CORR#` tag.",
+            "**Incident creation on the rule**: Defender takes its instruction from the analytics rule's incident setting. If incident creation is disabled on the rule, its alerts do not become incidents."
+          ]
+        },
+        {
+          "id": "l15.t1.4",
+          "type": "p",
+          "text": "An incident presents the story in several forms: timelines of alerts and the raw events behind them, the tactics used, the involved and impacted users, devices and other resources, a visual graph of how they interact, logs of automated investigation and response, collections of evidence, and a textual summary. For a Sentinel alert, the events come from the analytics rule's query; the entities come from the rule's **entity mapping**. A rule with no entity mapping produces an alert that cannot be connected to anything."
+        },
+        {
+          "id": "l15.t1.5",
+          "type": "h",
+          "text": "Investigating and remediating"
+        },
+        {
+          "id": "l15.t1.6",
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Open the incident and read the summary and attack story. Note which alerts are from Sentinel rules and which from Defender products.",
+            "Open a Sentinel alert. Review the entities and the events that triggered it; run the rule's query in advanced hunting over a wider time range to see activity before and after.",
+            "Pivot on the entities: the user's identity page, the device page, the IP address.",
+            "Remediate using the action that fits the entity: identity actions, device actions, email actions. For systems only Sentinel sees, such as a firewall or a third-party cloud, run a **playbook** on the incident to act in that system.",
+            "Record tasks and comments, classify, and resolve."
+          ]
+        },
+        {
+          "id": "l15.t1.7",
+          "type": "p",
+          "text": "Automation applies here too. Incident-created automation rules run on incidents created in the Defender portal, so triage rules and playbooks written for Sentinel continue to work. Remember that if several changes are made to the same incident within a 5 to 10 minute period, only the most recent change is sent to Sentinel as a single update."
+        }
+      ]
+    },
+    {
+      "id": "security-copilot",
+      "title": "Investigating with embedded Security Copilot and agents",
+      "bullets": [
+        "d2.a.8"
+      ],
+      "sources": [
+        "xdr-copilot-defender",
+        "xdr-copilot-card",
+        "xdr-copilot-guided",
+        "xdr-copilot-script",
+        "copilot-experiences",
+        "copilot-agents-card",
+        "xdr-case-management"
+      ],
+      "blocks": [
+        {
+          "id": "l15.t2.1",
+          "type": "p",
+          "text": "Microsoft Security Copilot is available in two ways: a **standalone** portal where you write prompts, and **embedded** experiences inside products. In the Defender portal, the embedded Copilot pane appears beside the incident and offers capabilities that work on the incident you have open, plus an embedded chat that gives context-aware answers across incidents, alerts, identities, devices, IP addresses and evidence."
+        },
+        {
+          "id": "l15.t2.2",
+          "type": "table",
+          "headers": [
+            "Capability",
+            "What it does",
+            "Where"
+          ],
+          "rows": [
+            [
+              "Incident summary",
+              "Generated automatically when you open an incident: attack timeline, affected assets, indicators of compromise and threat actor names. Can cover up to 100 correlated alerts, and is cached for up to a week if the incident has not changed",
+              "Incident page"
+            ],
+            [
+              "Guided response",
+              "Recommendations specific to the incident in four categories: triage, containment, investigation and remediation",
+              "Incident page"
+            ],
+            [
+              "Script and command-line analysis",
+              "Plain-language explanation of what a script does, whether it is malicious, and the MITRE ATT&CK techniques it uses",
+              "Attack story (select an event, then **Analyze**) and the device timeline"
+            ],
+            [
+              "File analysis, device summary, identity summary",
+              "Summaries of a file's behavior, a device's security state, and an identity",
+              "File, device and identity pages"
+            ],
+            [
+              "Incident report",
+              "A written report of the incident and the response actions taken",
+              "Incident page"
+            ],
+            [
+              "KQL query generation",
+              "Turns a natural-language question into an advanced hunting query",
+              "Advanced hunting"
+            ]
+          ]
+        },
+        {
+          "id": "l15.t2.3",
+          "type": "p",
+          "text": "**Guided response** is the one most directly tied to remediation. Triage recommendations help you classify the incident; containment recommendations aim to stop the attack spreading; investigation recommendations suggest further analysis; remediation recommendations name specific response actions for affected entities. An administrator can upload the organization's own response guidelines so that the recommendations reflect local policy."
+        },
+        {
+          "id": "l15.t2.4",
+          "type": "p",
+          "text": "For **script analysis**, select an event containing a script or command line in the attack story and choose **Analyze**. The result appears in the Copilot pane; **Show code** expands the script and **Show MITRE techniques** lists the techniques. From the card's menu you can copy or regenerate the result, or open it in the standalone portal to continue with prompts. In the standalone portal Microsoft recommends including the word *Defender* in prompts such as 'Generate guided responses and recommendations for Defender incident {incident ID}' so the right capability is used."
+        },
+        {
+          "id": "l15.t2.5",
+          "type": "h",
+          "text": "Agents"
+        },
+        {
+          "id": "l15.t2.6",
+          "type": "p",
+          "text": "Agentic AI goes beyond answering a question: an agent carries out a multi-step task. Security Copilot agents relevant to a SOC include the **Security Alert Triage Agent**, which triages alerts at scale by identifying real attacks and false positives with step-by-step reasoning for each decision, the **Phishing Triage Agent** for user-reported phishing, and the **Threat Intelligence Briefing Agent**. Incident cases can also include **agentic sessions**: analysts run supported agentic playbooks from the case, track session status and review outputs there."
+        },
+        {
+          "id": "l15.t2.7",
+          "type": "note",
+          "tone": "warning",
+          "text": "Copilot output is generated text. It summarises and recommends from the data it is given, and it can be incomplete or wrong. Treat a summary as a starting point, verify claims against the alerts and events before acting, and remember that Copilot does not take the response action for you: you decide and you apply it. Microsoft asks for feedback on each card for that reason."
+        },
+        {
+          "id": "l15.t2.8",
+          "type": "note",
+          "tone": "info",
+          "text": "The Phishing Triage Agent does not triage alerts that alert tuning has already resolved. Its prerequisites include Defender for Office 365 Plan 2, unified RBAC for that workload, and disabling the built-in tuning rule that auto-resolves user-reported phishing alerts."
+        }
+      ]
+    },
+    {
+      "id": "complex-attacks",
+      "title": "Investigating multi-stage, multi-domain attacks and lateral movement",
+      "bullets": [
+        "d2.a.9"
+      ],
+      "sources": [
+        "xdr-incidents-overview",
+        "xdr-correlation",
+        "xdr-investigate-users",
+        "mdi-alerts-xdr",
+        "xdr-attack-disruption"
+      ],
+      "blocks": [
+        {
+          "id": "l15.t3.1",
+          "type": "p",
+          "text": "A **multi-stage** attack proceeds through several tactics over time: initial access, execution, credential access, lateral movement, and finally an objective such as exfiltration or ransomware. A **multi-domain** attack crosses security domains: email, identity, endpoint, cloud apps, cloud infrastructure. **Lateral movement** is the step that turns one compromised machine or account into many."
+        },
+        {
+          "id": "l15.t3.2",
+          "type": "p",
+          "text": "Defender's correlation exists for exactly this. It continues to add evidence to open incidents and merges incidents when it recognises shared entities, shared artifacts, time frames, and sequences that indicate a multistage attack, such as a malicious link click closely following a phishing detection. The **Recommended correlations** filter in the attack story also shows related incidents that were not merged, so you can see the full story in one graph without changing how incidents are grouped."
+        },
+        {
+          "id": "l15.t3.3",
+          "type": "h",
+          "text": "A method for reading the story"
+        },
+        {
+          "id": "l15.t3.4",
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "**Order the alerts in time** and label each with its tactic. The list of tactics on the incident shows how far the attack progressed.",
+            "**Find the entry point**: the earliest alert, often an email or a risky sign-in. Ask what the actor had after it: a mailbox session, a foothold on a device, a token.",
+            "**Follow the identity**: which accounts were used, and did the account change? A switch from a user account to a service or administrator account marks credential theft.",
+            "**Follow the devices**: which device was the source of each remote logon, and which was the target? Each new target is a hop.",
+            "**Find the objective**: data staged or exfiltrated, backups or shadow copies deleted, mass file changes.",
+            "**Decide the blast radius**: every account and device the actor touched, and what those accounts could reach."
+          ]
+        },
+        {
+          "id": "l15.t3.5",
+          "type": "h",
+          "text": "Recognising lateral movement"
+        },
+        {
+          "id": "l15.t3.6",
+          "type": "p",
+          "text": "The evidence appears in several places. Defender for Identity raises lateral movement alerts such as suspected pass-the-ticket or suspicious authentication attempts. On endpoints, `DeviceLogonEvents` shows network and remote interactive logons with the remote device they came from, and `DeviceNetworkEvents` shows connections on administrative ports such as 445 and 135 from a workstation to servers. The identity page's **Attack paths** tab shows where a compromised account could move next, which tells you where to look even before alerts appear."
+        },
+        {
+          "id": "l15.t3.7",
+          "type": "p",
+          "text": "Order of response matters in a complex attack. Containing one device while the actor still holds valid credentials only moves them elsewhere. Contain identities and devices together: disable or reset the accounts, revoke sessions, and isolate the devices that are sources of credential theft. Where **automatic attack disruption** has acted, the incident is tagged and the contained assets are listed; verify that nothing involved was excluded and left untouched."
+        },
+        {
+          "id": "l15.t3.8",
+          "type": "note",
+          "tone": "exam",
+          "text": "In a scenario with alerts from several products and one timeline, the best first investigative step is usually the incident's attack story, not an individual alert. The best first containment step usually addresses the compromised identity as well as the device."
+        }
+      ]
+    },
+    {
+      "id": "case-management",
+      "title": "Managing incidents with case management",
+      "bullets": [
+        "d2.a.10"
+      ],
+      "sources": [
+        "xdr-case-management",
+        "xdr-incident-cases",
+        "xdr-case-tasks",
+        "xdr-case-templates",
+        "xdr-generic-cases"
+      ],
+      "blocks": [
+        {
+          "id": "l15.t4.1",
+          "type": "p",
+          "text": "Investigation produces work: things to check, people to ask, actions to approve, decisions to record. **Case management** in the Defender portal holds that work natively. A case is a security operations work item that brings together investigation context, collaboration, tasks, evidence, activity history and workflow tracking."
+        },
+        {
+          "id": "l15.t4.2",
+          "type": "table",
+          "headers": [
+            "Case type",
+            "Created",
+            "Used for"
+          ],
+          "rows": [
+            [
+              "Incident case (preview)",
+              "From correlated incident activity",
+              "Investigating, managing and resolving a security incident. Includes the incident context: attack story, alerts, assets, investigations, evidence, activities and response actions"
+            ],
+            [
+              "Generic case",
+              "Manually, from **Cases > Generic > Create**",
+              "SecOps work not tied to a single incident: a hunt, a recurring review, a cross-team follow-up"
+            ]
+          ]
+        },
+        {
+          "id": "l15.t4.3",
+          "type": "p",
+          "text": "Microsoft Learn describes incident cases as the recommended experience for managing incidents in the Defender portal, with the legacy incident experience still available during the preview. Incident case permissions and scoping follow the same model as the legacy experience."
+        },
+        {
+          "id": "l15.t4.4",
+          "type": "h",
+          "text": "Working a case"
+        },
+        {
+          "id": "l15.t4.5",
+          "type": "p",
+          "text": "Open **Cases**, choose **Incident** or **Generic**, select the case and then **Manage case**. From the Manage case pane you set the **Assigned to** owner (a user or a group), the **Severity** or priority, the **Status**, tags, description and any **custom fields**. Assigning ownership of an incident case also applies it to the related incident workflow. The cases list can be filtered, sorted, searched, exported and have its columns customised."
+        },
+        {
+          "id": "l15.t4.6",
+          "type": "p",
+          "text": "**Tasks** break the work into items. Each task has a name, status, priority, assigned user, due date and time, description, and **closing notes**. Tasks suit assigning investigation or response actions to specific analysts, tracking work across shifts, onboarding junior analysts, working with a managed security service provider, and supporting post-incident review and audit. When you close a task, add closing notes that say what was done and what the outcome was. **Comments** and the **activity history** document notes and audit changes; **attachments** hold evidence."
+        },
+        {
+          "id": "l15.t4.7",
+          "type": "h",
+          "text": "Templates, audit and access"
+        },
+        {
+          "id": "l15.t4.8",
+          "type": "list",
+          "items": [
+            "**Case templates** (under **Cases > Case management settings**, per case type) let administrators define **custom fields**, **custom statuses** and **SLA policies**. Custom statuses are grouped under the New, Open and Closed lifecycle categories; default statuses cannot be deleted, and a custom status cannot be deleted while any case uses it.",
+            "Case activity can be audited, retained and reported on in Log Analytics through the `SecurityCaseEvent` table.",
+            "Access is controlled with RBAC. For generic cases, viewing needs **Security data basics (read)** and creating or managing needs **Alerts (manage)**, both in the Security operations permission group."
+          ]
+        },
+        {
+          "id": "l15.t4.9",
+          "type": "p",
+          "text": "Good case hygiene is part of incident response, not paperwork after it. An owner on every case, a status that is true, tasks with closing notes, and a classification on closure are what make the next incident faster and what an auditor or insurer will ask to see."
+        }
+      ]
+    }
+  ],
+  "implementation": [
+    {
+      "id": "l15.im.1",
+      "type": "h",
+      "text": "Use Copilot on an open incident"
+    },
+    {
+      "id": "l15.im.2",
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Open the incident. Read the **incident summary** in the Copilot pane and compare it with the alert list.",
+        "In the attack story, select an event with an encoded command line and choose **Analyze**. Select **Show MITRE techniques**.",
+        "Review **Guided response**: triage, containment, investigation and remediation. Check each recommendation against the evidence before applying it.",
+        "Apply the response actions you have verified, using the normal portal actions.",
+        "When the incident is resolved, generate the **incident report** and attach or link it to the case."
+      ]
+    },
+    {
+      "id": "l15.im.3",
+      "type": "h",
+      "text": "Trace lateral movement from one workstation"
+    },
+    {
+      "id": "l15.im.4",
+      "type": "code",
+      "lang": "kql",
+      "caption": "Accounts that logged on remotely to several devices from one source",
+      "code": "DeviceLogonEvents\n| where ActionType == \"LogonSuccess\"\n| where LogonType in (\"Network\", \"RemoteInteractive\")\n| summarize Devices = dcount(DeviceName), Targets = make_set(DeviceName), FirstSeen = min(Timestamp) by AccountName, RemoteDeviceName\n| where Devices >= 2\n| sort by Devices desc"
+    },
+    {
+      "id": "l15.im.5",
+      "type": "p",
+      "text": "`LogonType` of `Network` or `RemoteInteractive` selects logons that came from another machine. Grouping by the account and the `RemoteDeviceName` it came from, `dcount` counts how many different devices were reached and `make_set` lists them. A workstation that is the source of logons to several servers under one service account is a lateral movement pattern. In the course's KQL lab this returns the account `svc-backup` reaching three servers from `wks-014`."
+    },
+    {
+      "id": "l15.im.6",
+      "type": "h",
+      "text": "Run the incident as a case"
+    },
+    {
+      "id": "l15.im.7",
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "Open **Cases > Incident**, select the case, and from the three-dot menu select **Manage case**.",
+        "Set **Assigned to**, **Severity** and **Status**, complete any required custom fields, and **Save**.",
+        "On **Tasks**, select **Add task** for each piece of work: for example 'Reset and revoke sessions for affected account', 'Isolate source workstation', 'Confirm data accessed'. Set priority, assignee and due date.",
+        "As work completes, set each task to **Closed** with closing notes describing the outcome.",
+        "Add comments for decisions and attach evidence.",
+        "Classify and close the case when all tasks are closed."
+      ]
+    }
+  ],
+  "socExample": [
+    {
+      "id": "l15.soc.1",
+      "type": "p",
+      "text": "On a Tuesday morning an analyst opens a High severity incident with eleven alerts. The Copilot summary says: a phishing email was delivered, a user opened a document that launched an encoded PowerShell command, credentials were dumped, a service account logged on to three servers, shadow copies were deleted on a file server, and a Sentinel analytics rule fired on a new account added to a privileged group on a domain controller."
+    },
+    {
+      "id": "l15.soc.2",
+      "type": "p",
+      "text": "The analyst checks the summary against the attack story instead of trusting it. The order holds. **Analyze** on the PowerShell event explains that the command downloads a second stage, and lists the techniques. The lateral movement query confirms `svc-backup` reached the file server, the SQL server and the domain controller from one workstation. The Sentinel alert is in this incident because its rule is included in correlation and maps the account and host as entities; a second Sentinel alert about the firewall is in a separate incident because that rule is excluded, and the analyst finds it through **Recommended correlations**."
+    },
+    {
+      "id": "l15.soc.3",
+      "type": "p",
+      "text": "The incident case gets an owner and six tasks, assigned across the identity, endpoint and infrastructure teams: disable and reset the service account, remove the rogue privileged account, isolate the workstation and file server, confirm backup integrity, run a playbook to block the command-and-control address on the firewall, and notify the data protection officer. Guided response's containment recommendations match four of these; the other two came from the analyst's own reading. Each task is closed with notes, the Copilot incident report is attached, and the case is closed as a true positive."
+    }
+  ],
+  "diagram": {
+    "title": "Stages of a multi-domain attack and where each is seen",
+    "origin": "original",
+    "caption": "A typical sequence and the Microsoft security signal that reveals each stage.",
+    "steps": [
+      {
+        "label": "Initial access: phishing email",
+        "detail": "Defender for Office 365; `EmailEvents`, `UrlClickEvents`."
+      },
+      {
+        "label": "Execution on the endpoint",
+        "detail": "Defender for Endpoint; `DeviceProcessEvents` showing an Office application starting a script interpreter."
+      },
+      {
+        "label": "Credential access",
+        "detail": "Defender for Endpoint and Defender for Identity alerts; risky sign-ins in Microsoft Entra ID Protection."
+      },
+      {
+        "label": "Lateral movement",
+        "detail": "Defender for Identity lateral movement alerts; `DeviceLogonEvents` with network logons from the source device."
+      },
+      {
+        "label": "Privilege escalation and persistence",
+        "detail": "Microsoft Sentinel analytics rules on `SecurityEvent`, such as account creation and group changes on domain controllers."
+      },
+      {
+        "label": "Impact or exfiltration",
+        "detail": "Endpoint, cloud app and data security alerts; all correlated into one incident."
+      }
+    ],
+    "sources": [
+      "xdr-incidents-overview",
+      "xdr-correlation",
+      "mdi-alerts-xdr"
+    ]
+  },
+  "mistakes": [
+    {
+      "id": "l15.mk.1",
+      "problem": "A Sentinel alert sits in its own incident although it clearly relates to a Defender incident.",
+      "cause": "The analytics rule is excluded from correlation (the tenant default), or the alert is from a secondary workspace.",
+      "fix": "Include the rule in correlation, use Recommended correlations to view them together, or merge the incidents manually."
+    },
+    {
+      "id": "l15.mk.2",
+      "problem": "A Sentinel alert shows no users or devices.",
+      "cause": "The analytics rule has no entity mapping.",
+      "fix": "Add entity mapping to the rule so future alerts carry entities."
+    },
+    {
+      "id": "l15.mk.3",
+      "problem": "An analyst acted on a Copilot summary that named the wrong device.",
+      "cause": "Generated output was not verified against the alerts.",
+      "fix": "Verify summaries and recommendations against evidence before taking response actions."
+    },
+    {
+      "id": "l15.mk.4",
+      "problem": "The attacker reappeared on another server after a device was isolated.",
+      "cause": "The compromised credentials were still valid.",
+      "fix": "Contain identities and devices together: reset or disable accounts and revoke sessions as well as isolating devices."
+    },
+    {
+      "id": "l15.mk.5",
+      "problem": "No one knows whether a remediation step was done.",
+      "cause": "Work was tracked in chat, not in case tasks.",
+      "fix": "Create a task per action with an assignee and due date, and close each with closing notes."
+    },
+    {
+      "id": "l15.mk.6",
+      "problem": "A custom status cannot be deleted.",
+      "cause": "Cases still use it.",
+      "fix": "Move those cases to another status first, then delete it."
+    },
+    {
+      "id": "l15.mk.7",
+      "problem": "The Phishing Triage Agent never processes user-reported phishing alerts.",
+      "cause": "An alert tuning rule auto-resolves them first.",
+      "fix": "Disable the built-in auto-resolve rule and any custom rule that resolves that alert."
+    }
+  ],
+  "examConsiderations": [
+    "Know how Sentinel alerts reach Defender incidents: primary workspace, correlation setting or tags, and the rule's incident setting.",
+    "Name the embedded Copilot capabilities and where each is used, especially incident summary, guided response and script analysis.",
+    "Know the four guided response categories: triage, containment, investigation, remediation.",
+    "Recognise lateral movement evidence and the tables that show it.",
+    "Distinguish incident cases from generic cases and know what tasks, custom fields, custom statuses and SLA policies are for.",
+    "Remember `SecurityCaseEvent` for auditing case activity."
+  ],
+  "scenarios": [
+    {
+      "id": "l15.sc.1",
+      "title": "Tracking a threat hunt",
+      "situation": "Your team starts a two-week proactive hunt for a newly reported technique. There is no incident. You need ownership, a list of assigned hunting tasks with due dates, notes, and attachments of findings, all in the Defender portal.",
+      "question": "What do you create?",
+      "answer": "A **generic case** (**Cases > Generic > Create**). Generic cases track SecOps work that is not tied to a single incident, with owner, priority, status, tasks, comments, activity history, attachments and custom fields. Add a task per hunting hypothesis with an assignee and due date. If the hunt finds an intrusion, that becomes an incident case and can be linked.",
+      "bullets": [
+        "d2.a.10"
+      ]
+    },
+    {
+      "id": "l15.sc.2",
+      "title": "Obfuscated command in the timeline",
+      "situation": "During an incident you find a long Base64-encoded PowerShell command line in the attack story. You have access to Security Copilot and need to understand it quickly.",
+      "question": "What do you do in the Defender portal, and how should you treat the result?",
+      "answer": "Select the event in the attack story and choose **Analyze**. Copilot's script analysis explains in plain language what the script does and whether it appears malicious; **Show code** expands it and **Show MITRE techniques** lists the techniques. Treat the result as analysis to verify: confirm key claims, such as a download address, against network events before you act on them.",
+      "bullets": [
+        "d2.a.8"
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "l15.fc.1",
+      "front": "Which Sentinel workspace's alerts are correlated with Defender alerts?",
+      "back": "The primary workspace only.",
+      "bullet": "d2.a.7"
+    },
+    {
+      "id": "l15.fc.2",
+      "front": "What gives a Sentinel alert its entities?",
+      "back": "The analytics rule's entity mapping.",
+      "bullet": "d2.a.7"
+    },
+    {
+      "id": "l15.fc.3",
+      "front": "What does the Copilot incident summary contain?",
+      "back": "Attack timeline, affected assets, indicators of compromise and threat actor names; up to 100 correlated alerts.",
+      "bullet": "d2.a.8"
+    },
+    {
+      "id": "l15.fc.4",
+      "front": "Name the four guided response categories.",
+      "back": "Triage, containment, investigation, remediation.",
+      "bullet": "d2.a.8"
+    },
+    {
+      "id": "l15.fc.5",
+      "front": "Where can you start Copilot script analysis?",
+      "back": "From an event in the incident's attack story, or from the device timeline, with **Analyze**.",
+      "bullet": "d2.a.8"
+    },
+    {
+      "id": "l15.fc.6",
+      "front": "What does the Security Alert Triage Agent do?",
+      "back": "Triages alerts at scale, identifying real attacks and false positives with step-by-step reasoning.",
+      "bullet": "d2.a.8"
+    },
+    {
+      "id": "l15.fc.7",
+      "front": "What is lateral movement?",
+      "back": "An attacker using access on one device or account to reach others.",
+      "bullet": "d2.a.9"
+    },
+    {
+      "id": "l15.fc.8",
+      "front": "Which hunting table shows remote logons and their source device?",
+      "back": "`DeviceLogonEvents`, with `LogonType` and `RemoteDeviceName`.",
+      "bullet": "d2.a.9"
+    },
+    {
+      "id": "l15.fc.9",
+      "front": "What does Recommended correlations show?",
+      "back": "Related incidents not merged into the current one, viewable together in the attack story without changing grouping.",
+      "bullet": "d2.a.9"
+    },
+    {
+      "id": "l15.fc.10",
+      "front": "Incident case versus generic case?",
+      "back": "Incident case: created from correlated incident activity, with incident context. Generic case: created manually for other SecOps work.",
+      "bullet": "d2.a.10"
+    },
+    {
+      "id": "l15.fc.11",
+      "front": "What can case templates configure?",
+      "back": "Custom fields, custom statuses and SLA policies, per case type.",
+      "bullet": "d2.a.10"
+    },
+    {
+      "id": "l15.fc.12",
+      "front": "Which table audits case activity?",
+      "back": "`SecurityCaseEvent` in Log Analytics.",
+      "bullet": "d2.a.10"
+    }
+  ],
+  "knowledgeCheck": [
+    {
+      "id": "l15.q1",
+      "kind": "single",
+      "bullet": "d2.a.7",
+      "stem": "Your organization has two Microsoft Sentinel workspaces onboarded to the Defender portal. An analytics rule in the secondary workspace raises an alert about the same user as a Defender for Endpoint alert, but they are in different incidents. Why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Alerts from secondary workspaces are not correlated with Defender alerts",
+          "why": "Only the primary workspace's alerts are correlated with Defender alerts and included together in incidents."
+        },
+        {
+          "id": "b",
+          "text": "Sentinel alerts can never be in the same incident as Defender alerts",
+          "why": "Alerts from the primary workspace can be."
+        },
+        {
+          "id": "c",
+          "text": "The user has no Defender for Office 365 license",
+          "why": "Licensing for email is unrelated to incident correlation."
+        },
+        {
+          "id": "d",
+          "text": "The incident queue only shows one alert per user",
+          "why": "There is no such limit."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "Alerts from secondary workspaces are not correlated with alerts from Defender or other data sources, including other Sentinel workspaces.",
+      "refs": [
+        "xdr-correlation"
+      ],
+      "formats": [
+        "scenario"
+      ]
+    },
+    {
+      "id": "l15.q2",
+      "kind": "match",
+      "bullet": "d2.a.8",
+      "stem": "Match each need to the embedded Security Copilot capability.",
+      "left": [
+        {
+          "id": "l1",
+          "text": "Understand at a glance what happened in an incident with 40 alerts"
+        },
+        {
+          "id": "l2",
+          "text": "Get recommended containment and remediation actions"
+        },
+        {
+          "id": "l3",
+          "text": "Explain an obfuscated PowerShell command"
+        },
+        {
+          "id": "l4",
+          "text": "Produce a write-up after resolution"
+        }
+      ],
+      "right": [
+        {
+          "id": "r1",
+          "text": "Incident summary"
+        },
+        {
+          "id": "r2",
+          "text": "Guided response"
+        },
+        {
+          "id": "r3",
+          "text": "Script analysis"
+        },
+        {
+          "id": "r4",
+          "text": "Incident report"
+        }
+      ],
+      "pairs": {
+        "l1": "r1",
+        "l2": "r2",
+        "l3": "r3",
+        "l4": "r4"
+      },
+      "explanation": "Copilot in Defender summarizes incidents, gives guided responses, analyzes scripts and command lines, and creates incident reports.",
+      "refs": [
+        "xdr-copilot-defender",
+        "copilot-experiences"
+      ]
+    },
+    {
+      "id": "l15.q3",
+      "kind": "single",
+      "bullet": "d2.a.9",
+      "stem": "Which query result is the strongest indication of lateral movement?",
+      "exhibit": {
+        "lang": "text",
+        "code": "A  DeviceLogonEvents: svc-backup, LogonType Network, LogonSuccess on srv-file01, srv-dc01 and srv-sql02, all with RemoteDeviceName wks-014, within 12 minutes\nB  DeviceLogonEvents: ben.ortiz, LogonType Interactive, LogonSuccess on wks-022 at 08:00\nC  EmailEvents: one message delivered to four recipients\nD  SigninLogs: one user, ResultType 0, from the office IP range"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": "A",
+          "why": "One account making network logons to several servers from a single workstation in a short time is a lateral movement pattern."
+        },
+        {
+          "id": "b",
+          "text": "B",
+          "why": "An interactive logon by a user to their own workstation is normal."
+        },
+        {
+          "id": "c",
+          "text": "C",
+          "why": "This is email delivery, which may be initial access but is not lateral movement."
+        },
+        {
+          "id": "d",
+          "text": "D",
+          "why": "A successful sign-in from the office is expected."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "Network and remote interactive logons recorded in `DeviceLogonEvents`, with a common `RemoteDeviceName` and several target devices, show an account moving from one machine to others.",
+      "refs": [
+        "xdr-incidents-overview",
+        "mdi-alerts-xdr"
+      ],
+      "formats": [
+        "kql",
+        "scenario"
+      ]
+    },
+    {
+      "id": "l15.q4",
+      "kind": "single",
+      "bullet": "d2.a.10",
+      "stem": "Your SOC wants every incident case to record a 'Business unit affected' value before it can be worked. What do you configure?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A required custom field in the incident case template",
+          "why": "Case templates let admins create custom fields and mark them required, per case type."
+        },
+        {
+          "id": "b",
+          "text": "An alert tuning rule",
+          "why": "Alert tuning acts on alerts, not on case fields."
+        },
+        {
+          "id": "c",
+          "text": "A data collection rule",
+          "why": "DCRs control log collection."
+        },
+        {
+          "id": "d",
+          "text": "A device group",
+          "why": "Device groups scope devices and automation levels."
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "Under **Cases > Case management settings**, select the case type and **Custom fields**; a field can be marked **Field required** so analysts must fill it in.",
+      "refs": [
+        "xdr-case-templates"
+      ],
+      "formats": [
+        "scenario"
+      ]
+    },
+    {
+      "id": "l15.q5",
+      "kind": "multi",
+      "bullet": "d2.a.10",
+      "stem": "Which two statements about case tasks are correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A task can have an assigned user, priority, status and due date",
+          "why": "Each task can include status, priority, assigned user, due date, description and closing notes."
+        },
+        {
+          "id": "b",
+          "text": "When closing a task you should add closing notes documenting the outcome",
+          "why": "Closing notes record what was done and the result."
+        },
+        {
+          "id": "c",
+          "text": "Tasks are available only for generic cases",
+          "why": "Tasks are available for incident cases and generic cases."
+        },
+        {
+          "id": "d",
+          "text": "Tasks automatically execute response actions",
+          "why": "Tasks track work; they do not perform actions."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "explanation": "Tasks break case work into items with ownership and tracking, and are available for supported case types including incident and generic cases.",
+      "refs": [
+        "xdr-case-tasks",
+        "xdr-generic-cases"
+      ]
+    },
+    {
+      "id": "l15.q6",
+      "kind": "single",
+      "bullet": "d2.a.8",
+      "stem": "Copilot's guided response for an incident recommends isolating a device. What is the correct way to proceed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing more is needed; Copilot has already isolated the device",
+          "why": "Guided response recommends; the analyst applies the action."
+        },
+        {
+          "id": "b",
+          "text": "Verify the recommendation against the evidence, then apply the isolate action if appropriate",
+          "why": "Recommendations are generated and should be checked; the response action is taken by the analyst."
+        },
+        {
+          "id": "c",
+          "text": "Ignore it; guided responses are only for classification",
+          "why": "Guided response covers triage, containment, investigation and remediation."
+        },
+        {
+          "id": "d",
+          "text": "Delete the incident and create a generic case",
+          "why": "This discards the incident context."
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "explanation": "Guided responses are contextual recommendations organised as triage, containment, investigation and remediation. They help the analyst decide and act; they should be verified, and feedback can be given on each.",
+      "refs": [
+        "xdr-copilot-guided",
+        "xdr-copilot-card"
+      ]
+    }
+  ],
+  "summary": [
+    "Sentinel alerts join Defender incidents when they come from the primary workspace, their rule participates in correlation, and incident creation is enabled; entity mapping gives them entities.",
+    "Embedded Security Copilot summarises incidents, gives guided responses in four categories, analyses scripts, and writes incident reports; agents carry out multi-step triage.",
+    "Copilot output must be verified, and the analyst takes the response action.",
+    "Read complex attacks from the attack story: order by time, label tactics, follow identities and devices, and find the objective.",
+    "Lateral movement shows in Defender for Identity alerts, `DeviceLogonEvents` and attack paths; contain identities and devices together.",
+    "Case management provides incident cases and generic cases with owners, status, tasks, custom fields, SLA policies and an audit trail in `SecurityCaseEvent`."
+  ],
+  "references": [
+    "xdr-incidents-overview",
+    "xdr-correlation",
+    "xdr-correlation-settings",
+    "sentinel-scheduled-rules",
+    "sentinel-automation-rules",
+    "xdr-copilot-defender",
+    "xdr-copilot-card",
+    "xdr-copilot-guided",
+    "xdr-copilot-script",
+    "copilot-experiences",
+    "copilot-agents-card",
+    "xdr-investigate-users",
+    "mdi-alerts-xdr",
+    "xdr-attack-disruption",
+    "xdr-case-management",
+    "xdr-incident-cases",
+    "xdr-case-tasks",
+    "xdr-case-templates",
+    "xdr-generic-cases"
+  ],
+  "labs": [
+    "lab-xdr-incident-case"
+  ],
+  "laterChanges": [
+    "Incident cases are documented as a preview and as the recommended experience for managing incidents in the Defender portal; the legacy incident experience remains available. The study guide objective refers to managing security incidents by using case management."
+  ]
+}
